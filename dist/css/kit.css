@@ -6994,6 +6994,11 @@
       transform: translate3d(0, 0, 0) scale(1);
     }
   }
+  @keyframes z-skeleton-pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
   @keyframes z-fade {
     0% {
       opacity: 0;
@@ -12240,6 +12245,79 @@
     margin-inline-start: var(--z-custom-select-item-check-margin);
     flex-shrink: 0;
   }
+  z-select,
+  z-input-date,
+  z-input-pin,
+  z-input-range {
+    display: block;
+  }
+  z-input-time {
+    display: inline-flex;
+    vertical-align: middle;
+  }
+  :is(z-select, z-input-date, z-input-pin, z-input-time):not(:has(> [data-host-inner])) {
+    --z-skeleton-height: calc(var(--z-global-font-size) * var(--z-interactive-height-multiplier));
+    box-sizing: border-box;
+    height: var(--z-skeleton-height);
+    border-radius: var(--z-global-radius);
+    background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
+    animation: z-skeleton-pulse 1.5s ease-in-out infinite;
+  }
+  :is(z-select, z-input-date, z-input-pin, z-input-time):not(
+      :has(> [data-host-inner])
+    )[cls*='z-form-xsmall'] {
+    --z-interactive-height-multiplier: 2;
+  }
+  :is(z-select, z-input-date, z-input-pin, z-input-time):not(
+      :has(> [data-host-inner])
+    )[cls*='z-form-small'] {
+    --z-interactive-height-multiplier: 2.25;
+  }
+  :is(z-select, z-input-date, z-input-pin, z-input-time):not(
+      :has(> [data-host-inner])
+    )[cls*='z-form-medium'] {
+    --z-interactive-height-multiplier: 2.75;
+  }
+  :is(z-select, z-input-date, z-input-pin, z-input-time):not(
+      :has(> [data-host-inner])
+    )[cls*='z-form-large'] {
+    --z-interactive-height-multiplier: 3;
+  }
+  z-input-pin:not(:has(> [data-host-inner])) {
+    --z-skeleton-pin-count: attr(length type(<number>), 6);
+    width: calc(
+      var(--z-skeleton-height) * var(--z-skeleton-pin-count) - 1px *
+        (var(--z-skeleton-pin-count) - 1)
+    );
+    max-width: 100%;
+  }
+  z-input-pin:not(:has(> [data-host-inner]))[cls*='z-input-pin-separated'] {
+    width: calc(
+      var(--z-skeleton-height) * var(--z-skeleton-pin-count) + 0.5rem *
+        (var(--z-skeleton-pin-count) - 1)
+    );
+  }
+  z-input-time:not(:has(> [data-host-inner])) {
+    width: calc(3.5rem * 3 + 0.25rem * 3 + 1ch);
+  }
+  z-input-time[clock='24h']:not(:has(> [data-host-inner])) {
+    width: calc(3.5rem * 2 + 0.25rem * 2 + 1ch);
+  }
+  z-input-range:not(:has(> [data-host-inner])) {
+    position: relative;
+    height: 2.5rem;
+  }
+  z-input-range:not(:has(> [data-host-inner]))::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 50%;
+    height: 0.375rem;
+    transform: translateY(-50%);
+    border-radius: var(--z-global-radius);
+    background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
+    animation: z-skeleton-pulse 1.5s ease-in-out infinite;
+  }
   .z-kv {
     --z-kv-border-color: var(--z-border);
     --z-kv-border-color-o: 10%;
@@ -13478,6 +13556,10 @@
     }
     .z-tooltip.z-active[data-side] {
       animation-duration: 0.01ms;
+    }
+    :is(z-select, z-input-date, z-input-pin, z-input-time):not(:has(> [data-host-inner])),
+    z-input-range:not(:has(> [data-host-inner]))::before {
+      animation: none;
     }
   }
   @media (max-width: 40rem) {

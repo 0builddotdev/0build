@@ -1,0 +1,108 @@
+@layer components {
+  /* ============================================
+     HWC Skeletons
+     Reserve layout for unrendered web components (before JS mounts / Lit renders).
+     Active only while the host has no [data-host-inner] child.
+     ============================================ */
+  @keyframes z-skeleton-pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  z-select,
+  z-input-date,
+  z-input-pin,
+  z-input-range {
+    display: block;
+  }
+
+  z-input-time {
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  /* Size detection from the raw cls attribute */
+  :is(z-select, z-input-date, z-input-pin, z-input-time):not(:has(> [data-host-inner])) {
+    --z-skeleton-height: calc(var(--z-global-font-size) * var(--z-interactive-height-multiplier));
+
+    box-sizing: border-box;
+    height: var(--z-skeleton-height);
+    border-radius: var(--z-global-radius);
+    background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
+    animation: z-skeleton-pulse 1.5s ease-in-out infinite;
+  }
+
+  :is(z-select, z-input-date, z-input-pin, z-input-time):not(:has(> [data-host-inner]))[cls*='z-form-xsmall'] {
+    --z-interactive-height-multiplier: 2;
+  }
+
+  :is(z-select, z-input-date, z-input-pin, z-input-time):not(:has(> [data-host-inner]))[cls*='z-form-small'] {
+    --z-interactive-height-multiplier: 2.25;
+  }
+
+  :is(z-select, z-input-date, z-input-pin, z-input-time):not(:has(> [data-host-inner]))[cls*='z-form-medium'] {
+    --z-interactive-height-multiplier: 2.75;
+  }
+
+  :is(z-select, z-input-date, z-input-pin, z-input-time):not(:has(> [data-host-inner]))[cls*='z-form-large'] {
+    --z-interactive-height-multiplier: 3;
+  }
+
+  /* Input Pin: square cells, default length 6 */
+  z-input-pin:not(:has(> [data-host-inner])) {
+    --z-skeleton-pin-count: 6;
+
+    width: calc(
+      var(--z-skeleton-height) * var(--z-skeleton-pin-count) - 1px * (var(--z-skeleton-pin-count) - 1)
+    );
+    max-width: 100%;
+  }
+
+  z-input-pin:not(:has(> [data-host-inner]))[cls*='z-input-pin-separated'] {
+    width: calc(
+      var(--z-skeleton-height) * var(--z-skeleton-pin-count) + 0.5rem *
+        (var(--z-skeleton-pin-count) - 1)
+    );
+  }
+
+  @supports (width: attr(length type(<number>), 6)) {
+    z-input-pin:not(:has(> [data-host-inner])) {
+      --z-skeleton-pin-count: attr(length type(<number>), 6);
+    }
+  }
+
+  /* Input Time: hour + separator + minute (+ meridiem in 12h) */
+  z-input-time:not(:has(> [data-host-inner])) {
+    width: calc(3.5rem * 3 + 0.25rem * 3 + 1ch);
+  }
+
+  z-input-time[clock='24h']:not(:has(> [data-host-inner])) {
+    width: calc(3.5rem * 2 + 0.25rem * 2 + 1ch);
+  }
+
+  /* Input Range: transparent box with a centered track */
+  z-input-range:not(:has(> [data-host-inner])) {
+    position: relative;
+    height: 2.5rem;
+  }
+
+  z-input-range:not(:has(> [data-host-inner]))::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 50%;
+    height: 0.375rem;
+    transform: translateY(-50%);
+    border-radius: var(--z-global-radius);
+    background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
+    animation: z-skeleton-pulse 1.5s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(z-select, z-input-date, z-input-pin, z-input-time):not(:has(> [data-host-inner])),
+    z-input-range:not(:has(> [data-host-inner]))::before {
+      animation: none;
+    }
+  }
+}
