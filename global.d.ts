@@ -8,6 +8,7 @@ declare global {
     zLitDecorators: any;
     zLitRepeat: any;
     zLitUnsafeHTML: any;
+    zLitUnsafeSVG: any;
     zLitClassMap: any;
     zLitIfDefined: any;
     zFloatingUI: Pick<
