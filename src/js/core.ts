@@ -4,6 +4,7 @@ import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { repeat } from 'lit/directives/repeat.js';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import {
   autoUpdate,
   computePosition,
@@ -35,6 +36,7 @@ window.zLit = { html, LitElement, nothing };
 window.zLitDecorators = { customElement, property, state };
 window.zLitRepeat = { repeat };
 window.zLitUnsafeHTML = { unsafeHTML };
+window.zLitUnsafeSVG = { unsafeSVG };
 window.zLitClassMap = { classMap };
 window.zLitIfDefined = { ifDefined };
 window.zFloatingUI = { autoUpdate, computePosition, flip, offset, shift, size };

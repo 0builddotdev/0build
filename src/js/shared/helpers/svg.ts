@@ -1,5 +1,5 @@
 import { html, type TemplateResult } from 'lit';
-import { unsafeHTML } from 'lit/directives/unsafe-html.js';
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 
 const SVG_PATHS = {
   search: '<path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" />',
@@ -58,7 +58,7 @@ export function svgIcon(name: SvgIconName, size: number = 16): TemplateResult | 
       stroke-linejoin="round"
       aria-hidden="true"
     >
-      ${unsafeHTML(body)}
+      ${unsafeSVG(body)}
     </svg>
   `;
 }

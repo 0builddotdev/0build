@@ -22,6 +22,7 @@ export const CORE_GLOBALS = {
   'lit/decorators.js': 'zLitDecorators',
   'lit/directives/repeat.js': 'zLitRepeat',
   'lit/directives/unsafe-html.js': 'zLitUnsafeHTML',
+  'lit/directives/unsafe-svg.js': 'zLitUnsafeSVG',
   'lit/directives/class-map.js': 'zLitClassMap',
   'lit/directives/if-defined.js': 'zLitIfDefined',
   '@floating-ui/dom': 'zFloatingUI',
