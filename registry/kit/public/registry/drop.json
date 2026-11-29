@@ -1,0 +1,1014 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [
+      {
+        "attributes": [],
+        "description": "Floating panel; no static ARIA attributes (the trigger carries the expanded state).",
+        "part": "drop"
+      }
+    ],
+    "notes": [
+      "Register as an active drop so the shared toggle system can manage Esc/outside clicks and stacking above open modals.",
+      "Give the trigger `aria-expanded`/`aria-controls` as appropriate; nav items in a dropdown receive `aria-selected` styling."
+    ]
+  },
+  "attributes": [
+    {
+      "default": "false",
+      "description": "Reflects the open state; setting it shows or hides the drop.",
+      "from": null,
+      "name": "open",
+      "property": "open",
+      "reflect": true,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Adds the `z-dropdown` class for dropdown styling.",
+      "from": null,
+      "name": "dropdown",
+      "property": "dropdown",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "'bottom-start'",
+      "description": "Floating UI placement: `top`/`right`/`bottom`/`left` with optional `-start`/`-end` (default `bottom-start`).",
+      "from": null,
+      "name": "placement",
+      "property": "placement",
+      "reflect": false,
+      "tokens": null,
+      "type": "Placement",
+      "values": [
+        "top",
+        "right",
+        "bottom",
+        "left",
+        "top-start",
+        "top-end",
+        "right-start",
+        "right-end",
+        "bottom-start",
+        "bottom-end",
+        "left-start",
+        "left-end"
+      ]
+    },
+    {
+      "default": "'click'",
+      "description": "Comma-separated activation modes: `click` (default) and/or `hover`.",
+      "from": null,
+      "name": "mode",
+      "property": "mode",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Selector or id of the trigger element. Defaults to an element with `data-toggle`/`data-open` pointing at this drop, else the previous element sibling; `false` disables automatic binding.",
+      "from": null,
+      "name": "trigger",
+      "property": "trigger",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Disables automatic trigger binding; open/close only via attributes, methods, or `data-toggle`/`data-open`/`data-close`.",
+      "from": null,
+      "name": "manual",
+      "property": "manual",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "0",
+      "description": "Delay in milliseconds before showing on hover (default 0).",
+      "from": null,
+      "name": "delay-show",
+      "property": "delay-show",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "150",
+      "description": "Delay in milliseconds before hiding when the pointer leaves (default 150), allowing travel into the drop.",
+      "from": null,
+      "name": "delay-hide",
+      "property": "delay-hide",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Sizing against the trigger: empty/`trigger` sets the drop's min-width to the trigger width; `fill` stretches it to the available viewport width. Both cap max-height to the available space.",
+      "from": null,
+      "name": "stretch",
+      "property": "stretch",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "undefined",
+      "description": "Distance in pixels from the trigger; defaults to the CSS enter-slide offset.",
+      "from": null,
+      "name": "offset",
+      "property": "offset",
+      "reflect": false,
+      "tokens": null,
+      "type": "number | undefined",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Keeps the drop in its original DOM position instead of teleporting it to `document.body`.",
+      "from": null,
+      "name": "inline",
+      "property": "inline",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Removes the rendered DOM after the close transition; the next show mounts it again.",
+      "from": null,
+      "name": "unmount",
+      "property": "unmount",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Closes the drop when the page scrolls.",
+      "from": null,
+      "name": "close-on-scroll",
+      "property": "close-on-scroll",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Disables closing with the Esc key.",
+      "from": null,
+      "name": "no-esc-close",
+      "property": "no-esc-close",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Disables closing on outside clicks.",
+      "from": null,
+      "name": "no-bg-close",
+      "property": "no-bg-close",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+      "from": "Hwc",
+      "name": "i18n",
+      "property": "i18n",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+      "from": "Hwc",
+      "name": "floating",
+      "property": "floating",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+      "from": "Hwc",
+      "name": "force-prevent-rerender",
+      "property": "force-prevent-rerender",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "category": "overlays",
+  "children": [
+    {
+      "attributes": [
+        {
+          "description": "Marks the script as configuration (value: `config`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "config"
+          ]
+        },
+        {
+          "description": "Re-parses the configuration when the script mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "JSON configuration script parsed by the base class (i18n, cls, stl, floating).",
+      "element": "script",
+      "id": "config",
+      "required": false,
+      "selector": "script[data-fn=\"config\"][type=\"application/json\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the select as the data source (value: `data-source`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "data-source"
+          ]
+        },
+        {
+          "description": "Re-parses the options when the select mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "Group header text; also the default group key.",
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "Disables every option in the group.",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "Overrides the group key used in the parsed data.",
+              "name": "data-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Comma-separated keywords stored with the group's data.",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "children": [
+            {
+              "attributes": [
+                {
+                  "description": "Value carried by this option in the parsed data.",
+                  "name": "value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Makes the option non-selectable.",
+                  "name": "disabled",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "Marks the option as initially selected.",
+                  "name": "selected",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "Extra search terms, comma-separated; searched alongside the label and value.",
+                  "name": "data-keywords",
+                  "required": false,
+                  "type": "comma-separated string"
+                }
+              ],
+              "description": "One option entry within the group.",
+              "element": "option",
+              "repeatable": true
+            }
+          ],
+          "description": "Groups options under a label.",
+          "element": "optgroup",
+          "repeatable": true
+        },
+        {
+          "attributes": [
+            {
+              "description": "Value carried by this option in the parsed data.",
+              "name": "value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Makes the option non-selectable.",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "Marks the option as initially selected.",
+              "name": "selected",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "Extra search terms, comma-separated.",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "description": "One ungrouped option entry.",
+          "element": "option",
+          "repeatable": true
+        }
+      ],
+      "description": "Hidden select parsed into grouped option data by the base class.",
+      "element": "select",
+      "id": "data-source",
+      "required": false,
+      "selector": "select[data-fn=\"data-source\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the template as an icon source (value: `icons`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "icons"
+          ]
+        },
+        {
+          "description": "Re-parses the icons when the template mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "Icon key referenced by `$icons`.",
+              "name": "data-key",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "description": "One icon element.",
+          "element": "*",
+          "repeatable": true
+        }
+      ],
+      "description": "Instance-level icon repository.",
+      "element": "template",
+      "id": "icons",
+      "required": false,
+      "selector": "template[data-fn=\"icons\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the template for deferred mounting (value: `template`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "template"
+          ]
+        },
+        {
+          "description": "Re-parses the template when it mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "Deferred content template mounted by the base class.",
+      "element": "template",
+      "id": "template",
+      "required": false,
+      "selector": "template[data-fn=\"template\"]"
+    }
+  ],
+  "cssClasses": [
+    {
+      "appliesTo": "z-drop",
+      "class": ".z-drop",
+      "description": "Root class of the floating panel.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-drop",
+      "class": ".z-drop-grid",
+      "description": "Grid layout for drop content columns.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-drop",
+      "class": ".z-drop-parent-icon",
+      "description": "Chevron icon on a parent trigger, rotated while its drop is open.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-drop",
+      "class": ".z-drop-stack",
+      "description": "Stacks grid columns vertically on small screens.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-drop",
+      "class": ".z-dropbar",
+      "description": "Full-width bar presentation anchored below the trigger.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-drop",
+      "class": ".z-dropbar-lg",
+      "description": "Large-padding variant of the dropbar.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-drop",
+      "class": ".z-dropdown",
+      "description": "Dropdown presentation: padded, bordered, rounded panel.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-drop",
+      "class": ".z-dropdown-dropbar",
+      "description": "Dropdown rendered as a full-width dropbar.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-drop",
+      "class": ".z-dropdown-nav",
+      "description": "Nav list inside a dropdown; marks the selected item.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-drop",
+      "class": ".z-dropnav-dropbar",
+      "description": "Dropnav rendered as a full-width dropbar.",
+      "role": "element"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "animation"
+      ],
+      "default": "120ms",
+      "description": "Duration of the enter animation.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-drop-enter-duration",
+      "scope": "z-drop > .z-drop",
+      "syntax": "<time>"
+    },
+    {
+      "affects": [
+        "animation"
+      ],
+      "default": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "description": "Easing of the enter animation.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-drop-enter-timing",
+      "scope": "z-drop > .z-drop",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "margin-inline-start"
+      ],
+      "default": "0.5rem",
+      "description": "Inline-start margin of the parent chevron icon.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-drop-icon-margin",
+      "scope": ".z-drop-parent-icon",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "transition"
+      ],
+      "default": "0.3s transform",
+      "description": "Transition of the parent chevron rotation.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-drop-icon-transition",
+      "scope": ".z-drop-parent-icon",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "0",
+      "description": "Horizontal enter-slide offset for the current side.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-drop-slide-x",
+      "scope": "z-drop > .z-drop",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [],
+      "default": "-4px",
+      "description": "Vertical enter-slide offset for the current side.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-drop-slide-y",
+      "scope": "z-drop > .z-drop",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "width"
+      ],
+      "default": "18rem",
+      "description": "Default width of the drop panel.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-drop-width",
+      "scope": ".z-drop",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "z-index"
+      ],
+      "default": "1020",
+      "description": "Stacking order of the drop panel.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-drop-z-index",
+      "scope": ".z-drop",
+      "syntax": "<integer>"
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "2.5rem 0",
+      "description": "Padding of the large dropbar variant.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropbar-lg-padding",
+      "scope": ".z-dropbar-lg",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-drop)",
+      "description": "Dropdown background base color, mixed with transparency using `--z-dropdown-bg-o`.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-bg",
+      "scope": ".z-dropdown",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "100%",
+      "description": "Dropdown background opacity percentage used in the mix.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-bg-o",
+      "scope": ".z-dropdown",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border)",
+      "description": "Dropdown border base color, mixed with transparency using `--z-dropdown-border-color-o`.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-border-color",
+      "scope": ".z-dropdown",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "Dropdown border opacity percentage used in the mix.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-border-color-o",
+      "scope": ".z-dropdown",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "border-width"
+      ],
+      "default": "1px",
+      "description": "Dropdown border width.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-border-width",
+      "scope": ".z-dropdown",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-drop-f)",
+      "description": "Dropdown text base color, mixed with transparency using `--z-dropdown-color-o`.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-color",
+      "scope": ".z-dropdown",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "Dropdown text opacity percentage used in the mix.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-color-o",
+      "scope": ".z-dropdown",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "transparent",
+      "description": "Dropbar-dropdown background base color, mixed with transparency using `--z-dropdown-dropbar-bg-o`.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-dropbar-bg",
+      "scope": ".z-dropdown-dropbar",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "0%",
+      "description": "Dropbar-dropdown background opacity percentage used in the mix.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-dropbar-bg-o",
+      "scope": ".z-dropdown-dropbar",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "none",
+      "description": "Dropbar-dropdown box shadow.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-dropbar-shadow",
+      "scope": ".z-dropdown-dropbar",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "width"
+      ],
+      "default": "auto",
+      "description": "Dropbar-dropdown width.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-dropbar-width",
+      "scope": ".z-dropdown-dropbar",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "var(--z-global-radius)",
+      "description": "Dropdown corner radius.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-radius",
+      "scope": ".z-dropdown",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "var(--z-global-shadow-small)",
+      "description": "Dropdown box shadow.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-shadow",
+      "scope": ".z-dropdown",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "width"
+      ],
+      "default": "auto",
+      "description": "Dropdown width.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-width",
+      "scope": ".z-dropdown",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "z-index"
+      ],
+      "default": "1020",
+      "description": "Stacking order of the dropnav presentation.",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropnav-z",
+      "scope": ".z-dropnav-dropbar",
+      "syntax": "<integer>"
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "external-trigger",
+      "attribute": "data-close",
+      "description": "Clicking the element closes the drop matched by the selector (usually `#id`).",
+      "role": "trigger",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-host-inner",
+      "description": "Marks the rendered inner wrapper so `force-prevent-rerender` can adopt server-rendered DOM without re-rendering.",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "external-trigger",
+      "attribute": "data-open",
+      "description": "Clicking the element opens the drop matched by the selector without toggling.",
+      "role": "trigger",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-part",
+      "description": "Marks the floating panel in adopted server-rendered DOM (`data-part=\"drop\"`).",
+      "role": "marker",
+      "values": [
+        "drop"
+      ]
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-reactive",
+      "description": "Opts the marked child (config script, data source, icons, or template) into live re-parsing when its DOM mutates.",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-side",
+      "description": "Set by the component to the resolved placement side (`top`, `right`, `bottom`, `left`); selects the enter-animation direction.",
+      "role": "read-only",
+      "values": []
+    },
+    {
+      "appliesTo": "external-trigger",
+      "attribute": "data-toggle",
+      "description": "Clicking the element toggles the drop matched by the selector (usually `#id`).",
+      "role": "trigger",
+      "values": []
+    }
+  ],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "drop",
+  "inherits": [
+    "Hwc",
+    "Base"
+  ],
+  "keyboard": [
+    {
+      "action": "Closes the open drop (unless `no-esc-close`).",
+      "keys": [
+        "Escape"
+      ]
+    },
+    {
+      "action": "Moves through `.z-dropdown-nav` links/buttons or `[role=\"menuitem\"]` entries.",
+      "keys": [
+        "ArrowDown",
+        "ArrowUp",
+        "Home",
+        "End"
+      ],
+      "when": "Focus is inside the drop."
+    }
+  ],
+  "kind": "hwc",
+  "methods": [
+    {
+      "description": "Returns whether a node is inside the host or the floating panel (used for outside-click detection).",
+      "name": "containsNode",
+      "params": [
+        {
+          "default": null,
+          "name": "node",
+          "optional": false,
+          "type": "Node | null"
+        }
+      ],
+      "returns": "boolean",
+      "static": false
+    },
+    {
+      "description": "Closes and unmounts the drop DOM.",
+      "name": "destroy",
+      "params": [
+        {
+          "default": "false",
+          "name": "removeHost",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<void>",
+      "static": false
+    },
+    {
+      "description": "Returns the element the drop is positioned against.",
+      "name": "getAnchorElement",
+      "params": [],
+      "returns": "HTMLElement | null",
+      "static": false
+    },
+    {
+      "description": "Closes the drop.",
+      "name": "hide",
+      "params": [
+        {
+          "default": "false",
+          "name": "restoreFocus",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<void>",
+      "static": false
+    },
+    {
+      "description": "Opens the drop and positions it against the trigger.",
+      "name": "show",
+      "params": [
+        {
+          "default": null,
+          "name": "trigger",
+          "optional": true,
+          "type": "HTMLElement | null"
+        }
+      ],
+      "returns": "Promise<void>",
+      "static": false
+    },
+    {
+      "description": "Opens the drop if closed, otherwise closes it.",
+      "name": "toggle",
+      "params": [
+        {
+          "default": null,
+          "name": "trigger",
+          "optional": true,
+          "type": "HTMLElement | null"
+        }
+      ],
+      "returns": "Promise<void>",
+      "static": false
+    }
+  ],
+  "notes": [
+    "The panel teleports to `document.body` unless `inline` is set, and is kept positioned with Floating UI `autoUpdate`.",
+    "Hover mode keeps the drop open while the pointer travels between trigger and panel; the follow-up click after a drag is suppressed.",
+    "Drops stack above open modals by computing a z-index over `.z-modal.z-open`."
+  ],
+  "parts": {
+    "defaultClsTarget": "drop",
+    "defaultStlTarget": "drop",
+    "items": [
+      {
+        "defaultCls": "z-drop",
+        "description": "The floating panel (default `z-drop`); the default `cls`/`stl` target.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "drop",
+        "supportsCls": true,
+        "supportsStl": true
+      }
+    ]
+  },
+  "recipes": [],
+  "related": [
+    "dialog",
+    "drawer"
+  ],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/drop.css"
+    ],
+    "cssSelectors": [
+      ".z-drop",
+      ".z-drop-*",
+      ".z-dropbar",
+      ".z-dropbar-*",
+      ".z-dropdown",
+      ".z-dropdown-*",
+      ".z-dropnav",
+      ".z-dropnav-*"
+    ],
+    "ts": "src/js/hwc/components/drop.ts"
+  },
+  "summary": "Floating panel positioned against a trigger with Floating UI — dropdowns, dropbars, and hover/click drops with delays and stretch sizing.",
+  "tag": "z-drop",
+  "title": "Drop"
+}

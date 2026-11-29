@@ -324,6 +324,7 @@ Default `cls` target: `dialog`. Default `stl` target: `dialog`.
     | `label` | ✓ | `string` | Group header text; also the default group key. |
     | `disabled` | — | `boolean` | Makes the group non-selectable and skipped by keyboard navigation. |
     | `data-key` | — | `string` | Overrides the group key used in the parsed data. |
+    | `data-keywords` | — | `comma-separated string` | Comma-separated keywords stored with the group's data. |
 
     - `<option>` — One command within the group.
 
@@ -332,7 +333,7 @@ Default `cls` target: `dialog`. Default `stl` target: `dialog`.
       | `value` | — | `string` | Command identifier emitted in `event.detail.value`. |
       | `disabled` | — | `boolean` | Makes the command non-selectable and skipped by keyboard navigation. |
       | `selected` | — | `boolean` | Marks the command as initially selected. |
-      | `data-keywords` | — | `comma-separated string` | Extra search terms, comma-separated; merged with the group's keywords. |
+      | `data-keywords` | — | `comma-separated string` | Extra search terms, comma-separated; searched alongside the label and value. |
       | `data-description` | — | `string` | Secondary line shown under the label; also searched. |
       | `data-icon` | — | `string` | Icon key resolved through `$icons` for this command. |
       | `data-kbd` | — | `string` | Keycap hint: `+` joins keys (⌘+K), spaces separate them (G S). |

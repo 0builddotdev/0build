@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "11-content-transitions",
+  "component": "slideshow",
+  "title": "Content Transitions",
+  "description": "Transition classes inside slides (legacy auto-trigger flagged).",
+  "order": 11,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Transition classes (`.z-transition-slide-bottom`, `.z-transition-slide-right` etc.) play inside slides, independently after the slideshow animation."
+    },
+    { "type": "code", "file": "code.html" },
+    {
+      "type": "note",
+      "variant": "warning",
+      "md": "Flagged: the legacy slideshow auto-triggered transition classes inside slides; this behavior is not in the extracted 0.8 API. The markup is lifted verbatim for inspection — verify at audit whether the transitions activate."
+    }
+  ]
+}

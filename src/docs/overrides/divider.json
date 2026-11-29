@@ -6,6 +6,7 @@
   "summary": "Horizontal rules and small or vertical dividers for separating content.",
   "descriptions": {
     "cssClasses": {
+      ".z-divider": "Base reset for any element whose class contains `z-divider`: no border, 1px height.",
       ".z-divider-small": "Short centered horizontal rule, 100px wide by default.",
       ".z-divider-vertical": "Vertical rule, 100px tall by default, centered horizontally.",
       ".z-hr": "Full-width horizontal rule for `hr` elements."

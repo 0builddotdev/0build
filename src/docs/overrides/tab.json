@@ -1,0 +1,75 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "tab",
+  "title": "Tab",
+  "category": "navigation",
+  "summary": "Underline and pill tablist styles with horizontal, bottom, and left/right layouts, plus a sliding active indicator driven by the Switcher controller.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-tab": "Underline tablist: a flex list of links or buttons sharing a baseline, with an active underline. Mark the active item `.z-active` and disabled items `.z-disabled`.",
+      ".z-tab-alt": "Pill-style tablist variant: a rounded track whose active item is a raised pill. Use in place of `.z-tab`.",
+      ".z-tab-bottom": "Moves the baseline and the active border to the top edge of the tablist.",
+      ".z-tab-left": "Vertical tablist drawn on the left side, with the baseline and active bar on its right edge.",
+      ".z-tab-right": "Vertical tablist drawn on the right side, with the baseline and active bar on its left edge."
+    },
+    "cssVars": {
+      "--z-tab-item-padding": "Padding of each tab link.",
+      "--z-tab-link-gap": "Gap between a tab link's icon and its label.",
+      "--z-tab-font-size": "Font size of tab links.",
+      "--z-tab-border-color": "Color of the tablist baseline (the bottom border, or the side border in left/right layouts).",
+      "--z-tab-border-o": "Opacity applied to the baseline color.",
+      "--z-tab-indicator-color": "Color of the sliding active indicator.",
+      "--z-tab-indicator-o": "Opacity applied to the indicator color.",
+      "--z-tab-transition": "Transition timing for tab link color and indicator movement.",
+      "--z-tab-link-color": "Text color of inactive tab links.",
+      "--z-tab-link-color-o": "Opacity applied to the inactive link color.",
+      "--z-tab-link-hover-color": "Text color of tab links on hover.",
+      "--z-tab-link-hover-color-o": "Opacity applied to the hover link color.",
+      "--z-tab-active-border-color": "Border color of the active tab's underline or side bar.",
+      "--z-tab-active-border-color-o": "Opacity applied to the active border color.",
+      "--z-tab-indicator-x": "Horizontal offset of the active tab, written by the switcher at runtime to position the indicator.",
+      "--z-tab-indicator-y": "Vertical offset of the active tab, written by the switcher at runtime to position the indicator.",
+      "--z-tab-indicator-w": "Width of the active tab, written by the switcher at runtime to size the indicator.",
+      "--z-tab-indicator-h": "Height of the active tab, written by the switcher at runtime to size the indicator.",
+      "--z-tab-alt-padding": "Outer padding of the pill tablist track.",
+      "--z-tab-alt-padding-inner": "Inner padding of each pill tab link.",
+      "--z-tab-alt-radius": "Corner radius of the pill tablist track.",
+      "--z-tab-alt-radius-inner": "Corner radius of the active pill and the sliding indicator.",
+      "--z-tab-alt-active-bg": "Background of the active pill, also used by the sliding indicator.",
+      "--z-tab-alt-active-shadow": "Shadow of the active pill and the sliding indicator.",
+      "--z-tab-alt-transition": "Transition timing for pill color and indicator movement."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-tab-item-padding": "<length>",
+      "--z-tab-link-gap": "<length>",
+      "--z-tab-font-size": "<length>",
+      "--z-tab-border-color": "<color>",
+      "--z-tab-border-o": "<percentage>",
+      "--z-tab-indicator-color": "<color>",
+      "--z-tab-indicator-o": "<percentage>",
+      "--z-tab-link-color": "<color>",
+      "--z-tab-link-color-o": "<percentage>",
+      "--z-tab-link-hover-color": "<color>",
+      "--z-tab-link-hover-color-o": "<percentage>",
+      "--z-tab-active-border-color": "<color>",
+      "--z-tab-active-border-color-o": "<percentage>",
+      "--z-tab-indicator-x": "<length>",
+      "--z-tab-indicator-y": "<length>",
+      "--z-tab-indicator-w": "<length>",
+      "--z-tab-indicator-h": "<length>",
+      "--z-tab-alt-padding": "<length>",
+      "--z-tab-alt-padding-inner": "<length>",
+      "--z-tab-alt-radius": "<length>",
+      "--z-tab-alt-radius-inner": "<length>",
+      "--z-tab-alt-active-bg": "<color>"
+    }
+  },
+  "notes": [
+    "This component is styling only: switching behavior, keyboard navigation, and the sliding indicator come from the Switcher controller (`z-switcher`).",
+    "The `--z-tab-indicator-x/y/w/h` variables and the `data-indicator-ready` / `data-indicator-animate` attributes are written by the switcher at runtime; theme them rather than setting them by hand.",
+    "Without the switcher, mark the active item `.z-active` yourself; the static underline or pill still renders."
+  ],
+  "related": ["switcher"]
+}

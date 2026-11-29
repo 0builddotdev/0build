@@ -1,0 +1,137 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "select",
+  "title": "Select",
+  "category": "inputs",
+  "summary": "Custom select with a searchable, keyboard-navigable listbox, optional multi-select, insertable options, and remote option insertion.",
+  "descriptions": {
+    "attributes": {
+      "searchable": "Shows a search field that filters options by text, value, and keywords.",
+      "insertable": "Allows inserting the current search term as a new option (forces `searchable`); with `send-url` the term is sent to the server first.",
+      "send-url": "Endpoint that receives `{ term }` when inserting; the JSON response must be an option item, otherwise a local option is created from the term.",
+      "send-method": "HTTP method for the insert request (default `POST`).",
+      "send-headers": "JSON object of request headers for the insert request (defaults to `Content-Type: application/json`).",
+      "multiple": "Allows selecting several options; the value submits as `name[]`.",
+      "icon": "Icon key for the trigger affordance; defaults to the built-in `chevrons-up-down` icon."
+    },
+    "events": {
+      "z-select:input": "Fires when the selection changes; `detail.value` carries the new value as a string or string array.",
+      "z-select:search": "Fires when the search term changes; `detail.value` carries the current term."
+    },
+    "parts": {
+      "host-inner": "Rendered root wrapper (default `z-position-relative`).",
+      "button": "The combobox trigger button.",
+      "button-text": "Text span inside the trigger showing the selection.",
+      "icon": "Trigger affordance icon slot.",
+      "dropdown": "The floating dropdown panel (default `z-select-dropdown`).",
+      "search": "Search field wrapper (default `z-custom-select-search`).",
+      "search-icon": "Icon inside the search field.",
+      "search-input": "The search text input.",
+      "list": "The option listbox (default `z-nav z-dropdown-nav z-overflow-auto z-custom-select-list`).",
+      "item": "One option row.",
+      "item-wrapper": "Inner wrapper of an option row (default `z-custom-select-item-wrapper`).",
+      "item-link": "Clickable link/button inside an option row.",
+      "item-icon": "Option icon slot (default `z-custom-select-item-icon`).",
+      "item-text": "Option label text (default `z-custom-select-item-text`).",
+      "item-subtitle": "Secondary option text.",
+      "item-check": "Selection check indicator.",
+      "item-active": "Class applied to the focused/selected option (default `z-active`).",
+      "item-disabled": "Class applied to disabled options (default `z-disabled`).",
+      "item-header": "Group header row (default `z-nav-header`).",
+      "divider": "Divider between option groups (default `z-hr`)."
+    },
+    "i18n": {
+      "button-label": "Accessible label of the trigger button.",
+      "list-label": "Accessible label of the option listbox.",
+      "search-placeholder": "Placeholder and accessible label of the search input.",
+      "insert": "Label of the insert-option action.",
+      "selection-count": "Trigger text template for multi-select with `{n}` placeholder."
+    },
+    "icons": {
+      "check": "Marks selected options.",
+      "chevrons-up-down": "Default trigger affordance.",
+      "search": "Search field icon."
+    },
+    "children": {
+      "data-source>optgroup>option@data-description": "Secondary text shown under the option label.",
+      "data-source>optgroup>option@data-gid": "Group id stored in the option's parsed data.",
+      "data-source>optgroup>option@data-icon": "Icon key rendered beside the option label, resolved from the icon repository.",
+      "data-source>option@data-description": "Secondary text shown under the option label.",
+      "data-source>option@data-gid": "Group id stored in the option's parsed data.",
+      "data-source>option@data-icon": "Icon key rendered beside the option label, resolved from the icon repository."
+    },
+    "dataHooks": {
+      "data-index": "Set by the component on option rows to their global index.",
+      "data-key": "Set by the component on option rows to their option key.",
+      "data-part": "Marks the dropdown panel in adopted server-rendered DOM (`data-part=\"dropdown\"`)."
+    },
+    "cssClasses": {
+      ".z-custom-select-list": "The scrollable option list.",
+      ".z-custom-select-search": "Search field wrapper at the top of the dropdown.",
+      ".z-custom-select-item-wrapper": "Inner layout of an option row.",
+      ".z-custom-select-item-icon": "Option icon slot.",
+      ".z-custom-select-item-text": "Option label text.",
+      ".z-custom-select-item-check": "Selection check indicator."
+    },
+    "cssVars": {
+      "--z-custom-select-list-max-height": "Maximum height of the scrollable option list.",
+      "--z-custom-select-search-padding": "Padding of the search field wrapper.",
+      "--z-custom-select-search-input-padding": "Padding of the search input.",
+      "--z-custom-select-search-icon-margin": "Margin of the search icon.",
+      "--z-custom-select-search-icon-opacity": "Opacity of the search icon.",
+      "--z-custom-select-item-icon-margin": "Margin of option icons.",
+      "--z-custom-select-item-check-margin": "Margin of the selection check."
+    },
+    "aria": {
+      "button": "Combobox trigger: `role=\"combobox\"`, `aria-haspopup=\"listbox\"`, `aria-expanded`, `aria-controls`, labeled by `button-label`.",
+      "button-text": "Selection text; no ARIA attributes.",
+      "icon": "Trigger icon; no ARIA attributes.",
+      "dropdown": "Dropdown panel: `role=\"dialog\"` labeled by `button-label`.",
+      "host-inner": "Root wrapper; no ARIA attributes.",
+      "search": "Search region: `role=\"search\"`.",
+      "search-icon": "Search icon; no ARIA attributes.",
+      "search-input": "Search input: `role=\"searchbox\"` labeled by `search-placeholder`.",
+      "list": "Option list: `role=\"listbox\"` labeled by `list-label`, `aria-multiselectable` reflects `multiple`.",
+      "item": "Option row: `role=\"option\"`, `aria-selected` for the focused option, `aria-disabled` for disabled options.",
+      "item-wrapper": "Option row wrapper; no ARIA attributes.",
+      "item-link": "Option link labeled by the option text.",
+      "item-icon": "Option icon; no ARIA attributes.",
+      "item-text": "Option label; no ARIA attributes.",
+      "item-subtitle": "Option subtitle; no ARIA attributes.",
+      "item-check": "Selection check; no ARIA attributes.",
+      "item-header": "Group header: `role=\"presentation\"`.",
+      "divider": "Group divider; no ARIA attributes."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-custom-select-list-max-height": "<length>",
+      "--z-custom-select-search-padding": "<length>",
+      "--z-custom-select-search-input-padding": "<length>",
+      "--z-custom-select-search-icon-margin": "<length>",
+      "--z-custom-select-search-icon-opacity": "<number>",
+      "--z-custom-select-item-icon-margin": "<length>",
+      "--z-custom-select-item-check-margin": "<length>"
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["ArrowDown", "ArrowUp", "Home", "End"],
+      "action": "Move the focused option; Enter/Space selects it.",
+      "when": "The dropdown is open."
+    },
+    {
+      "keys": ["Escape"],
+      "action": "Closes the dropdown."
+    }
+  ],
+  "accessibilityNotes": [
+    "Options come from the hidden `data-source` select (grouped optgroups supported); the trigger is a combobox pointing at the listbox.",
+    "Search matches option text, value, and `data-keywords`."
+  ],
+  "notes": [
+    "The dropdown teleports and positions with Floating UI; `floating` tunes offset/shift.",
+    "Insert flow: with `send-url`, the term is POSTed and the response must validate as an option item; on any failure a local option is created from the term."
+  ],
+  "related": ["input-tag", "command"]
+}

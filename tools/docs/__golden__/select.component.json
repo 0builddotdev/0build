@@ -1,0 +1,1167 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [
+      {
+        "attributes": [
+          {
+            "name": "aria-controls",
+            "value": "${listboxId}"
+          },
+          {
+            "name": "aria-expanded",
+            "value": "${this.$open}"
+          },
+          {
+            "name": "aria-haspopup",
+            "value": "listbox"
+          },
+          {
+            "name": "aria-label",
+            "value": "${this.getI18nText('button-label', this.defaultI18n)}"
+          },
+          {
+            "name": "role",
+            "value": "combobox"
+          }
+        ],
+        "description": "Combobox trigger: `role=\"combobox\"`, `aria-haspopup=\"listbox\"`, `aria-expanded`, `aria-controls`, labeled by `button-label`.",
+        "part": "button"
+      },
+      {
+        "attributes": [],
+        "description": "Selection text; no ARIA attributes.",
+        "part": "button-text"
+      },
+      {
+        "attributes": [],
+        "description": "Group divider; no ARIA attributes.",
+        "part": "divider"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${this.getI18nText('button-label', this.defaultI18n)}"
+          },
+          {
+            "name": "role",
+            "value": "dialog"
+          }
+        ],
+        "description": "Dropdown panel: `role=\"dialog\"` labeled by `button-label`.",
+        "part": "dropdown"
+      },
+      {
+        "attributes": [],
+        "description": "Root wrapper; no ARIA attributes.",
+        "part": "host-inner"
+      },
+      {
+        "attributes": [],
+        "description": "Trigger icon; no ARIA attributes.",
+        "part": "icon"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-disabled",
+            "value": "${item.disabled ? 'true' : 'false'}"
+          },
+          {
+            "name": "aria-selected",
+            "value": "${globalIndex === this.$focused ? 'true' : 'false'}"
+          },
+          {
+            "name": "role",
+            "value": "option"
+          }
+        ],
+        "description": "Option row: `role=\"option\"`, `aria-selected` for the focused option, `aria-disabled` for disabled options.",
+        "part": "item"
+      },
+      {
+        "attributes": [],
+        "description": "Selection check; no ARIA attributes.",
+        "part": "item-check"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "presentation"
+          }
+        ],
+        "description": "Group header: `role=\"presentation\"`.",
+        "part": "item-header"
+      },
+      {
+        "attributes": [],
+        "description": "Option icon; no ARIA attributes.",
+        "part": "item-icon"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${item.text}"
+          }
+        ],
+        "description": "Option link labeled by the option text.",
+        "part": "item-link"
+      },
+      {
+        "attributes": [],
+        "description": "Option subtitle; no ARIA attributes.",
+        "part": "item-subtitle"
+      },
+      {
+        "attributes": [],
+        "description": "Option label; no ARIA attributes.",
+        "part": "item-text"
+      },
+      {
+        "attributes": [],
+        "description": "Option row wrapper; no ARIA attributes.",
+        "part": "item-wrapper"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${this.getI18nText('list-label', this.defaultI18n)}"
+          },
+          {
+            "name": "aria-multiselectable",
+            "value": "${this.multiple}"
+          },
+          {
+            "name": "role",
+            "value": "listbox"
+          }
+        ],
+        "description": "Option list: `role=\"listbox\"` labeled by `list-label`, `aria-multiselectable` reflects `multiple`.",
+        "part": "list"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "search"
+          }
+        ],
+        "description": "Search region: `role=\"search\"`.",
+        "part": "search"
+      },
+      {
+        "attributes": [],
+        "description": "Search icon; no ARIA attributes.",
+        "part": "search-icon"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${this.getI18nText('search-placeholder', this.defaultI18n)}"
+          },
+          {
+            "name": "role",
+            "value": "searchbox"
+          }
+        ],
+        "description": "Search input: `role=\"searchbox\"` labeled by `search-placeholder`.",
+        "part": "search-input"
+      }
+    ],
+    "notes": [
+      "Options come from the hidden `data-source` select (grouped optgroups supported); the trigger is a combobox pointing at the listbox.",
+      "Search matches option text, value, and `data-keywords`."
+    ]
+  },
+  "attributes": [
+    {
+      "default": "false",
+      "description": "Shows a search field that filters options by text, value, and keywords.",
+      "from": null,
+      "name": "searchable",
+      "property": "searchable",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Allows inserting the current search term as a new option (forces `searchable`); with `send-url` the term is sent to the server first.",
+      "from": null,
+      "name": "insertable",
+      "property": "insertable",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "JSON object of request headers for the insert request (defaults to `Content-Type: application/json`).",
+      "from": null,
+      "name": "send-headers",
+      "property": "send-headers",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Endpoint that receives `{ term }` when inserting; the JSON response must be an option item, otherwise a local option is created from the term.",
+      "from": null,
+      "name": "send-url",
+      "property": "send-url",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "'POST'",
+      "description": "HTTP method for the insert request (default `POST`).",
+      "from": null,
+      "name": "send-method",
+      "property": "send-method",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Allows selecting several options; the value submits as `name[]`.",
+      "from": null,
+      "name": "multiple",
+      "property": "multiple",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Icon key for the trigger affordance; defaults to the built-in `chevrons-up-down` icon.",
+      "from": null,
+      "name": "icon",
+      "property": "icon",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Disables the control so it cannot be interacted with.",
+      "from": "InputMixin",
+      "name": "disabled",
+      "property": "disabled",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Associates the hidden form input with a form by id, even when the component sits outside that form.",
+      "from": "InputMixin",
+      "name": "form",
+      "property": "form",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Field name for the hidden form input; array values submit as `name[]`.",
+      "from": "InputMixin",
+      "name": "name",
+      "property": "name",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Placeholder text for the control's empty state.",
+      "from": "InputMixin",
+      "name": "placeholder",
+      "property": "placeholder",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Marks the control as required.",
+      "from": "InputMixin",
+      "name": "required",
+      "property": "required",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Initial value of the control, synchronized with the hidden form input.",
+      "from": "InputMixin",
+      "name": "value",
+      "property": "value",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+      "from": "Hwc",
+      "name": "i18n",
+      "property": "i18n",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+      "from": "Hwc",
+      "name": "floating",
+      "property": "floating",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+      "from": "Hwc",
+      "name": "force-prevent-rerender",
+      "property": "force-prevent-rerender",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "category": "inputs",
+  "children": [
+    {
+      "attributes": [
+        {
+          "description": "Marks the script as configuration (value: `config`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "config"
+          ]
+        },
+        {
+          "description": "Re-parses the configuration when the script mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "JSON configuration script parsed by the base class (i18n, cls, stl, floating).",
+      "element": "script",
+      "id": "config",
+      "required": false,
+      "selector": "script[data-fn=\"config\"][type=\"application/json\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the select as the data source (value: `data-source`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "data-source"
+          ]
+        },
+        {
+          "description": "Re-parses the options when the select mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "Group header text; also the default group key.",
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "Disables every option in the group.",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "Overrides the group key used in the parsed data.",
+              "name": "data-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Comma-separated keywords stored with the group's data.",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "children": [
+            {
+              "attributes": [
+                {
+                  "description": "Value carried by this option in the parsed data.",
+                  "name": "value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Makes the option non-selectable.",
+                  "name": "disabled",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "Marks the option as initially selected.",
+                  "name": "selected",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "Extra search terms, comma-separated; searched alongside the label and value.",
+                  "name": "data-keywords",
+                  "required": false,
+                  "type": "comma-separated string"
+                },
+                {
+                  "description": "Secondary text shown under the option label.",
+                  "name": "data-description",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Group id stored in the option's parsed data.",
+                  "name": "data-gid",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Icon key rendered beside the option label, resolved from the icon repository.",
+                  "name": "data-icon",
+                  "required": false,
+                  "type": "string"
+                }
+              ],
+              "description": "One option entry within the group.",
+              "element": "option",
+              "repeatable": true
+            }
+          ],
+          "description": "Groups options under a label.",
+          "element": "optgroup",
+          "repeatable": true
+        },
+        {
+          "attributes": [
+            {
+              "description": "Value carried by this option in the parsed data.",
+              "name": "value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Makes the option non-selectable.",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "Marks the option as initially selected.",
+              "name": "selected",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "Extra search terms, comma-separated.",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            },
+            {
+              "description": "Secondary text shown under the option label.",
+              "name": "data-description",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Group id stored in the option's parsed data.",
+              "name": "data-gid",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Icon key rendered beside the option label, resolved from the icon repository.",
+              "name": "data-icon",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "description": "One ungrouped option entry.",
+          "element": "option",
+          "repeatable": true
+        }
+      ],
+      "description": "Hidden select parsed into grouped option data by the base class.",
+      "element": "select",
+      "id": "data-source",
+      "required": false,
+      "selector": "select[data-fn=\"data-source\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the template as an icon source (value: `icons`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "icons"
+          ]
+        },
+        {
+          "description": "Re-parses the icons when the template mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "Icon key referenced by `$icons`.",
+              "name": "data-key",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "description": "One icon element.",
+          "element": "*",
+          "repeatable": true
+        }
+      ],
+      "description": "Instance-level icon repository.",
+      "element": "template",
+      "id": "icons",
+      "required": false,
+      "selector": "template[data-fn=\"icons\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the template for deferred mounting (value: `template`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "template"
+          ]
+        },
+        {
+          "description": "Re-parses the template when it mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "Deferred content template mounted by the base class.",
+      "element": "template",
+      "id": "template",
+      "required": false,
+      "selector": "template[data-fn=\"template\"]"
+    }
+  ],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-custom-select",
+      "class": ".z-custom-select-item-check",
+      "description": "Selection check indicator.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-custom-select",
+      "class": ".z-custom-select-item-icon",
+      "description": "Option icon slot.",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-custom-select",
+      "class": ".z-custom-select-item-text",
+      "description": "Option label text.",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-custom-select",
+      "class": ".z-custom-select-item-wrapper",
+      "description": "Inner layout of an option row.",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-custom-select",
+      "class": ".z-custom-select-list",
+      "description": "The scrollable option list.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-custom-select",
+      "class": ".z-custom-select-search",
+      "description": "Search field wrapper at the top of the dropdown.",
+      "role": "state"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "margin-inline-start"
+      ],
+      "default": "0.5rem",
+      "description": "Margin of the selection check.",
+      "file": "src/css/kit-components/select.css",
+      "kind": "base",
+      "name": "--z-custom-select-item-check-margin",
+      "scope": ".z-custom-select-item-check",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "margin-inline-end"
+      ],
+      "default": "0.5rem",
+      "description": "Margin of option icons.",
+      "file": "src/css/kit-components/select.css",
+      "kind": "base",
+      "name": "--z-custom-select-item-icon-margin",
+      "scope": ".z-custom-select-item-icon",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "max-height"
+      ],
+      "default": "10rem",
+      "description": "Maximum height of the scrollable option list.",
+      "file": "src/css/kit-components/select.css",
+      "kind": "base",
+      "name": "--z-custom-select-list-max-height",
+      "scope": ".z-custom-select-list",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "margin-inline-end"
+      ],
+      "default": "0.5rem",
+      "description": "Margin of the search icon.",
+      "file": "src/css/kit-components/select.css",
+      "kind": "base",
+      "name": "--z-custom-select-search-icon-margin",
+      "scope": ".z-custom-select-search",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "opacity"
+      ],
+      "default": "0.5",
+      "description": "Opacity of the search icon.",
+      "file": "src/css/kit-components/select.css",
+      "kind": "base",
+      "name": "--z-custom-select-search-icon-opacity",
+      "scope": ".z-custom-select-search",
+      "syntax": "<number>"
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "0.75rem 0",
+      "description": "Padding of the search input.",
+      "file": "src/css/kit-components/select.css",
+      "kind": "base",
+      "name": "--z-custom-select-search-input-padding",
+      "scope": ".z-custom-select-search",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "0 0.75rem",
+      "description": "Padding of the search field wrapper.",
+      "file": "src/css/kit-components/select.css",
+      "kind": "base",
+      "name": "--z-custom-select-search-padding",
+      "scope": ".z-custom-select-search",
+      "syntax": "<length>"
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-host-inner",
+      "description": "Marks the rendered inner wrapper so `force-prevent-rerender` can adopt server-rendered DOM without re-rendering.",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-index",
+      "description": "Set by the component on option rows to their global index.",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-key",
+      "description": "Set by the component on option rows to their option key.",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-part",
+      "description": "Marks the dropdown panel in adopted server-rendered DOM (`data-part=\"dropdown\"`).",
+      "role": "marker",
+      "values": [
+        "dropdown"
+      ]
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-reactive",
+      "description": "Opts the marked child (config script, data source, icons, or template) into live re-parsing when its DOM mutates.",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when the selection changes; `detail.value` carries the new value as a string or string array.",
+      "detail": {
+        "fields": [
+          {
+            "name": "value",
+            "type": "string | string[]"
+          }
+        ],
+        "type": "{ value: string | string[] }"
+      },
+      "from": "InputMixin",
+      "name": "z-select:input"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when the search term changes; `detail.value` carries the current term.",
+      "detail": {
+        "fields": [
+          {
+            "name": "value",
+            "type": "string"
+          }
+        ],
+        "type": "{ value: string }"
+      },
+      "from": "BaseSelectMixin",
+      "name": "z-select:search"
+    }
+  ],
+  "i18n": [
+    {
+      "default": "Select an option",
+      "description": "Accessible label of the trigger button.",
+      "key": "button-label",
+      "placeholders": [],
+      "usedIn": [
+        "button",
+        "dropdown"
+      ]
+    },
+    {
+      "default": "Insert",
+      "description": "Label of the insert-option action.",
+      "key": "insert",
+      "placeholders": [],
+      "usedIn": [
+        "item-link"
+      ]
+    },
+    {
+      "default": "Options",
+      "description": "Accessible label of the option listbox.",
+      "key": "list-label",
+      "placeholders": [],
+      "usedIn": [
+        "list"
+      ]
+    },
+    {
+      "default": "Search",
+      "description": "Placeholder and accessible label of the search input.",
+      "key": "search-placeholder",
+      "placeholders": [],
+      "usedIn": [
+        "search-input"
+      ]
+    },
+    {
+      "default": "{n} options selected",
+      "description": "Trigger text template for multi-select with `{n}` placeholder.",
+      "key": "selection-count",
+      "placeholders": [
+        "n"
+      ],
+      "usedIn": []
+    }
+  ],
+  "icons": [
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "Marks selected options.",
+      "key": "check",
+      "usedIn": [
+        "item-check"
+      ]
+    },
+    {
+      "builtin": true,
+      "configuredBy": "icon",
+      "description": "Default trigger affordance.",
+      "key": "chevrons-up-down",
+      "usedIn": [
+        "icon"
+      ]
+    },
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "Search field icon.",
+      "key": "search",
+      "usedIn": [
+        "search-icon"
+      ]
+    }
+  ],
+  "id": "select",
+  "inherits": [
+    "BaseSelectMixin",
+    "DropdownMixin",
+    "InputMixin",
+    "Hwc",
+    "Base"
+  ],
+  "keyboard": [
+    {
+      "action": "Move the focused option; Enter/Space selects it.",
+      "keys": [
+        "ArrowDown",
+        "ArrowUp",
+        "Home",
+        "End"
+      ],
+      "when": "The dropdown is open."
+    },
+    {
+      "action": "Closes the dropdown.",
+      "keys": [
+        "Escape"
+      ]
+    }
+  ],
+  "kind": "hwc",
+  "methods": [],
+  "notes": [
+    "The dropdown teleports and positions with Floating UI; `floating` tunes offset/shift.",
+    "Insert flow: with `send-url`, the term is POSTed and the response must validate as an option item; on any failure a local option is created from the term."
+  ],
+  "parts": {
+    "defaultClsTarget": "button",
+    "defaultStlTarget": "button",
+    "items": [
+      {
+        "defaultCls": "",
+        "description": "The combobox trigger button.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "button",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "Text span inside the trigger showing the selection.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "button-text",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-hr",
+        "description": "Divider between option groups (default `z-hr`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "divider",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-select-dropdown",
+        "description": "The floating dropdown panel (default `z-select-dropdown`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "dropdown",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-position-relative",
+        "description": "Rendered root wrapper (default `z-position-relative`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "host-inner",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "Trigger affordance icon slot.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "icon",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "One option row.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "item",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-active",
+        "description": "Class applied to the focused/selected option (default `z-active`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "item-active",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "Selection check indicator.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "item-check",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-disabled",
+        "description": "Class applied to disabled options (default `z-disabled`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "item-disabled",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-nav-header",
+        "description": "Group header row (default `z-nav-header`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "item-header",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-custom-select-item-icon",
+        "description": "Option icon slot (default `z-custom-select-item-icon`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "item-icon",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "Clickable link/button inside an option row.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "item-link",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "Secondary option text.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "item-subtitle",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-custom-select-item-text",
+        "description": "Option label text (default `z-custom-select-item-text`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "item-text",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-custom-select-item-wrapper",
+        "description": "Inner wrapper of an option row (default `z-custom-select-item-wrapper`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "item-wrapper",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-nav z-dropdown-nav z-overflow-auto z-custom-select-list",
+        "description": "The option listbox (default `z-nav z-dropdown-nav z-overflow-auto z-custom-select-list`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "list",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-custom-select-search",
+        "description": "Search field wrapper (default `z-custom-select-search`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "search",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "Icon inside the search field.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "search-icon",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "The search text input.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "search-input",
+        "supportsCls": true,
+        "supportsStl": false
+      }
+    ]
+  },
+  "related": [
+    "input-tag",
+    "command"
+  ],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/select.css"
+    ],
+    "cssSelectors": [
+      ".z-custom-select",
+      ".z-custom-select-*"
+    ],
+    "ts": "src/js/hwc/components/select.ts"
+  },
+  "summary": "Custom select with a searchable, keyboard-navigable listbox, optional multi-select, insertable options, and remote option insertion.",
+  "tag": "z-select",
+  "title": "Select"
+}

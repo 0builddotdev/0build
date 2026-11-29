@@ -1,0 +1,52 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "comment",
+  "title": "Comment",
+  "category": "content",
+  "summary": "Comment threads with avatar, header, meta, and body sections, nested replies, and a highlighted primary comment.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-comment": "Root class of one comment.",
+      ".z-comment-primary": "Highlighted primary comment with tinted background.",
+      ".z-comment-avatar": "Avatar slot beside the comment.",
+      ".z-comment-header": "Header row holding title and meta.",
+      ".z-comment-title": "Author/title text.",
+      ".z-comment-meta": "Secondary meta line (date, actions).",
+      ".z-comment-body": "Comment content body.",
+      ".z-comment-list": "List of nested replies."
+    },
+    "cssVars": {
+      "--z-comment-padding": "Padding of the comment body area.",
+      "--z-comment-header-margin": "Block-end margin of the header.",
+      "--z-comment-title-font-size": "Font size of the title.",
+      "--z-comment-title-font-weight": "Font weight of the title.",
+      "--z-comment-meta-font-size": "Font size of the meta line.",
+      "--z-comment-meta-line-height": "Line height of the meta line.",
+      "--z-comment-meta-margin-top": "Block-start margin of the meta line.",
+      "--z-comment-avatar-size": "Width and height of the avatar.",
+      "--z-comment-avatar-radius": "Corner radius of the avatar.",
+      "--z-comment-avatar-bg": "Avatar background base color, mixed with transparency using `--z-comment-avatar-bg-o`.",
+      "--z-comment-avatar-bg-o": "Avatar background opacity percentage used in the mix.",
+      "--z-comment-list-gap": "Block-start margin of the reply list.",
+      "--z-comment-nested-margin": "Inline-start margin of nested replies.",
+      "--z-comment-nested-margin-top": "Block-start margin of nested replies.",
+      "--z-comment-nested-item-margin": "Inline-start margin of each nested item.",
+      "--z-comment-nested-item-gap": "Block-start margin between nested items.",
+      "--z-comment-nested-border-width": "Inline-start border width of the reply thread.",
+      "--z-comment-nested-border-color": "Reply thread border base color, mixed with transparency using `--z-comment-nested-border-color-o`.",
+      "--z-comment-nested-border-color-o": "Reply thread border opacity percentage used in the mix.",
+      "--z-comment-primary-bg": "Primary comment background base color, mixed with transparency using `--z-comment-primary-bg-o`.",
+      "--z-comment-primary-bg-o": "Primary comment background opacity percentage used in the mix.",
+      "--z-comment-primary-color": "Primary comment text base color, mixed with transparency using `--z-comment-primary-color-o`.",
+      "--z-comment-primary-color-o": "Primary comment text opacity percentage used in the mix.",
+      "--z-comment-primary-radius": "Corner radius of the primary comment."
+    }
+  },
+  "accessibilityNotes": [
+    "Structure threads as lists; give avatars alt text or mark them decorative, and keep meta actions keyboard-reachable."
+  ],
+  "notes": [
+    "Comment is a CSS layer: `.z-comment` articles with header/body sections; nest `.z-comment-list` for replies."
+  ],
+  "related": ["avatar", "list"]
+}

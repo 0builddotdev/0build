@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -7,7 +8,10 @@ import {
   Project,
   SyntaxKind,
   type Expression,
+  type NewExpression,
   type ObjectLiteralExpression,
+  type ParameterDeclaration,
+  type SourceFile,
 } from 'ts-morph';
 
 import type {
@@ -367,6 +371,26 @@ function detailFromExpression(expr: Node, chain: ChainLink[]): EventDetail {
       }
     }
   }
+  if (Node.isIdentifier(expr)) {
+    for (const decl of originalDeclarations(expr)) {
+      let init: Node | undefined;
+      if (Node.isVariableDeclaration(decl)) {
+        init = decl.getInitializer();
+      } else if (Node.isShorthandPropertyAssignment(decl)) {
+        const checker = expr.getProject().getTypeChecker().compilerObject;
+        const valueSymbol = checker.getShorthandAssignmentValueSymbol(decl.compilerNode);
+        const valueDecl = valueSymbol?.declarations?.[0];
+        const varDecl = decl
+          .getSourceFile()
+          .getDescendantsOfKind(SyntaxKind.VariableDeclaration)
+          .find(v => v.compilerNode === valueDecl);
+        init = varDecl?.getInitializer();
+      }
+      if (init && Node.isObjectLiteralExpression(init)) {
+        return detailFromExpression(init, chain);
+      }
+    }
+  }
   return { type: cleanType(expr.getType().getText()), fields: [] };
 }
 
@@ -390,6 +414,12 @@ function customEventOptions(node: Node): {
   const out = { bubbles: false, cancelable: undefined as Node | undefined, detail: undefined as Node | undefined };
   if (opts && Node.isObjectLiteralExpression(opts)) {
     for (const p of opts.getProperties()) {
+      if (Node.isShorthandPropertyAssignment(p)) {
+        if (p.getName() === 'bubbles') out.bubbles = isTrue(p.getNameNode());
+        if (p.getName() === 'cancelable') out.cancelable = p.getNameNode();
+        if (p.getName() === 'detail') out.detail = p.getNameNode();
+        continue;
+      }
       if (!Node.isPropertyAssignment(p)) continue;
       if (p.getName() === 'bubbles') out.bubbles = isTrue(p.getInitializer());
       if (p.getName() === 'cancelable') out.cancelable = p.getInitializer();
@@ -910,6 +940,16 @@ function collectChildren(chain: ChainLink[]): ChildContent[] {
           required: false,
           description: '',
         });
+        // The same data-attribute processor also runs on optgroup, so group-level
+        // data-keywords is part of the markup contract too.
+        if (/processDataAttributes\(\s*optgroup\s*\)/.test(text)) {
+          groupAttrs.push({
+            name: 'data-keywords',
+            type: 'comma-separated string',
+            required: false,
+            description: '',
+          });
+        }
       }
     }
     const dataReads = new Set<string>();
@@ -1007,6 +1047,313 @@ function collectAria(chain: ChainLink[]): Accessibility {
   };
 }
 
+const SINGLETON_DELEGATE = 'src/js/shared/helpers/toggle.ts';
+
+function collectSingletonEvents(file: SourceFile, prefix: string): ComponentEvent[] {
+  const byName = new Map<string, ComponentEvent>();
+  const add = (event: ComponentEvent) => {
+    if (!byName.has(event.name)) byName.set(event.name, event);
+  };
+  const wanted = `${prefix}:`;
+
+  file.forEachDescendant(node => {
+    const opts = customEventOptions(node);
+    if (!opts) return;
+    const nameExpr = (node as NewExpression).getArguments()[0];
+    const literal = stringLiteralValue(nameExpr);
+    if (literal === null || !literal.startsWith(wanted)) return;
+    add({
+      name: literal,
+      cancelable: isTrue(opts.cancelable),
+      bubbles: opts.bubbles,
+      detail: opts.detail ? detailFromExpression(opts.detail, []) : null,
+      description: '',
+    });
+  });
+
+  // Function wrappers building `prefix:${param}` — resolve literal call-site arguments
+  for (const fn of file.getFunctions()) {
+    const fnName = fn.getName();
+    if (!fnName) continue;
+    const wrapper = fn
+      .getDescendantsOfKind(SyntaxKind.TemplateExpression)
+      .find(t => t.getText().startsWith(`\`${wanted}\${`));
+    if (!wrapper) continue;
+    const eventNode = fn
+      .getDescendantsOfKind(SyntaxKind.NewExpression)
+      .find(n => customEventOptions(n));
+    const opts = eventNode ? customEventOptions(eventNode) : null;
+    if (!opts) continue;
+    const spans = wrapper.getTemplateSpans();
+    if (spans.length !== 1) continue;
+    const spanExpr = spans[0].getExpression();
+    if (!Node.isIdentifier(spanExpr)) continue;
+    const paramIndex = fn.getParameters().findIndex(p => p.getName() === spanExpr.getText());
+    if (paramIndex === -1) continue;
+    const detail = opts.detail ? detailFromExpression(opts.detail, []) : null;
+
+    file.forEachDescendant(node => {
+      if (!Node.isCallExpression(node)) return;
+      const callee = node.getExpression();
+      if (!Node.isIdentifier(callee) || callee.getText() !== fnName) return;
+      const suffix = stringLiteralValue(node.getArguments()[paramIndex]);
+      if (suffix === null) return;
+      add({
+        name: `${wanted}${suffix}`,
+        cancelable: isTrue(opts.cancelable),
+        bubbles: opts.bubbles,
+        detail,
+        description: '',
+      });
+    });
+  }
+
+  return [...byName.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function collectSingletonHooks(file: SourceFile): DataHook[] {
+  const hooks = new Map<string, { read: boolean; written: boolean; values: Set<string> }>();
+  const ensure = (attribute: string) => {
+    let hook = hooks.get(attribute);
+    if (!hook) {
+      hook = { read: false, written: false, values: new Set() };
+      hooks.set(attribute, hook);
+    }
+    return hook;
+  };
+
+  file.forEachDescendant(node => {
+    if (Node.isCallExpression(node)) {
+      const callee = node.getExpression();
+      if (!Node.isPropertyAccessExpression(callee)) return;
+      const fn = callee.getName();
+      const arg = node.getArguments()[0];
+
+      if (fn === 'getAttribute' || fn === 'hasAttribute') {
+        const attribute = stringLiteralValue(arg);
+        if (attribute?.startsWith('data-') && !INTERNAL_DATA_ATTRS.has(attribute)) {
+          ensure(attribute).read = true;
+        }
+        return;
+      }
+
+      if (fn === 'setAttribute') {
+        const attribute = stringLiteralValue(arg);
+        if (attribute?.startsWith('data-') && !INTERNAL_DATA_ATTRS.has(attribute)) {
+          ensure(attribute).written = true;
+        }
+        return;
+      }
+
+      if (['querySelector', 'querySelectorAll', 'closest', 'matches'].includes(fn)) {
+        const selector = stringLiteralValue(arg);
+        if (!selector) return;
+        for (const m of selector.matchAll(/\[data-([\w-]+)(?:=["']([^"']*)["'])?\]/g)) {
+          const attribute = `data-${m[1]}`;
+          if (INTERNAL_DATA_ATTRS.has(attribute)) continue;
+          const hook = ensure(attribute);
+          hook.read = true;
+          if (m[2]) hook.values.add(m[2]);
+        }
+      }
+    }
+
+    if (Node.isPropertyAccessExpression(node) && node.getName() !== 'dataset') {
+      const expr = node.getExpression();
+      if (Node.isPropertyAccessExpression(expr) && expr.getName() === 'dataset') {
+        ensure(`data-${node.getName()}`).read = true;
+      }
+    }
+  });
+
+  return [...hooks.entries()]
+    .map(([attribute, hook]) => ({
+      attribute,
+      values: [...hook.values].sort(),
+      appliesTo: hook.read && !hook.written ? ('external-trigger' as const) : ('descendant' as const),
+      role: hook.read && !hook.written ? ('config' as const) : ('marker' as const),
+      description: '',
+    }))
+    .sort((a, b) => a.attribute.localeCompare(b.attribute));
+}
+
+function collectDelegateHooks(
+  delegate: SourceFile,
+  singleton: SourceFile,
+  scopeClass: string,
+): DataHook[] {
+  const out = new Map<string, DataHook>();
+  const mentionsScope = (text: string) =>
+    text.includes(`.${scopeClass}`) ||
+    text.includes(`'${scopeClass}'`) ||
+    text.includes(`"${scopeClass}"`);
+
+  const scopeAware = new Set<string>();
+  for (const fn of delegate.getFunctions()) {
+    const name = fn.getName();
+    if (name && mentionsScope(fn.getText())) scopeAware.add(name);
+  }
+  for (const imp of delegate.getImportDeclarations()) {
+    const resolved = imp.getModuleSpecifierSourceFile();
+    if (!resolved || resolved.getFilePath() !== singleton.getFilePath()) continue;
+    for (const named of imp.getNamedImports()) {
+      const fn = singleton.getFunction(named.getName());
+      if (fn && mentionsScope(fn.getText())) scopeAware.add(named.getName());
+    }
+  }
+
+  // Trigger attributes whose `if (x !== null)` branch calls a scope-aware function
+  delegate.forEachDescendant(node => {
+    if (!Node.isCallExpression(node)) return;
+    const callee = node.getExpression();
+    const name = Node.isIdentifier(callee)
+      ? callee.getText()
+      : Node.isPropertyAccessExpression(callee)
+        ? callee.getName()
+        : null;
+    if (!name || !scopeAware.has(name)) return;
+
+    let cur: Node | undefined = node.getParent();
+    while (cur) {
+      if (Node.isIfStatement(cur)) {
+        const cond = cur.getExpression();
+        if (
+          Node.isBinaryExpression(cond) &&
+          cond.getOperatorToken().getKind() === SyntaxKind.ExclamationEqualsEqualsToken &&
+          cond.getRight().getKind() === SyntaxKind.NullKeyword &&
+          Node.isIdentifier(cond.getLeft())
+        ) {
+          for (const decl of originalDeclarations(cond.getLeft())) {
+            if (!Node.isVariableDeclaration(decl)) continue;
+            const init = decl.getInitializer();
+            if (!init || !Node.isCallExpression(init)) continue;
+            const initCallee = init.getExpression();
+            if (
+              Node.isPropertyAccessExpression(initCallee) &&
+              initCallee.getName() === 'getAttribute'
+            ) {
+              const attribute = stringLiteralValue(init.getArguments()[0]);
+              if (attribute?.startsWith('data-') && !out.has(attribute)) {
+                out.set(attribute, {
+                  attribute,
+                  values: [],
+                  appliesTo: 'external-trigger',
+                  role: 'trigger',
+                  description: '',
+                });
+              }
+            }
+          }
+        }
+      }
+      cur = cur.getParent();
+    }
+  });
+
+  // Marker attributes co-occurring with the scope class in delegate selectors
+  delegate.forEachDescendant(node => {
+    if (!Node.isStringLiteral(node)) return;
+    const value = node.getLiteralValue();
+    if (!value.includes(`.${scopeClass}`)) return;
+    for (const m of value.matchAll(/\[data-([\w-]+)\]/g)) {
+      const attribute = `data-${m[1]}`;
+      if (!out.has(attribute)) {
+        out.set(attribute, {
+          attribute,
+          values: [],
+          appliesTo: 'host',
+          role: 'marker',
+          description: '',
+        });
+      }
+    }
+  });
+
+  return [...out.values()].sort((a, b) => a.attribute.localeCompare(b.attribute));
+}
+
+function collectApiMethods(file: SourceFile, api: string): Method[] {
+  const iface = file.getInterface(api);
+  if (!iface) throw new Error(`${file.getFilePath()}: interface ${api} not found`);
+
+  const out: Method[] = [];
+  const push = (name: string, params: ParameterDeclaration[], returns: string) => {
+    out.push({
+      name,
+      params: params.map(p => ({
+        name: p.getName(),
+        type: p.getTypeNode()?.getText() ?? p.getType().getText(),
+        optional: p.hasQuestionToken() || p.hasInitializer(),
+        default: p.getInitializer()?.getText() ?? null,
+      })),
+      returns,
+      static: false,
+      description: '',
+    });
+  };
+
+  for (const member of iface.getMembers()) {
+    if (Node.isMethodSignature(member)) {
+      push(
+        member.getName(),
+        member.getParameters(),
+        member.getReturnTypeNode()?.getText() ?? member.getReturnType().getText(),
+      );
+    } else if (Node.isPropertySignature(member)) {
+      const typeNode = member.getTypeNode();
+      if (typeNode && Node.isFunctionTypeNode(typeNode)) {
+        push(
+          member.getName(),
+          typeNode.getParameters(),
+          typeNode.getReturnTypeNode()?.getText() ?? typeNode.getReturnType().getText(),
+        );
+      }
+    }
+  }
+
+  return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function singletonFacts(
+  source: ComponentSource,
+  delegateRelPath: string = SINGLETON_DELEGATE,
+): TsFacts {
+  const singleton = source.singleton;
+  if (!singleton) throw new Error(`${source.id}: no singleton source`);
+
+  const project = createProject();
+  const file = project.addSourceFileAtPath(join(repoRoot, singleton.file));
+  const prefix = singleton.scope.replace(/^\./, '');
+
+  const hooks = new Map<string, DataHook>();
+  for (const hook of collectSingletonHooks(file)) hooks.set(hook.attribute, hook);
+
+  const delegatePath = join(repoRoot, delegateRelPath);
+  if (existsSync(delegatePath)) {
+    const delegate = project.addSourceFileAtPath(delegatePath);
+    for (const hook of collectDelegateHooks(delegate, file, prefix)) {
+      if (!hooks.has(hook.attribute)) hooks.set(hook.attribute, hook);
+    }
+  }
+
+  return {
+    id: source.id,
+    kind: 'css',
+    tag: null,
+    inherits: [],
+    sources: { ts: null, css: source.css, cssSelectors: source.cssSelectors, singleton },
+    attributes: [],
+    parts: { defaultClsTarget: null, defaultStlTarget: null, items: [] },
+    i18n: [],
+    icons: [],
+    events: collectSingletonEvents(file, prefix),
+    methods: singleton.api ? collectApiMethods(file, singleton.api) : [],
+    dataHooks: [...hooks.values()].sort((a, b) => a.attribute.localeCompare(b.attribute)),
+    children: [],
+    accessibility: { aria: [], notes: [] },
+  };
+}
+
 export function extractTsFacts(source: ComponentSource): TsFacts {
   if (!source.ts) throw new Error(`${source.id}: no TS source`);
   const project = createProject();
@@ -1066,7 +1413,11 @@ const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv
 
 if (isMain) {
   for (const source of components) {
-    const facts = source.ts ? extractTsFacts(source) : cssOnlyFacts(source);
+    const facts = source.ts
+      ? extractTsFacts(source)
+      : source.singleton
+        ? singletonFacts(source)
+        : cssOnlyFacts(source);
     writeJsonFile(`${registryDir}/extracted/${source.id}.json`, {
       ...facts,
       cssClasses: [],

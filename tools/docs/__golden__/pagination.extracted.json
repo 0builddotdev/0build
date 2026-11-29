@@ -1,0 +1,379 @@
+{
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [],
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-pagination",
+      "class": ".z-pagination",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-pagination",
+      "class": ".z-pagination-danger",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-pagination",
+      "class": ".z-pagination-default",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-pagination",
+      "class": ".z-pagination-ghost",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-pagination",
+      "class": ".z-pagination-info",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-pagination",
+      "class": ".z-pagination-large",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-pagination",
+      "class": ".z-pagination-medium",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-pagination",
+      "class": ".z-pagination-primary",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-pagination",
+      "class": ".z-pagination-secondary",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-pagination",
+      "class": ".z-pagination-small",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-pagination",
+      "class": ".z-pagination-success",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-pagination",
+      "class": ".z-pagination-warning",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-pagination",
+      "class": ".z-pagination-xsmall",
+      "description": "",
+      "role": "modifier"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "gap"
+      ],
+      "default": "calc(var(--z-global-font-size) * 0.25)",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-gap",
+      "scope": ".z-pagination",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-bg)",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-bg",
+      "scope": ".z-pagination-default > * > *",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-bg-o",
+      "scope": ".z-pagination-default > * > *",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border)",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-border-color",
+      "scope": ".z-pagination-default > * > *",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-border-color-o",
+      "scope": ".z-pagination-default > * > *",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-bg-f)",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-color",
+      "scope": ".z-pagination-default > * > *",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-color-o",
+      "scope": ".z-pagination-default > * > *",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "font-size"
+      ],
+      "default": "var(--z-global-font-size)",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-font-size",
+      "scope": ".z-pagination",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "font-weight"
+      ],
+      "default": "500",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-font-weight",
+      "scope": ".z-pagination",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "gap"
+      ],
+      "default": "calc(var(--z-global-font-size) * 0.5)",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-gap",
+      "scope": ".z-pagination",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height"
+      ],
+      "default": "calc( var(--z-global-font-size) * var(--z-interactive-height-multiplier) )",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-height",
+      "scope": ".z-pagination",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-accent)",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-hover-bg",
+      "scope": ".z-pagination-default > * > *",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "4%",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-hover-bg-o",
+      "scope": ".z-pagination-default > * > *",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-accent-f)",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-hover-color",
+      "scope": ".z-pagination-default > * > *",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-hover-color-o",
+      "scope": ".z-pagination-default > * > *",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height",
+        "width"
+      ],
+      "default": "calc(var(--z-global-font-size) * 1)",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-icon-size",
+      "scope": ".z-pagination",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "line-height"
+      ],
+      "default": "var(--z-global-line-height)",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-line-height",
+      "scope": ".z-pagination",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "var(--z-pagination-item-padding-block) var(--z-pagination-item-padding-inline)",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-padding",
+      "scope": ".z-pagination",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "calc( var(--z-global-font-size) * var(--z-interactive-padding-block-multiplier) )",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-padding-block",
+      "scope": ".z-pagination",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "calc( var(--z-global-font-size) * var(--z-interactive-padding-inline-multiplier) )",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-padding-inline",
+      "scope": ".z-pagination",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "var(--z-global-radius)",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-radius",
+      "scope": ".z-pagination",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "var(--z-global-shadow-small)",
+      "description": "",
+      "file": "src/css/kit-components/pagination.css",
+      "kind": "base",
+      "name": "--z-pagination-item-shadow",
+      "scope": ".z-pagination",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "pagination",
+  "inherits": [],
+  "kind": "css",
+  "methods": [],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/pagination.css"
+    ],
+    "cssSelectors": [
+      ".z-pagination",
+      ".z-pagination-*"
+    ],
+    "ts": null
+  },
+  "tag": null
+}

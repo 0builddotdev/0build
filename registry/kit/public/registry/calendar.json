@@ -448,6 +448,12 @@
               "name": "data-key",
               "required": false,
               "type": "string"
+            },
+            {
+              "description": "Comma-separated keywords stored with the group's data.",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
             }
           ],
           "children": [
@@ -472,7 +478,7 @@
                   "type": "boolean"
                 },
                 {
-                  "description": "Extra search terms, comma-separated; merged with the group's keywords.",
+                  "description": "Extra search terms, comma-separated; searched alongside the label and value.",
                   "name": "data-keywords",
                   "required": false,
                   "type": "comma-separated string"
@@ -1149,7 +1155,7 @@
     {
       "bubbles": true,
       "cancelable": false,
-      "description": "Fires when the committed value changes; `detail.value` carries the new value as a string or string array.",
+      "description": "Fires when the selected date changes; `detail.value` carries the ISO date string.",
       "detail": {
         "fields": [
           {
@@ -1583,91 +1589,7 @@
       }
     ]
   },
-  "recipes": [
-    {
-      "blocks": [
-        {
-          "md": "Set `value` to an ISO date (YYYY-MM-DD) to select a day and show its month. With `name`, the calendar renders a hidden input so the selected date submits with the form.",
-          "type": "text"
-        },
-        {
-          "code": "<z-calendar name=\"appointment\" value=\"2026-11-29\"></z-calendar>",
-          "lang": "html",
-          "type": "code"
-        },
-        {
-          "md": "Dates are parsed and emitted in UTC to prevent timezone off-by-one shifts. The selected date is available as `value` and in the `z-calendar:change` event.",
-          "type": "note",
-          "variant": "note"
-        }
-      ],
-      "description": "A date grid with an initial selection and form integration.",
-      "id": "01-basic",
-      "order": 1,
-      "title": "Basic Calendar"
-    },
-    {
-      "blocks": [
-        {
-          "md": "Add `jumpable` to replace the arrow buttons with a month dropdown and a year input, each with its own steppers. `starts-with` sets the first weekday (0 = Sunday, 1 = Monday).",
-          "type": "text"
-        },
-        {
-          "code": "<z-calendar jumpable starts-with=\"1\" lang=\"de\" value=\"2026-11-29\"></z-calendar>",
-          "lang": "html",
-          "type": "code"
-        },
-        {
-          "md": "Combine with `lang` to localize month and weekday names, and `weekday-format` to choose long, short, or narrow labels.",
-          "type": "note",
-          "variant": "tip"
-        }
-      ],
-      "description": "Direct month select and four-digit year input instead of arrow-only stepping.",
-      "id": "02-jumpable",
-      "order": 2,
-      "title": "Jumpable Month & Year"
-    },
-    {
-      "blocks": [
-        {
-          "md": "`marked-dates` takes a comma-separated list of ISO dates. Each marked cell gets the `z-cal-marked` class and an indicator dot, styled by the `--z-cal-marked-*` variables.",
-          "type": "text"
-        },
-        {
-          "code": "<z-calendar\n  view-date=\"2026-11-01\"\n  marked-dates=\"2026-11-05,2026-11-12,2026-11-23\"\n></z-calendar>",
-          "lang": "html",
-          "type": "code"
-        },
-        {
-          "md": "Use `view-date` to show a specific month without selecting a day.",
-          "type": "note",
-          "variant": "tip"
-        }
-      ],
-      "description": "Highlight dates with an indicator dot.",
-      "id": "03-marked-dates",
-      "order": 3,
-      "title": "Marked Dates"
-    },
-    {
-      "blocks": [
-        {
-          "md": "`min` and `max` bound the selectable range (both inclusive). `disabled-dates` disables individual ISO dates inside the range; disabled days are skipped by keyboard navigation.",
-          "type": "text"
-        },
-        {
-          "code": "<z-calendar\n  view-date=\"2026-11-01\"\n  min=\"2026-11-10\"\n  max=\"2026-11-20\"\n  disabled-dates=\"2026-11-14,2026-11-15\"\n></z-calendar>",
-          "lang": "html",
-          "type": "code"
-        }
-      ],
-      "description": "Constrain selection with min/max and disable individual dates.",
-      "id": "04-limits",
-      "order": 4,
-      "title": "Ranges & Disabled Dates"
-    }
-  ],
+  "recipes": [],
   "related": [],
   "schemaVersion": 1,
   "sources": {

@@ -1,0 +1,71 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "tooltip",
+  "title": "Tooltip",
+  "category": "overlays",
+  "summary": "Singleton text hint shown on hover or keyboard focus of any `data-tooltip` element, positioned with Floating UI.",
+  "descriptions": {
+    "events": {
+      "z-tooltip:show": "Fires on the trigger when its tooltip is shown. Detail carries `trigger` and `tooltip` (the shared tooltip element).",
+      "z-tooltip:hide": "Fires on the trigger when its tooltip is hidden, with the same detail shape as `show`."
+    },
+    "dataHooks": {
+      "data-tooltip": "Activates the tooltip on the element. The value is the tooltip text, or an option string with `title`/`text`, `pos`/`placement`, `offset`, `delay`, `flip`, `shift`, `blur`, `cls`, and `stl`. A native `title` attribute is stashed and used as fallback text.",
+      "data-side": "Set by the singleton on the tooltip element to the resolved placement side (`top`, `bottom`, `left`, `right`); selects fixed positioning and the enter-animation direction."
+    },
+    "cssClasses": {
+      ".z-tooltip": "Root class of the shared tooltip element (`div#z-tooltip-singleton` appended to `body`); hidden until the singleton adds `z-active`.",
+      ".z-tooltip-blur": "Applies a backdrop blur and a slightly translucent background; enabled by the `blur` option."
+    },
+    "cssVars": {
+      "--z-tooltip-z-index": "Stacking order of the tooltip element.",
+      "--z-tooltip-max-width": "Maximum width of the tooltip box; text wraps at this width.",
+      "--z-tooltip-padding": "Inner padding of the tooltip box.",
+      "--z-tooltip-font-size": "Font size of the tooltip text.",
+      "--z-tooltip-line-height": "Line height of the tooltip text.",
+      "--z-tooltip-radius": "Corner radius of the tooltip box.",
+      "--z-tooltip-shadow": "Box shadow of the tooltip box.",
+      "--z-tooltip-blur": "Backdrop blur radius used by `.z-tooltip-blur`.",
+      "--z-tooltip-bg": "Background base color, mixed with transparency using `--z-tooltip-bg-o`.",
+      "--z-tooltip-bg-o": "Background opacity percentage used in the background color mix.",
+      "--z-tooltip-color": "Text base color, mixed with transparency using `--z-tooltip-color-o`.",
+      "--z-tooltip-color-o": "Text opacity percentage used in the text color mix.",
+      "--z-tooltip-slide-x": "Horizontal enter-slide offset for the current side, used by the `z-tooltip-in` keyframes.",
+      "--z-tooltip-slide-y": "Vertical enter-slide offset for the current side, used by the `z-tooltip-in` keyframes."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-tooltip-z-index": "<integer>",
+      "--z-tooltip-max-width": "<length>",
+      "--z-tooltip-padding": "<length>+",
+      "--z-tooltip-font-size": "<length>",
+      "--z-tooltip-line-height": "<length>",
+      "--z-tooltip-radius": "<length>",
+      "--z-tooltip-bg": "<color>",
+      "--z-tooltip-bg-o": "<percentage>",
+      "--z-tooltip-color": "<color>",
+      "--z-tooltip-color-o": "<percentage>",
+      "--z-tooltip-slide-x": "<length>",
+      "--z-tooltip-slide-y": "<length>"
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["Escape"],
+      "action": "Hides the visible (or pending) tooltip."
+    }
+  ],
+  "accessibilityNotes": [
+    "While shown, the trigger gets `aria-describedby=\"z-tooltip-singleton\"` and the tooltip element has `role=\"tooltip\"`; both are restored on hide.",
+    "Keyboard focus shows the tooltip immediately when `:focus-visible` matches, so keyboard users get the same hint as pointer users.",
+    "A stashed native `title` is restored when the tooltip hides, keeping the browser fallback available."
+  ],
+  "notes": [
+    "One shared tooltip element is reused for every trigger; it is created on first use and kept positioned with Floating UI `autoUpdate`.",
+    "Hover shows after `delay` (default 100 ms); moving to another trigger within 350 ms of the last hide shows immediately (warmup).",
+    "Touch pointers are ignored, disabled triggers are skipped, and pointerdown hides the tooltip.",
+    "Placement names map to Floating UI placements (`top-left` → `top-start`, etc.); `flip` and `shift` keep the tooltip inside the viewport."
+  ],
+  "related": []
+}

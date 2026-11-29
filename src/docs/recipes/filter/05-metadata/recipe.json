@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-metadata",
+  "component": "filter",
+  "title": "Metadata",
+  "description": "Filter on any HTML class or data attribute — here data-tags with substring selectors.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Items can have different metadata for filtering. Define the HTML classes or `data` attributes and create the corresponding CSS selectors for the filter controls. This example uses `data` attributes for the filter instead of HTML classes, so an item can match several controls at once."
+    },
+    { "type": "code", "file": "code.html" },
+    { "type": "snippet", "file": "snippet-metadata.html" }
+  ]
+}

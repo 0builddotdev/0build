@@ -1,0 +1,885 @@
+{
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [],
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-checkbox",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-fieldset",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-blank",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-custom",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-danger",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-help",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-icon",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-icon-flip",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-label",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-label-required",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-large",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-medium",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-small",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-stacked",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-xsmall",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-inline",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-input",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-input-fake",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-radio",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-radio-card",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-radio-card-body",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-radio-card-control",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-radio-card-description",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-radio-card-label",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-range",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-select",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-textarea",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-toggle-field",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-toggle-field-body",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-toggle-field-control",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-toggle-field-description",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-toggle-field-label",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-toggle-switch",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-toggle-switch-danger",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-toggle-switch-primary",
+      "description": "",
+      "role": "element"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "background-image"
+      ],
+      "default": "",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "hook",
+      "name": "--z-form-checkbox-image",
+      "scope": ".z-checkbox:checked",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-image"
+      ],
+      "default": "",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "hook",
+      "name": "--z-form-checkbox-image-indeterminate",
+      "scope": ".z-checkbox:indeterminate",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "outline-color"
+      ],
+      "default": "var(--z-danger)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-danger-ring-color",
+      "scope": ".z-form-danger:focus",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "outline-color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-danger-ring-color-o",
+      "scope": ".z-form-danger:focus",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "outline",
+        "outline-color"
+      ],
+      "default": "var(--z-focus)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-focus-ring-color",
+      "scope": ".z-input:focus, .z-select:focus, .z-textarea:focus, .z-input-fake:focus",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "outline",
+        "outline-color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-focus-ring-color-o",
+      "scope": ".z-input:focus, .z-select:focus, .z-textarea:focus, .z-input-fake:focus",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding-left",
+        "padding-right",
+        "width"
+      ],
+      "default": "2.5rem",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-icon-width",
+      "scope": ".z-form-icon, .z-input",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "transparent",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-bg",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-input)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-border-color",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-input-o)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-border-color-o",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-bg-f)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-color",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-color-o",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "font-size"
+      ],
+      "default": "var(--z-global-font-size-small)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-font-size",
+      "scope": ".z-form-xsmall",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height"
+      ],
+      "default": "calc(var(--z-global-font-size) * var(--z-interactive-height-multiplier))",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-height",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "line-height"
+      ],
+      "default": "var(--z-global-line-height-small)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-line-height",
+      "scope": ".z-form-xsmall",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "var(--z-form-input-padding-block) var(--z-form-input-padding-inline)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-padding",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "calc( var(--z-global-font-size) * var(--z-interactive-padding-block-multiplier) )",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-padding-block",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "calc( var(--z-global-font-size) * var(--z-interactive-padding-inline-multiplier) )",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-padding-inline",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "hook",
+      "name": "--z-form-input-radius",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "hook",
+      "name": "--z-form-input-shadow",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "var(--z-input)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-radio-border-color",
+      "scope": ".z-radio, .z-checkbox",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "var(--z-input-o)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-radio-border-color-o",
+      "scope": ".z-radio, .z-checkbox",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "outline"
+      ],
+      "default": "var(--z-form-radio-checked-border-color)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-radio-focus-ring-color",
+      "scope": ".z-radio:focus, .z-checkbox:focus",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "outline"
+      ],
+      "default": "30%",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-radio-focus-ring-color-o",
+      "scope": ".z-radio:focus, .z-checkbox:focus",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-image"
+      ],
+      "default": "",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "hook",
+      "name": "--z-form-radio-image",
+      "scope": ".z-radio:checked",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-muted)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-radio-indeterminate-bg",
+      "scope": ".z-checkbox:indeterminate",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "8%",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-radio-indeterminate-bg-o",
+      "scope": ".z-checkbox:indeterminate",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-muted)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-radio-indeterminate-border-color",
+      "scope": ".z-checkbox:indeterminate",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "32%",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-radio-indeterminate-border-color-o",
+      "scope": ".z-checkbox:indeterminate",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "hook",
+      "name": "--z-form-radio-radius",
+      "scope": ".z-radio, .z-checkbox",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "hook",
+      "name": "--z-form-radio-shadow",
+      "scope": ".z-radio, .z-checkbox",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "hook",
+      "name": "--z-form-toggle-switch-shadow",
+      "scope": ".z-toggle-switch",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "var(--z-bg-f)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-radio-card-checked-border-color",
+      "scope": ".z-radio-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "column-gap"
+      ],
+      "default": "0.5rem",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-radio-card-gap",
+      "scope": ".z-radio-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-bg)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-thumb-bg",
+      "scope": ".z-range",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-thumb-bg-o",
+      "scope": ".z-range",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border",
+        "border-color"
+      ],
+      "default": "var(--z-primary)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-thumb-border-color",
+      "scope": ".z-range",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border",
+        "border-color"
+      ],
+      "default": "50%",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-thumb-border-color-o",
+      "scope": ".z-range",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "margin-top"
+      ],
+      "default": "-7px",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-thumb-margin-top",
+      "scope": ".z-range",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "500px",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-thumb-radius",
+      "scope": ".z-range",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height",
+        "width"
+      ],
+      "default": "1rem",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-thumb-size",
+      "scope": ".z-range",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-primary)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-track-bg",
+      "scope": ".z-range",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "20%",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-track-bg-o",
+      "scope": ".z-range",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height"
+      ],
+      "default": "3px",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-track-height",
+      "scope": ".z-range",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "500px",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-track-radius",
+      "scope": ".z-range",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "column-gap"
+      ],
+      "default": "1rem",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-toggle-field-gap",
+      "scope": ".z-toggle-field",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-input)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-toggle-switch-bg",
+      "scope": ".z-toggle-switch",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-input-o)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-toggle-switch-bg-o",
+      "scope": ".z-toggle-switch",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height"
+      ],
+      "default": "1.25rem",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-toggle-switch-height",
+      "scope": ".z-toggle-switch",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-bg)",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-toggle-switch-knob-bg",
+      "scope": ".z-toggle-switch",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-toggle-switch-knob-bg-o",
+      "scope": ".z-toggle-switch",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "width"
+      ],
+      "default": "2.25rem",
+      "description": "",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-toggle-switch-width",
+      "scope": ".z-toggle-switch",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "form",
+  "inherits": [],
+  "kind": "css",
+  "methods": [],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/form.css"
+    ],
+    "cssSelectors": [
+      ".z-input",
+      ".z-input-*",
+      ".z-select",
+      ".z-textarea",
+      ".z-radio",
+      ".z-radio-*",
+      ".z-checkbox",
+      ".z-fieldset",
+      ".z-form-*",
+      ".z-toggle-*",
+      ".z-range",
+      ".z-inline"
+    ],
+    "ts": null
+  },
+  "tag": null
+}

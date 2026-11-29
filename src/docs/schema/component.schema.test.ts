@@ -361,6 +361,39 @@ test('§4.1 compiled component record', () => {
   assert.ok(ComponentRecordSchema.safeParse(record).success);
 });
 
+test('§4.1 sources accept a singleton behavior source', () => {
+  const withSingleton = {
+    ...record,
+    kind: 'css',
+    tag: null,
+    sources: {
+      ts: null,
+      css: ['src/css/components/alert.css'],
+      cssSelectors: ['.z-alert', '.z-alert-*'],
+      singleton: { file: 'src/js/singletons/close.ts', scope: '.z-alert' },
+    },
+  };
+  assert.ok(ComponentRecordSchema.safeParse(withSingleton).success);
+
+  const withApi = {
+    ...withSingleton,
+    sources: {
+      ...withSingleton.sources,
+      singleton: { file: 'src/js/singletons/toast.ts', scope: '.z-toast', api: 'ZToast' },
+    },
+  };
+  assert.ok(ComponentRecordSchema.safeParse(withApi).success);
+
+  const missingScope = {
+    ...withSingleton,
+    sources: {
+      ...withSingleton.sources,
+      singleton: { file: 'src/js/singletons/close.ts' },
+    },
+  };
+  assert.ok(!ComponentRecordSchema.safeParse(missingScope).success);
+});
+
 test('§4.1 record populated with every §4 example', () => {
   const populated = {
     ...record,

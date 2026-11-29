@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-animations",
+  "component": "filter",
+  "title": "Animations",
+  "description": "Choose the transition style between filtering states: slide, fade or delayed-fade.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "By default, the filter uses a `slide` animation for the items between the different filtering states. To apply a different animation, set the `animation` attribute — `slide`, `fade` or `delayed-fade`."
+    },
+    { "type": "code", "file": "code.html" },
+    { "type": "snippet", "file": "snippet-animation.html" }
+  ]
+}

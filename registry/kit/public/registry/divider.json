@@ -10,6 +10,12 @@
   "cssClasses": [
     {
       "appliesTo": ".z-divider",
+      "class": ".z-divider",
+      "description": "Base reset for any element whose class contains `z-divider`: no border, 1px height.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-divider",
       "class": ".z-divider-small",
       "description": "Short centered horizontal rule, 100px wide by default.",
       "role": "modifier"
@@ -143,42 +149,7 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [
-    {
-      "blocks": [
-        {
-          "md": "Use `hr.z-hr` for a full-width rule, `.z-divider-small` for a short centered line, and `.z-divider-vertical` for a vertical separator.",
-          "type": "text"
-        },
-        {
-          "code": "<p>Above the rule</p>\n<hr class=\"z-hr\" />\n<p>Below the rule</p>\n<div class=\"z-divider-small\"></div>\n<div class=\"z-divider-vertical\"></div>",
-          "lang": "html",
-          "type": "code"
-        }
-      ],
-      "description": "The three divider forms.",
-      "id": "01-basic",
-      "order": 1,
-      "title": "Horizontal, Small & Vertical"
-    },
-    {
-      "blocks": [
-        {
-          "md": "Set `--z-divider-small-width`, `--z-divider-vertical-height`, and the border-color variables inline or in a stylesheet.",
-          "type": "text"
-        },
-        {
-          "code": "<div\n  class=\"z-divider-small\"\n  style=\"--z-divider-small-width: 6rem; --z-divider-small-border-color: var(--z-primary)\"\n></div>\n<div\n  class=\"z-divider-vertical\"\n  style=\"--z-divider-vertical-height: 3rem; --z-divider-vertical-border-color: var(--z-danger)\"\n></div>",
-          "lang": "html",
-          "type": "code"
-        }
-      ],
-      "description": "Resize and recolor dividers with their CSS variables.",
-      "id": "02-custom-size",
-      "order": 2,
-      "title": "Custom Size & Color"
-    }
-  ],
+  "recipes": [],
   "related": [],
   "schemaVersion": 1,
   "sources": {

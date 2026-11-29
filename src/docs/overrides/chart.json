@@ -1,0 +1,52 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "chart",
+  "title": "Chart",
+  "category": "data",
+  "summary": "ApexCharts wrapper configured through a JSON config script, with loading/error states and live option/series updates.",
+  "descriptions": {
+    "attributes": {
+      "loading": "Defers chart initialization until set back to false; shows the loading state meanwhile.",
+      "width": "Chart width passed to ApexCharts (default `100%`).",
+      "height": "Chart height passed to ApexCharts (default `auto`)."
+    },
+    "parts": {
+      "host-inner": "Rendered root wrapper; the default `cls`/`stl` target.",
+      "chart": "The chart container (default `z-chart`).",
+      "loading": "Loading announcement region (default `sr-only`).",
+      "error": "Error announcement region (default `sr-only`)."
+    },
+    "i18n": {
+      "chart-label": "Accessible label of the chart region.",
+      "loading-message": "Loading announcement text.",
+      "error-message": "Error announcement text.",
+      "no-data-message": "Text shown when there is no data."
+    },
+    "methods": {
+      "getChartInstance": "Returns the underlying ApexCharts instance (or null).",
+      "updateChart": "Calls ApexCharts `updateOptions` with the given options, redraw paths, and animation flags.",
+      "updateSeries": "Calls ApexCharts `updateSeries` with new series data and an animation flag."
+    },
+    "dataHooks": {
+      "data-chart-container": "Marks the element ApexCharts renders into.",
+      "data-loading": "Set while the chart is loading.",
+      "data-error": "Set when initialization or updates fail.",
+      "data-rendered": "Set after the chart has rendered."
+    },
+    "aria": {
+      "host-inner": "Chart region labeled by `chart-label`.",
+      "chart": "Chart container; no static ARIA attributes.",
+      "loading": "Loading status: `role=\"status\"` with `aria-live` and the loading label.",
+      "error": "Error alert: `role=\"alert\"` with `aria-live`."
+    }
+  },
+  "accessibilityNotes": [
+    "Loading and error states are announced through live regions; the chart region itself is labeled."
+  ],
+  "notes": [
+    "Configuration comes from the shared config script under the `apexCharts` key; changing it live updates the chart.",
+    "ApexCharts is an optional dependency loaded by the chart pack; without a valid config the error state shows.",
+    "There is no kit CSS layer for charts — style via ApexCharts options or the `chart` part."
+  ],
+  "related": []
+}

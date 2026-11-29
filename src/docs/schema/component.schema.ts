@@ -4,10 +4,17 @@ import { CompiledBlockSchema } from './recipe.schema.ts';
 
 export const KindSchema = z.enum(['css', 'controller', 'hwc']);
 
+export const SingletonSourceSchema = z.object({
+  file: z.string(),
+  scope: z.string(),
+  api: z.string().optional(),
+});
+
 export const SourcesSchema = z.object({
   ts: z.string().nullable(),
   css: z.array(z.string()),
   cssSelectors: z.array(z.string()),
+  singleton: SingletonSourceSchema.optional(),
 });
 
 export const AttributeTokenSchema = z.object({
@@ -223,6 +230,7 @@ export const PublicRecordSchema = ComponentRecordSchema.extend({
 });
 
 export type Kind = z.infer<typeof KindSchema>;
+export type SingletonSource = z.infer<typeof SingletonSourceSchema>;
 export type Sources = z.infer<typeof SourcesSchema>;
 export type AttributeToken = z.infer<typeof AttributeTokenSchema>;
 export type Attribute = z.infer<typeof AttributeSchema>;

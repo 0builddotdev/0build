@@ -1,0 +1,27 @@
+<z-scrollspy
+  class="display-grid grid-cols gap sm:grid-cols"
+  style="--grid-cols: 1; --gap: 4; --sm-grid-cols: 2"
+  animation="z-animation-slide-bottom"
+  target=".z-card"
+  delay="300"
+  repeat
+>
+  <div>
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Bottom</h3>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    </div>
+  </div>
+  <div>
+    <div class="z-card z-card-body" data-scrollspy-class="z-animation-slide-top">
+      <h3 class="z-card-title">Top</h3>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    </div>
+  </div>
+  <div>
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Bottom</h3>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    </div>
+  </div>
+</z-scrollspy>

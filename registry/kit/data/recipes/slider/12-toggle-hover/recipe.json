@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "12-toggle-hover",
+  "component": "slider",
+  "title": "Toggle on Hover",
+  "description": "Trigger transition classes on hover/focus with .z-transition-toggle.",
+  "order": 12,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To toggle transitions on hover, use the `.z-transition-toggle` class and `tabindex=\"0\"`. This triggers the transition when the element is hovered or focused."
+    },
+    { "type": "code", "file": "code.html" }
+  ]
+}

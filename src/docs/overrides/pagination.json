@@ -1,0 +1,55 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "pagination",
+  "title": "Pagination",
+  "category": "navigation",
+  "summary": "Page navigation list with size and color variants, active/disabled states, and icon-friendly items.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-pagination": "Root class of the pagination list.",
+      ".z-pagination-xsmall": "Extra-small item size.",
+      ".z-pagination-small": "Small item size.",
+      ".z-pagination-medium": "Medium item size.",
+      ".z-pagination-large": "Large item size.",
+      ".z-pagination-default": "Default color variant.",
+      ".z-pagination-primary": "Primary color variant.",
+      ".z-pagination-secondary": "Secondary color variant.",
+      ".z-pagination-ghost": "Ghost (transparent) variant.",
+      ".z-pagination-danger": "Danger color variant.",
+      ".z-pagination-success": "Success color variant.",
+      ".z-pagination-warning": "Warning color variant.",
+      ".z-pagination-info": "Info color variant."
+    },
+    "cssVars": {
+      "--z-pagination-gap": "Gap between pagination items.",
+      "--z-pagination-item-gap": "Gap inside an item (icon + text).",
+      "--z-pagination-item-height": "Height of pagination items.",
+      "--z-pagination-item-padding": "Padding of pagination items.",
+      "--z-pagination-item-padding-block": "Block padding of pagination items.",
+      "--z-pagination-item-padding-inline": "Inline padding of pagination items.",
+      "--z-pagination-item-radius": "Corner radius of pagination items.",
+      "--z-pagination-item-shadow": "Box shadow of pagination items.",
+      "--z-pagination-item-font-size": "Font size of pagination items.",
+      "--z-pagination-item-font-weight": "Font weight of pagination items.",
+      "--z-pagination-item-line-height": "Line height of pagination items.",
+      "--z-pagination-item-icon-size": "Size of icons inside items.",
+      "--z-pagination-item-bg": "Item background base color, mixed with transparency using `--z-pagination-item-bg-o`.",
+      "--z-pagination-item-bg-o": "Item background opacity percentage used in the mix.",
+      "--z-pagination-item-color": "Item text base color, mixed with transparency using `--z-pagination-item-color-o`.",
+      "--z-pagination-item-color-o": "Item text opacity percentage used in the mix.",
+      "--z-pagination-item-border-color": "Item border base color, mixed with transparency using `--z-pagination-item-border-color-o`.",
+      "--z-pagination-item-border-color-o": "Item border opacity percentage used in the mix.",
+      "--z-pagination-item-hover-bg": "Hover background base color, mixed with transparency using `--z-pagination-item-hover-bg-o`.",
+      "--z-pagination-item-hover-bg-o": "Hover background opacity percentage used in the mix.",
+      "--z-pagination-item-hover-color": "Hover text base color, mixed with transparency using `--z-pagination-item-hover-color-o`.",
+      "--z-pagination-item-hover-color-o": "Hover text opacity percentage used in the mix."
+    }
+  },
+  "accessibilityNotes": [
+    "Wrap in a `nav` with `aria-label=\"Pagination\"`; mark the current page with `aria-current=\"page\"` and the active class, and disabled steps with `aria-disabled`."
+  ],
+  "notes": [
+    "Pagination is a CSS layer: a `ul` of links/buttons; the active item gets `.z-active`, unavailable steps `.z-disabled`."
+  ],
+  "related": ["nav", "button"]
+}

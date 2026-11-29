@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "filter",
+  "title": "Usage",
+  "description": "Filter a layout of items from declarative controls, with smooth transitions between states.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The Filter component is often used together with a grid, but it is not bound to it — any layout can be filtered or sorted. Items fade and move with smooth transitions between filtering and sorting states. Wrap the controls and the layout in `<z-filter target=\"…\">`; each control carries `data-filter-control` with the selector an item must match. The component comes unstyled, so Nav, Subnav or Tab can style the controls."
+    },
+    { "type": "code", "file": "code.html" }
+  ]
+}

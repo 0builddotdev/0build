@@ -10,24 +10,33 @@
 
 ### Basic Accordion
 
-Give the host the `z-accordion` class, then pair each `.z-accordion-title` trigger with a `.z-accordion-content` panel inside a list item. Add `z-open` to the item that starts open.
+Give the host the `z-accordion` class, then pair each `.z-accordion-title` trigger with a `.z-accordion-content` panel inside a list item. Add `z-open` to the item that starts open. A `.z-accordion-icon` span in the trigger holds an indicator icon that rotates with the open state.
 
 ```html
 <z-accordion class="z-accordion">
   <li class="z-open">
-    <button type="button" class="z-accordion-title">What is 0build?</button>
+    <button type="button" class="z-accordion-title">
+      What is 0build?
+      <span class="z-accordion-icon"><z-icon icon="chevron-down"></z-icon></span>
+    </button>
     <div class="z-accordion-content">
       A dependency-free component kit: controllers, hybrid web components, and a CSS layer.
     </div>
   </li>
   <li>
-    <button type="button" class="z-accordion-title">How do I install it?</button>
+    <button type="button" class="z-accordion-title">
+      How do I install it?
+      <span class="z-accordion-icon"><z-icon icon="chevron-down"></z-icon></span>
+    </button>
     <div class="z-accordion-content">
       Load the core bundle, then the packs you need. No build step is required.
     </div>
   </li>
   <li>
-    <button type="button" class="z-accordion-title">Does it need a framework?</button>
+    <button type="button" class="z-accordion-title">
+      Does it need a framework?
+      <span class="z-accordion-icon"><z-icon icon="chevron-down"></z-icon></span>
+    </button>
     <div class="z-accordion-content">
       No. Components are plain custom elements and work in any stack.
     </div>
@@ -62,21 +71,21 @@ Give the host the `z-accordion` class, then pair each `.z-accordion-title` trigg
 
 ### Navigation Sidebar
 
-On a `z-nav` container the accordion detects items with sublists: the direct link or button becomes the trigger and the nested `ul` (or `.z-nav-sub`) becomes the panel. Mark parent items with `z-parent`.
+On a `z-nav` container the accordion detects items with sublists: the direct link or button becomes the trigger and the nested `ul` (or `.z-nav-sub`) becomes the panel. Mark parent items with `z-parent`. A `.z-nav-parent-icon` span with an icon rotates while the group is open. The sublists add `display-flow-root` so their margin-based spacing stays stable while the panels animate.
 
 ```html
 <z-accordion class="z-nav z-dropdown-nav" aria-label="Documentation sidebar">
   <li class="z-parent z-open">
-    <a href="#components">Components</a>
-    <ul class="z-nav-sub">
+    <a href="#components">Components <span class="z-nav-parent-icon"><z-icon icon="chevron-down"></z-icon></span></a>
+    <ul class="z-nav-sub display-flow-root">
       <li><a href="#accordion">Accordion</a></li>
       <li><a href="#button">Button</a></li>
       <li><a href="#calendar">Calendar</a></li>
     </ul>
   </li>
   <li class="z-parent">
-    <a href="#guides">Guides</a>
-    <ul class="z-nav-sub">
+    <a href="#guides">Guides <span class="z-nav-parent-icon"><z-icon icon="chevron-down"></z-icon></span></a>
+    <ul class="z-nav-sub display-flow-root">
       <li><a href="#styling">Styling</a></li>
       <li><a href="#i18n">i18n</a></li>
     </ul>
@@ -116,6 +125,106 @@ Any element inside the component with `data-accordion-item` becomes a control. T
 ```
 
 > **Warning:** Controls must live inside the component — clicks are handled on the host. Mark control wrappers with `data-accordion-ignore` so they are not detected as items.
+
+### Initial Open State
+
+`active` takes a comma- or space-separated list of indices, `data-value` values, or item ids. With `multiple`, several panels start open. The attribute stays in sync with the open state, so reading it tells you what is open and setting it from JS opens or closes panels.
+
+```html
+<z-accordion class="z-accordion" multiple active="billing security">
+  <li>
+    <button type="button" class="z-accordion-title">Profile</button>
+    <div class="z-accordion-content">Name, avatar, and contact details.</div>
+  </li>
+  <li data-value="billing">
+    <button type="button" class="z-accordion-title">Billing</button>
+    <div class="z-accordion-content">Starts open via active="billing".</div>
+  </li>
+  <li data-value="security">
+    <button type="button" class="z-accordion-title">Security</button>
+    <div class="z-accordion-content">Starts open via active="security".</div>
+  </li>
+</z-accordion>
+```
+
+```html
+<z-accordion class="z-accordion" active="1">…</z-accordion>
+<z-accordion class="z-accordion" multiple active="0 2">…</z-accordion>
+<z-accordion class="z-accordion" active="-1">…</z-accordion>
+```
+
+> **Note:** `active="-1"` closes all panels. The `z-open` class on an item also marks initial state, but `active` takes precedence when both are present.
+
+### Animation Speed
+
+`duration` sets the panel transition in milliseconds (default 150); `0` or `no-animation` shows and hides content instantly. The first accordion below animates slowly, the second not at all.
+
+```html
+<z-accordion class="z-accordion" duration="600">
+  <li class="z-open">
+    <button type="button" class="z-accordion-title">Slow (600 ms)</button>
+    <div class="z-accordion-content">This panel takes 600 ms to open and close.</div>
+  </li>
+  <li>
+    <button type="button" class="z-accordion-title">Second</button>
+    <div class="z-accordion-content">Same slow transition.</div>
+  </li>
+</z-accordion>
+
+<z-accordion class="z-accordion" no-animation>
+  <li class="z-open">
+    <button type="button" class="z-accordion-title">Instant</button>
+    <div class="z-accordion-content">This panel appears and disappears with no transition.</div>
+  </li>
+  <li>
+    <button type="button" class="z-accordion-title">Second</button>
+    <div class="z-accordion-content">Also instant.</div>
+  </li>
+</z-accordion>
+```
+
+> **Note:** Panel animation is skipped automatically when the user prefers reduced motion. The transition easing is the `--z-accordion-transition` CSS variable.
+
+### Events & Programmatic Control
+
+`z-accordion:change` fires after any open-state change with `activeIndices` and the affected item. `before-show`/`before-hide` are cancelable. The methods `open`, `close`, `toggle`, `openAll`, and `closeAll` accept an index, `data-value`, or id; the log and buttons below are demo-only markup.
+
+```html
+<div class="display-flex gap-2">
+  <button type="button" class="z-button z-button-small" id="acc-open">open('billing')</button>
+  <button type="button" class="z-button z-button-small" id="acc-toggle">toggle(0)</button>
+  <button type="button" class="z-button z-button-small" id="acc-close-all">closeAll()</button>
+</div>
+
+<z-accordion class="z-accordion" id="acc-api" multiple>
+  <li>
+    <button type="button" class="z-accordion-title">Profile</button>
+    <div class="z-accordion-content">Name, avatar, and contact details.</div>
+  </li>
+  <li data-value="billing">
+    <button type="button" class="z-accordion-title">Billing</button>
+    <div class="z-accordion-content">Plan, payment method, and invoices.</div>
+  </li>
+</z-accordion>
+```
+
+```js
+const acc = document.querySelector('#settings');
+
+await acc.open('billing'); // index, data-value, or id
+await acc.close(0);
+await acc.toggle(1);
+await acc.openAll(); // with multiple off, opens only the first enabled panel
+await acc.closeAll();
+acc.activeIndices(); // [0, 2]
+acc.refresh(); // after adding/removing items
+
+acc.addEventListener('z-accordion:before-show', (event) => {
+  if (isLocked(event.detail.item)) event.preventDefault();
+});
+```
+
+> **Note:** `activeIndices()` returns the open indices; `refresh()` re-scans the DOM after you add or remove items. `closeAll()` keeps one panel open when `no-collapsible` is set.
 
 ## Attributes
 

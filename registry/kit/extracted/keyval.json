@@ -1,0 +1,1116 @@
+{
+  "accessibility": {
+    "aria": [
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${actionsLabel}"
+          },
+          {
+            "name": "role",
+            "value": "group"
+          }
+        ],
+        "description": "",
+        "part": "actions"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${addRowLabel}"
+          }
+        ],
+        "description": "",
+        "part": "add-button"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "cell"
+          }
+        ],
+        "description": "",
+        "part": "add-cell"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "row"
+          }
+        ],
+        "description": "",
+        "part": "add-row"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "add-wrapper"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "cell"
+          }
+        ],
+        "description": "",
+        "part": "data-actions"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "cell"
+          }
+        ],
+        "description": "",
+        "part": "data-key"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "cell"
+          }
+        ],
+        "description": "",
+        "part": "data-value"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "columnheader"
+          }
+        ],
+        "description": "",
+        "part": "header-actions"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "columnheader"
+          }
+        ],
+        "description": "",
+        "part": "header-key"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "row"
+          }
+        ],
+        "description": "",
+        "part": "header-row"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "columnheader"
+          }
+        ],
+        "description": "",
+        "part": "header-value"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "host-inner"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${keyLabel}"
+          }
+        ],
+        "description": "",
+        "part": "key-input"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${randomLabel}"
+          }
+        ],
+        "description": "",
+        "part": "random-button"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${removeLabel}"
+          }
+        ],
+        "description": "",
+        "part": "remove-button"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "row"
+          }
+        ],
+        "description": "",
+        "part": "row"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${tableLabel}"
+          },
+          {
+            "name": "role",
+            "value": "table"
+          }
+        ],
+        "description": "",
+        "part": "table"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${toggleLabel}"
+          },
+          {
+            "name": "aria-pressed",
+            "value": "${isVisible ? 'true' : 'false'}"
+          }
+        ],
+        "description": "",
+        "part": "toggle-button"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${valueLabel}"
+          }
+        ],
+        "description": "",
+        "part": "value-input"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${valueLabel}"
+          }
+        ],
+        "description": "",
+        "part": "value-textarea"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "value-wrapper"
+      }
+    ],
+    "notes": []
+  },
+  "attributes": [
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "noninsertable",
+      "property": "noninsertable",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "0",
+      "description": "",
+      "from": null,
+      "name": "max",
+      "property": "max",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "1",
+      "description": "",
+      "from": null,
+      "name": "min",
+      "property": "min",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": null,
+      "name": "aria-label",
+      "property": "aria-label",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "i18n",
+      "property": "i18n",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "floating",
+      "property": "floating",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "Hwc",
+      "name": "force-prevent-rerender",
+      "property": "force-prevent-rerender",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "children": [
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "config"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "script",
+      "id": "config",
+      "required": false,
+      "selector": "script[data-fn=\"config\"][type=\"application/json\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "data-source"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "children": [
+            {
+              "attributes": [
+                {
+                  "description": "",
+                  "name": "value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "disabled",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "selected",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "data-keywords",
+                  "required": false,
+                  "type": "comma-separated string"
+                },
+                {
+                  "description": "",
+                  "name": "data-key",
+                  "required": false,
+                  "type": "string"
+                }
+              ],
+              "description": "",
+              "element": "option",
+              "repeatable": true
+            }
+          ],
+          "description": "",
+          "element": "optgroup",
+          "repeatable": true
+        },
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "selected",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            },
+            {
+              "description": "",
+              "name": "data-key",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "description": "",
+          "element": "option",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "select",
+      "id": "data-source",
+      "required": false,
+      "selector": "select[data-fn=\"data-source\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "icons"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "data-key",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "description": "",
+          "element": "*",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "icons",
+      "required": false,
+      "selector": "template[data-fn=\"icons\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "template"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "template",
+      "required": false,
+      "selector": "template[data-fn=\"template\"]"
+    }
+  ],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-input",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": "z-kv",
+      "class": ".z-kv",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-kv-actions",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-kv-add-wrapper",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-kv-value-wrapper",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-textarea",
+      "description": "",
+      "role": "state"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border)",
+      "description": "",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-border-color",
+      "scope": ".z-kv",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "10%",
+      "description": "",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-border-color-o",
+      "scope": ".z-kv",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-action",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-field",
+      "description": "",
+      "role": "marker",
+      "values": [
+        "key",
+        "value"
+      ]
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-host-inner",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-part",
+      "description": "",
+      "role": "marker",
+      "values": [
+        "add-button"
+      ]
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-reactive",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-row-index",
+      "description": "",
+      "role": "marker",
+      "values": []
+    }
+  ],
+  "events": [],
+  "i18n": [
+    {
+      "default": "",
+      "description": "",
+      "key": "actions-label",
+      "placeholders": [],
+      "usedIn": [
+        "actions",
+        "header-actions"
+      ]
+    },
+    {
+      "default": "",
+      "description": "",
+      "key": "add-button-text",
+      "placeholders": [],
+      "usedIn": [
+        "add-button"
+      ]
+    },
+    {
+      "default": "",
+      "description": "",
+      "key": "add-row-label",
+      "placeholders": [],
+      "usedIn": [
+        "add-button"
+      ]
+    },
+    {
+      "default": "",
+      "description": "",
+      "key": "generate-random-label",
+      "placeholders": [],
+      "usedIn": [
+        "random-button"
+      ]
+    },
+    {
+      "default": "",
+      "description": "",
+      "key": "header-key",
+      "placeholders": [],
+      "usedIn": [
+        "header-key"
+      ]
+    },
+    {
+      "default": "",
+      "description": "",
+      "key": "header-value",
+      "placeholders": [],
+      "usedIn": [
+        "header-value"
+      ]
+    },
+    {
+      "default": "",
+      "description": "",
+      "key": "key-label",
+      "placeholders": [],
+      "usedIn": [
+        "key-input"
+      ]
+    },
+    {
+      "default": "",
+      "description": "",
+      "key": "placeholder-key",
+      "placeholders": [],
+      "usedIn": [
+        "key-input"
+      ]
+    },
+    {
+      "default": "",
+      "description": "",
+      "key": "placeholder-value",
+      "placeholders": [],
+      "usedIn": [
+        "value-input",
+        "value-textarea"
+      ]
+    },
+    {
+      "default": "",
+      "description": "",
+      "key": "remove-row-label",
+      "placeholders": [],
+      "usedIn": [
+        "remove-button"
+      ]
+    },
+    {
+      "default": "",
+      "description": "",
+      "key": "table-label",
+      "placeholders": [],
+      "usedIn": [
+        "table"
+      ]
+    },
+    {
+      "default": "",
+      "description": "",
+      "key": "toggle-visibility-label",
+      "placeholders": [],
+      "usedIn": [
+        "toggle-button"
+      ]
+    },
+    {
+      "default": "",
+      "description": "",
+      "key": "value-label",
+      "placeholders": [],
+      "usedIn": [
+        "value-input",
+        "value-textarea"
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "",
+      "key": "eye",
+      "usedIn": [
+        "toggle-button"
+      ]
+    },
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "",
+      "key": "eye-off",
+      "usedIn": [
+        "toggle-button"
+      ]
+    },
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "",
+      "key": "plus",
+      "usedIn": [
+        "add-button"
+      ]
+    },
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "",
+      "key": "trash-2",
+      "usedIn": [
+        "remove-button"
+      ]
+    },
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "",
+      "key": "wand",
+      "usedIn": [
+        "random-button"
+      ]
+    }
+  ],
+  "id": "keyval",
+  "inherits": [
+    "Hwc",
+    "Base"
+  ],
+  "kind": "hwc",
+  "methods": [],
+  "parts": {
+    "defaultClsTarget": "host-inner",
+    "defaultStlTarget": "host-inner",
+    "items": [
+      {
+        "defaultCls": "z-kv-actions",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "actions",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-button z-button-default",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "add-button",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "add-cell",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "add-row",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-kv-add-wrapper",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "add-wrapper",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-button z-button-default z-button-icon",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "button",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-table-shrink",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "data-actions",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "data-key",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "data-value",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-table-shrink",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "header-actions",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "header-key",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "header-row",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "header-value",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-kv",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "host-inner",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-input",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "input",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "key-input",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "random-button",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-button z-button-danger z-button-outline z-button-icon",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "remove-button",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "row",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-table z-table-divider z-table-responsive",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "table",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-textarea",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "textarea",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "toggle-button",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-input",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "value-input",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-textarea",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "value-textarea",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-kv-value-wrapper",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "value-wrapper",
+        "supportsCls": true,
+        "supportsStl": true
+      }
+    ]
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/keyval.css"
+    ],
+    "cssSelectors": [
+      ".z-kv",
+      ".z-kv-*"
+    ],
+    "ts": "src/js/hwc/components/keyval.ts"
+  },
+  "tag": "z-kv"
+}

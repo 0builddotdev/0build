@@ -443,6 +443,12 @@
               "name": "data-key",
               "required": false,
               "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
             }
           ],
           "children": [

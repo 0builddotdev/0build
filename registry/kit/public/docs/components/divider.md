@@ -5,35 +5,6 @@
 - **Kind:** css
 - **Category:** layout
 
-## Examples
-
-### Horizontal, Small & Vertical
-
-Use `hr.z-hr` for a full-width rule, `.z-divider-small` for a short centered line, and `.z-divider-vertical` for a vertical separator.
-
-```html
-<p>Above the rule</p>
-<hr class="z-hr" />
-<p>Below the rule</p>
-<div class="z-divider-small"></div>
-<div class="z-divider-vertical"></div>
-```
-
-### Custom Size & Color
-
-Set `--z-divider-small-width`, `--z-divider-vertical-height`, and the border-color variables inline or in a stylesheet.
-
-```html
-<div
-  class="z-divider-small"
-  style="--z-divider-small-width: 6rem; --z-divider-small-border-color: var(--z-primary)"
-></div>
-<div
-  class="z-divider-vertical"
-  style="--z-divider-vertical-height: 3rem; --z-divider-vertical-border-color: var(--z-danger)"
-></div>
-```
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -51,6 +22,7 @@ Set `--z-divider-small-width`, `--z-divider-vertical-height`, and the border-col
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |
+| `.z-divider` | `root` | `.z-divider` | Base reset for any element whose class contains `z-divider`: no border, 1px height. |
 | `.z-divider-small` | `modifier` | `.z-divider` | Short centered horizontal rule, 100px wide by default. |
 | `.z-divider-vertical` | `modifier` | `.z-divider` | Vertical rule, 100px tall by default, centered horizontally. |
 | `.z-hr` | `element` | `.z-divider` | Full-width horizontal rule for `hr` elements. |

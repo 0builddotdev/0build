@@ -406,69 +406,7 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [
-    {
-      "blocks": [
-        {
-          "md": "Add `z-table` to a native `<table>`. Headers, caption, and footer get their own typography; cells share `--z-table-cell-padding`.",
-          "type": "text"
-        },
-        {
-          "code": "<table class=\"z-table\">\n  <caption>\n    Team roster\n  </caption>\n  <thead>\n    <tr>\n      <th>Name</th>\n      <th>Role</th>\n      <th>Status</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Ada</td>\n      <td>Engineer</td>\n      <td>Active</td>\n    </tr>\n    <tr>\n      <td>Grace</td>\n      <td>Admiral</td>\n      <td>Active</td>\n    </tr>\n  </tbody>\n  <tfoot>\n    <tr>\n      <td colspan=\"3\">2 members</td>\n    </tr>\n  </tfoot>\n</table>",
-          "lang": "html",
-          "type": "code"
-        }
-      ],
-      "description": "Caption, header, body, and footer with the base padding.",
-      "id": "01-basic",
-      "order": 1,
-      "title": "Basic Table"
-    },
-    {
-      "blocks": [
-        {
-          "md": "Combine modifiers on the table: `z-table-divider`, `z-table-striped`, `z-table-hover`, `z-table-middle`, `z-table-justify`, and the `z-table-small` / `z-table-large` padding sizes. Mark a selected row with `z-active`.",
-          "type": "text"
-        },
-        {
-          "code": "<table class=\"z-table z-table-divider z-table-striped z-table-hover z-table-small\">\n  <thead>\n    <tr>\n      <th class=\"z-table-expand\">Plan</th>\n      <th class=\"z-table-shrink\">Price</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Starter</td>\n      <td>$9</td>\n    </tr>\n    <tr class=\"z-active\">\n      <td>Pro</td>\n      <td>$29</td>\n    </tr>\n    <tr>\n      <td>Team</td>\n      <td>$99</td>\n    </tr>\n  </tbody>\n</table>",
-          "lang": "html",
-          "type": "code"
-        },
-        {
-          "md": "Use `z-table-shrink` on a cell to collapse its column and `z-table-expand` to claim the remaining width.",
-          "type": "note",
-          "variant": "tip"
-        }
-      ],
-      "description": "Row separators, zebra stripes, hover highlight, and padding sizes.",
-      "id": "02-modifiers",
-      "order": 2,
-      "title": "Divider, Striped, Hover & Sizes"
-    },
-    {
-      "blocks": [
-        {
-          "md": "Add `z-table-responsive` and give every body cell a `data-label` with its column header. Below 48rem the header hides and each cell shows its label beside the value. `z-table-responsive-compact` tightens the layout; `z-table-responsive-stack` puts labels above values.",
-          "type": "text"
-        },
-        {
-          "code": "<table class=\"z-table z-table-responsive\">\n  <thead>\n    <tr>\n      <th>Invoice</th>\n      <th>Date</th>\n      <th>Amount</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td data-label=\"Invoice\">#1024</td>\n      <td data-label=\"Date\">2026-11-01</td>\n      <td data-label=\"Amount\">$120</td>\n    </tr>\n    <tr>\n      <td data-label=\"Invoice\">#1025</td>\n      <td data-label=\"Date\">2026-11-15</td>\n      <td data-label=\"Amount\">$80</td>\n    </tr>\n  </tbody>\n</table>",
-          "lang": "html",
-          "type": "code"
-        },
-        {
-          "md": "Drag the preview width across the 48rem breakpoint to see the layout switch.",
-          "type": "note",
-          "variant": "tip"
-        }
-      ],
-      "description": "Stacked rows with inline labels below 48rem.",
-      "id": "03-responsive",
-      "order": 3,
-      "title": "Responsive Labels"
-    }
-  ],
+  "recipes": [],
   "related": [],
   "schemaVersion": 1,
   "sources": {

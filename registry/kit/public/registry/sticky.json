@@ -1,0 +1,630 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [],
+    "notes": [
+      "The layout placeholder is marked `aria-hidden=\"true\"` and `hidden` when not in use, so assistive technology ignores it."
+    ]
+  },
+  "attributes": [
+    {
+      "default": "'top'",
+      "description": "Edge the element sticks to: `top` once scrolled past its natural position, or `bottom` of the viewport.",
+      "from": null,
+      "name": "position",
+      "property": "position",
+      "reflect": false,
+      "tokens": null,
+      "type": "'top' | 'bottom'",
+      "values": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "default": "'0'",
+      "description": "Distance from the sticking edge. Accepts a length (`px`, `rem`, `em`, viewport units, or `%` of the viewport height), a CSS selector whose visible height is used, `selector + length` / `selector - length`, or `!selector` for the nearest matching ancestor.",
+      "from": null,
+      "name": "offset",
+      "property": "offset",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "'0'",
+      "description": "Distance from the opposite edge, used when computing overflow and the bottom sticking position; accepts the same syntax as `offset`.",
+      "from": null,
+      "name": "offset-end",
+      "property": "offset-end",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Scroll boundary where sticking begins: a length past the natural position (`%` of the element height), `true`/`parent` for the parent's inner bottom edge, or a selector for an element's edge.",
+      "from": null,
+      "name": "start",
+      "property": "start",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Scroll boundary where sticking stops: empty/`true`/`parent` for the parent's inner bottom, `false`/`none` for the document end, a length past the element, or a selector for an element's bottom edge.",
+      "from": null,
+      "name": "end",
+      "property": "end",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Only sticks while scrolling up; scrolling down hides the fixed element, playing the leave animation when `animation` is set.",
+      "from": null,
+      "name": "show-on-up",
+      "property": "show-on-up",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "When the element is taller than the viewport, flips it to stick from the opposite edge so its far end stays reachable instead of scrolling the overflow.",
+      "from": null,
+      "name": "overflow-flip",
+      "property": "overflow-flip",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Animation preset played when the fixed element enters or leaves (with `show-on-up`, or when scrolling below its natural position).",
+      "from": null,
+      "name": "animation",
+      "property": "animation",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "150",
+      "description": "Animation duration in milliseconds; non-finite or negative values fall back to 150.",
+      "from": null,
+      "name": "duration",
+      "property": "duration",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Media query that enables sticking; accepts a full query, a breakpoint shorthand (`sm`, `md`, `lg`, `xl`, `2xl`), or a bare pixel number. When it stops matching, the element returns to its natural position and is marked inactive.",
+      "from": null,
+      "name": "media",
+      "property": "media",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Enables hash-navigation compensation: after jumping to an anchor, scrolls back so the sticky element does not cover the target. `true` adds no extra gap, a length adds clearance, and `false` disables it.",
+      "from": null,
+      "name": "target-offset",
+      "property": "target-offset",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "CSS selector for a descendant that receives the active/inactive classes instead of the host.",
+      "from": null,
+      "name": "sel-target",
+      "property": "sel-target",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "category": "layout",
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": "z-sticky",
+      "class": ".z-sticky",
+      "description": "Root class for a sticky element, also styled on the `z-sticky` host; creates the positioning and stacking context.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-sticky",
+      "class": ".z-sticky-fixed",
+      "description": "State class applied while the element is fixed; zeroes its margin so the fixed position matches the layout slot.",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-sticky",
+      "class": ".z-sticky-placeholder",
+      "description": "Spacer inserted after the element while it is fixed to preserve the layout slot; pointer events are disabled so content beneath stays clickable.",
+      "role": "element"
+    }
+  ],
+  "cssVars": [],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-fn",
+      "description": "Marks a deferred `<template>` child whose content is mounted into the container on demand.",
+      "from": "Controller",
+      "role": "config",
+      "values": [
+        "template"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when the element starts sticking. Detail carries `fixed`, `below`, `scroll`, and `target`.",
+      "detail": {
+        "fields": [
+          {
+            "name": "fixed",
+            "type": "boolean"
+          },
+          {
+            "name": "below",
+            "type": "boolean"
+          },
+          {
+            "name": "scroll",
+            "type": "number"
+          },
+          {
+            "name": "target",
+            "type": "HTMLElement"
+          }
+        ],
+        "type": "{ fixed: boolean; below: boolean; scroll: number; target: HTMLElement }"
+      },
+      "name": "z-sticky:active"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires on any active-state change; detail adds an `active` boolean to the `fixed`, `below`, `scroll`, and `target` fields.",
+      "detail": {
+        "fields": [
+          {
+            "name": "active",
+            "type": "boolean"
+          },
+          {
+            "name": "fixed",
+            "type": "boolean"
+          },
+          {
+            "name": "below",
+            "type": "boolean"
+          },
+          {
+            "name": "scroll",
+            "type": "number"
+          },
+          {
+            "name": "target",
+            "type": "HTMLElement"
+          }
+        ],
+        "type": "{ active: boolean; fixed: boolean; below: boolean; scroll: number; target: HTMLElement }"
+      },
+      "name": "z-sticky:change"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when the element stops sticking, with the same detail shape as `active`.",
+      "detail": {
+        "fields": [
+          {
+            "name": "fixed",
+            "type": "boolean"
+          },
+          {
+            "name": "below",
+            "type": "boolean"
+          },
+          {
+            "name": "scroll",
+            "type": "number"
+          },
+          {
+            "name": "target",
+            "type": "HTMLElement"
+          }
+        ],
+        "type": "{ fixed: boolean; below: boolean; scroll: number; target: HTMLElement }"
+      },
+      "name": "z-sticky:inactive"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when deferred template content is mounted into the container.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "from": "Controller",
+      "name": "z-sticky:mount"
+    }
+  ],
+  "i18n": [],
+  "icons": [],
+  "id": "sticky",
+  "inherits": [
+    "Controller",
+    "Base"
+  ],
+  "keyboard": [],
+  "kind": "controller",
+  "methods": [
+    {
+      "description": "Returns whether the element is currently sticking.",
+      "name": "isActive",
+      "params": [],
+      "returns": "boolean",
+      "static": false
+    },
+    {
+      "description": "Returns whether the page has scrolled past the element's natural position.",
+      "name": "isBelow",
+      "params": [],
+      "returns": "boolean",
+      "static": false
+    },
+    {
+      "description": "Returns whether the element is currently `position: fixed` (as opposed to native sticky or static).",
+      "name": "isFixed",
+      "params": [],
+      "returns": "boolean",
+      "static": false
+    },
+    {
+      "description": "Re-measures the element and viewport and re-syncs the sticky state.",
+      "name": "refresh",
+      "params": [],
+      "returns": "void",
+      "static": false
+    }
+  ],
+  "notes": [
+    "Uses native `position: sticky` when possible (top position, no `show-on-up`, no animation, default end, and no overflow-clipping ancestor); otherwise it fixes the element and inserts a placeholder.",
+    "When the element is taller than the viewport, scrolling accumulates overflow so both ends stay reachable.",
+    "A sticky element only sticks within its parent's box; the default `end` boundary is the parent's inner bottom edge."
+  ],
+  "parts": {
+    "defaultClsTarget": "active",
+    "defaultStlTarget": "host-inner",
+    "items": [
+      {
+        "defaultCls": "z-active",
+        "description": "Class applied while the element is sticking (or to `sel-target`); the default `cls` target for this component.",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "active",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-sticky-below",
+        "description": "Class applied once the page has scrolled past the element's natural position.",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "below",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-sticky-fixed",
+        "description": "Class applied while the element is `position: fixed` rather than native sticky.",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "fixed",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "Class applied while the element is not sticking; empty by default.",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "inactive",
+        "supportsCls": true,
+        "supportsStl": false
+      }
+    ]
+  },
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "To create an element that remains at the top of the viewport when scrolling down the site, wrap it in `<z-sticky>`. Scroll the page to see it stick and release.",
+          "type": "text"
+        },
+        {
+          "md": "The example elements are bounded by `end=\"!.h\"` (the nearest `.h` placeholder), so they only stick until you scroll past their container and disappear afterwards — this keeps the demos from cluttering the screen.",
+          "type": "note",
+          "variant": "note"
+        },
+        {
+          "code": "<div class=\"z-placeholder h\" style=\"--h: 80\">\n  <z-sticky\n    class=\"z-position-z-index bg/o color p text-center\"\n    style=\"--bg: var(--z-muted); --bg-o: var(--z-muted-o); --color: var(--z-muted-f); --p: 4\"\n    end=\"!.h\"\n    offset=\"80\"\n  >\n    Stick to the top\n  </z-sticky>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-sticky>\n  <!-- ... -->\n</z-sticky>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Keep an element at the top of the viewport while scrolling down the page.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "By default, the element sticks to the top of the viewport. Set `position=\"bottom\"` to stick it to the bottom of the viewport.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"z-placeholder h\" style=\"--h: 80\">\n  <z-sticky\n    class=\"z-position-z-index bg/o color p text-center\"\n    style=\"--bg: var(--z-muted); --bg-o: var(--z-muted-o); --color: var(--z-muted-f); --p: 4\"\n    position=\"bottom\"\n    end=\"!.h\"\n  >\n    Stick to the bottom\n  </z-sticky>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-sticky position=\"bottom\">\n  <!-- ... -->\n</z-sticky>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Stick the element to the bottom of the viewport instead of the top.",
+      "id": "02-position",
+      "order": 2,
+      "title": "Position"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To apply an offset to when the element should start being sticky, set `start`. The value can be in vh, % and px and supports basic mathematics (+ and -). The default `0` means the element's top border and the viewport's top border intersect. A CSS selector sets start to the selected element's edge; `!selector` targets the nearest matching ancestor.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"z-placeholder h\" style=\"--h: 80\">\n  <div\n    class=\"display-grid grid-cols gap sm:grid-cols\"\n    style=\"--grid-cols: 1; --gap: 4; --sm-grid-cols: 4\"\n  >\n    <div>\n      <z-sticky\n        class=\"z-position-z-index bg/o color p text-center\"\n        style=\"--bg: var(--z-muted); --bg-o: var(--z-muted-o); --color: var(--z-muted-f); --p: 4\"\n        start=\"200\"\n        end=\"!.h\"\n        offset=\"80\"\n      >\n        200px\n      </z-sticky>\n    </div>\n    <div>\n      <z-sticky\n        class=\"z-position-z-index bg/o color p text-center\"\n        style=\"--bg: var(--z-muted); --bg-o: var(--z-muted-o); --color: var(--z-muted-f); --p: 4\"\n        start=\"100%\"\n        end=\"!.h\"\n        offset=\"80\"\n      >\n        100%\n      </z-sticky>\n    </div>\n    <div>\n      <z-sticky\n        class=\"z-position-z-index bg/o color p text-center\"\n        style=\"--bg: var(--z-muted); --bg-o: var(--z-muted-o); --color: var(--z-muted-f); --p: 4\"\n        start=\"20vh\"\n        end=\"!.h\"\n        offset=\"80\"\n      >\n        20vh\n      </z-sticky>\n    </div>\n    <div>\n      <z-sticky\n        class=\"z-position-z-index bg/o color p text-center\"\n        style=\"--bg: var(--z-muted); --bg-o: var(--z-muted-o); --color: var(--z-muted-f); --p: 4\"\n        start=\"!.h\"\n        end=\"!.h + div\"\n        offset=\"80\"\n      >\n        Selector\n      </z-sticky>\n    </div>\n  </div>\n</div>\n<div style=\"height: 200px\"></div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<!-- Sticks after 200px scrolling -->\n<z-sticky start=\"200\"></z-sticky>\n\n<!-- Sticks after scrolling the element's height -->\n<z-sticky start=\"100%\"></z-sticky>\n\n<!-- Sticks after 20vh scrolling -->\n<z-sticky start=\"20vh\"></z-sticky>\n\n<!-- Sticks after the top of the selected element -->\n<div id=\"my-id\">\n  <z-sticky start=\"#my-id\"></z-sticky>\n</div>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Offset when the element starts being sticky — a length, percentage, viewport unit or selector.",
+      "id": "03-start",
+      "order": 3,
+      "title": "Start"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To apply an offset to when the element should stop being sticky, set `end`. The value can be in vh, % and px and supports basic mathematics (+ and -). A CSS selector sets the end to the selected element's bottom edge. `false` makes the element stick until the end of the page; `true` selects the parent element.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"z-placeholder h\" style=\"--h: 80\">\n  <div\n    class=\"display-grid grid-cols gap sm:grid-cols\"\n    style=\"--grid-cols: 1; --gap: 4; --sm-grid-cols: 4\"\n  >\n    <div>\n      <z-sticky\n        class=\"z-position-z-index bg/o color p text-center\"\n        style=\"--bg: var(--z-muted); --bg-o: var(--z-muted-o); --color: var(--z-muted-f); --p: 4\"\n        end=\"200\"\n        offset=\"80\"\n      >\n        200px\n      </z-sticky>\n    </div>\n    <div>\n      <z-sticky\n        class=\"z-position-z-index bg/o color p text-center\"\n        style=\"--bg: var(--z-muted); --bg-o: var(--z-muted-o); --color: var(--z-muted-f); --p: 4\"\n        end=\"100%\"\n        offset=\"80\"\n      >\n        100%\n      </z-sticky>\n    </div>\n    <div>\n      <z-sticky\n        class=\"z-position-z-index bg/o color p text-center\"\n        style=\"--bg: var(--z-muted); --bg-o: var(--z-muted-o); --color: var(--z-muted-f); --p: 4\"\n        end=\"20vh\"\n        offset=\"80\"\n      >\n        20vh\n      </z-sticky>\n    </div>\n    <div>\n      <z-sticky\n        class=\"z-position-z-index bg/o color p text-center\"\n        style=\"--bg: var(--z-muted); --bg-o: var(--z-muted-o); --color: var(--z-muted-f); --p: 4\"\n        end=\"!.h\"\n        offset=\"80\"\n      >\n        Selector\n      </z-sticky>\n    </div>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<!-- Sticks until 200px scrolling -->\n<z-sticky end=\"200\"></z-sticky>\n\n<!-- Sticks until scrolling the element's height -->\n<z-sticky end=\"100%\"></z-sticky>\n\n<!-- Sticks until 20vh scrolling -->\n<z-sticky end=\"20vh\"></z-sticky>\n\n<!-- Sticks until the bottom of the selected element -->\n<z-sticky end=\"#my-id\"></z-sticky>\n<div id=\"my-id\"></div>\n\n<!-- Sticks until the bottom of its parent container -->\n<div>\n  <z-sticky end=\"true\"></z-sticky>\n</div>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Offset when the element stops being sticky — a length, percentage, viewport unit, selector or parent.",
+      "id": "04-end",
+      "order": 4,
+      "title": "End"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To set an offset to the viewport's edge when the element is sticky, set `offset`. The value can be in vh, % and px and supports basic mathematics (+ and -).",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"z-placeholder h\" style=\"--h: 80\">\n  <z-sticky\n    class=\"z-position-z-index bg/o color p text-center\"\n    style=\"--bg: var(--z-muted); --bg-o: var(--z-muted-o); --color: var(--z-muted-f); --p: 4\"\n    end=\"!.h\"\n    offset=\"200\"\n  >\n    Stick 200px below the top\n  </z-sticky>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-sticky offset=\"200\">\n  <!-- ... -->\n</z-sticky>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Set the distance from the viewport edge where the element sticks.",
+      "id": "05-offset",
+      "order": 5,
+      "title": "Offset"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add an animation from the Animation component in order to have the sticky element reappear smoothly if a start offset is set. The `animation` attribute accepts a preset (e.g. `slide-top`) or a `z-animation-*` class.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"z-placeholder h\" style=\"--h: 80\">\n  <z-sticky\n    class=\"z-position-z-index bg/o color p text-center\"\n    style=\"--bg: var(--z-muted); --bg-o: var(--z-muted-o); --color: var(--z-muted-f); --p: 4\"\n    start=\"200\"\n    end=\"!.h\"\n    offset=\"80\"\n    animation=\"z-animation-slide-top\"\n  >\n    Animation Slide Top\n  </z-sticky>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-sticky start=\"200\" animation=\"z-animation-slide-top\">\n  <!-- ... -->\n</z-sticky>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Play an animation when the sticky element reappears after a start offset.",
+      "id": "06-animation",
+      "order": 6,
+      "title": "Animation"
+    },
+    {
+      "blocks": [
+        {
+          "md": "You can make the sticky element show only when scrolling up to save space. Together with an animation, this makes for a very smooth experience.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"z-placeholder h\" style=\"--h: 80\">\n  <z-sticky\n    class=\"z-position-z-index bg/o color p text-center\"\n    style=\"--bg: var(--z-muted); --bg-o: var(--z-muted-o); --color: var(--z-muted-f); --p: 4\"\n    end=\"!.h\"\n    offset=\"80\"\n    show-on-up\n    animation=\"z-animation-slide-top\"\n  >\n    Slide in on scroll up\n  </z-sticky>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-sticky show-on-up>\n  <!-- ... -->\n</z-sticky>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Show the sticky element only when scrolling up, with a smooth reveal animation.",
+      "id": "07-show-on-up",
+      "order": 7,
+      "title": "Show On Up"
+    },
+    {
+      "blocks": [
+        {
+          "md": "It's possible to disable the sticky behavior for different device widths by applying the `media` attribute and adding the appropriate viewport width — a number in pixels (e.g. `640`), a breakpoint shorthand (e.g. `md`), or any valid media query. The element will be sticky from the specified viewport width upwards, but not below.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"z-placeholder h\" style=\"--h: 80\">\n  <z-sticky\n    class=\"z-position-z-index bg/o color p text-center\"\n    style=\"--bg: var(--z-muted); --bg-o: var(--z-muted-o); --color: var(--z-muted-f); --p: 4\"\n    end=\"!.h\"\n    offset=\"80\"\n    media=\"640\"\n  >\n    Only be sticky on viewports larger than 640px.\n  </z-sticky>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-sticky media=\"640\">\n  <!-- ... -->\n</z-sticky>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Enable sticking only from a given viewport width upwards.",
+      "id": "08-responsive",
+      "order": 8,
+      "title": "Responsive"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Sticky content that is larger than the viewport will scroll down and stick to the bottom of the viewport. Changing the scroll direction will immediately scroll the sticky content up and change the sticky behavior to stick to the top of the viewport. Scrolling down will change the behavior again.",
+          "type": "text"
+        },
+        {
+          "code": "<div\n  id=\"js-oversized\"\n  class=\"display-grid grid-cols gap\"\n  style=\"--grid-cols: 2; --gap: 4\"\n>\n  <div>\n    <z-sticky class=\"z-position-z-index\" end=\"#js-oversized\" offset=\"80\">\n      <h3 class=\"z-h3\">Sticky 1</h3>\n\n      <p class=\"z-paragraph\">\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim\n        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea\n        commodo consequat. Duis aute irure dolor in reprehenderit in voluptate\n        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint\n        occaecat cupidatat non proident, sunt in culpa qui officia deserunt\n        mollit anim id est laborum.\n      </p>\n\n      <h3 class=\"z-h3 mt\" style=\"--mt: 4\">Sticky 2</h3>\n\n      <p class=\"z-paragraph\">\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim\n        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea\n        commodo consequat. Duis aute irure dolor in reprehenderit in voluptate\n        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint\n        occaecat cupidatat non proident, sunt in culpa qui officia deserunt\n        mollit anim id est laborum.\n      </p>\n\n      <h3 class=\"z-h3 mt\" style=\"--mt: 4\">Sticky 3</h3>\n\n      <p class=\"z-paragraph\">\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim\n        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea\n        commodo consequat. Duis aute irure dolor in reprehenderit in voluptate\n        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint\n        occaecat cupidatat non proident, sunt in culpa qui officia deserunt\n        mollit anim id est laborum.\n      </p>\n\n      <h3 class=\"z-h3 mt\" style=\"--mt: 4\">Sticky 4</h3>\n\n      <p class=\"z-paragraph\">\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim\n        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea\n        commodo consequat. Duis aute irure dolor in reprehenderit in voluptate\n        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint\n        occaecat cupidatat non proident, sunt in culpa qui officia deserunt\n        mollit anim id est laborum.\n      </p>\n\n      <h3 class=\"z-h3 mt\" style=\"--mt: 4\">Sticky 5</h3>\n\n      <p class=\"z-paragraph\">\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim\n        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea\n        commodo consequat. Duis aute irure dolor in reprehenderit in voluptate\n        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint\n        occaecat cupidatat non proident, sunt in culpa qui officia deserunt\n        mollit anim id est laborum.\n      </p>\n    </z-sticky>\n  </div>\n  <div>\n    <div class=\"z-background-muted\">\n      <h3 class=\"z-h3\">Headline 1</h3>\n\n      <p class=\"z-paragraph\">\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim\n        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea\n        commodo consequat. Duis aute irure dolor in reprehenderit in voluptate\n        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint\n        occaecat cupidatat non proident, sunt in culpa qui officia deserunt\n        mollit anim id est laborum.\n      </p>\n\n      <h3 class=\"z-h3 mt\" style=\"--mt: 4\">Headline 2</h3>\n\n      <p class=\"z-paragraph\">\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim\n        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea\n        commodo consequat. Duis aute irure dolor in reprehenderit in voluptate\n        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint\n        occaecat cupidatat non proident, sunt in culpa qui officia deserunt\n        mollit anim id est laborum.\n      </p>\n\n      <h3 class=\"z-h3 mt\" style=\"--mt: 4\">Headline 3</h3>\n\n      <p class=\"z-paragraph\">\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim\n        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea\n        commodo consequat. Duis aute irure dolor in reprehenderit in voluptate\n        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint\n        occaecat cupidatat non proident, sunt in culpa qui officia deserunt\n        mollit anim id est laborum.\n      </p>\n\n      <h3 class=\"z-h3 mt\" style=\"--mt: 4\">Headline 4</h3>\n\n      <p class=\"z-paragraph\">\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim\n        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea\n        commodo consequat. Duis aute irure dolor in reprehenderit in voluptate\n        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint\n        occaecat cupidatat non proident, sunt in culpa qui officia deserunt\n        mollit anim id est laborum.\n      </p>\n\n      <h3 class=\"z-h3 mt\" style=\"--mt: 4\">Headline 5</h3>\n\n      <p class=\"z-paragraph\">\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim\n        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea\n        commodo consequat. Duis aute irure dolor in reprehenderit in voluptate\n        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint\n        occaecat cupidatat non proident, sunt in culpa qui officia deserunt\n        mollit anim id est laborum.\n      </p>\n\n      <h3 class=\"z-h3 mt\" style=\"--mt: 4\">Headline 6</h3>\n\n      <p class=\"z-paragraph\">\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim\n        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea\n        commodo consequat. Duis aute irure dolor in reprehenderit in voluptate\n        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint\n        occaecat cupidatat non proident, sunt in culpa qui officia deserunt\n        mollit anim id est laborum.\n      </p>\n\n      <h3 class=\"z-h3 mt\" style=\"--mt: 4\">Headline 7</h3>\n\n      <p class=\"z-paragraph\">\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim\n        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea\n        commodo consequat. Duis aute irure dolor in reprehenderit in voluptate\n        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint\n        occaecat cupidatat non proident, sunt in culpa qui officia deserunt\n        mollit anim id est laborum.\n      </p>\n\n      <h3 class=\"z-h3 mt\" style=\"--mt: 4\">Headline 8</h3>\n\n      <p class=\"z-paragraph\">\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim\n        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea\n        commodo consequat. Duis aute irure dolor in reprehenderit in voluptate\n        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint\n        occaecat cupidatat non proident, sunt in culpa qui officia deserunt\n        mollit anim id est laborum.\n      </p>\n    </div>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Sticky content taller than the viewport scrolls so both ends stay reachable.",
+      "id": "09-oversized",
+      "order": 9,
+      "title": "Oversized Content"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The `overflow-flip` option disables the sticky behavior for oversized content. Instead, it only flips the sticky position if the element is larger than the viewport. Changing the scroll direction will not affect the sticky position. Together with the `start` and `end` options, two nice sticky effects can be achieved: cover an element by following content or reveal it by previous content.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"z-position-relative z-position-z-index-zero\">\n  <z-sticky\n    class=\"z-position-z-index-negative display-flex h items-center justify-center bg color text-center\"\n    style=\"--h: 80; --bg: var(--z-primary); --color: var(--z-primary-f)\"\n    overflow-flip\n    end=\"100%\"\n    offset=\"80\"\n  >\n    overflow-flip: true<br />\n    end: 100%\n  </z-sticky>\n  <div\n    class=\"z-position-z-index-negative display-flex h items-center justify-center bg/o color text-center\"\n    style=\"--h: 80; --bg: var(--z-muted); --bg-o: var(--z-muted-o); --color: var(--z-muted-f)\"\n  >\n    Cover previous section.<br />Reveal next section.\n  </div>\n  <z-sticky\n    class=\"z-position-z-index-negative display-flex h items-center justify-center bg color text-center\"\n    style=\"--h: 80; --bg: var(--z-primary); --color: var(--z-primary-f)\"\n    position=\"bottom\"\n    overflow-flip\n    start=\"-100%\"\n    end=\"0\"\n  >\n    position: bottom<br />\n    overflow-flip: true<br />\n    start: -100%<br />\n    end: 0\n  </z-sticky>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<!-- Section will be covered by the next section -->\n<z-sticky overflow-flip end=\"100%\"></z-sticky>\n\n<div>Some section.</div>\n\n<!-- Section will be revealed by the previous section -->\n<z-sticky position=\"bottom\" overflow-flip start=\"-100%\" end=\"0\"></z-sticky>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Flip the sticky position for oversized content to cover or reveal sections.",
+      "id": "10-overflow-flip",
+      "order": 10,
+      "title": "Overflow Flip"
+    }
+  ],
+  "related": [
+    "scrollspy"
+  ],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/sticky.css"
+    ],
+    "cssSelectors": [
+      ".z-sticky",
+      ".z-sticky-*"
+    ],
+    "ts": "src/js/controllers/components/sticky.ts"
+  },
+  "summary": "Sticks an element to the viewport edge on scroll, with start/end boundaries, show-on-up reveal, overflow handling, and native-sticky fallback.",
+  "tag": "z-sticky",
+  "title": "Sticky"
+}

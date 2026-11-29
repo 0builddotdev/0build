@@ -1,0 +1,130 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "keyval",
+  "title": "Key-Value Editor",
+  "category": "inputs",
+  "summary": "Editable key/value table with add/remove rows, value masking, random value generation, and row limits.",
+  "descriptions": {
+    "attributes": {
+      "noninsertable": "Hides the add-row affordances and blocks inserting rows.",
+      "max": "Maximum number of rows (0 = unlimited).",
+      "min": "Minimum number of rows; removal is blocked at the limit (default 1).",
+      "aria-label": "Accessible label of the table (defaults to the `table-label` i18n text)."
+    },
+    "parts": {
+      "host-inner": "Editor root (default `z-kv`); the default `cls`/`stl` target.",
+      "table": "The key/value table (default `z-table z-table-divider z-table-responsive`).",
+      "header-row": "Row holding the column headers.",
+      "header-key": "Key column header.",
+      "header-value": "Value column header.",
+      "header-actions": "Actions column header.",
+      "row": "One data row.",
+      "data-key": "Key cell.",
+      "data-value": "Value cell.",
+      "data-actions": "Row actions cell.",
+      "key-input": "Key text input.",
+      "value-input": "Value text input.",
+      "value-textarea": "Value textarea (multiline values).",
+      "value-wrapper": "Value field wrapper (default `z-kv-value-wrapper`).",
+      "input": "Shared input styling class (default `z-input`).",
+      "textarea": "Shared textarea styling class (default `z-textarea`).",
+      "button": "Base row-action button styling.",
+      "toggle-button": "Value visibility toggle button.",
+      "random-button": "Random value generator button.",
+      "remove-button": "Row remove button (default danger outline icon button).",
+      "actions": "Row actions group (default `z-kv-actions`).",
+      "add-wrapper": "Add-row wrapper (default `z-kv-add-wrapper`).",
+      "add-row": "Add-row table row.",
+      "add-cell": "Add-row table cell.",
+      "add-button": "Add-row button (default `z-button z-button-default`)."
+    },
+    "i18n": {
+      "table-label": "Accessible label of the table.",
+      "header-key": "Key column header text.",
+      "header-value": "Value column header text.",
+      "actions-label": "Accessible label of the actions group.",
+      "key-label": "Accessible label of key inputs.",
+      "value-label": "Accessible label of value inputs.",
+      "placeholder-key": "Placeholder of key inputs.",
+      "placeholder-value": "Placeholder of value inputs.",
+      "add-button-text": "Add-row button text.",
+      "add-row-label": "Accessible label of the add button.",
+      "remove-row-label": "Accessible label of remove buttons.",
+      "generate-random-label": "Accessible label of random-value buttons.",
+      "toggle-visibility-label": "Accessible label of visibility toggles."
+    },
+    "icons": {
+      "plus": "Add-row button icon.",
+      "trash-2": "Remove-row button icon.",
+      "wand": "Random-value button icon.",
+      "eye": "Show-value toggle icon.",
+      "eye-off": "Hide-value toggle icon."
+    },
+    "children": {
+      "data-source>optgroup>option@data-key": "Explicit key for this row; defaults to the option text when it differs from the value.",
+      "data-source>option@data-key": "Explicit key for this row; defaults to the option text when it differs from the value."
+    },
+    "dataHooks": {
+      "data-row-index": "Set by the component on each row to its index.",
+      "data-field": "Marks key/value fields (`key` or `value`).",
+      "data-action": "Marks row action buttons.",
+      "data-part": "Marks the add button in adopted server-rendered DOM (`data-part=\"add-button\"`)."
+    },
+    "cssClasses": {
+      ".z-kv": "Root class of the editor.",
+      ".z-kv-actions": "Row actions group layout.",
+      ".z-kv-add-wrapper": "Add-row wrapper layout.",
+      ".z-kv-value-wrapper": "Value field wrapper layout.",
+      ".z-input": "Input styling applied to key/value fields.",
+      ".z-textarea": "Textarea styling applied to multiline values."
+    },
+    "cssVars": {
+      "--z-kv-border-color": "Border base color, mixed with transparency using `--z-kv-border-color-o`.",
+      "--z-kv-border-color-o": "Border opacity percentage used in the border color mix."
+    },
+    "aria": {
+      "host-inner": "Editor root; no static ARIA attributes.",
+      "table": "Table: `role=\"table\"` labeled by `table-label`.",
+      "header-row": "Header row: `role=\"row\"`.",
+      "header-key": "Key header: `role=\"columnheader\"`.",
+      "header-value": "Value header: `role=\"columnheader\"`.",
+      "header-actions": "Actions header: `role=\"columnheader\"`.",
+      "row": "Data row: `role=\"row\"`.",
+      "data-key": "Key cell: `role=\"cell\"`.",
+      "data-value": "Value cell: `role=\"cell\"`.",
+      "data-actions": "Actions cell: `role=\"cell\"`.",
+      "key-input": "Key input labeled by `key-label`.",
+      "value-input": "Value input labeled by `value-label`.",
+      "value-textarea": "Value textarea labeled by `value-label`.",
+      "value-wrapper": "Value wrapper; no ARIA attributes.",
+      "actions": "Actions group: `role=\"group\"` labeled by `actions-label`.",
+      "toggle-button": "Visibility toggle labeled by `toggle-visibility-label`, `aria-pressed` reflects visibility.",
+      "random-button": "Random-value button labeled by `generate-random-label`.",
+      "remove-button": "Remove button labeled by `remove-row-label`.",
+      "add-wrapper": "Add-row wrapper; no ARIA attributes.",
+      "add-row": "Add row: `role=\"row\"`.",
+      "add-cell": "Add cell: `role=\"cell\"`.",
+      "add-button": "Add button labeled by `add-row-label`."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-kv-border-color": "<color>",
+      "--z-kv-border-color-o": "<percentage>"
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["Mod+Enter"],
+      "action": "Adds a new row (unless `noninsertable`)."
+    }
+  ],
+  "accessibilityNotes": [
+    "The editor is a labeled ARIA table; every input and action button carries an i18n-backed label."
+  ],
+  "notes": [
+    "Initial rows come from the shared `data-source` select: the option text is the key and the option value is the value.",
+    "Masked values toggle between password-style and plain text per row; the wand button fills a random value."
+  ],
+  "related": ["input-tag", "table"]
+}

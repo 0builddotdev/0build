@@ -1,0 +1,214 @@
+{
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [],
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-alert",
+      "class": ".z-alert",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-alert",
+      "class": ".z-alert-close",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-alert",
+      "class": ".z-alert-danger",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-alert",
+      "class": ".z-alert-info",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-alert",
+      "class": ".z-alert-success",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-alert",
+      "class": ".z-alert-warning",
+      "description": "",
+      "role": "modifier"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-muted)",
+      "description": "",
+      "file": "src/css/kit-components/alert.css",
+      "kind": "base",
+      "name": "--z-alert-bg",
+      "scope": ".z-alert",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "4%",
+      "description": "",
+      "file": "src/css/kit-components/alert.css",
+      "kind": "base",
+      "name": "--z-alert-bg-o",
+      "scope": ".z-alert",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border)",
+      "description": "",
+      "file": "src/css/kit-components/alert.css",
+      "kind": "base",
+      "name": "--z-alert-border",
+      "scope": ".z-alert",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "",
+      "file": "src/css/kit-components/alert.css",
+      "kind": "base",
+      "name": "--z-alert-border-o",
+      "scope": ".z-alert",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-muted-f)",
+      "description": "",
+      "file": "src/css/kit-components/alert.css",
+      "kind": "base",
+      "name": "--z-alert-color",
+      "scope": ".z-alert",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/alert.css",
+      "kind": "base",
+      "name": "--z-alert-color-o",
+      "scope": ".z-alert",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "var(--z-global-radius)",
+      "description": "",
+      "file": "src/css/kit-components/alert.css",
+      "kind": "base",
+      "name": "--z-alert-radius",
+      "scope": ".z-alert",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "external-trigger",
+      "attribute": "data-close",
+      "description": "",
+      "role": "trigger",
+      "values": []
+    },
+    {
+      "appliesTo": "host",
+      "attribute": "data-dismissible",
+      "description": "",
+      "role": "marker",
+      "values": []
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "description": "",
+      "detail": {
+        "fields": [
+          {
+            "name": "target",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "trigger",
+            "type": "HTMLElement | null"
+          }
+        ],
+        "type": "{ target: HTMLElement; trigger: HTMLElement | null }"
+      },
+      "name": "z-alert:before-hide"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": {
+        "fields": [
+          {
+            "name": "target",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "trigger",
+            "type": "HTMLElement | null"
+          }
+        ],
+        "type": "{ target: HTMLElement; trigger: HTMLElement | null }"
+      },
+      "name": "z-alert:hide"
+    }
+  ],
+  "i18n": [],
+  "icons": [],
+  "id": "alert",
+  "inherits": [],
+  "kind": "css",
+  "methods": [],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/alert.css"
+    ],
+    "cssSelectors": [
+      ".z-alert",
+      ".z-alert-*"
+    ],
+    "singleton": {
+      "file": "src/js/singletons/close.ts",
+      "scope": ".z-alert"
+    },
+    "ts": null
+  },
+  "tag": null
+}

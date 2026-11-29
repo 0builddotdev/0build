@@ -1,0 +1,217 @@
+# Nav (`.z-nav`)
+
+> Vertical and horizontal navigation lists with headers, dividers, nested sub-navs, and dropdown/subnav presentations.
+
+- **Kind:** css
+- **Category:** navigation
+
+## Examples
+
+### Sidebar Nav
+
+Structure is a `ul` with links; `.z-nav-default` gives padded, rounded items. Headers use `.z-nav-header`, separators `.z-nav-divider`, and the current item gets `.z-active` on its `li` plus `aria-current="page"` on the link.
+
+```html
+<ul class="z-nav z-nav-default">
+  <li class="z-nav-header">Main</li>
+  <li class="z-active"><a href="#" aria-current="page">Dashboard</a></li>
+  <li><a href="#">Projects</a></li>
+  <li class="z-nav-divider"></li>
+  <li><a href="#">Settings</a></li>
+</ul>
+```
+
+### Nested Sub-Navs
+
+Mark parent items with `.z-parent` and nest a `.z-nav-sub` list inside them; sublists can nest further. Without a controller the sublists are always visible. Wrap the list in `z-accordion` to collapse them (the accordion detects nav items by `z-parent` or a direct sublist) — see the accordion navigation-sidebar recipe.
+
+```html
+<ul class="z-nav z-nav-default">
+  <li class="z-active"><a href="#" aria-current="page">Dashboard</a></li>
+  <li class="z-parent">
+    <a href="#">Components</a>
+    <ul class="z-nav-sub">
+      <li><a href="#">Accordion</a></li>
+      <li class="z-parent">
+        <a href="#">Forms</a>
+        <ul class="z-nav-sub">
+          <li><a href="#">Input</a></li>
+          <li><a href="#">Select</a></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li class="z-parent">
+    <a href="#">Guides</a>
+    <ul class="z-nav-sub">
+      <li><a href="#">Styling</a></li>
+      <li><a href="#">i18n</a></li>
+    </ul>
+  </li>
+</ul>
+```
+
+```html
+<z-accordion class="z-nav z-nav-default" multiple>
+  <li class="z-parent z-open">
+    <a href="#">Components <span class="z-nav-parent-icon"><z-icon icon="chevron-down"></z-icon></span></a>
+    <ul class="z-nav-sub display-flow-root">
+      <li><a href="#">Accordion</a></li>
+    </ul>
+  </li>
+</z-accordion>
+```
+
+> **Note:** A `.z-nav-parent-icon` span with an icon marks parents; it rotates while the group is open under the accordion controller. `multiple` on the accordion allows several open groups.
+
+### Alternative Layout & Theming
+
+`.z-nav-alt` gives items an active background instead of the default padded look. Every color is a CSS variable — override them on the list (or any ancestor) to theme the nav without new classes.
+
+```html
+<ul class="z-nav z-nav-alt">
+  <li class="z-active"><a href="#" aria-current="page">Active</a></li>
+  <li><a href="#">Item</a></li>
+  <li><a href="#">Item</a></li>
+  <li class="z-nav-divider"></li>
+  <li><a href="#">Item</a></li>
+</ul>
+
+<ul class="z-nav z-nav-alt" style="--z-nav-item-active-bg: var(--z-primary); --z-nav-item-active-color: var(--z-primary-f)">
+  <li class="z-active"><a href="#">Primary active</a></li>
+  <li><a href="#">Item</a></li>
+</ul>
+```
+
+```html
+<ul class="z-nav z-nav-alt"
+    style="--z-nav-item-active-bg: var(--z-primary);
+           --z-nav-item-active-bg-o: 100%;
+           --z-nav-item-active-color: var(--z-primary-f)">
+  …
+</ul>
+```
+
+> **Tip:** The full variable inventory (`--z-nav-item-*`, `--z-nav-sub-*`) is in the API table; the styling guide covers the general theming pattern.
+
+### Horizontal Subnav
+
+`.z-subnav` lays items out horizontally; `.z-subnav-primary` adds the active-item styling. Use a `<span>` for items without a link, and `.z-disabled` on the `li` (without `href`) for disabled links. Pair the bar with `z-switcher` to switch content — the switcher recognizes `.z-subnav` as a tablist.
+
+```html
+<ul class="z-subnav">
+  <li class="z-active"><a href="#">Active</a></li>
+  <li><a href="#">Item</a></li>
+  <li><span>Plain text</span></li>
+</ul>
+
+<ul class="z-subnav z-subnav-primary">
+  <li class="z-active"><a href="#">Active</a></li>
+  <li><a href="#">Item</a></li>
+  <li><a href="#">Item</a></li>
+  <li class="z-disabled"><a>Disabled</a></li>
+</ul>
+```
+
+> **Note:** Subnav items can host dropdowns the same way tab items do (see the tab dropdown recipe). Alignment utilities like `justify-center` work on the bar.
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-dropdown-nav-divider-border-color` | `var(--z-border)` | `.z-dropdown-nav` | `border-color` | Dropdown divider base color, mixed with transparency using `--z-dropdown-nav-divider-border-color-o`. |
+| `--z-dropdown-nav-divider-border-color-o` | `var(--z-border-o)` | `.z-dropdown-nav` | `border-color` | Dropdown divider opacity percentage used in the mix. |
+| `--z-dropdown-nav-divider-border-width` | `1px` | `.z-dropdown-nav` | — | Border width of dropdown dividers. |
+| `--z-dropdown-nav-divider-margin` | `0` | `.z-dropdown-nav` | — | Margin of dropdown dividers. |
+| `--z-dropdown-nav-header-margin` | `0.25rem` | `.z-dropdown-nav` | `margin` | Margin of dropdown section headers. |
+| `--z-dropdown-nav-header-padding` | `0.375rem 0.25rem` | `.z-dropdown-nav` | `padding` | Padding of dropdown section headers. |
+| `--z-dropdown-nav-header-weight` | `600` | `.z-dropdown-nav` | — | Font weight of dropdown section headers. |
+| `--z-dropdown-nav-item-hover-bg` | `var(--z-accent)` | `.z-dropdown-nav` | `background-color` | Dropdown hover background base color, mixed with transparency using `--z-dropdown-nav-item-hover-bg-o`. |
+| `--z-dropdown-nav-item-hover-bg-o` | `var(--z-accent-o)` | `.z-dropdown-nav` | `background-color` | Dropdown hover background opacity percentage used in the mix. |
+| `--z-dropdown-nav-item-hover-color` | `var(--z-accent-f)` | `.z-dropdown-nav` | `color` | Dropdown hover text base color, mixed with transparency using `--z-dropdown-nav-item-hover-color-o`. |
+| `--z-dropdown-nav-item-hover-color-o` | `100%` | `.z-dropdown-nav` | `color` | Dropdown hover text opacity percentage used in the mix. |
+| `--z-dropdown-nav-item-margin` | `0.25rem` | `.z-dropdown-nav` | `margin` | Margin between dropdown nav items. |
+| `--z-dropdown-nav-item-padding` | `0.375rem 0.25rem` | `.z-dropdown-nav` | `padding` | Padding of dropdown nav item links. |
+| `--z-nav-divider-color` | `var(--z-border)` | `.z-nav-divider` | `border-color` | Divider base color, mixed with transparency using `--z-nav-divider-color-o`. |
+| `--z-nav-divider-color-o` | `var(--z-border-o)` | `.z-nav-divider` | `border-color` | Divider opacity percentage used in the mix. |
+| `--z-nav-header-margin` | `var(--z-nav-item-margin)` | `.z-nav-header` | `margin` | Margin of section headers. |
+| `--z-nav-header-padding` | `var(--z-nav-item-padding)` | `.z-nav-header` | `padding` | Padding of section headers. |
+| `--z-nav-item-active-bg` | `var(--z-primary)` | `.z-nav-alt` | `background-color` | Active background base color, mixed with transparency using `--z-nav-item-active-bg-o`. |
+| `--z-nav-item-active-bg-o` | `100%` | `.z-nav-alt` | `background-color` | Active background opacity percentage used in the mix. |
+| `--z-nav-item-active-color` | `var(--z-primary-f)` | `.z-nav-alt` | `color` | Active text base color, mixed with transparency using `--z-nav-item-active-color-o`. |
+| `--z-nav-item-active-color-o` | `100%` | `.z-nav-alt` | `color` | Active text opacity percentage used in the mix. |
+| `--z-nav-item-active-font-weight` | `400` | `.z-nav-alt` | `font-weight` | Font weight of the active item. |
+| `--z-nav-item-bg` | `var(--z-nav-item-active-bg)` | `.z-nav-alt > li.z-active` | `background-color` | Item background base color, mixed with transparency using `--z-nav-item-bg-o`. |
+| `--z-nav-item-bg-o` | `var(--z-nav-item-active-bg-o)` | `.z-nav-alt > li.z-active` | `background-color` | Item background opacity percentage used in the mix. |
+| `--z-nav-item-color` | `var(--z-muted-f)` | `.z-nav` | `color` | Item text base color, mixed with transparency using `--z-nav-item-color-o`. |
+| `--z-nav-item-color-o` | `100%` | `.z-nav` | `color` | Item text opacity percentage used in the mix. |
+| `--z-nav-item-font-weight` | `500` | `.z-nav-default > li.z-active` | — | Font weight of nav item links. |
+| `--z-nav-item-hover-bg` | `var(--z-accent)` | `.z-nav-alt` | `background-color` | Hover background base color, mixed with transparency using `--z-nav-item-hover-bg-o`. |
+| `--z-nav-item-hover-bg-o` | `4%` | `.z-nav-alt` | `background-color` | Hover background opacity percentage used in the mix. |
+| `--z-nav-item-hover-color` | `var(--z-bg-f)` | `.z-nav` | `color` | Hover text base color, mixed with transparency using `--z-nav-item-hover-color-o`. |
+| `--z-nav-item-hover-color-o` | `100%` | `.z-nav` | `color` | Hover text opacity percentage used in the mix. |
+| `--z-nav-item-margin` | `0` | `.z-nav` | `margin` | Margin between nav items. |
+| `--z-nav-item-padding` | `0.25rem 0.5rem` | `.z-nav` | `padding` | Padding of nav item links. |
+| `--z-nav-radius` | `var(--z-global-radius)` | `.z-nav` | `border-radius` | Corner radius of nav items. |
+| `--z-nav-sub-active-bg` | `var(--z-primary)` | `.z-nav-sub` | `background-color` | Active sub-nav background base color, mixed with transparency using `--z-nav-sub-active-bg-o`. |
+| `--z-nav-sub-active-bg-o` | `100%` | `.z-nav-sub` | `background-color` | Active sub-nav background opacity percentage used in the mix. |
+| `--z-nav-sub-border` | `var(--z-border)` | `.z-nav-sub, .z-nav-sub ul` | `border-color`, `border-inline-start-color` | Sub-nav border base color, mixed with transparency using `--z-nav-sub-border-o`. |
+| `--z-nav-sub-border-o` | `var(--z-border-o)` | `.z-nav-sub, .z-nav-sub ul` | `border-color`, `border-inline-start-color` | Sub-nav border opacity percentage used in the mix. |
+| `--z-nav-sub-border-w` | `1px` | `.z-nav` | `border-inline-start-width`, `inset-inline-start`, `width` | Sub-nav inline-start border width. |
+| `--z-nav-sub-item-margin` | `0` | `.z-nav` | `margin` | Margin between sub-nav items. |
+| `--z-nav-sub-item-padding` | `0.25rem 0.5rem` | `.z-nav` | `padding` | Padding of sub-nav item links. |
+| `--z-subnav-item-active-background` | `var(--z-primary)` | `.z-subnav-primary` | `background-color` | Active subnav background base color, mixed with transparency using `--z-subnav-item-active-background-o`. |
+| `--z-subnav-item-active-background-o` | `100%` | `.z-subnav-primary` | `background-color` | Active subnav background opacity percentage used in the mix. |
+| `--z-subnav-item-active-color` | `var(--z-primary-f)` | `.z-subnav-primary` | `color` | Active subnav text base color, mixed with transparency using `--z-subnav-item-active-color-o`. |
+| `--z-subnav-item-active-color-o` | `100%` | `.z-subnav-primary` | `color` | Active subnav text opacity percentage used in the mix. |
+| `--z-subnav-item-active-hover-background` | `var(--z-primary)` | `.z-subnav-primary` | `background-color` | Active-hover subnav background base color, mixed with transparency using `--z-subnav-item-active-hover-background-o`. |
+| `--z-subnav-item-active-hover-background-o` | `80%` | `.z-subnav-primary` | `background-color` | Active-hover subnav background opacity percentage used in the mix. |
+| `--z-subnav-item-active-hover-color` | `var(--z-primary-f)` | `.z-subnav-primary` | `color` | Active-hover subnav text base color, mixed with transparency using `--z-subnav-item-active-hover-color-o`. |
+| `--z-subnav-item-active-hover-color-o` | `100%` | `.z-subnav-primary` | `color` | Active-hover subnav text opacity percentage used in the mix. |
+| `--z-subnav-item-color` | `var(--z-muted-f)` | `.z-subnav > * > :first-child` | `color` | Subnav text base color, mixed with transparency using `--z-subnav-item-color-o`. |
+| `--z-subnav-item-color-o` | `100%` | `.z-subnav > * > :first-child` | `color` | Subnav text opacity percentage used in the mix. |
+| `--z-subnav-item-height` | `auto` | `.z-subnav > * > :first-child` | `height` | Height of subnav items. |
+| `--z-subnav-item-hover-color` | `var(--z-primary)` | `.z-subnav > * > :first-child` | `color` | Subnav hover text base color, mixed with transparency using `--z-subnav-item-hover-color-o`. |
+| `--z-subnav-item-hover-color-o` | `100%` | `.z-subnav > * > :first-child` | `color` | Subnav hover text opacity percentage used in the mix. |
+| `--z-subnav-item-padding` | `0 1rem` | `.z-subnav > * > :first-child` | `padding` | Padding of subnav items. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-dropdown-nav` | `element` | `.z-nav` | Nav presentation used inside dropdowns. |
+| `.z-nav` | `root` | `.z-nav` | Root class of the navigation list. |
+| `.z-nav-alt` | `modifier` | `.z-nav` | Alternate item presentation with active background styling. |
+| `.z-nav-default` | `modifier` | `.z-nav` | Default item presentation with padded, rounded links. |
+| `.z-nav-divider` | `element` | `.z-nav` | Separator between nav sections. |
+| `.z-nav-header` | `element` | `.z-nav` | Non-interactive section header inside the list. |
+| `.z-nav-parent-icon` | `element` | `.z-nav` | Chevron icon on parent items, rotated while open. |
+| `.z-nav-sub` | `element` | `.z-nav` | Nested sub-navigation list with an inline-start border. |
+| `.z-subnav` | `element` | `.z-nav` | Horizontal sub-navigation bar. |
+| `.z-subnav-primary` | `modifier` | `.z-nav` | Primary subnav presentation with active item styling. |
+
+## Accessibility
+
+> Mark the current page link with `aria-current="page"`; the active class is applied by consumers or the accordion controller in nav mode.
+
+> Nested sub-navs can be driven by `z-accordion` in nav mode (see the accordion recipes).
+
+## Notes
+
+- Nav is a CSS layer: structure is a `ul`/`li` list with links; headers use `.z-nav-header`, dividers `.z-nav-divider`.
+- `.z-dropdown-nav` is the presentation used inside `z-drop` dropdowns.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+## Related
+
+- [Accordion](https://0build.dev/docs/components/accordion.md)
+- [Drop](https://0build.dev/docs/components/drop.md)
+- [Pagination](https://0build.dev/docs/components/pagination.md)

@@ -1,0 +1,962 @@
+{
+  "accessibility": {
+    "aria": [
+      {
+        "attributes": [
+          {
+            "name": "aria-live",
+            "value": "polite"
+          },
+          {
+            "name": "role",
+            "value": "alert"
+          }
+        ],
+        "description": "",
+        "part": "error"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "host-inner"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-describedby",
+            "value": "${this.$error ? 'tag-error' : ''}"
+          },
+          {
+            "name": "aria-invalid",
+            "value": "${!!this.$error}"
+          },
+          {
+            "name": "aria-label",
+            "value": "${inputLabel}"
+          },
+          {
+            "name": "role",
+            "value": "textbox"
+          }
+        ],
+        "description": "",
+        "part": "input"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "listitem"
+          }
+        ],
+        "description": "",
+        "part": "tag"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${tagListLabel}"
+          },
+          {
+            "name": "role",
+            "value": "list"
+          }
+        ],
+        "description": "",
+        "part": "tag-list"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${removeLabel}: ${tag}"
+          }
+        ],
+        "description": "",
+        "part": "tag-remove"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${editLabel}: ${tag}"
+          },
+          {
+            "name": "role",
+            "value": "button"
+          }
+        ],
+        "description": "",
+        "part": "tag-text"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "wrapper"
+      }
+    ],
+    "notes": []
+  },
+  "attributes": [
+    {
+      "default": "20",
+      "description": "",
+      "from": null,
+      "name": "maxlength",
+      "property": "maxlength",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "1",
+      "description": "",
+      "from": null,
+      "name": "minlength",
+      "property": "minlength",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "slugify",
+      "property": "slugify",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": null,
+      "name": "slugify-options",
+      "property": "slugify-options",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "','",
+      "description": "",
+      "from": null,
+      "name": "delimiters",
+      "property": "delimiters",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "allow-duplicates",
+      "property": "allow-duplicates",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "0",
+      "description": "",
+      "from": null,
+      "name": "max-tags",
+      "property": "max-tags",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "true",
+      "description": "",
+      "from": null,
+      "name": "add-on-blur",
+      "property": "add-on-blur",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "InputMixin",
+      "name": "disabled",
+      "property": "disabled",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "InputMixin",
+      "name": "form",
+      "property": "form",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "InputMixin",
+      "name": "name",
+      "property": "name",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "InputMixin",
+      "name": "placeholder",
+      "property": "placeholder",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "InputMixin",
+      "name": "required",
+      "property": "required",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "InputMixin",
+      "name": "value",
+      "property": "value",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "i18n",
+      "property": "i18n",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "floating",
+      "property": "floating",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "Hwc",
+      "name": "force-prevent-rerender",
+      "property": "force-prevent-rerender",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "children": [
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "config"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "script",
+      "id": "config",
+      "required": false,
+      "selector": "script[data-fn=\"config\"][type=\"application/json\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "data-source"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "children": [
+            {
+              "attributes": [
+                {
+                  "description": "",
+                  "name": "value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "disabled",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "selected",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "data-keywords",
+                  "required": false,
+                  "type": "comma-separated string"
+                }
+              ],
+              "description": "",
+              "element": "option",
+              "repeatable": true
+            }
+          ],
+          "description": "",
+          "element": "optgroup",
+          "repeatable": true
+        },
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "selected",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "description": "",
+          "element": "option",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "select",
+      "id": "data-source",
+      "required": false,
+      "selector": "select[data-fn=\"data-source\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "icons"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "data-key",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "description": "",
+          "element": "*",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "icons",
+      "required": false,
+      "selector": "template[data-fn=\"icons\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "template"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "template",
+      "required": false,
+      "selector": "template[data-fn=\"template\"]"
+    }
+  ],
+  "cssClasses": [
+    {
+      "appliesTo": "z-input-tag",
+      "class": ".z-input-tag",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-input-tag",
+      "class": ".z-input-tag-list",
+      "description": "",
+      "role": "state"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-input)",
+      "description": "",
+      "file": "src/css/kit-components/input-tag.css",
+      "kind": "base",
+      "name": "--z-input-tag-border-color",
+      "scope": ".z-input-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-input-o)",
+      "description": "",
+      "file": "src/css/kit-components/input-tag.css",
+      "kind": "base",
+      "name": "--z-input-tag-border-color-o",
+      "scope": ".z-input-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-width"
+      ],
+      "default": "1px",
+      "description": "",
+      "file": "src/css/kit-components/input-tag.css",
+      "kind": "base",
+      "name": "--z-input-tag-border-width",
+      "scope": ".z-input-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "outline-color"
+      ],
+      "default": "var(--z-focus)",
+      "description": "",
+      "file": "src/css/kit-components/input-tag.css",
+      "kind": "base",
+      "name": "--z-input-tag-focus-ring-color",
+      "scope": ".z-input-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "outline-color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/input-tag.css",
+      "kind": "base",
+      "name": "--z-input-tag-focus-ring-color-o",
+      "scope": ".z-input-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "gap"
+      ],
+      "default": "0.25rem",
+      "description": "",
+      "file": "src/css/kit-components/input-tag.css",
+      "kind": "base",
+      "name": "--z-input-tag-gap",
+      "scope": ".z-input-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-bg-f)",
+      "description": "",
+      "file": "src/css/kit-components/input-tag.css",
+      "kind": "base",
+      "name": "--z-input-tag-input-color",
+      "scope": ".z-input-tag input",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/input-tag.css",
+      "kind": "base",
+      "name": "--z-input-tag-input-color-o",
+      "scope": ".z-input-tag input",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "min-height"
+      ],
+      "default": "1.75rem",
+      "description": "",
+      "file": "src/css/kit-components/input-tag.css",
+      "kind": "base",
+      "name": "--z-input-tag-input-min-height",
+      "scope": ".z-input-tag input",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "0 0.25rem",
+      "description": "",
+      "file": "src/css/kit-components/input-tag.css",
+      "kind": "base",
+      "name": "--z-input-tag-input-padding",
+      "scope": ".z-input-tag input",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "gap"
+      ],
+      "default": "0.25rem",
+      "description": "",
+      "file": "src/css/kit-components/input-tag.css",
+      "kind": "hook",
+      "name": "--z-input-tag-list-gap",
+      "scope": ".z-input-tag-list",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "min-height"
+      ],
+      "default": "2.5rem",
+      "description": "",
+      "file": "src/css/kit-components/input-tag.css",
+      "kind": "base",
+      "name": "--z-input-tag-min-height",
+      "scope": ".z-input-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "0.5rem",
+      "description": "",
+      "file": "src/css/kit-components/input-tag.css",
+      "kind": "base",
+      "name": "--z-input-tag-padding",
+      "scope": ".z-input-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "var(--z-form-input-radius)",
+      "description": "",
+      "file": "src/css/kit-components/input-tag.css",
+      "kind": "base",
+      "name": "--z-input-tag-radius",
+      "scope": ".z-input-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "var(--z-form-input-shadow)",
+      "description": "",
+      "file": "src/css/kit-components/input-tag.css",
+      "kind": "base",
+      "name": "--z-input-tag-shadow",
+      "scope": ".z-input-tag",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-disabled",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-has-error",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-host-inner",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-reactive",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-tag-index",
+      "description": "",
+      "role": "marker",
+      "values": []
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": {
+        "fields": [
+          {
+            "name": "value",
+            "type": "string | string[]"
+          }
+        ],
+        "type": "{ value: string | string[] }"
+      },
+      "from": "InputMixin",
+      "name": "z-input-tag:input"
+    }
+  ],
+  "i18n": [
+    {
+      "default": "Tag already exists",
+      "description": "",
+      "key": "duplicate-error",
+      "placeholders": [],
+      "usedIn": []
+    },
+    {
+      "default": "Edit tag",
+      "description": "",
+      "key": "edit-label",
+      "placeholders": [],
+      "usedIn": [
+        "tag-text"
+      ]
+    },
+    {
+      "default": "Tag input",
+      "description": "",
+      "key": "input-label",
+      "placeholders": [],
+      "usedIn": [
+        "input"
+      ]
+    },
+    {
+      "default": "Tag cannot exceed {max} characters",
+      "description": "",
+      "key": "max-length-error",
+      "placeholders": [
+        "max"
+      ],
+      "usedIn": []
+    },
+    {
+      "default": "Maximum {max} tags allowed",
+      "description": "",
+      "key": "max-tags-error",
+      "placeholders": [
+        "max"
+      ],
+      "usedIn": []
+    },
+    {
+      "default": "Tag must be at least {min} characters",
+      "description": "",
+      "key": "min-length-error",
+      "placeholders": [
+        "min"
+      ],
+      "usedIn": []
+    },
+    {
+      "default": "Add a tag...",
+      "description": "",
+      "key": "placeholder",
+      "placeholders": [],
+      "usedIn": [
+        "input"
+      ]
+    },
+    {
+      "default": "Remove tag",
+      "description": "",
+      "key": "remove-label",
+      "placeholders": [],
+      "usedIn": [
+        "tag-remove"
+      ]
+    },
+    {
+      "default": "Tags",
+      "description": "",
+      "key": "tag-list-label",
+      "placeholders": [],
+      "usedIn": [
+        "tag-list"
+      ]
+    }
+  ],
+  "icons": [],
+  "id": "input-tag",
+  "inherits": [
+    "InputMixin",
+    "Hwc",
+    "Base"
+  ],
+  "kind": "hwc",
+  "methods": [],
+  "parts": {
+    "defaultClsTarget": "wrapper",
+    "defaultStlTarget": "wrapper",
+    "items": [
+      {
+        "defaultCls": "sr-only",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "error",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "host-inner",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "input",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-tag z-tag-secondary",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "tag",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-input-tag-list",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "tag-list",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "tag-remove",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "tag-text",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-input-tag",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "wrapper",
+        "supportsCls": true,
+        "supportsStl": true
+      }
+    ]
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/input-tag.css"
+    ],
+    "cssSelectors": [
+      ".z-input-tag",
+      ".z-input-tag-*"
+    ],
+    "ts": "src/js/hwc/components/input-tag.ts"
+  },
+  "tag": "z-input-tag"
+}

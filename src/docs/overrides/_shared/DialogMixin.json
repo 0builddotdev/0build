@@ -34,7 +34,8 @@
     },
     "dataHooks": {
       "data-toggle": "Clicking the element toggles the dialog matched by the selector (usually `#id`).",
-      "data-open": "Clicking the element opens the dialog matched by the selector without toggling."
+      "data-open": "Clicking the element opens the dialog matched by the selector without toggling.",
+      "data-close": "Clicking the element closes the dialog matched by the selector (usually `#id`)."
     }
   }
 }

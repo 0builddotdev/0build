@@ -1,0 +1,49 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "icon",
+  "title": "Icon",
+  "category": "media",
+  "summary": "Renders a Lucide icon as inline SVG with sizing, coloring, and accessible labeling.",
+  "descriptions": {
+    "attributes": {
+      "icon": "Lucide icon name in kebab-case (e.g. `chevron-down`); resolved against the Lucide icon set.",
+      "label": "Accessible label; renders the icon as `role=\"img\"` with `aria-label` unless `decorative` or `role` override it.",
+      "decorative": "Marks the icon decorative: `aria-hidden=\"true\"`, no role or label.",
+      "role": "Explicit ARIA role for the SVG (defaults to `img` when a label is present).",
+      "stroke-width": "SVG stroke width (default `2`).",
+      "width": "SVG width in pixels (default `16`); overridden by `size`.",
+      "height": "SVG height in pixels (default `16`); overridden by `size`.",
+      "size": "Sets both width and height at once.",
+      "color": "CSS color applied to the SVG (stroke inherits `currentColor`).",
+      "fill": "SVG fill (default `none`)."
+    },
+    "parts": {
+      "svg": "The generated SVG element; the default `cls`/`stl` target."
+    },
+    "i18n": {
+      "label": "Accessible label override; takes precedence over the `label` attribute."
+    },
+    "cssClasses": {
+      ".z-icon": "Root class applied to the host.",
+      ".z-icon-image": "Image-style icon presentation.",
+      ".z-svg": "Base class for inline SVG sizing/alignment."
+    },
+    "cssVars": {
+      "--z-icon-image-size": "Size of image-style icons."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-icon-image-size": "<length>"
+    }
+  },
+  "accessibilityNotes": [
+    "Without a label, role, or `decorative`, the SVG carries no ARIA attributes; set `label` for meaningful icons and `decorative` for purely visual ones.",
+    "The generated SVG carries `data-icon`/`data-lucide` with the icon name."
+  ],
+  "notes": [
+    "Unknown icon names log a warning and render nothing.",
+    "Instance icons can also be provided through the shared `icons` template repository used by other components."
+  ],
+  "related": []
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "switcher",
+  "title": "Switcher",
+  "category": "navigation",
+  "summary": "Tabbed content switcher with a sliding indicator, keyboard navigation, collapsible and manual modes, and animated panel transitions.",
+  "descriptions": {
+    "attributes": {
+      "active": "Index of the active tab, kept in sync with the shown panel. Set `-1` to collapse all when `collapsible` is on; an invalid or disabled index falls back to the first enabled tab.",
+      "connect": "CSS selector for external panel containers, matched against the whole document. When empty, panels are taken from `.z-switcher` containers inside the host or from a following `.z-switcher` sibling.",
+      "no-connect": "Disables panel switching: the tablist still manages active state and keyboard focus, but no panels are shown or hidden.",
+      "manual": "Keyboard navigation moves focus without activating tabs; press Enter or Space to show the focused tab.",
+      "collapsible": "Allows the active tab to be closed by clicking it again (or pressing Enter/Space on it), leaving no panel open and `active` at `-1`.",
+      "orientation": "Overrides the tablist orientation used for keyboard navigation and `aria-orientation`. When empty, `.z-tab-left`, `.z-tab-right`, and `.z-nav` (without `.z-subnav`) infer vertical; everything else is horizontal.",
+      "media": "Media query that gates a left/right tablist's vertical side layout: while it matches the side class is kept, and when it stops matching the side class is removed.",
+      "animation": "Animation preset applied to a panel as it becomes active. A comma-separated pair uses the first class when moving forward and the second when moving backward.",
+      "duration": "Panel animation duration in milliseconds; non-finite or negative values fall back to 150.",
+      "no-indicator": "Disables the sliding indicator on `.z-tab` and `.z-tab-alt` tablists, leaving the active tab's static border or background in place."
+    },
+    "parts": {
+      "active": "Class applied to the active tab item, its trigger, and the active panel; the default `cls` target for this component."
+    },
+    "events": {
+      "z-switcher:before-change": "Fires before the active tab changes; `preventDefault()` cancels the switch. Detail carries the target `index`, `previousIndex`, `item`, `trigger`, and `value`.",
+      "z-switcher:change": "Fires after the active tab changes, with the same detail as `before-change`."
+    },
+    "methods": {
+      "index": "Returns the index of the active tab, or `-1` when all tabs are collapsed.",
+      "refresh": "Re-scans the tablist and panels, rebinds listeners, and re-measures the indicator after the DOM changes.",
+      "show": "Shows a tab by index, by `next`/`previous` (wrapping over enabled tabs), or by a value/href string; returns `true` when the tab is shown. A negative index collapses all when `collapsible` is on."
+    },
+    "dataHooks": {
+      "data-switcher-item": "Turns a descendant element into a remote control: clicking it shows the tab whose index, value, or href matches the attribute, or steps through enabled tabs with `next`/`previous`.",
+      "data-switcher-ignore": "Excludes a tablist child from tab detection; `.z-nav-header` and `.z-nav-divider` children are ignored automatically.",
+      "data-value": "Identifies a tab for `show()` and `active` targeting; read from the trigger or its item, falling back to the trigger href or the tab index.",
+      "data-toggle": "Triggers carrying `data-toggle` are skipped during tab detection; the attribute belongs to the dialog toggle system, not the switcher.",
+      "data-open": "Triggers carrying `data-open` are skipped during tab detection; the attribute belongs to the dialog toggle system, not the switcher."
+    },
+    "cssClasses": {
+      ".z-switcher": "Panel container: its direct children are the panels, and every child without `.z-active` is hidden.",
+      ".z-active": "State class marking the active tab item, its trigger, and the active panel."
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["ArrowRight", "ArrowLeft"],
+      "action": "Move focus to the next / previous enabled tab, wrapping at the ends; reversed in RTL. Also activates the tab unless `manual` is set.",
+      "when": "Focus is on a tab in a horizontal tablist"
+    },
+    {
+      "keys": ["ArrowDown", "ArrowUp"],
+      "action": "Move focus to the next / previous enabled tab, wrapping at the ends. Also activates the tab unless `manual` is set.",
+      "when": "Focus is on a tab in a vertical tablist"
+    },
+    {
+      "keys": ["Home", "End"],
+      "action": "Move focus to the first / last enabled tab.",
+      "when": "Focus is on a tab"
+    },
+    {
+      "keys": ["Enter", " "],
+      "action": "Show the focused tab, or collapse it when it is already active and `collapsible` is set.",
+      "when": "Focus is on a tab"
+    }
+  ],
+  "accessibilityNotes": [
+    "The tablist gets `role=\"tablist\"` and `aria-orientation`; each trigger gets `role=\"tab\"`, `aria-selected`, `aria-controls`, and a roving `tabindex` (0 on the focused tab, -1 on the rest). Disabled triggers get `aria-disabled`.",
+    "Panels get `role=\"tabpanel\"` and `aria-labelledby` pointing at their trigger; inactive panels are `hidden`. Tab item wrappers that have no role get `role=\"presentation\"`."
+  ],
+  "notes": [
+    "The tablist is resolved from `[data-part=\"tablist\"]` or `[role=\"tablist\"]`, then `.z-tab`, `.z-tab-alt`, `.z-subnav`, or `.z-nav`, then the first layout child. Tabs are its direct children that are links, buttons, or `role=\"tab\"` elements, or whose first direct child is one.",
+    "The sliding indicator is driven by the `--z-tab-indicator-*` variables on `.z-tab` and `.z-tab-alt` tablists (see the Tab component) and re-measures on resize.",
+    "Clicking a tab whose href is a real URL navigates normally when no panel containers are connected; hash links and connected panels always switch in place."
+  ],
+  "related": ["tab"]
+}

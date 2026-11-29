@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "slideshow",
+  "title": "Usage",
+  "description": "A full-width slideshow with background images and previous/next navigation.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add an image in the background of each slide. The legacy `data-z-cover` (Cover component) is retired in 0.8 — the cover sizing is applied inline (`object-fit: cover`). Images use `loading=\"lazy\"`; the slideshow removes it from adjacent slides."
+    },
+    { "type": "code", "file": "code.html" }
+  ]
+}

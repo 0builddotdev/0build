@@ -294,7 +294,9 @@
       "syntax": "<length>"
     },
     {
-      "affects": [],
+      "affects": [
+        "padding"
+      ],
       "default": "calc( var(--z-global-font-size) * var(--z-interactive-padding-block-multiplier) )",
       "description": "Vertical padding; feeds `--z-button-padding`.",
       "file": "src/css/kit-components/button.css",
@@ -304,7 +306,9 @@
       "syntax": "<length>"
     },
     {
-      "affects": [],
+      "affects": [
+        "padding"
+      ],
       "default": "calc( var(--z-global-font-size) * var(--z-interactive-padding-inline-multiplier) )",
       "description": "Horizontal padding; feeds `--z-button-padding`.",
       "file": "src/css/kit-components/button.css",
@@ -360,86 +364,7 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [
-    {
-      "blocks": [
-        {
-          "md": "Add `z-button` to any button or link, then pick a scheme: `z-button-default`, `z-button-primary`, `z-button-secondary`, `z-button-success`, `z-button-danger`, `z-button-warning`, or `z-button-info`.",
-          "type": "text"
-        },
-        {
-          "code": "<button type=\"button\" class=\"z-button z-button-default\">Default</button>\n<button type=\"button\" class=\"z-button z-button-primary\">Primary</button>\n<button type=\"button\" class=\"z-button z-button-secondary\">Secondary</button>\n<button type=\"button\" class=\"z-button z-button-success\">Success</button>\n<button type=\"button\" class=\"z-button z-button-danger\">Danger</button>\n<button type=\"button\" class=\"z-button z-button-warning\">Warning</button>\n<button type=\"button\" class=\"z-button z-button-info\">Info</button>",
-          "lang": "html",
-          "type": "code"
-        },
-        {
-          "md": "Buttons are plain elements styled by class — there is no custom element or JavaScript API.",
-          "type": "note",
-          "variant": "note"
-        }
-      ],
-      "description": "The seven button color schemes applied with modifier classes.",
-      "id": "01-basic",
-      "order": 1,
-      "title": "Color Schemes"
-    },
-    {
-      "blocks": [
-        {
-          "md": "`z-button-outline` keeps the border and text but drops the background; it combines with any color scheme. `z-button-ghost` removes background, border, and shadow until hover. `z-button-text` renders an inline text button with an animated underline.",
-          "type": "text"
-        },
-        {
-          "code": "<button type=\"button\" class=\"z-button z-button-outline z-button-primary\">Outline primary</button>\n<button type=\"button\" class=\"z-button z-button-outline z-button-secondary\">Outline secondary</button>\n<button type=\"button\" class=\"z-button z-button-outline z-button-danger\">Outline danger</button>\n<button type=\"button\" class=\"z-button z-button-ghost\">Ghost</button>\n<button type=\"button\" class=\"z-button z-button-text\">Text button</button>",
-          "lang": "html",
-          "type": "code"
-        }
-      ],
-      "description": "Lighter button styles: outlined, transparent ghost, and underlined text.",
-      "id": "02-styles",
-      "order": 2,
-      "title": "Outline, Ghost & Text"
-    },
-    {
-      "blocks": [
-        {
-          "md": "Size modifiers scale height and padding: `z-button-xsmall`, `z-button-small`, `z-button-medium`, `z-button-large`. Add `z-button-icon` for a square icon-only button, and always give it an `aria-label`.",
-          "type": "text"
-        },
-        {
-          "code": "<button type=\"button\" class=\"z-button z-button-primary z-button-xsmall\">XSmall</button>\n<button type=\"button\" class=\"z-button z-button-primary z-button-small\">Small</button>\n<button type=\"button\" class=\"z-button z-button-primary z-button-medium\">Medium</button>\n<button type=\"button\" class=\"z-button z-button-primary z-button-large\">Large</button>\n<button type=\"button\" class=\"z-button z-button-secondary z-button-icon z-button-small\" aria-label=\"Search\">\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\">\n    <circle cx=\"11\" cy=\"11\" r=\"7\"></circle>\n    <path d=\"m20 20-3.5-3.5\"></path>\n  </svg>\n</button>",
-          "lang": "html",
-          "type": "code"
-        },
-        {
-          "md": "The xsmall and small sizes also switch to the small global font size.",
-          "type": "note",
-          "variant": "tip"
-        }
-      ],
-      "description": "Four size modifiers and the square icon-only variant.",
-      "id": "03-sizes",
-      "order": 3,
-      "title": "Sizes & Icon Buttons"
-    },
-    {
-      "blocks": [
-        {
-          "md": "Wrap buttons in `z-button-group` to merge them into one segmented control: shared radius and shadow, collapsed borders between segments. Mark the active segment with `z-active`.",
-          "type": "text"
-        },
-        {
-          "code": "<div class=\"z-button-group\">\n  <button type=\"button\" class=\"z-button z-button-secondary\">Day</button>\n  <button type=\"button\" class=\"z-button z-button-secondary z-active\">Week</button>\n  <button type=\"button\" class=\"z-button z-button-secondary\">Month</button>\n</div>",
-          "lang": "html",
-          "type": "code"
-        }
-      ],
-      "description": "Join buttons into a single segmented unit.",
-      "id": "04-group",
-      "order": 4,
-      "title": "Button Group"
-    }
-  ],
+  "recipes": [],
   "related": [],
   "schemaVersion": 1,
   "sources": {

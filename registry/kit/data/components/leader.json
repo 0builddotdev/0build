@@ -1,0 +1,78 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [],
+  "category": "content",
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-leader",
+      "class": ".z-leader",
+      "description": "Root class of the leader row.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-leader",
+      "class": ".z-leader-fill",
+      "description": "The dotted fill element stretching between label and value.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-leader",
+      "class": ".z-leader-hide",
+      "description": "Hides the leader fill (e.g. on small screens).",
+      "role": "modifier"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "margin-inline-start"
+      ],
+      "default": "1rem",
+      "description": "Inline-start margin separating the fill from the label.",
+      "file": "src/css/kit-components/leader.css",
+      "kind": "base",
+      "name": "--z-leader-spacing",
+      "scope": ".z-leader-fill::after",
+      "syntax": "<length>"
+    }
+  ],
+  "dataHooks": [],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "leader",
+  "inherits": [],
+  "keyboard": [],
+  "kind": "css",
+  "methods": [],
+  "notes": [
+    "Leader is a CSS layer: a flex row with a label, `.z-leader-fill`, and a value."
+  ],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "related": [
+    "list"
+  ],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/leader.css"
+    ],
+    "cssSelectors": [
+      ".z-leader",
+      ".z-leader-*"
+    ],
+    "ts": null
+  },
+  "summary": "Dot-leader fill between a label and a value, as in tables of contents.",
+  "tag": null,
+  "title": "Leader"
+}

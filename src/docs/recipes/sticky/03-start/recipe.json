@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-start",
+  "component": "sticky",
+  "title": "Start",
+  "description": "Offset when the element starts being sticky — a length, percentage, viewport unit or selector.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To apply an offset to when the element should start being sticky, set `start`. The value can be in vh, % and px and supports basic mathematics (+ and -). The default `0` means the element's top border and the viewport's top border intersect. A CSS selector sets start to the selected element's edge; `!selector` targets the nearest matching ancestor."
+    },
+    { "type": "code", "file": "code.html" },
+    { "type": "snippet", "file": "snippet-start.html" }
+  ]
+}

@@ -292,42 +292,7 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [
-    {
-      "blocks": [
-        {
-          "md": "Compose `.z-card` from `.z-card-header`, `.z-card-body`, and `.z-card-footer`. Use `.z-card-title` for the heading. Adjacent regions collapse their shared padding automatically.",
-          "type": "text"
-        },
-        {
-          "code": "<div class=\"z-card\">\n  <div class=\"z-card-header\">\n    <h3 class=\"z-card-title\">Project update</h3>\n  </div>\n  <div class=\"z-card-body\">\n    <p>The rollout reached all pilot components this week.</p>\n  </div>\n  <div class=\"z-card-footer\">\n    <button type=\"button\" class=\"z-button z-button-primary z-button-small\">Read more</button>\n  </div>\n</div>",
-          "lang": "html",
-          "type": "code"
-        }
-      ],
-      "description": "The standard card structure with a title and actions.",
-      "id": "01-basic",
-      "order": 1,
-      "title": "Header, Body & Footer"
-    },
-    {
-      "blocks": [
-        {
-          "md": "Scheme modifiers recolor the surface, border, and text: `z-card-primary`, `z-card-secondary`, `z-card-danger`, `z-card-success`, `z-card-warning`, `z-card-info`, `z-card-muted`.",
-          "type": "text"
-        },
-        {
-          "code": "<div class=\"z-card z-card-primary\">\n  <div class=\"z-card-body\">Primary surface</div>\n</div>\n<div class=\"z-card z-card-secondary\">\n  <div class=\"z-card-body\">Secondary surface</div>\n</div>\n<div class=\"z-card z-card-muted\">\n  <div class=\"z-card-body\">Muted surface</div>\n</div>",
-          "lang": "html",
-          "type": "code"
-        }
-      ],
-      "description": "Primary, secondary, and muted card surfaces.",
-      "id": "02-schemes",
-      "order": 2,
-      "title": "Color Schemes"
-    }
-  ],
+  "recipes": [],
   "related": [],
   "schemaVersion": 1,
   "sources": {

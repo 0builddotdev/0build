@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "13-content-transitions",
+  "component": "slider",
+  "title": "Content Transitions",
+  "description": "Transition classes inside slides (legacy clsActivated auto-trigger flagged).",
+  "order": 13,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Transition classes (`.z-transition-slide-bottom` etc.) play inside slides. The legacy `clsActivated: z-transition-active` option auto-triggered them after the slider animation."
+    },
+    { "type": "code", "file": "code.html" },
+    {
+      "type": "note",
+      "variant": "warning",
+      "md": "Flagged: `clsActivated` is not in the 0.8 slider API — the automatic transition activation is unsupported. The markup is lifted verbatim for inspection; the transition classes remain available for manual composition."
+    }
+  ]
+}

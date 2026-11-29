@@ -1,0 +1,78 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "input-date",
+  "title": "Date Input",
+  "category": "inputs",
+  "summary": "Date picker combining a trigger button with the calendar dropdown, optional time selection, and formatted display values.",
+  "descriptions": {
+    "attributes": {
+      "display-format": "Display format for the trigger text (default `MMMM DD, YYYY`); the submitted value stays ISO.",
+      "with-time": "Adds time selection below the calendar.",
+      "clock": "Time notation when `with-time` is set: `12h` (default) or `24h`.",
+      "require-time": "Requires a time before the value commits (with `with-time`)."
+    },
+    "events": {
+      "z-input-date:change": "Fires when the committed date/time changes; `detail.value` carries the ISO value."
+    },
+    "parts": {
+      "host-inner": "Rendered root wrapper.",
+      "button": "The trigger button showing the formatted date.",
+      "button-text": "Text span inside the trigger.",
+      "icon": "Trigger icon slot (calendar icon).",
+      "dropdown": "The floating picker panel (default `z-dropdown z-datepicker-dropdown`).",
+      "calendar": "The calendar grid inside the dropdown.",
+      "time-wrapper": "Time selection section (default `z-datepicker-time`).",
+      "time": "The time input inside the time section."
+    },
+    "i18n": {
+      "button-label": "Accessible label of the trigger button.",
+      "dialog-label": "Accessible label of the picker dropdown.",
+      "placeholder": "Trigger text when no date is selected.",
+      "placeholder-with-time": "Trigger text when no date/time is selected and `with-time` is set.",
+      "selected": "Suffix announced for the selected day."
+    },
+    "icons": {
+      "calendar": "Default trigger icon."
+    },
+    "dataHooks": {
+      "data-part": "Marks the dropdown panel in adopted server-rendered DOM (`data-part=\"dropdown\"`)."
+    },
+    "cssClasses": {
+      ".z-datepicker-dropdown": "The date picker dropdown panel.",
+      ".z-datepicker-time": "The time selection section under the calendar."
+    },
+    "cssVars": {
+      "--z-datepicker-spacing": "Spacing between the calendar and the time section."
+    },
+    "aria": {
+      "button": "Trigger: `aria-haspopup=\"dialog\"`, `aria-expanded`, labeled by `button-label`.",
+      "button-text": "Formatted date text; no ARIA attributes.",
+      "icon": "Trigger icon; no ARIA attributes.",
+      "dropdown": "Picker panel: `role=\"dialog\"` labeled by `dialog-label`.",
+      "host-inner": "Root wrapper; no ARIA attributes.",
+      "calendar": "Calendar grid (inherits the calendar accessibility model).",
+      "time-wrapper": "Time section; no ARIA attributes.",
+      "time": "Time input; no static ARIA attributes."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-datepicker-spacing": "<length>"
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["Escape"],
+      "action": "Closes the picker dropdown."
+    }
+  ],
+  "accessibilityNotes": [
+    "The calendar inside the dropdown keeps the full calendar keyboard model (arrows, PageUp/PageDown, Home/End).",
+    "The submitted value is ISO (`YYYY-MM-DD`, with time when enabled); only the display is formatted."
+  ],
+  "notes": [
+    "Calendar attributes (`min`, `max`, `disabled-dates`, `marked-dates`, `jumpable`, `lang`, …) apply here through the shared calendar base.",
+    "The dropdown positions with Floating UI; `floating` tunes offset/shift."
+  ],
+  "related": ["calendar", "input-time"]
+}

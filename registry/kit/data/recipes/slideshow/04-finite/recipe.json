@@ -1,0 +1,13 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-finite",
+  "component": "slideshow",
+  "title": "Infinite Scrolling",
+  "description": "Disable the infinite loop with finite.",
+  "order": 4,
+  "blocks": [
+    { "type": "text", "md": "By default, infinite scrolling is enabled. To disable this behavior, add `finite`." },
+    { "type": "code", "file": "code.html" },
+    { "type": "snippet", "file": "snippet-finite.html" }
+  ]
+}

@@ -1,0 +1,480 @@
+{
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [
+    {
+      "default": "''",
+      "description": "",
+      "from": null,
+      "name": "icon",
+      "property": "icon",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": null,
+      "name": "label",
+      "property": "label",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "decorative",
+      "property": "decorative",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": null,
+      "name": "role",
+      "property": "role",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "'2'",
+      "description": "",
+      "from": null,
+      "name": "stroke-width",
+      "property": "stroke-width",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "'16'",
+      "description": "",
+      "from": null,
+      "name": "height",
+      "property": "height",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "'16'",
+      "description": "",
+      "from": null,
+      "name": "width",
+      "property": "width",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": null,
+      "description": "",
+      "from": null,
+      "name": "size",
+      "property": "size",
+      "reflect": false,
+      "tokens": null,
+      "type": "string | undefined",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": null,
+      "name": "color",
+      "property": "color",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "'none'",
+      "description": "",
+      "from": null,
+      "name": "fill",
+      "property": "fill",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "i18n",
+      "property": "i18n",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "floating",
+      "property": "floating",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "Hwc",
+      "name": "force-prevent-rerender",
+      "property": "force-prevent-rerender",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "children": [
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "config"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "script",
+      "id": "config",
+      "required": false,
+      "selector": "script[data-fn=\"config\"][type=\"application/json\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "data-source"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "children": [
+            {
+              "attributes": [
+                {
+                  "description": "",
+                  "name": "value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "disabled",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "selected",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "data-keywords",
+                  "required": false,
+                  "type": "comma-separated string"
+                }
+              ],
+              "description": "",
+              "element": "option",
+              "repeatable": true
+            }
+          ],
+          "description": "",
+          "element": "optgroup",
+          "repeatable": true
+        },
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "selected",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "description": "",
+          "element": "option",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "select",
+      "id": "data-source",
+      "required": false,
+      "selector": "select[data-fn=\"data-source\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "icons"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "data-key",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "description": "",
+          "element": "*",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "icons",
+      "required": false,
+      "selector": "template[data-fn=\"icons\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "template"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "template",
+      "required": false,
+      "selector": "template[data-fn=\"template\"]"
+    }
+  ],
+  "cssClasses": [
+    {
+      "appliesTo": "z-icon",
+      "class": ".z-icon",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-icon",
+      "class": ".z-icon-image",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-icon",
+      "class": ".z-svg",
+      "description": "",
+      "role": "element"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "height",
+        "width"
+      ],
+      "default": "1.25rem",
+      "description": "",
+      "file": "src/css/kit-components/icon.css",
+      "kind": "base",
+      "name": "--z-icon-image-size",
+      "scope": ".z-icon-image",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-host-inner",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-reactive",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    }
+  ],
+  "events": [],
+  "i18n": [
+    {
+      "default": "",
+      "description": "",
+      "key": "label",
+      "placeholders": [],
+      "usedIn": []
+    }
+  ],
+  "icons": [],
+  "id": "icon",
+  "inherits": [
+    "Hwc",
+    "Base"
+  ],
+  "kind": "hwc",
+  "methods": [],
+  "parts": {
+    "defaultClsTarget": "svg",
+    "defaultStlTarget": "svg",
+    "items": [
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "svg",
+        "supportsCls": true,
+        "supportsStl": false
+      }
+    ]
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/icon.css",
+      "src/css/kit-components/svg.css"
+    ],
+    "cssSelectors": [
+      ".z-icon",
+      ".z-icon-*",
+      ".z-svg",
+      ".z-svg-*"
+    ],
+    "ts": "src/js/hwc/components/icon.ts"
+  },
+  "tag": "z-icon"
+}

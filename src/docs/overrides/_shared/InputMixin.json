@@ -9,9 +9,6 @@
       "placeholder": "Placeholder text for the control's empty state.",
       "required": "Marks the control as required.",
       "value": "Initial value of the control, synchronized with the hidden form input."
-    },
-    "events": {
-      "change": "Fires when the committed value changes; `detail.value` carries the new value as a string or string array."
     }
   }
 }

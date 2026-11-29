@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "slider",
+  "title": "Usage",
+  "description": "A responsive, draggable slider of image slides with previous/next navigation.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The slider supports touch swipe and mouse drag. Slides live in `.z-slider-items`; item widths come from width utilities. Images use `loading=\"lazy\"` — the slider removes it from adjacent slides."
+    },
+    { "type": "code", "file": "code.html" }
+  ]
+}

@@ -8,6 +8,9 @@
     "attributes": {
       "value": "Initially selected date (YYYY-MM-DD); also sets the month shown on initialization."
     },
+    "events": {
+      "z-calendar:change": "Fires when the selected date changes; `detail.value` carries the ISO date string."
+    },
     "parts": {
       "host-inner": "Outer calendar wrapper; the default `cls` and `stl` target.",
       "header": "Month navigation bar above the grid.",
@@ -61,11 +64,12 @@
       "data-source>optgroup@label": "Group header text; also the default group key.",
       "data-source>optgroup@disabled": "Disables every option in the group.",
       "data-source>optgroup@data-key": "Overrides the group key used in the parsed data.",
+      "data-source>optgroup@data-keywords": "Comma-separated keywords stored with the group's data.",
       "data-source>optgroup>option": "One option entry within the group.",
       "data-source>optgroup>option@value": "Value carried by this option in the parsed data.",
       "data-source>optgroup>option@disabled": "Makes the option non-selectable.",
       "data-source>optgroup>option@selected": "Marks the option as initially selected.",
-      "data-source>optgroup>option@data-keywords": "Extra search terms, comma-separated; merged with the group's keywords.",
+      "data-source>optgroup>option@data-keywords": "Extra search terms, comma-separated; searched alongside the label and value.",
       "data-source>option": "One ungrouped option entry.",
       "data-source>option@value": "Value carried by this option in the parsed data.",
       "data-source>option@disabled": "Makes the option non-selectable.",

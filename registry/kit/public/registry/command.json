@@ -559,6 +559,12 @@
               "name": "data-key",
               "required": false,
               "type": "string"
+            },
+            {
+              "description": "Comma-separated keywords stored with the group's data.",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
             }
           ],
           "children": [
@@ -583,7 +589,7 @@
                   "type": "boolean"
                 },
                 {
-                  "description": "Extra search terms, comma-separated; merged with the group's keywords.",
+                  "description": "Extra search terms, comma-separated; searched alongside the label and value.",
                   "name": "data-keywords",
                   "required": false,
                   "type": "comma-separated string"
@@ -1686,127 +1692,7 @@
       }
     ]
   },
-  "recipes": [
-    {
-      "blocks": [
-        {
-          "md": "Place a hidden `<select data-fn=\"data-source\">` inside `z-cmd`; its optgroups become groups and its options become commands. `data-toggle=\"#id\"` on any element opens and closes the palette.",
-          "type": "text"
-        },
-        {
-          "code": "<button type=\"button\" class=\"z-button z-button-primary\" data-toggle=\"#cmd-basic\">Open palette</button>\n\n<z-cmd id=\"cmd-basic\">\n  <select data-fn=\"data-source\" hidden>\n    <optgroup label=\"Actions\">\n      <option value=\"new-file\">New file</option>\n      <option value=\"save\">Save</option>\n    </optgroup>\n    <optgroup label=\"Navigation\">\n      <option value=\"home\">Go home</option>\n    </optgroup>\n  </select>\n</z-cmd>\n\n",
-          "lang": "html",
-          "type": "code"
-        },
-        {
-          "md": "Listen for `z-cmd:select` to react to a choice. The event is cancelable: `preventDefault()` keeps the palette open.",
-          "type": "text"
-        },
-        {
-          "code": "const palette = document.querySelector('#cmd-basic');\n\npalette.addEventListener('z-cmd:select', (event) => {\n  const { value, text, group } = event.detail;\n  console.log(`Selected ${value} (\"${text}\") from ${group}`);\n\n  // Keep the palette open after selection:\n  // event.preventDefault();\n});\n\npalette.addEventListener('z-cmd:search', (event) => {\n  console.log('Search term:', event.detail.value);\n});",
-          "lang": "js",
-          "type": "snippet"
-        },
-        {
-          "md": "The palette renders nothing until first opened. The demo output and its listener below are marked `data-docs-only`: they appear in the preview but are stripped from Copy, Markdown, and Playground output.",
-          "type": "note",
-          "variant": "note"
-        }
-      ],
-      "description": "A command palette fed by a hidden select, opened by a trigger, with select-event handling.",
-      "id": "01-basic",
-      "order": 1,
-      "title": "Basic Palette & Events"
-    },
-    {
-      "blocks": [
-        {
-          "md": "`shortcut` registers a global key combination. Modifiers are `mod`, `ctrl`, `meta`, `alt`, and `shift`, joined with `+`; the last token is the key. `mod` maps to ⌘ on macOS/iOS and Ctrl elsewhere.",
-          "type": "text"
-        },
-        {
-          "code": "<p>Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (or <kbd>⌘</kbd>+<kbd>K</kbd> on macOS) to toggle the palette.</p>\n\n<z-cmd id=\"cmd-shortcut\" shortcut=\"mod+k\">\n  <select data-fn=\"data-source\" hidden>\n    <optgroup label=\"Actions\">\n      <option value=\"search\">Search</option>\n      <option value=\"settings\">Settings</option>\n    </optgroup>\n  </select>\n</z-cmd>",
-          "lang": "html",
-          "type": "code"
-        },
-        {
-          "md": "Unmodified shortcuts (like `/`) are ignored while focus is in an input, textarea, select, or contenteditable element.",
-          "type": "note",
-          "variant": "warning"
-        }
-      ],
-      "description": "Toggle the palette from anywhere with a keyboard shortcut.",
-      "id": "02-shortcut",
-      "order": 2,
-      "title": "Global Shortcut"
-    },
-    {
-      "blocks": [
-        {
-          "md": "Provide icons in a `<template data-fn=\"icons\">` with `data-key` on each SVG. `data-icon` on an option picks its icon; the `icon` attribute replaces the search field icon.",
-          "type": "text"
-        },
-        {
-          "code": "<button type=\"button\" class=\"z-button z-button-secondary\" data-toggle=\"#cmd-icons\">Open palette</button>\n\n<z-cmd id=\"cmd-icons\" icon=\"compass\">\n  <select data-fn=\"data-source\" hidden>\n    <optgroup label=\"Places\">\n      <option value=\"home\" data-icon=\"home\">Home</option>\n      <option value=\"docs\" data-icon=\"book\">Documentation</option>\n    </optgroup>\n  </select>\n  <template data-fn=\"icons\">\n    <svg data-key=\"compass\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n      <circle cx=\"12\" cy=\"12\" r=\"9\"></circle>\n      <path d=\"m15 9-2 5-4 1 2-5z\"></path>\n    </svg>\n    <svg data-key=\"home\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n      <path d=\"m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"></path>\n    </svg>\n    <svg data-key=\"book\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n      <path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z\"></path>\n    </svg>\n  </template>\n</z-cmd>",
-          "lang": "html",
-          "type": "code"
-        },
-        {
-          "md": "Resolution order: a page-level `<template id=\"z-icons\">`, then the instance template, then built-ins. See the icons guide.",
-          "type": "note",
-          "variant": "tip"
-        }
-      ],
-      "description": "Replace the search icon and give each command its own icon.",
-      "id": "03-icons",
-      "order": 3,
-      "title": "Custom Icons"
-    },
-    {
-      "blocks": [
-        {
-          "md": "`no-footer` removes the hint bar, `prevent-close` keeps the palette open after a selection, and `unmount` removes the rendered DOM after closing so the next open starts fresh. `data-open` opens without toggling.",
-          "type": "text"
-        },
-        {
-          "code": "<button type=\"button\" class=\"z-button z-button-secondary\" data-open=\"#cmd-compact\">Open</button>\n\n<z-cmd id=\"cmd-compact\" prevent-close no-footer unmount>\n  <select data-fn=\"data-source\" hidden>\n    <optgroup label=\"Actions\">\n      <option value=\"refresh\">Refresh</option>\n      <option value=\"export\">Export</option>\n    </optgroup>\n  </select>\n</z-cmd>",
-          "lang": "html",
-          "type": "code"
-        },
-        {
-          "md": "Without `prevent-close`, calling `preventDefault()` on `z-cmd:select` also keeps the palette open.",
-          "type": "note",
-          "variant": "note"
-        }
-      ],
-      "description": "Hide the footer, keep the palette open after selection, and unmount on close.",
-      "id": "04-compact",
-      "order": 4,
-      "title": "Compact & Close Behavior"
-    },
-    {
-      "blocks": [
-        {
-          "md": "The `i18n` attribute takes `key: text` pairs separated by `;`. Every palette string is overridable: dialog label, search placeholder, list label, empty message, and the footer hints.",
-          "type": "text"
-        },
-        {
-          "code": "<button type=\"button\" class=\"z-button z-button-secondary\" data-toggle=\"#cmd-i18n\">Palette öffnen</button>\n\n<z-cmd\n  id=\"cmd-i18n\"\n  i18n=\"dialog-label: Befehle; search-placeholder: Apps und Befehle suchen…; list-label: Befehle; empty-message: Keine Treffer.; navigate-label: Navigieren; select-label: Öffnen; close-label: Schließen; close-hint: Esc\"\n>\n  <select data-fn=\"data-source\" hidden>\n    <optgroup label=\"Aktionen\">\n      <option value=\"new\">Neu</option>\n      <option value=\"save\">Speichern</option>\n    </optgroup>\n  </select>\n</z-cmd>",
-          "lang": "html",
-          "type": "code"
-        },
-        {
-          "md": "For site-wide translations use a global `<script id=\"z-i18n\" type=\"application/json\">` instead — see the i18n guide.",
-          "type": "note",
-          "variant": "tip"
-        }
-      ],
-      "description": "Override every built-in string per instance with the i18n attribute.",
-      "id": "05-i18n",
-      "order": 5,
-      "title": "Translating the Palette"
-    }
-  ],
+  "recipes": [],
   "related": [],
   "schemaVersion": 1,
   "sources": {

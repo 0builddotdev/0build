@@ -5,67 +5,6 @@
 - **Kind:** css
 - **Category:** general
 
-## Examples
-
-### Color Schemes
-
-Add `z-button` to any button or link, then pick a scheme: `z-button-default`, `z-button-primary`, `z-button-secondary`, `z-button-success`, `z-button-danger`, `z-button-warning`, or `z-button-info`.
-
-```html
-<button type="button" class="z-button z-button-default">Default</button>
-<button type="button" class="z-button z-button-primary">Primary</button>
-<button type="button" class="z-button z-button-secondary">Secondary</button>
-<button type="button" class="z-button z-button-success">Success</button>
-<button type="button" class="z-button z-button-danger">Danger</button>
-<button type="button" class="z-button z-button-warning">Warning</button>
-<button type="button" class="z-button z-button-info">Info</button>
-```
-
-> **Note:** Buttons are plain elements styled by class — there is no custom element or JavaScript API.
-
-### Outline, Ghost & Text
-
-`z-button-outline` keeps the border and text but drops the background; it combines with any color scheme. `z-button-ghost` removes background, border, and shadow until hover. `z-button-text` renders an inline text button with an animated underline.
-
-```html
-<button type="button" class="z-button z-button-outline z-button-primary">Outline primary</button>
-<button type="button" class="z-button z-button-outline z-button-secondary">Outline secondary</button>
-<button type="button" class="z-button z-button-outline z-button-danger">Outline danger</button>
-<button type="button" class="z-button z-button-ghost">Ghost</button>
-<button type="button" class="z-button z-button-text">Text button</button>
-```
-
-### Sizes & Icon Buttons
-
-Size modifiers scale height and padding: `z-button-xsmall`, `z-button-small`, `z-button-medium`, `z-button-large`. Add `z-button-icon` for a square icon-only button, and always give it an `aria-label`.
-
-```html
-<button type="button" class="z-button z-button-primary z-button-xsmall">XSmall</button>
-<button type="button" class="z-button z-button-primary z-button-small">Small</button>
-<button type="button" class="z-button z-button-primary z-button-medium">Medium</button>
-<button type="button" class="z-button z-button-primary z-button-large">Large</button>
-<button type="button" class="z-button z-button-secondary z-button-icon z-button-small" aria-label="Search">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-    <circle cx="11" cy="11" r="7"></circle>
-    <path d="m20 20-3.5-3.5"></path>
-  </svg>
-</button>
-```
-
-> **Tip:** The xsmall and small sizes also switch to the small global font size.
-
-### Button Group
-
-Wrap buttons in `z-button-group` to merge them into one segmented control: shared radius and shadow, collapsed borders between segments. Mark the active segment with `z-active`.
-
-```html
-<div class="z-button-group">
-  <button type="button" class="z-button z-button-secondary">Day</button>
-  <button type="button" class="z-button z-button-secondary z-active">Week</button>
-  <button type="button" class="z-button z-button-secondary">Month</button>
-</div>
-```
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -85,8 +24,8 @@ Wrap buttons in `z-button-group` to merge them into one segmented control: share
 | `--z-button-icon-size` | `1rem` | `.z-button` | `height`, `width` | Width and height of icons inside the button. |
 | `--z-button-line-height` | `var(--z-global-line-height)` | `.z-button` | `line-height` | Label line height. |
 | `--z-button-padding` | `var(--z-button-padding-block) var(--z-button-padding-inline)` | `.z-button` | `padding` | Shorthand padding assembled from the block and inline padding variables. |
-| `--z-button-padding-block` | `calc( var(--z-global-font-size) * var(--z-interactive-padding-block-multiplier) )` | `.z-button` | — | Vertical padding; feeds `--z-button-padding`. |
-| `--z-button-padding-inline` | `calc( var(--z-global-font-size) * var(--z-interactive-padding-inline-multiplier) )` | `.z-button` | — | Horizontal padding; feeds `--z-button-padding`. |
+| `--z-button-padding-block` | `calc( var(--z-global-font-size) * var(--z-interactive-padding-block-multiplier) )` | `.z-button` | `padding` | Vertical padding; feeds `--z-button-padding`. |
+| `--z-button-padding-inline` | `calc( var(--z-global-font-size) * var(--z-interactive-padding-inline-multiplier) )` | `.z-button` | `padding` | Horizontal padding; feeds `--z-button-padding`. |
 | `--z-button-radius` | `var(--z-global-radius)` | `.z-button` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` | Corner radius. |
 | `--z-button-shadow` | `var(--z-global-shadow-small)` | `.z-button` | `box-shadow` | Box shadow. |
 

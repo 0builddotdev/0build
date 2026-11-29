@@ -448,6 +448,12 @@
               "name": "data-key",
               "required": false,
               "type": "string"
+            },
+            {
+              "description": "Comma-separated keywords stored with the group's data.",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
             }
           ],
           "children": [
@@ -472,7 +478,7 @@
                   "type": "boolean"
                 },
                 {
-                  "description": "Extra search terms, comma-separated; merged with the group's keywords.",
+                  "description": "Extra search terms, comma-separated; searched alongside the label and value.",
                   "name": "data-keywords",
                   "required": false,
                   "type": "comma-separated string"
@@ -1149,7 +1155,7 @@
     {
       "bubbles": true,
       "cancelable": false,
-      "description": "Fires when the committed value changes; `detail.value` carries the new value as a string or string array.",
+      "description": "Fires when the selected date changes; `detail.value` carries the ISO date string.",
       "detail": {
         "fields": [
           {

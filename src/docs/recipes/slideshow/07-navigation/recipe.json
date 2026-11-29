@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "07-navigation",
+  "component": "slideshow",
+  "title": "Navigation",
+  "description": "Navigate with data-slideshow-item controls or an auto-generated dotnav.",
+  "order": 7,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `data-slideshow-item` to target slides by index, or `next`/`previous`; controls must be inside the host. An empty `.z-slideshow-nav` list generates its items automatically — a useful shortcut with `.z-dotnav`. Slidenav, dotnav and thumbnav classes style the navigation."
+    },
+    { "type": "code", "file": "code.html" },
+    { "type": "snippet", "file": "snippet-nav.html" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "07-show-on-up",
+  "component": "sticky",
+  "title": "Show On Up",
+  "description": "Show the sticky element only when scrolling up, with a smooth reveal animation.",
+  "order": 7,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "You can make the sticky element show only when scrolling up to save space. Together with an animation, this makes for a very smooth experience."
+    },
+    { "type": "code", "file": "code.html" },
+    { "type": "snippet", "file": "snippet-show-on-up.html" }
+  ]
+}

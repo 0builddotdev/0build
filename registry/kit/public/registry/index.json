@@ -125,6 +125,339 @@
       "summary": "Table styling with divider, striped, hover, and size variants plus a responsive label layout.",
       "tag": null,
       "title": "Table"
+    },
+    {
+      "category": "navigation",
+      "id": "switcher",
+      "kind": "controller",
+      "path": "/docs/components/switcher",
+      "summary": "Tabbed content switcher with a sliding indicator, keyboard navigation, collapsible and manual modes, and animated panel transitions.",
+      "tag": "z-switcher",
+      "title": "Switcher"
+    },
+    {
+      "category": "navigation",
+      "id": "tab",
+      "kind": "css",
+      "path": "/docs/components/tab",
+      "summary": "Underline and pill tablist styles with horizontal, bottom, and left/right layouts, plus a sliding active indicator driven by the Switcher controller.",
+      "tag": null,
+      "title": "Tab"
+    },
+    {
+      "category": "layout",
+      "id": "sticky",
+      "kind": "controller",
+      "path": "/docs/components/sticky",
+      "summary": "Sticks an element to the viewport edge on scroll, with start/end boundaries, show-on-up reveal, overflow handling, and native-sticky fallback.",
+      "tag": "z-sticky",
+      "title": "Sticky"
+    },
+    {
+      "category": "navigation",
+      "id": "scrollspy",
+      "kind": "controller",
+      "path": "/docs/components/scrollspy",
+      "summary": "Scroll-driven behavior in two modes: nav highlights links whose sections are in view, and reveal animates elements as they enter the viewport.",
+      "tag": "z-scrollspy",
+      "title": "Scrollspy"
+    },
+    {
+      "category": "inputs",
+      "id": "form",
+      "kind": "css",
+      "path": "/docs/components/form",
+      "summary": "Styling for native form controls: inputs, selects, textareas, radios, checkboxes, ranges, toggle switches, labels, icons, sizes, and selectable card/field layouts.",
+      "tag": null,
+      "title": "Form"
+    },
+    {
+      "category": "feedback",
+      "id": "alert",
+      "kind": "css",
+      "path": "/docs/components/alert",
+      "summary": "Dismissible inline message with status variants, styled by CSS and dismissed by the shared close system.",
+      "tag": null,
+      "title": "Alert"
+    },
+    {
+      "category": "feedback",
+      "id": "toast",
+      "kind": "css",
+      "path": "/docs/components/toast",
+      "summary": "Sonner-style stacked notifications created imperatively through `window.zToast`, grouped by screen position, with swipe dismissal and promise helpers.",
+      "tag": null,
+      "title": "Toast"
+    },
+    {
+      "category": "overlays",
+      "id": "tooltip",
+      "kind": "css",
+      "path": "/docs/components/tooltip",
+      "summary": "Singleton text hint shown on hover or keyboard focus of any `data-tooltip` element, positioned with Floating UI.",
+      "tag": null,
+      "title": "Tooltip"
+    },
+    {
+      "category": "data",
+      "id": "filter",
+      "kind": "controller",
+      "path": "/docs/components/filter",
+      "summary": "Filters and sorts a list of items from declarative controls, with animated show/hide, grouped filters, and empty-state handling.",
+      "tag": "z-filter",
+      "title": "Filter"
+    },
+    {
+      "category": "navigation",
+      "id": "slider",
+      "kind": "controller",
+      "path": "/docs/components/slider",
+      "summary": "Scroll-snap carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.",
+      "tag": "z-slider",
+      "title": "Slider"
+    },
+    {
+      "category": "navigation",
+      "id": "slideshow",
+      "kind": "controller",
+      "path": "/docs/components/slideshow",
+      "summary": "Full-width deck carousel with slide/fade/scale/pull/push transitions, aspect-ratio sizing, drag/swipe, and autoplay.",
+      "tag": "z-slideshow",
+      "title": "Slideshow"
+    },
+    {
+      "category": "data",
+      "id": "sortable",
+      "kind": "controller",
+      "path": "/docs/components/sortable",
+      "summary": "Drag-and-drop reordering for lists, grids, and tables, with handles, cross-list groups, keyboard grabbing, and animated moves.",
+      "tag": "z-sortable",
+      "title": "Sortable"
+    },
+    {
+      "category": "overlays",
+      "id": "dialog",
+      "kind": "hwc",
+      "path": "/docs/components/dialog",
+      "summary": "Modal dialog with a backdrop overlay, centered/contained/full presentations, focus management, and stacked overlays.",
+      "tag": "z-dialog",
+      "title": "Dialog"
+    },
+    {
+      "category": "overlays",
+      "id": "drawer",
+      "kind": "hwc",
+      "path": "/docs/components/drawer",
+      "summary": "Panel sliding in from a screen edge with a drag handle, swipe-to-dismiss, and offcanvas-style presentations.",
+      "tag": "z-drawer",
+      "title": "Drawer"
+    },
+    {
+      "category": "overlays",
+      "id": "drop",
+      "kind": "hwc",
+      "path": "/docs/components/drop",
+      "summary": "Floating panel positioned against a trigger with Floating UI — dropdowns, dropbars, and hover/click drops with delays and stretch sizing.",
+      "tag": "z-drop",
+      "title": "Drop"
+    },
+    {
+      "category": "overlays",
+      "id": "lightbox",
+      "kind": "hwc",
+      "path": "/docs/components/lightbox",
+      "summary": "Media viewer overlay for images, videos, YouTube/Vimeo embeds, and iframes, collected from links, with zoom, swipe, captions, and dot/thumb navigation.",
+      "tag": "z-lightbox",
+      "title": "Lightbox"
+    },
+    {
+      "category": "inputs",
+      "id": "select",
+      "kind": "hwc",
+      "path": "/docs/components/select",
+      "summary": "Custom select with a searchable, keyboard-navigable listbox, optional multi-select, insertable options, and remote option insertion.",
+      "tag": "z-select",
+      "title": "Select"
+    },
+    {
+      "category": "inputs",
+      "id": "input-tag",
+      "kind": "hwc",
+      "path": "/docs/components/input-tag",
+      "summary": "Token input that turns typed text into removable, editable tags, with validation, slugify, and duplicate control.",
+      "tag": "z-input-tag",
+      "title": "Tag Input"
+    },
+    {
+      "category": "inputs",
+      "id": "input-pin",
+      "kind": "hwc",
+      "path": "/docs/components/input-pin",
+      "summary": "Segmented one-character fields for verification codes, with auto-advance, paste distribution, and completion events.",
+      "tag": "z-input-pin",
+      "title": "PIN Input"
+    },
+    {
+      "category": "inputs",
+      "id": "input-range",
+      "kind": "hwc",
+      "path": "/docs/components/input-range",
+      "summary": "Custom slider with a draggable knob, filled track, optional value label, and a two-knob range mode.",
+      "tag": "z-input-range",
+      "title": "Range Slider"
+    },
+    {
+      "category": "inputs",
+      "id": "input-date",
+      "kind": "hwc",
+      "path": "/docs/components/input-date",
+      "summary": "Date picker combining a trigger button with the calendar dropdown, optional time selection, and formatted display values.",
+      "tag": "z-input-date",
+      "title": "Date Input"
+    },
+    {
+      "category": "inputs",
+      "id": "input-time",
+      "kind": "hwc",
+      "path": "/docs/components/input-time",
+      "summary": "Segmented hour/minute time field with 12h/24h clocks, meridiem toggle, and min/max validation.",
+      "tag": "z-input-time",
+      "title": "Time Input"
+    },
+    {
+      "category": "media",
+      "id": "icon",
+      "kind": "hwc",
+      "path": "/docs/components/icon",
+      "summary": "Renders a Lucide icon as inline SVG with sizing, coloring, and accessible labeling.",
+      "tag": "z-icon",
+      "title": "Icon"
+    },
+    {
+      "category": "inputs",
+      "id": "keyval",
+      "kind": "hwc",
+      "path": "/docs/components/keyval",
+      "summary": "Editable key/value table with add/remove rows, value masking, random value generation, and row limits.",
+      "tag": "z-kv",
+      "title": "Key-Value Editor"
+    },
+    {
+      "category": "data",
+      "id": "chart",
+      "kind": "hwc",
+      "path": "/docs/components/chart",
+      "summary": "ApexCharts wrapper configured through a JSON config script, with loading/error states and live option/series updates.",
+      "tag": "z-chart",
+      "title": "Chart"
+    },
+    {
+      "category": "inputs",
+      "id": "rte",
+      "kind": "hwc",
+      "path": "/docs/components/rte",
+      "summary": "TipTap-based rich text editor with a configurable grouped toolbar, word counter, and HTML value submission.",
+      "tag": "z-rte",
+      "title": "Rich Text Editor"
+    },
+    {
+      "category": "navigation",
+      "id": "lsh",
+      "kind": "hwc",
+      "path": "/docs/components/lsh",
+      "summary": "Button that applies a theme/group value as a class on the document root, persisted in localStorage and synced across instances.",
+      "tag": "z-lsh",
+      "title": "Theme Toggle"
+    },
+    {
+      "category": "navigation",
+      "id": "nav",
+      "kind": "css",
+      "path": "/docs/components/nav",
+      "summary": "Vertical and horizontal navigation lists with headers, dividers, nested sub-navs, and dropdown/subnav presentations.",
+      "tag": null,
+      "title": "Nav"
+    },
+    {
+      "category": "navigation",
+      "id": "dotnav",
+      "kind": "css",
+      "path": "/docs/components/dotnav",
+      "summary": "Dot-style indicator navigation for slideshows and lightboxes, horizontal or vertical.",
+      "tag": null,
+      "title": "Dot Nav"
+    },
+    {
+      "category": "navigation",
+      "id": "slidenav",
+      "kind": "css",
+      "path": "/docs/components/slidenav",
+      "summary": "Arrow-style previous/next buttons for carousels and lightboxes, with a large variant and container positioning.",
+      "tag": null,
+      "title": "Slide Nav"
+    },
+    {
+      "category": "navigation",
+      "id": "thumbnav",
+      "kind": "css",
+      "path": "/docs/components/thumbnav",
+      "summary": "Thumbnail navigation for lightboxes and galleries, with an overlay highlight on hover/active.",
+      "tag": null,
+      "title": "Thumb Nav"
+    },
+    {
+      "category": "navigation",
+      "id": "pagination",
+      "kind": "css",
+      "path": "/docs/components/pagination",
+      "summary": "Page navigation list with size and color variants, active/disabled states, and icon-friendly items.",
+      "tag": null,
+      "title": "Pagination"
+    },
+    {
+      "category": "content",
+      "id": "comment",
+      "kind": "css",
+      "path": "/docs/components/comment",
+      "summary": "Comment threads with avatar, header, meta, and body sections, nested replies, and a highlighted primary comment.",
+      "tag": null,
+      "title": "Comment"
+    },
+    {
+      "category": "content",
+      "id": "leader",
+      "kind": "css",
+      "path": "/docs/components/leader",
+      "summary": "Dot-leader fill between a label and a value, as in tables of contents.",
+      "tag": null,
+      "title": "Leader"
+    },
+    {
+      "category": "content",
+      "id": "placeholder",
+      "kind": "css",
+      "path": "/docs/components/placeholder",
+      "summary": "Dashed empty-state box for content that is not yet available.",
+      "tag": null,
+      "title": "Placeholder"
+    },
+    {
+      "category": "feedback",
+      "id": "spinner",
+      "kind": "css",
+      "path": "/docs/components/spinner",
+      "summary": "Animated loading indicator drawn with pure CSS.",
+      "tag": null,
+      "title": "Spinner"
+    },
+    {
+      "category": "content",
+      "id": "tag",
+      "kind": "css",
+      "path": "/docs/components/tag",
+      "summary": "Compact label chips with status color variants, used standalone or inside the tag input.",
+      "tag": null,
+      "title": "Tag"
     }
   ],
   "cssVars": [
@@ -1032,9 +1365,2174 @@
       "component": "table",
       "name": "--z-table-striped-bg-o",
       "scope": ".z-table-striped > tr:nth-of-type(odd), .z-table-striped tbody tr:nth-of-type(odd)"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-active-border-color",
+      "scope": ".z-tab > .z-active > a, .z-tab > .z-active > button"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-active-border-color-o",
+      "scope": ".z-tab > .z-active > a, .z-tab > .z-active > button"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-alt-active-bg",
+      "scope": ".z-tab-alt"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-alt-active-shadow",
+      "scope": ".z-tab-alt"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-alt-padding",
+      "scope": ".z-tab-alt"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-alt-padding-inner",
+      "scope": ".z-tab-alt"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-alt-radius",
+      "scope": ".z-tab-alt"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-alt-radius-inner",
+      "scope": ".z-tab-alt"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-alt-transition",
+      "scope": ".z-tab-alt"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-border-color",
+      "scope": ".z-tab"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-border-o",
+      "scope": ".z-tab"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-font-size",
+      "scope": ".z-tab"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-indicator-color",
+      "scope": ".z-tab"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-indicator-h",
+      "scope": ".z-tab[data-indicator-ready]::after"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-indicator-o",
+      "scope": ".z-tab"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-indicator-w",
+      "scope": ".z-tab[data-indicator-ready]::after"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-indicator-x",
+      "scope": ".z-tab[data-indicator-ready]::after"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-indicator-y",
+      "scope": ".z-tab[data-indicator-ready]::after"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-item-padding",
+      "scope": ".z-tab"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-link-color",
+      "scope": ".z-tab > * > a, .z-tab > * > button"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-link-color-o",
+      "scope": ".z-tab > * > a, .z-tab > * > button"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-link-gap",
+      "scope": ".z-tab"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-link-hover-color",
+      "scope": ".z-tab > * > a, .z-tab > * > button"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-link-hover-color-o",
+      "scope": ".z-tab > * > a, .z-tab > * > button"
+    },
+    {
+      "component": "tab",
+      "name": "--z-tab-transition",
+      "scope": ".z-tab"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-checkbox-image",
+      "scope": ".z-checkbox:checked"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-checkbox-image-indeterminate",
+      "scope": ".z-checkbox:indeterminate"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-danger-ring-color",
+      "scope": ".z-form-danger:focus"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-danger-ring-color-o",
+      "scope": ".z-form-danger:focus"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-focus-ring-color",
+      "scope": ".z-input:focus, .z-select:focus, .z-textarea:focus, .z-input-fake:focus"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-focus-ring-color-o",
+      "scope": ".z-input:focus, .z-select:focus, .z-textarea:focus, .z-input-fake:focus"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-icon-width",
+      "scope": ".z-form-icon, .z-input"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-input-bg",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-input-border-color",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-input-border-color-o",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-input-color",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-input-color-o",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-input-font-size",
+      "scope": ".z-form-xsmall"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-input-height",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-input-line-height",
+      "scope": ".z-form-xsmall"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-input-padding",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-input-padding-block",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-input-padding-inline",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-input-radius",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-input-shadow",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-radio-border-color",
+      "scope": ".z-radio, .z-checkbox"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-radio-border-color-o",
+      "scope": ".z-radio, .z-checkbox"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-radio-focus-ring-color",
+      "scope": ".z-radio:focus, .z-checkbox:focus"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-radio-focus-ring-color-o",
+      "scope": ".z-radio:focus, .z-checkbox:focus"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-radio-image",
+      "scope": ".z-radio:checked"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-radio-indeterminate-bg",
+      "scope": ".z-checkbox:indeterminate"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-radio-indeterminate-bg-o",
+      "scope": ".z-checkbox:indeterminate"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-radio-indeterminate-border-color",
+      "scope": ".z-checkbox:indeterminate"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-radio-indeterminate-border-color-o",
+      "scope": ".z-checkbox:indeterminate"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-radio-radius",
+      "scope": ".z-radio, .z-checkbox"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-radio-shadow",
+      "scope": ".z-radio, .z-checkbox"
+    },
+    {
+      "component": "form",
+      "name": "--z-form-toggle-switch-shadow",
+      "scope": ".z-toggle-switch"
+    },
+    {
+      "component": "form",
+      "name": "--z-radio-card-checked-border-color",
+      "scope": ".z-radio-card"
+    },
+    {
+      "component": "form",
+      "name": "--z-radio-card-gap",
+      "scope": ".z-radio-card"
+    },
+    {
+      "component": "form",
+      "name": "--z-range-thumb-bg",
+      "scope": ".z-range"
+    },
+    {
+      "component": "form",
+      "name": "--z-range-thumb-bg-o",
+      "scope": ".z-range"
+    },
+    {
+      "component": "form",
+      "name": "--z-range-thumb-border-color",
+      "scope": ".z-range"
+    },
+    {
+      "component": "form",
+      "name": "--z-range-thumb-border-color-o",
+      "scope": ".z-range"
+    },
+    {
+      "component": "form",
+      "name": "--z-range-thumb-margin-top",
+      "scope": ".z-range"
+    },
+    {
+      "component": "form",
+      "name": "--z-range-thumb-radius",
+      "scope": ".z-range"
+    },
+    {
+      "component": "form",
+      "name": "--z-range-thumb-size",
+      "scope": ".z-range"
+    },
+    {
+      "component": "form",
+      "name": "--z-range-track-bg",
+      "scope": ".z-range"
+    },
+    {
+      "component": "form",
+      "name": "--z-range-track-bg-o",
+      "scope": ".z-range"
+    },
+    {
+      "component": "form",
+      "name": "--z-range-track-height",
+      "scope": ".z-range"
+    },
+    {
+      "component": "form",
+      "name": "--z-range-track-radius",
+      "scope": ".z-range"
+    },
+    {
+      "component": "form",
+      "name": "--z-toggle-field-gap",
+      "scope": ".z-toggle-field"
+    },
+    {
+      "component": "form",
+      "name": "--z-toggle-switch-bg",
+      "scope": ".z-toggle-switch"
+    },
+    {
+      "component": "form",
+      "name": "--z-toggle-switch-bg-o",
+      "scope": ".z-toggle-switch"
+    },
+    {
+      "component": "form",
+      "name": "--z-toggle-switch-height",
+      "scope": ".z-toggle-switch"
+    },
+    {
+      "component": "form",
+      "name": "--z-toggle-switch-knob-bg",
+      "scope": ".z-toggle-switch"
+    },
+    {
+      "component": "form",
+      "name": "--z-toggle-switch-knob-bg-o",
+      "scope": ".z-toggle-switch"
+    },
+    {
+      "component": "form",
+      "name": "--z-toggle-switch-width",
+      "scope": ".z-toggle-switch"
+    },
+    {
+      "component": "alert",
+      "name": "--z-alert-bg",
+      "scope": ".z-alert"
+    },
+    {
+      "component": "alert",
+      "name": "--z-alert-bg-o",
+      "scope": ".z-alert"
+    },
+    {
+      "component": "alert",
+      "name": "--z-alert-border",
+      "scope": ".z-alert"
+    },
+    {
+      "component": "alert",
+      "name": "--z-alert-border-o",
+      "scope": ".z-alert"
+    },
+    {
+      "component": "alert",
+      "name": "--z-alert-color",
+      "scope": ".z-alert"
+    },
+    {
+      "component": "alert",
+      "name": "--z-alert-color-o",
+      "scope": ".z-alert"
+    },
+    {
+      "component": "alert",
+      "name": "--z-alert-radius",
+      "scope": ".z-alert"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-base-y",
+      "scope": ".z-toast"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-bg",
+      "scope": ".z-toast"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-blur",
+      "scope": ".z-toast"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-border-color",
+      "scope": ".z-toast"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-border-o",
+      "scope": ".z-toast"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-color",
+      "scope": ".z-toast"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-description-color",
+      "scope": ".z-toast"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-dir",
+      "scope": ".z-toast"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-front-height",
+      "scope": ".z-toast[data-mounted='true'][data-expanded='false'][data-front='false']"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-index",
+      "scope": ".z-toast"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-initial-height",
+      "scope": ".z-toast[data-mounted='true'][data-expanded='true']"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-offset",
+      "scope": ".z-toast"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-padding",
+      "scope": ".z-toast"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-radius",
+      "scope": ".z-toast"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-scale",
+      "scope": ".z-toast"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-shadow",
+      "scope": ".z-toast"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-swipe-out-x",
+      "scope": ".z-toast"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-swipe-out-y",
+      "scope": ".z-toast"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-swipe-x",
+      "scope": ".z-toast"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toast-swipe-y",
+      "scope": ".z-toast"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toaster-gap",
+      "scope": ".z-toaster"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toaster-offset-x",
+      "scope": ".z-toaster"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toaster-offset-y",
+      "scope": ".z-toaster"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toaster-peek",
+      "scope": ".z-toaster"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toaster-width",
+      "scope": ".z-toaster"
+    },
+    {
+      "component": "toast",
+      "name": "--z-toaster-z-index",
+      "scope": ".z-toaster"
+    },
+    {
+      "component": "tooltip",
+      "name": "--z-tooltip-bg",
+      "scope": ".z-tooltip"
+    },
+    {
+      "component": "tooltip",
+      "name": "--z-tooltip-bg-o",
+      "scope": ".z-tooltip"
+    },
+    {
+      "component": "tooltip",
+      "name": "--z-tooltip-blur",
+      "scope": ".z-tooltip"
+    },
+    {
+      "component": "tooltip",
+      "name": "--z-tooltip-color",
+      "scope": ".z-tooltip"
+    },
+    {
+      "component": "tooltip",
+      "name": "--z-tooltip-color-o",
+      "scope": ".z-tooltip"
+    },
+    {
+      "component": "tooltip",
+      "name": "--z-tooltip-font-size",
+      "scope": ".z-tooltip"
+    },
+    {
+      "component": "tooltip",
+      "name": "--z-tooltip-line-height",
+      "scope": ".z-tooltip"
+    },
+    {
+      "component": "tooltip",
+      "name": "--z-tooltip-max-width",
+      "scope": ".z-tooltip"
+    },
+    {
+      "component": "tooltip",
+      "name": "--z-tooltip-padding",
+      "scope": ".z-tooltip"
+    },
+    {
+      "component": "tooltip",
+      "name": "--z-tooltip-radius",
+      "scope": ".z-tooltip"
+    },
+    {
+      "component": "tooltip",
+      "name": "--z-tooltip-shadow",
+      "scope": ".z-tooltip"
+    },
+    {
+      "component": "tooltip",
+      "name": "--z-tooltip-slide-x",
+      "scope": ".z-tooltip[data-side='top']"
+    },
+    {
+      "component": "tooltip",
+      "name": "--z-tooltip-slide-y",
+      "scope": ".z-tooltip[data-side='top']"
+    },
+    {
+      "component": "tooltip",
+      "name": "--z-tooltip-z-index",
+      "scope": ".z-tooltip"
+    },
+    {
+      "component": "slideshow",
+      "name": "--z-slideshow-ratio",
+      "scope": "z-slideshow .z-slideshow-items"
+    },
+    {
+      "component": "sortable",
+      "name": "--z-sortable-drag-z-index",
+      "scope": ".z-sortable-drag"
+    },
+    {
+      "component": "sortable",
+      "name": "--z-sortable-empty-min-height",
+      "scope": ".z-sortable-empty"
+    },
+    {
+      "component": "sortable",
+      "name": "--z-sortable-placeholder-opacity",
+      "scope": ".z-sortable-placeholder"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-dialog-border-color",
+      "scope": ".z-modal-dialog"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-dialog-border-color-o",
+      "scope": ".z-modal-dialog"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-dialog-border-width",
+      "scope": ".z-modal-dialog"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-dialog-transform",
+      "scope": ".z-modal-dialog"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-dialog-transition",
+      "scope": ".z-modal-dialog"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-dialog-width",
+      "scope": ".z-modal-dialog"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-overlay-bg",
+      "scope": ".z-modal"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-overlay-bg-o",
+      "scope": ".z-modal"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-overlay-blur",
+      "scope": ".z-modal"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-padding",
+      "scope": ".z-modal"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-padding-body",
+      "scope": ".z-modal"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-padding-bottom-scrollable",
+      "scope": ".z-modal"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-padding-footer",
+      "scope": ".z-modal"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-padding-header",
+      "scope": ".z-modal"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-padding-top-after-header",
+      "scope": ".z-modal"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-padding-top-after-scrollable",
+      "scope": ".z-modal"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-padding-top-between",
+      "scope": ".z-modal"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-radius",
+      "scope": ".z-modal"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-title-line-height",
+      "scope": ".z-modal-title"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-title-size",
+      "scope": ".z-modal-title"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-title-tracking",
+      "scope": ".z-modal-title"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-title-weight",
+      "scope": ".z-modal-title"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-transition",
+      "scope": ".z-modal"
+    },
+    {
+      "component": "dialog",
+      "name": "--z-modal-z-index",
+      "scope": ".z-modal"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-drawer-bg",
+      "scope": ".z-drawer"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-drawer-border-color",
+      "scope": ".z-drawer"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-drawer-border-color-o",
+      "scope": ".z-drawer"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-drawer-border-width",
+      "scope": ".z-drawer"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-drawer-color",
+      "scope": ".z-drawer"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-drawer-handle-bg",
+      "scope": ".z-drawer"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-drawer-handle-bg-o",
+      "scope": ".z-drawer"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-drawer-handle-hover-bg-o",
+      "scope": ".z-drawer"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-drawer-handle-length",
+      "scope": ".z-drawer"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-drawer-handle-radius",
+      "scope": ".z-drawer"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-drawer-handle-thickness",
+      "scope": ".z-drawer"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-drawer-max-height",
+      "scope": ".z-drawer"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-drawer-max-width",
+      "scope": ".z-drawer"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-drawer-radius",
+      "scope": ".z-drawer"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-drawer-shadow",
+      "scope": ".z-drawer"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-drawer-side-radius",
+      "scope": ".z-drawer"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-drawer-transition",
+      "scope": ".z-drawer"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-drawer-width",
+      "scope": ".z-drawer"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-offcanvas-bar-border-width",
+      "scope": ".z-offcanvas-bar"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-offcanvas-bar-transition",
+      "scope": ".z-offcanvas-bar"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-offcanvas-bar-width",
+      "scope": ".z-offcanvas"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-offcanvas-container-transition",
+      "scope": ".z-offcanvas-container"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-offcanvas-overlay-bg",
+      "scope": ".z-offcanvas-overlay"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-offcanvas-overlay-bg-o",
+      "scope": ".z-offcanvas-overlay"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-offcanvas-overlay-blur",
+      "scope": ".z-offcanvas-overlay"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-offcanvas-overlay-opacity",
+      "scope": ".z-offcanvas-overlay"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-offcanvas-overlay-transition",
+      "scope": ".z-offcanvas-overlay"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-offcanvas-reveal-transition",
+      "scope": ".z-offcanvas-reveal"
+    },
+    {
+      "component": "drawer",
+      "name": "--z-offcanvas-z-index",
+      "scope": ".z-offcanvas"
+    },
+    {
+      "component": "drop",
+      "name": "--z-drop-enter-duration",
+      "scope": "z-drop > .z-drop"
+    },
+    {
+      "component": "drop",
+      "name": "--z-drop-enter-timing",
+      "scope": "z-drop > .z-drop"
+    },
+    {
+      "component": "drop",
+      "name": "--z-drop-icon-margin",
+      "scope": ".z-drop-parent-icon"
+    },
+    {
+      "component": "drop",
+      "name": "--z-drop-icon-transition",
+      "scope": ".z-drop-parent-icon"
+    },
+    {
+      "component": "drop",
+      "name": "--z-drop-slide-x",
+      "scope": "z-drop > .z-drop"
+    },
+    {
+      "component": "drop",
+      "name": "--z-drop-slide-y",
+      "scope": "z-drop > .z-drop"
+    },
+    {
+      "component": "drop",
+      "name": "--z-drop-width",
+      "scope": ".z-drop"
+    },
+    {
+      "component": "drop",
+      "name": "--z-drop-z-index",
+      "scope": ".z-drop"
+    },
+    {
+      "component": "drop",
+      "name": "--z-dropbar-lg-padding",
+      "scope": ".z-dropbar-lg"
+    },
+    {
+      "component": "drop",
+      "name": "--z-dropdown-bg",
+      "scope": ".z-dropdown"
+    },
+    {
+      "component": "drop",
+      "name": "--z-dropdown-bg-o",
+      "scope": ".z-dropdown"
+    },
+    {
+      "component": "drop",
+      "name": "--z-dropdown-border-color",
+      "scope": ".z-dropdown"
+    },
+    {
+      "component": "drop",
+      "name": "--z-dropdown-border-color-o",
+      "scope": ".z-dropdown"
+    },
+    {
+      "component": "drop",
+      "name": "--z-dropdown-border-width",
+      "scope": ".z-dropdown"
+    },
+    {
+      "component": "drop",
+      "name": "--z-dropdown-color",
+      "scope": ".z-dropdown"
+    },
+    {
+      "component": "drop",
+      "name": "--z-dropdown-color-o",
+      "scope": ".z-dropdown"
+    },
+    {
+      "component": "drop",
+      "name": "--z-dropdown-dropbar-bg",
+      "scope": ".z-dropdown-dropbar"
+    },
+    {
+      "component": "drop",
+      "name": "--z-dropdown-dropbar-bg-o",
+      "scope": ".z-dropdown-dropbar"
+    },
+    {
+      "component": "drop",
+      "name": "--z-dropdown-dropbar-shadow",
+      "scope": ".z-dropdown-dropbar"
+    },
+    {
+      "component": "drop",
+      "name": "--z-dropdown-dropbar-width",
+      "scope": ".z-dropdown-dropbar"
+    },
+    {
+      "component": "drop",
+      "name": "--z-dropdown-radius",
+      "scope": ".z-dropdown"
+    },
+    {
+      "component": "drop",
+      "name": "--z-dropdown-shadow",
+      "scope": ".z-dropdown"
+    },
+    {
+      "component": "drop",
+      "name": "--z-dropdown-width",
+      "scope": ".z-dropdown"
+    },
+    {
+      "component": "drop",
+      "name": "--z-dropnav-z",
+      "scope": ".z-dropnav-dropbar"
+    },
+    {
+      "component": "lightbox",
+      "name": "--z-lightbox-bg",
+      "scope": ".z-lightbox"
+    },
+    {
+      "component": "lightbox",
+      "name": "--z-lightbox-bg-o",
+      "scope": ".z-lightbox"
+    },
+    {
+      "component": "lightbox",
+      "name": "--z-lightbox-blur",
+      "scope": ".z-lightbox"
+    },
+    {
+      "component": "lightbox",
+      "name": "--z-lightbox-caption-bg",
+      "scope": ".z-lightbox-caption"
+    },
+    {
+      "component": "lightbox",
+      "name": "--z-lightbox-caption-bg-o",
+      "scope": ".z-lightbox-caption"
+    },
+    {
+      "component": "lightbox",
+      "name": "--z-lightbox-caption-color",
+      "scope": ".z-lightbox-caption"
+    },
+    {
+      "component": "lightbox",
+      "name": "--z-lightbox-caption-color-o",
+      "scope": ".z-lightbox-caption"
+    },
+    {
+      "component": "lightbox",
+      "name": "--z-lightbox-caption-padding",
+      "scope": ".z-lightbox-caption"
+    },
+    {
+      "component": "lightbox",
+      "name": "--z-lightbox-iframe-height",
+      "scope": ".z-lightbox-iframe"
+    },
+    {
+      "component": "lightbox",
+      "name": "--z-lightbox-iframe-width",
+      "scope": ".z-lightbox-iframe"
+    },
+    {
+      "component": "lightbox",
+      "name": "--z-lightbox-thumb-max-height",
+      "scope": ".z-lightbox-thumbnav:not(.z-lightbox-thumbnav-vertical) :where(img, video)"
+    },
+    {
+      "component": "lightbox",
+      "name": "--z-lightbox-thumb-max-width",
+      "scope": ".z-lightbox-thumbnav-vertical :where(img, video)"
+    },
+    {
+      "component": "lightbox",
+      "name": "--z-lightbox-transition",
+      "scope": ".z-lightbox"
+    },
+    {
+      "component": "lightbox",
+      "name": "--z-lightbox-z-index",
+      "scope": ".z-lightbox"
+    },
+    {
+      "component": "lightbox",
+      "name": "--z-lightbox-zoom-scale",
+      "scope": ".z-lightbox-items > .z-lightbox-zoomed > img"
+    },
+    {
+      "component": "select",
+      "name": "--z-custom-select-item-check-margin",
+      "scope": ".z-custom-select-item-check"
+    },
+    {
+      "component": "select",
+      "name": "--z-custom-select-item-icon-margin",
+      "scope": ".z-custom-select-item-icon"
+    },
+    {
+      "component": "select",
+      "name": "--z-custom-select-list-max-height",
+      "scope": ".z-custom-select-list"
+    },
+    {
+      "component": "select",
+      "name": "--z-custom-select-search-icon-margin",
+      "scope": ".z-custom-select-search"
+    },
+    {
+      "component": "select",
+      "name": "--z-custom-select-search-icon-opacity",
+      "scope": ".z-custom-select-search"
+    },
+    {
+      "component": "select",
+      "name": "--z-custom-select-search-input-padding",
+      "scope": ".z-custom-select-search"
+    },
+    {
+      "component": "select",
+      "name": "--z-custom-select-search-padding",
+      "scope": ".z-custom-select-search"
+    },
+    {
+      "component": "input-tag",
+      "name": "--z-input-tag-border-color",
+      "scope": ".z-input-tag"
+    },
+    {
+      "component": "input-tag",
+      "name": "--z-input-tag-border-color-o",
+      "scope": ".z-input-tag"
+    },
+    {
+      "component": "input-tag",
+      "name": "--z-input-tag-border-width",
+      "scope": ".z-input-tag"
+    },
+    {
+      "component": "input-tag",
+      "name": "--z-input-tag-focus-ring-color",
+      "scope": ".z-input-tag"
+    },
+    {
+      "component": "input-tag",
+      "name": "--z-input-tag-focus-ring-color-o",
+      "scope": ".z-input-tag"
+    },
+    {
+      "component": "input-tag",
+      "name": "--z-input-tag-gap",
+      "scope": ".z-input-tag"
+    },
+    {
+      "component": "input-tag",
+      "name": "--z-input-tag-input-color",
+      "scope": ".z-input-tag input"
+    },
+    {
+      "component": "input-tag",
+      "name": "--z-input-tag-input-color-o",
+      "scope": ".z-input-tag input"
+    },
+    {
+      "component": "input-tag",
+      "name": "--z-input-tag-input-min-height",
+      "scope": ".z-input-tag input"
+    },
+    {
+      "component": "input-tag",
+      "name": "--z-input-tag-input-padding",
+      "scope": ".z-input-tag input"
+    },
+    {
+      "component": "input-tag",
+      "name": "--z-input-tag-list-gap",
+      "scope": ".z-input-tag-list"
+    },
+    {
+      "component": "input-tag",
+      "name": "--z-input-tag-min-height",
+      "scope": ".z-input-tag"
+    },
+    {
+      "component": "input-tag",
+      "name": "--z-input-tag-padding",
+      "scope": ".z-input-tag"
+    },
+    {
+      "component": "input-tag",
+      "name": "--z-input-tag-radius",
+      "scope": ".z-input-tag"
+    },
+    {
+      "component": "input-tag",
+      "name": "--z-input-tag-shadow",
+      "scope": ".z-input-tag"
+    },
+    {
+      "component": "input-pin",
+      "name": "--z-input-pin-focus-ring-color",
+      "scope": ".z-input-pin"
+    },
+    {
+      "component": "input-pin",
+      "name": "--z-input-pin-focus-ring-color-o",
+      "scope": ".z-input-pin"
+    },
+    {
+      "component": "input-pin",
+      "name": "--z-input-pin-input-border-color",
+      "scope": ".z-input-pin input"
+    },
+    {
+      "component": "input-pin",
+      "name": "--z-input-pin-input-border-color-o",
+      "scope": ".z-input-pin input"
+    },
+    {
+      "component": "input-pin",
+      "name": "--z-input-pin-radius",
+      "scope": ".z-input-pin"
+    },
+    {
+      "component": "input-pin",
+      "name": "--z-input-pin-separated-gap",
+      "scope": ".z-input-pin.z-input-pin-separated"
+    },
+    {
+      "component": "input-pin",
+      "name": "--z-input-pin-separated-input-shadow",
+      "scope": ".z-input-pin.z-input-pin-separated"
+    },
+    {
+      "component": "input-pin",
+      "name": "--z-input-pin-shadow",
+      "scope": ".z-input-pin"
+    },
+    {
+      "component": "input-range",
+      "name": "--z-input-range-fill-bg",
+      "scope": ".z-input-range-fill"
+    },
+    {
+      "component": "input-range",
+      "name": "--z-input-range-fill-bg-o",
+      "scope": ".z-input-range-fill"
+    },
+    {
+      "component": "input-range",
+      "name": "--z-input-range-knob-bg",
+      "scope": ".z-input-range-knob"
+    },
+    {
+      "component": "input-range",
+      "name": "--z-input-range-knob-bg-o",
+      "scope": ".z-input-range-knob"
+    },
+    {
+      "component": "input-range",
+      "name": "--z-input-range-knob-border-color",
+      "scope": ".z-input-range-knob"
+    },
+    {
+      "component": "input-range",
+      "name": "--z-input-range-knob-border-color-o",
+      "scope": ".z-input-range-knob"
+    },
+    {
+      "component": "input-range",
+      "name": "--z-input-range-knob-radius",
+      "scope": ".z-input-range-knob"
+    },
+    {
+      "component": "input-range",
+      "name": "--z-input-range-knob-shadow",
+      "scope": ".z-input-range-knob"
+    },
+    {
+      "component": "input-range",
+      "name": "--z-input-range-knob-size",
+      "scope": ".z-input-range-knob"
+    },
+    {
+      "component": "input-range",
+      "name": "--z-input-range-label-offset-y",
+      "scope": ".z-input-range"
+    },
+    {
+      "component": "input-range",
+      "name": "--z-input-range-track-bg",
+      "scope": ".z-input-range-runnable"
+    },
+    {
+      "component": "input-range",
+      "name": "--z-input-range-track-bg-o",
+      "scope": ".z-input-range-runnable"
+    },
+    {
+      "component": "input-range",
+      "name": "--z-input-range-track-height",
+      "scope": ".z-input-range"
+    },
+    {
+      "component": "input-range",
+      "name": "--z-input-range-track-radius",
+      "scope": ".z-input-range"
+    },
+    {
+      "component": "input-date",
+      "name": "--z-datepicker-spacing",
+      "scope": ".z-datepicker-dropdown"
+    },
+    {
+      "component": "input-time",
+      "name": "--z-input-time-column-gap",
+      "scope": ".z-input-time"
+    },
+    {
+      "component": "input-time",
+      "name": "--z-input-time-input-width",
+      "scope": ".z-input-time"
+    },
+    {
+      "component": "icon",
+      "name": "--z-icon-image-size",
+      "scope": ".z-icon-image"
+    },
+    {
+      "component": "keyval",
+      "name": "--z-kv-border-color",
+      "scope": ".z-kv"
+    },
+    {
+      "component": "keyval",
+      "name": "--z-kv-border-color-o",
+      "scope": ".z-kv"
+    },
+    {
+      "component": "nav",
+      "name": "--z-dropdown-nav-divider-border-color",
+      "scope": ".z-dropdown-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-dropdown-nav-divider-border-color-o",
+      "scope": ".z-dropdown-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-dropdown-nav-divider-border-width",
+      "scope": ".z-dropdown-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-dropdown-nav-divider-margin",
+      "scope": ".z-dropdown-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-dropdown-nav-header-margin",
+      "scope": ".z-dropdown-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-dropdown-nav-header-padding",
+      "scope": ".z-dropdown-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-dropdown-nav-header-weight",
+      "scope": ".z-dropdown-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-dropdown-nav-item-hover-bg",
+      "scope": ".z-dropdown-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-dropdown-nav-item-hover-bg-o",
+      "scope": ".z-dropdown-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-dropdown-nav-item-hover-color",
+      "scope": ".z-dropdown-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-dropdown-nav-item-hover-color-o",
+      "scope": ".z-dropdown-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-dropdown-nav-item-margin",
+      "scope": ".z-dropdown-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-dropdown-nav-item-padding",
+      "scope": ".z-dropdown-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-divider-color",
+      "scope": ".z-nav-divider"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-divider-color-o",
+      "scope": ".z-nav-divider"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-header-margin",
+      "scope": ".z-nav-header"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-header-padding",
+      "scope": ".z-nav-header"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-item-active-bg",
+      "scope": ".z-nav-alt"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-item-active-bg-o",
+      "scope": ".z-nav-alt"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-item-active-color",
+      "scope": ".z-nav-alt"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-item-active-color-o",
+      "scope": ".z-nav-alt"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-item-active-font-weight",
+      "scope": ".z-nav-alt"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-item-bg",
+      "scope": ".z-nav-alt > li.z-active"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-item-bg-o",
+      "scope": ".z-nav-alt > li.z-active"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-item-color",
+      "scope": ".z-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-item-color-o",
+      "scope": ".z-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-item-font-weight",
+      "scope": ".z-nav-default > li.z-active"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-item-hover-bg",
+      "scope": ".z-nav-alt"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-item-hover-bg-o",
+      "scope": ".z-nav-alt"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-item-hover-color",
+      "scope": ".z-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-item-hover-color-o",
+      "scope": ".z-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-item-margin",
+      "scope": ".z-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-item-padding",
+      "scope": ".z-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-radius",
+      "scope": ".z-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-sub-active-bg",
+      "scope": ".z-nav-sub"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-sub-active-bg-o",
+      "scope": ".z-nav-sub"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-sub-border",
+      "scope": ".z-nav-sub, .z-nav-sub ul"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-sub-border-o",
+      "scope": ".z-nav-sub, .z-nav-sub ul"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-sub-border-w",
+      "scope": ".z-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-sub-item-margin",
+      "scope": ".z-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-sub-item-padding",
+      "scope": ".z-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-subnav-item-active-background",
+      "scope": ".z-subnav-primary"
+    },
+    {
+      "component": "nav",
+      "name": "--z-subnav-item-active-background-o",
+      "scope": ".z-subnav-primary"
+    },
+    {
+      "component": "nav",
+      "name": "--z-subnav-item-active-color",
+      "scope": ".z-subnav-primary"
+    },
+    {
+      "component": "nav",
+      "name": "--z-subnav-item-active-color-o",
+      "scope": ".z-subnav-primary"
+    },
+    {
+      "component": "nav",
+      "name": "--z-subnav-item-active-hover-background",
+      "scope": ".z-subnav-primary"
+    },
+    {
+      "component": "nav",
+      "name": "--z-subnav-item-active-hover-background-o",
+      "scope": ".z-subnav-primary"
+    },
+    {
+      "component": "nav",
+      "name": "--z-subnav-item-active-hover-color",
+      "scope": ".z-subnav-primary"
+    },
+    {
+      "component": "nav",
+      "name": "--z-subnav-item-active-hover-color-o",
+      "scope": ".z-subnav-primary"
+    },
+    {
+      "component": "nav",
+      "name": "--z-subnav-item-color",
+      "scope": ".z-subnav > * > :first-child"
+    },
+    {
+      "component": "nav",
+      "name": "--z-subnav-item-color-o",
+      "scope": ".z-subnav > * > :first-child"
+    },
+    {
+      "component": "nav",
+      "name": "--z-subnav-item-height",
+      "scope": ".z-subnav > * > :first-child"
+    },
+    {
+      "component": "nav",
+      "name": "--z-subnav-item-hover-color",
+      "scope": ".z-subnav > * > :first-child"
+    },
+    {
+      "component": "nav",
+      "name": "--z-subnav-item-hover-color-o",
+      "scope": ".z-subnav > * > :first-child"
+    },
+    {
+      "component": "nav",
+      "name": "--z-subnav-item-padding",
+      "scope": ".z-subnav > * > :first-child"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-bg",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-bg-o",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-blur",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-border-color",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-border-color-o",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-border-width",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-dot-active-color",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-dot-active-length",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-dot-active-o",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-dot-color",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-dot-hover-o",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-dot-o",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-dot-radius",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-dot-size",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-gap",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-padding",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-radius",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-shadow",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "dotnav",
+      "name": "--z-dotnav-transition",
+      "scope": ".z-dotnav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-active-bg",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-active-bg-o",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-active-color",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-active-color-o",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-bg",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-bg-o",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-border-color",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-border-color-o",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-border-width",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-height",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-hover-bg",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-hover-bg-o",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-hover-color",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-hover-color-o",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-large-padding",
+      "scope": ".z-slidenav-lg"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-radius",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-shadow",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-svg-height",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-svg-width",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "slidenav",
+      "name": "--z-slidenav-width",
+      "scope": ".z-slidenav"
+    },
+    {
+      "component": "thumbnav",
+      "name": "--z-thumbnav-item-padding-horizontal",
+      "scope": ".z-thumbnav"
+    },
+    {
+      "component": "thumbnav",
+      "name": "--z-thumbnav-item-padding-vertical",
+      "scope": ".z-thumbnav-vertical"
+    },
+    {
+      "component": "thumbnav",
+      "name": "--z-thumbnav-overlay-active-opacity",
+      "scope": ".z-thumbnav"
+    },
+    {
+      "component": "thumbnav",
+      "name": "--z-thumbnav-overlay-bg",
+      "scope": ".z-thumbnav > * > *::after"
+    },
+    {
+      "component": "thumbnav",
+      "name": "--z-thumbnav-overlay-hover-opacity",
+      "scope": ".z-thumbnav"
+    },
+    {
+      "component": "thumbnav",
+      "name": "--z-thumbnav-overlay-transition",
+      "scope": ".z-thumbnav"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-gap",
+      "scope": ".z-pagination"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-bg",
+      "scope": ".z-pagination-default > * > *"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-bg-o",
+      "scope": ".z-pagination-default > * > *"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-border-color",
+      "scope": ".z-pagination-default > * > *"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-border-color-o",
+      "scope": ".z-pagination-default > * > *"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-color",
+      "scope": ".z-pagination-default > * > *"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-color-o",
+      "scope": ".z-pagination-default > * > *"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-font-size",
+      "scope": ".z-pagination"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-font-weight",
+      "scope": ".z-pagination"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-gap",
+      "scope": ".z-pagination"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-height",
+      "scope": ".z-pagination"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-hover-bg",
+      "scope": ".z-pagination-default > * > *"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-hover-bg-o",
+      "scope": ".z-pagination-default > * > *"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-hover-color",
+      "scope": ".z-pagination-default > * > *"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-hover-color-o",
+      "scope": ".z-pagination-default > * > *"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-icon-size",
+      "scope": ".z-pagination"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-line-height",
+      "scope": ".z-pagination"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-padding",
+      "scope": ".z-pagination"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-padding-block",
+      "scope": ".z-pagination"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-padding-inline",
+      "scope": ".z-pagination"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-radius",
+      "scope": ".z-pagination"
+    },
+    {
+      "component": "pagination",
+      "name": "--z-pagination-item-shadow",
+      "scope": ".z-pagination"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-avatar-bg",
+      "scope": ".z-comment-avatar"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-avatar-bg-o",
+      "scope": ".z-comment-avatar"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-avatar-radius",
+      "scope": ".z-comment-avatar"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-avatar-size",
+      "scope": ".z-comment-avatar"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-header-margin",
+      "scope": ".z-comment-header"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-list-gap",
+      "scope": ".z-comment-list > :nth-child(n + 2)"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-meta-font-size",
+      "scope": ".z-comment-meta"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-meta-line-height",
+      "scope": ".z-comment-meta"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-meta-margin-top",
+      "scope": ".z-comment-meta"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-nested-border-color",
+      "scope": ".z-comment-list .z-comment ~ ul"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-nested-border-color-o",
+      "scope": ".z-comment-list .z-comment ~ ul"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-nested-border-width",
+      "scope": ".z-comment-list .z-comment ~ ul"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-nested-item-gap",
+      "scope": ".z-comment-list .z-comment ~ ul > :nth-child(n + 2)"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-nested-item-margin",
+      "scope": ".z-comment-list .z-comment ~ ul > li"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-nested-margin",
+      "scope": ".z-comment-list .z-comment ~ ul"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-nested-margin-top",
+      "scope": ".z-comment-list .z-comment ~ ul"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-padding",
+      "scope": ".z-comment"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-primary-bg",
+      "scope": ".z-comment-primary"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-primary-bg-o",
+      "scope": ".z-comment-primary"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-primary-color",
+      "scope": ".z-comment-primary"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-primary-color-o",
+      "scope": ".z-comment-primary"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-primary-radius",
+      "scope": ".z-comment-primary"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-title-font-size",
+      "scope": ".z-comment-title"
+    },
+    {
+      "component": "comment",
+      "name": "--z-comment-title-font-weight",
+      "scope": ".z-comment-title"
+    },
+    {
+      "component": "leader",
+      "name": "--z-leader-spacing",
+      "scope": ".z-leader-fill::after"
+    },
+    {
+      "component": "placeholder",
+      "name": "--z-placeholder-border-color",
+      "scope": ".z-placeholder"
+    },
+    {
+      "component": "placeholder",
+      "name": "--z-placeholder-border-color-o",
+      "scope": ".z-placeholder"
+    },
+    {
+      "component": "placeholder",
+      "name": "--z-placeholder-margin-bottom",
+      "scope": ".z-placeholder"
+    },
+    {
+      "component": "placeholder",
+      "name": "--z-placeholder-padding",
+      "scope": ".z-placeholder"
+    },
+    {
+      "component": "tag",
+      "name": "--z-tag-bg",
+      "scope": ".z-tag"
+    },
+    {
+      "component": "tag",
+      "name": "--z-tag-bg-o",
+      "scope": ".z-tag"
+    },
+    {
+      "component": "tag",
+      "name": "--z-tag-color",
+      "scope": ".z-tag"
+    },
+    {
+      "component": "tag",
+      "name": "--z-tag-color-o",
+      "scope": ".z-tag"
+    },
+    {
+      "component": "tag",
+      "name": "--z-tag-font-size",
+      "scope": ".z-tag"
+    },
+    {
+      "component": "tag",
+      "name": "--z-tag-gap",
+      "scope": ".z-tag"
+    },
+    {
+      "component": "tag",
+      "name": "--z-tag-height",
+      "scope": ".z-tag"
+    },
+    {
+      "component": "tag",
+      "name": "--z-tag-hover-duration",
+      "scope": ".z-tag"
+    },
+    {
+      "component": "tag",
+      "name": "--z-tag-hover-opacity",
+      "scope": ".z-tag"
+    },
+    {
+      "component": "tag",
+      "name": "--z-tag-line-height",
+      "scope": ".z-tag"
+    },
+    {
+      "component": "tag",
+      "name": "--z-tag-padding",
+      "scope": ".z-tag"
+    },
+    {
+      "component": "tag",
+      "name": "--z-tag-radius",
+      "scope": ".z-tag"
     }
   ],
-  "generatedAt": "2026-11-29T16:25:00+08:00",
+  "generatedAt": "2026-11-30T22:10:02+08:00",
   "icons": [
     {
       "key": "arrow-down",
@@ -1046,6 +3544,18 @@
       "key": "arrow-up",
       "usedBy": [
         "command"
+      ]
+    },
+    {
+      "key": "calendar",
+      "usedBy": [
+        "input-date"
+      ]
+    },
+    {
+      "key": "check",
+      "usedBy": [
+        "select"
       ]
     },
     {
@@ -1061,19 +3571,56 @@
       ]
     },
     {
+      "key": "chevrons-up-down",
+      "usedBy": [
+        "select"
+      ]
+    },
+    {
       "key": "corner-down-left",
       "usedBy": [
         "command"
       ]
     },
     {
+      "key": "eye",
+      "usedBy": [
+        "keyval"
+      ]
+    },
+    {
+      "key": "eye-off",
+      "usedBy": [
+        "keyval"
+      ]
+    },
+    {
+      "key": "plus",
+      "usedBy": [
+        "keyval"
+      ]
+    },
+    {
       "key": "search",
       "usedBy": [
-        "command"
+        "command",
+        "select"
+      ]
+    },
+    {
+      "key": "trash-2",
+      "usedBy": [
+        "keyval"
+      ]
+    },
+    {
+      "key": "wand",
+      "usedBy": [
+        "keyval"
       ]
     }
   ],
   "package": "0build",
   "schemaVersion": 1,
-  "version": "0.8.0"
+  "version": "0.8.1"
 }

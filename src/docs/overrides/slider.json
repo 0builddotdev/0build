@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "slider",
+  "title": "Slider",
+  "category": "navigation",
+  "summary": "Scroll-snap carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.",
+  "descriptions": {
+    "attributes": {
+      "sets": "Navigates by viewport-wide sets of items instead of one item at a time; snap points land on set anchors.",
+      "center": "Centers the active item in the viewport instead of aligning it to the start.",
+      "active-mode": "Which visible items get the active class: `all` visible items (default) or only the `first`."
+    },
+    "parts": {
+      "active": "Class applied to active slides and nav controls (default `z-active`).",
+      "dragging": "Class applied to the items list while a pointer drag is in progress (default `z-dragging`).",
+      "next": "Marker part for the next-arrow control (`data-part=\"next\"`).",
+      "previous": "Marker part for the previous-arrow control (`data-part=\"previous\"`)."
+    },
+    "methods": {
+      "show": "Navigates to an index, `next`/`previous`/`first`/`last`, or a slide's `data-value`/id; resolves to whether the index changed. Cancelable `before-*` events can veto it.",
+      "refresh": "Re-measures the track and re-initializes navigation, autoplay, and observers."
+    },
+    "cssClasses": {
+      ".z-slider": "Root class, also styled on the `z-slider` host.",
+      ".z-slider-container": "Optional outer wrapper clipping the track.",
+      ".z-slider-items": "The scrollable, scroll-snapping track holding the slides.",
+      ".z-dragging": "State class on the track during a drag; disables snap and smooth scrolling."
+    }
+  },
+  "roleOverrides": {
+    "cssClasses": {
+      ".z-slider-items": "element"
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["ArrowLeft", "ArrowRight"],
+      "action": "Previous/next slide (direction flips in RTL)."
+    },
+    {
+      "keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"],
+      "action": "Move within a nav tablist; Home/End jump to the first/last slide.",
+      "when": "Focus is inside a `.z-slider-nav` list."
+    }
+  ],
+  "accessibilityNotes": [
+    "The host is a `role=\"region\"` with `aria-roledescription=\"carousel\"`; slides are `tabpanel`s (with nav) or `group`s labeled `n of total`.",
+    "Nav lists become `role=\"tablist\"` with roving tabindex; arrow controls get `aria-controls` and localized labels.",
+    "The items list is `aria-live=\"polite\"`, switched to `off` while autoplay runs."
+  ],
+  "notes": [
+    "The track is `.z-slider-items` (or `[data-part=\"items\"]` / `[data-part=\"list\"]`); nav is `.z-slider-nav` (or `[data-part=\"nav\"]`).",
+    "Nav controls target slides with `data-slider-item=\"<index|value>\"`; `data-slider-ignore` excludes a child from the slide list.",
+    "Looping reorders slides with CSS `order` and scroll compensation, so the DOM order (and tab order) stays canonical; `finite` disables it.",
+    "Drag navigation suppresses the follow-up click and ignores interactive content (buttons, inputs, `[data-no-drag]`, …).",
+    "Slide videos with `data-autoplay` play while active; others pause unless `data-keep-playing` is set."
+  ],
+  "related": ["slideshow", "switcher"]
+}

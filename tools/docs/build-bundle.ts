@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { execSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -28,6 +28,15 @@ import {
 } from './render-markdown.ts';
 import { docsDir, readJsonFile, registryDir, repoRoot, writeJsonFile, writeTextFile } from './util.ts';
 
+// Normalize CRLF so a Windows autocrlf checkout builds byte-identical files and hashes.
+export function normalizeEol(text: string): string {
+  return text.replace(/\r\n/g, '\n');
+}
+
+export function hashBundleFile(path: string): string {
+  return createHash('sha256').update(normalizeEol(readFileSync(path, 'utf8'))).digest('hex');
+}
+
 function langOf(file: string): string {
   const map: Record<string, string> = {
     '.html': 'html',
@@ -51,7 +60,7 @@ function compileBlocks(
       return {
         type: block.type,
         lang: langOf(file),
-        code: stripDocsOnly(read(file)),
+        code: stripDocsOnly(normalizeEol(read(file))),
       } as CompiledBlock;
     }
 
@@ -165,7 +174,7 @@ function buildBundle(): void {
       mkdirSync(to, { recursive: true });
 
       for (const file of readdirSync(from).sort()) {
-        copyFileSync(join(from, file), join(to, file));
+        writeFileSync(join(to, file), normalizeEol(readFileSync(join(from, file), 'utf8')));
       }
     }
   }
@@ -180,10 +189,13 @@ function buildBundle(): void {
       mkdirSync(to, { recursive: true });
 
       for (const file of readdirSync(join(guidesSrc, entry.name)).sort()) {
-        copyFileSync(join(guidesSrc, entry.name, file), join(to, file));
+        writeFileSync(
+          join(to, file),
+          normalizeEol(readFileSync(join(guidesSrc, entry.name, file), 'utf8')),
+        );
       }
     } else {
-      copyFileSync(join(guidesSrc, entry.name), to);
+      writeFileSync(to, normalizeEol(readFileSync(join(guidesSrc, entry.name), 'utf8')));
     }
   }
 
@@ -278,7 +290,7 @@ function buildBundle(): void {
     const dir = join(kitDir, sub);
 
     for (const rel of walkFiles(dir)) {
-      files[`${sub}/${rel}`] = createHash('sha256').update(readFileSync(join(dir, rel))).digest('hex');
+      files[`${sub}/${rel}`] = hashBundleFile(join(dir, rel));
     }
   }
   const manifest: Manifest = {

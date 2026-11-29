@@ -1,0 +1,802 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [],
+    "notes": [
+      "The host is a `role=\"region\"` with `aria-roledescription=\"carousel\"`; slides are `tabpanel`s (with nav) or `group`s labeled `n of total`.",
+      "Nav lists become `role=\"tablist\"` with roving tabindex; arrow controls get `aria-controls` and localized labels.",
+      "The items list is `aria-live=\"polite\"`, switched to `off` while autoplay runs."
+    ]
+  },
+  "attributes": [
+    {
+      "default": "false",
+      "description": "Navigates by viewport-wide sets of items instead of one item at a time; snap points land on set anchors.",
+      "from": null,
+      "name": "sets",
+      "property": "sets",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Centers the active item in the viewport instead of aligning it to the start.",
+      "from": null,
+      "name": "center",
+      "property": "center",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "'all'",
+      "description": "Which visible items get the active class: `all` visible items (default) or only the `first`.",
+      "from": null,
+      "name": "active-mode",
+      "property": "active-mode",
+      "reflect": false,
+      "tokens": null,
+      "type": "'all' | 'first'",
+      "values": [
+        "all",
+        "first"
+      ]
+    },
+    {
+      "default": null,
+      "description": "Index of the active slide; setting it navigates to that slide. `-1` before initialization.",
+      "from": "CarouselBase",
+      "name": "active",
+      "property": "active",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Stops at the first/last slide instead of looping; boundary controls are hidden and disabled.",
+      "from": "CarouselBase",
+      "name": "finite",
+      "property": "finite",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Advances automatically every `autoplay-interval` ms; ticks pause while hovered, focused within, dragging, or the document is hidden.",
+      "from": "CarouselBase",
+      "name": "autoplay",
+      "property": "autoplay",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "7000",
+      "description": "Autoplay interval in milliseconds (minimum 500, default 7000).",
+      "from": "CarouselBase",
+      "name": "autoplay-interval",
+      "property": "autoplay-interval",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Keeps autoplay running while the pointer is over the carousel.",
+      "from": "CarouselBase",
+      "name": "no-pause-on-hover",
+      "property": "no-pause-on-hover",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Disables pointer drag/swipe navigation.",
+      "from": "CarouselBase",
+      "name": "no-drag",
+      "property": "no-drag",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "0",
+      "description": "Transition duration in ms. When unset, the component default (slider 350, slideshow 450) divided by `velocity` is used; an explicit `0` makes transitions instant.",
+      "from": "CarouselBase",
+      "name": "duration",
+      "property": "duration",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "1",
+      "description": "Speed multiplier applied to the default duration (default 1); ignored when `duration` is set.",
+      "from": "CarouselBase",
+      "name": "velocity",
+      "property": "velocity",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "CSS easing for programmatic transitions; empty uses the component default.",
+      "from": "CarouselBase",
+      "name": "easing",
+      "property": "easing",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "category": "navigation",
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-slider",
+      "class": ".z-dragging",
+      "description": "State class on the track during a drag; disables snap and smooth scrolling.",
+      "role": "state"
+    },
+    {
+      "appliesTo": "z-slider",
+      "class": ".z-slider",
+      "description": "Root class, also styled on the `z-slider` host.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-slider",
+      "class": ".z-slider-container",
+      "description": "Optional outer wrapper clipping the track.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-slider",
+      "class": ".z-slider-items",
+      "description": "The scrollable, scroll-snapping track holding the slides.",
+      "role": "element"
+    }
+  ],
+  "cssVars": [],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-auto-nav-item",
+      "description": "Marks nav items generated by the carousel; a fully auto nav is rebuilt to match the slide count.",
+      "from": "CarouselBase",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-autoplay",
+      "description": "On a slide video: plays it while the slide is active.",
+      "from": "CarouselBase",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-fn",
+      "description": "Marks a deferred `<template>` child whose content is mounted into the container on demand.",
+      "from": "Controller",
+      "role": "config",
+      "values": [
+        "template"
+      ]
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-keep-playing",
+      "description": "On a slide video: keeps it playing when the slide becomes inactive.",
+      "from": "CarouselBase",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-part",
+      "description": "Marks arrow controls: `data-part=\"previous\"` and `data-part=\"next\"`.",
+      "from": "CarouselBase",
+      "role": "marker",
+      "values": [
+        "next",
+        "previous"
+      ]
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-value",
+      "description": "On a slide: its command value, usable as a `show()` target and carried in event detail.",
+      "from": "CarouselBase",
+      "role": "read-only",
+      "values": []
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "description": "Cancelable; fires before the active slide changes. Detail carries `index`, `previousIndex`, `slide`, `previousSlide`, `value`, and `dir`.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "name": "z-slider:before-change"
+    },
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "description": "Cancelable; fires before the outgoing slide hides, with the same detail as `before-change`.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "name": "z-slider:before-hide"
+    },
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "description": "Cancelable; fires before the incoming slide shows, with the same detail as `before-change`.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "name": "z-slider:before-show"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when the active slide changes, with the same detail as `before-change`.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "name": "z-slider:change"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires after the outgoing slide's transition completes.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "name": "z-slider:hidden"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when the outgoing slide starts hiding.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "name": "z-slider:hide"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when deferred template content is mounted into the container.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "from": "Controller",
+      "name": "z-slider:mount"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when the incoming slide starts showing.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "name": "z-slider:show"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires after the incoming slide's transition completes.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "name": "z-slider:shown"
+    }
+  ],
+  "i18n": [],
+  "icons": [],
+  "id": "slider",
+  "inherits": [
+    "CarouselBase",
+    "Controller",
+    "Base"
+  ],
+  "keyboard": [
+    {
+      "action": "Previous/next slide (direction flips in RTL).",
+      "keys": [
+        "ArrowLeft",
+        "ArrowRight"
+      ]
+    },
+    {
+      "action": "Move within a nav tablist; Home/End jump to the first/last slide.",
+      "keys": [
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown",
+        "Home",
+        "End"
+      ],
+      "when": "Focus is inside a `.z-slider-nav` list."
+    }
+  ],
+  "kind": "controller",
+  "methods": [
+    {
+      "description": "Returns the number of slides.",
+      "from": "CarouselBase",
+      "name": "count",
+      "params": [],
+      "returns": "number",
+      "static": false
+    },
+    {
+      "description": "Returns the current active index.",
+      "from": "CarouselBase",
+      "name": "index",
+      "params": [],
+      "returns": "number",
+      "static": false
+    },
+    {
+      "description": "Advances to the next slide (wraps unless `finite`); resolves to whether the index changed.",
+      "from": "CarouselBase",
+      "name": "next",
+      "params": [
+        {
+          "default": "true",
+          "name": "animate",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<boolean>",
+      "static": false
+    },
+    {
+      "description": "Moves to the previous slide (wraps unless `finite`); resolves to whether the index changed.",
+      "from": "CarouselBase",
+      "name": "previous",
+      "params": [
+        {
+          "default": "true",
+          "name": "animate",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<boolean>",
+      "static": false
+    },
+    {
+      "description": "Re-measures the track and re-initializes navigation, autoplay, and observers.",
+      "name": "refresh",
+      "params": [],
+      "returns": "void",
+      "static": false
+    },
+    {
+      "description": "Navigates to an index, `next`/`previous`/`first`/`last`, or a slide's `data-value`/id; resolves to whether the index changed. Cancelable `before-*` events can veto it.",
+      "name": "show",
+      "params": [
+        {
+          "default": null,
+          "name": "target",
+          "optional": false,
+          "type": "number | 'next' | 'previous' | 'first' | 'last' | string"
+        },
+        {
+          "default": "true",
+          "name": "animate",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<boolean>",
+      "static": false
+    },
+    {
+      "description": "Starts the autoplay timer; a no-op unless `autoplay` is enabled.",
+      "from": "CarouselBase",
+      "name": "startAutoplay",
+      "params": [],
+      "returns": "void",
+      "static": false
+    },
+    {
+      "description": "Stops the autoplay timer.",
+      "from": "CarouselBase",
+      "name": "stopAutoplay",
+      "params": [],
+      "returns": "void",
+      "static": false
+    }
+  ],
+  "notes": [
+    "The track is `.z-slider-items` (or `[data-part=\"items\"]` / `[data-part=\"list\"]`); nav is `.z-slider-nav` (or `[data-part=\"nav\"]`).",
+    "Nav controls target slides with `data-slider-item=\"<index|value>\"`; `data-slider-ignore` excludes a child from the slide list.",
+    "Looping reorders slides with CSS `order` and scroll compensation, so the DOM order (and tab order) stays canonical; `finite` disables it.",
+    "Drag navigation suppresses the follow-up click and ignores interactive content (buttons, inputs, `[data-no-drag]`, …).",
+    "Slide videos with `data-autoplay` play while active; others pause unless `data-keep-playing` is set."
+  ],
+  "parts": {
+    "defaultClsTarget": "active",
+    "defaultStlTarget": "host-inner",
+    "items": [
+      {
+        "defaultCls": "z-active",
+        "description": "Class applied to active slides and nav controls (default `z-active`).",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "active",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-dragging",
+        "description": "Class applied to the items list while a pointer drag is in progress (default `z-dragging`).",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "dragging",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "Marker part for the next-arrow control (`data-part=\"next\"`).",
+        "foundIn": [
+          "render"
+        ],
+        "key": "next",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "Marker part for the previous-arrow control (`data-part=\"previous\"`).",
+        "foundIn": [
+          "render"
+        ],
+        "key": "previous",
+        "supportsCls": true,
+        "supportsStl": false
+      }
+    ]
+  },
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "The slider supports touch swipe and mouse drag. Slides live in `.z-slider-items`; item widths come from width utilities. Images use `loading=\"lazy\"` — the slider removes it from adjacent slides.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slider class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\">\n  <div class=\"z-slider-items\">\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\" loading=\"lazy\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">1</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\" loading=\"lazy\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">2</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\" loading=\"lazy\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">3</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\" loading=\"lazy\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">4</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\" loading=\"lazy\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">5</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\" loading=\"lazy\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">6</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\" loading=\"lazy\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">7</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\" loading=\"lazy\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">8</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\" loading=\"lazy\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">9</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\" loading=\"lazy\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">10</span>\n      </div>\n    </div>\n  </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slider-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slider-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n</z-slider>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "A responsive, draggable slider of image slides with previous/next navigation.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The `.z-slider-container` class is responsible for clipping the slider items. By default the host applies it; alternatively add it manually to any element within the slider to control which container clips.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slider>\n  <div class=\"z-slider-container\">\n    <div class=\"z-slider-items\">\n      <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n        <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n        <div class=\"z-position-center\">\n          <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">1</span>\n        </div>\n      </div>\n      <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n        <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n        <div class=\"z-position-center\">\n          <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">2</span>\n        </div>\n      </div>\n      <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n        <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n        <div class=\"z-position-center\">\n          <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">3</span>\n        </div>\n      </div>\n      <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n        <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n        <div class=\"z-position-center\">\n          <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">4</span>\n        </div>\n      </div>\n    </div>\n  </div>\n</z-slider>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "md": "Flagged: the legacy `.z-slider-container-offset` class (widen the container so box-shadows are not clipped) does not exist in 0.8 — use `center` mode for shadowed content instead.",
+          "type": "note",
+          "variant": "note"
+        }
+      ],
+      "description": "Control which element clips the slider items with .z-slider-container.",
+      "id": "02-container",
+      "order": 2,
+      "title": "Container"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To apply a gap to the slider items, add left padding to each item, then add an equally negative margin on the parent element.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slider class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\">\n  <div class=\"z-slider-items ml\" style=\"--ml: -4\">\n    <div class=\"[w] sm:[w] md:[w] pl\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">1</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w] pl\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">2</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w] pl\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">3</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w] pl\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">4</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w] pl\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">5</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w] pl\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">6</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w] pl\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">7</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w] pl\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">8</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w] pl\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">9</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w] pl\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">10</span>\n      </div>\n    </div>\n  </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slider-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slider-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n</z-slider>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Apply a gap to the slider items with left padding and an equal negative margin.",
+      "id": "03-gap",
+      "order": 3,
+      "title": "Gap"
+    },
+    {
+      "blocks": [
+        {
+          "md": "By default, items of the slider are always aligned to the left. To center the list items, add `center`.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slider class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\" center>\n  <div class=\"z-slider-items ml\" style=\"--ml: -4\">\n    <div class=\"w pl\" style=\"--w: 33.333%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">1</span>\n      </div>\n    </div>\n    <div class=\"w pl\" style=\"--w: 33.333%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">2</span>\n      </div>\n    </div>\n    <div class=\"w pl\" style=\"--w: 33.333%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">3</span>\n      </div>\n    </div>\n    <div class=\"w pl\" style=\"--w: 33.333%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">4</span>\n      </div>\n    </div>\n    <div class=\"w pl\" style=\"--w: 33.333%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">5</span>\n      </div>\n    </div>\n    <div class=\"w pl\" style=\"--w: 33.333%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">6</span>\n      </div>\n    </div>\n    <div class=\"w pl\" style=\"--w: 33.333%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">7</span>\n      </div>\n    </div>\n    <div class=\"w pl\" style=\"--w: 33.333%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">8</span>\n      </div>\n    </div>\n    <div class=\"w pl\" style=\"--w: 33.333%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">9</span>\n      </div>\n    </div>\n    <div class=\"w pl\" style=\"--w: 33.333%; --pl: 4\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">10</span>\n      </div>\n    </div>\n  </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slider-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slider-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n</z-slider>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-slider center>\n  <!-- ... -->\n</z-slider>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Center the active slide instead of aligning items to the left.",
+      "id": "04-center",
+      "order": 4,
+      "title": "Center"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To activate autoplay, add `autoplay`. Set the interval between slides with `autoplay-interval` (ms). Autoplay pauses while the slider is hovered or focused; `no-pause-on-hover` keeps it running under the pointer (0.8 inversion of the legacy `pause-on-hover`).",
+          "type": "text"
+        },
+        {
+          "code": "<z-slider class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\" autoplay autoplay-interval=\"6000\">\n  <div class=\"z-slider-items\">\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">1</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">2</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">3</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">4</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">5</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">6</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">7</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">8</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">9</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">10</span>\n      </div>\n    </div>\n  </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slider-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slider-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n</z-slider>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-slider autoplay autoplay-interval=\"6000\">\n  <!-- ... -->\n</z-slider>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Activate autoplay with an optional interval; it pauses while hovered.",
+      "id": "05-autoplay",
+      "order": 5,
+      "title": "Autoplay"
+    },
+    {
+      "blocks": [
+        {
+          "md": "By default, infinite scrolling is enabled. To disable this behavior, add `finite`. Boundary controls are hidden and disabled at the ends.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slider class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\" finite>\n  <div class=\"z-slider-items\">\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">1</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">2</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">3</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">4</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">5</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">6</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">7</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">8</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">9</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">10</span>\n      </div>\n    </div>\n  </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slider-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slider-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n</z-slider>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-slider finite>\n  <!-- ... -->\n</z-slider>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Disable the infinite loop with finite; the slider stops at the first/last slide.",
+      "id": "06-finite",
+      "order": 6,
+      "title": "Infinite Scrolling"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To loop through a set of slides instead of single items, add `sets`.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slider class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\" sets>\n  <div class=\"z-slider-items\">\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">1</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">2</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">3</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">4</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">5</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">6</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">7</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">8</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">9</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">10</span>\n      </div>\n    </div>\n  </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slider-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slider-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n</z-slider>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-slider sets>\n  <!-- ... -->\n</z-slider>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Loop through a set of slides instead of single items.",
+      "id": "07-sets",
+      "order": 7,
+      "title": "Slide Sets"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Use `data-slider-item` to target slides by index, or `next`/`previous` for adjacent slides; controls must be inside the host. An empty `.z-slider-nav` list generates its items automatically — a useful shortcut with `.z-dotnav`. Slidenav, dotnav and thumbnav classes style the navigation.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slider>\n  <div class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\">\n    <div class=\"z-slider-items\">\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">1</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">2</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">3</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">4</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">5</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">6</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">7</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">8</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">9</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">10</span>\n      </div>\n    </div>\n    </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slider-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slider-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n  </div>\n\n  <ul class=\"z-slider-nav z-dotnav mt justify-center\" style=\"--mt: 4\"></ul>\n</z-slider>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-slider>\n  <div class=\"z-slider-items\">\n    <!-- ... -->\n  </div>\n  <ul class=\"z-slider-nav z-dotnav\"></ul>\n</z-slider>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Navigate with data-slider-item controls or an auto-generated dotnav.",
+      "id": "08-navigation",
+      "order": 8,
+      "title": "Navigation"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add `.z-position-center-left-out` and `.z-position-center-right-out` to the previous/next navigation. Make sure `.z-slider-container`, which clips the slider items, does not clip the navigation too.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slider>\n  <div class=\"z-position-relative\">\n    <div class=\"z-slider-container\">\n      <div class=\"z-slider-items\">\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">1</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">2</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">3</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">4</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">5</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">6</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">7</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">8</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">9</span>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <span class=\"z-h1 color\" style=\"--color: var(--color-white)\">10</span>\n      </div>\n    </div>\n      </div>\n    </div>\n\n  <a class=\"z-slidenav z-position-center-left-out z-position-small\" href=\"#\" data-slider-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-position-center-right-out z-position-small\" href=\"#\" data-slider-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n  </div>\n\n  <ul class=\"z-slider-nav z-dotnav mt justify-center\" style=\"--mt: 4\"></ul>\n</z-slider>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Place previous/next navigation outside the clipping container.",
+      "id": "09-navigation-outside",
+      "order": 9,
+      "title": "Navigation Outside"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The slider is not restricted to images. Any content can be used like text, videos, images with text overlays or a Ken Burns effect. Here is an example using the Card component.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slider>\n  <div class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\">\n    <div class=\"z-slider-items ml\" style=\"--ml: -4\">\n    <div class=\"[w] pl\" style=\"--w: 50%; --pl: 4\">\n      <div class=\"z-card\">\n        <div class=\"z-card-media-top\">\n          <img src=\"https://picsum.photos/id/1015/1800/1200\" width=\"1800\" height=\"1200\" alt=\"\">\n        </div>\n        <div class=\"z-card-body\">\n          <h3 class=\"z-card-title\">Headline</h3>\n          <p class=\"mt\" style=\"--mt: 4\">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>\n        </div>\n      </div>\n    </div>\n    <div class=\"[w] pl\" style=\"--w: 50%; --pl: 4\">\n      <div class=\"z-card\">\n        <div class=\"z-card-media-top\">\n          <img src=\"https://picsum.photos/id/1016/1800/1200\" width=\"1800\" height=\"1200\" alt=\"\">\n        </div>\n        <div class=\"z-card-body\">\n          <h3 class=\"z-card-title\">Headline</h3>\n          <p class=\"mt\" style=\"--mt: 4\">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>\n        </div>\n      </div>\n    </div>\n    <div class=\"[w] pl\" style=\"--w: 50%; --pl: 4\">\n      <div class=\"z-card\">\n        <div class=\"z-card-media-top\">\n          <img src=\"https://picsum.photos/id/1018/1800/1200\" width=\"1800\" height=\"1200\" alt=\"\">\n        </div>\n        <div class=\"z-card-body\">\n          <h3 class=\"z-card-title\">Headline</h3>\n          <p class=\"mt\" style=\"--mt: 4\">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>\n        </div>\n      </div>\n    </div>\n    <div class=\"[w] pl\" style=\"--w: 50%; --pl: 4\">\n      <div class=\"z-card\">\n        <div class=\"z-card-media-top\">\n          <img src=\"https://picsum.photos/id/1019/1800/1200\" width=\"1800\" height=\"1200\" alt=\"\">\n        </div>\n        <div class=\"z-card-body\">\n          <h3 class=\"z-card-title\">Headline</h3>\n          <p class=\"mt\" style=\"--mt: 4\">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>\n        </div>\n      </div>\n    </div>\n    <div class=\"[w] pl\" style=\"--w: 50%; --pl: 4\">\n      <div class=\"z-card\">\n        <div class=\"z-card-media-top\">\n          <img src=\"https://picsum.photos/id/1020/1800/1200\" width=\"1800\" height=\"1200\" alt=\"\">\n        </div>\n        <div class=\"z-card-body\">\n          <h3 class=\"z-card-title\">Headline</h3>\n          <p class=\"mt\" style=\"--mt: 4\">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>\n        </div>\n      </div>\n    </div>\n    </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slider-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slider-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n  </div>\n\n  <ul class=\"z-slider-nav z-dotnav mt justify-center\" style=\"--mt: 4\"></ul>\n</z-slider>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "md": "Flagged: the legacy `.z-slider-container-offset` class (prevent box-shadow clipping) does not exist in 0.8 — use `center` mode for content items with a box shadow.",
+          "type": "note",
+          "variant": "note"
+        }
+      ],
+      "description": "The slider is not restricted to images — any content works, here cards.",
+      "id": "10-card",
+      "order": 10,
+      "title": "Card"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add content overlays using the position classes (`.z-position-center` etc.). They allow you to place the content anywhere inside the slide.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slider class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\">\n  <div class=\"z-slider-items\">\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <h1 class=\"z-h1 color\" style=\"--color: var(--color-white)\">1</h1>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <h1 class=\"z-h1 color\" style=\"--color: var(--color-white)\">2</h1>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <h1 class=\"z-h1 color\" style=\"--color: var(--color-white)\">3</h1>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <h1 class=\"z-h1 color\" style=\"--color: var(--color-white)\">4</h1>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <h1 class=\"z-h1 color\" style=\"--color: var(--color-white)\">5</h1>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <h1 class=\"z-h1 color\" style=\"--color: var(--color-white)\">6</h1>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <h1 class=\"z-h1 color\" style=\"--color: var(--color-white)\">7</h1>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <h1 class=\"z-h1 color\" style=\"--color: var(--color-white)\">8</h1>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <h1 class=\"z-h1 color\" style=\"--color: var(--color-white)\">9</h1>\n      </div>\n    </div>\n    <div class=\"[w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-position-center\">\n        <h1 class=\"z-h1 color\" style=\"--color: var(--color-white)\">10</h1>\n      </div>\n    </div>\n  </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slider-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slider-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n</z-slider>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Place content anywhere inside a slide with the position classes.",
+      "id": "11-content-overlays",
+      "order": 11,
+      "title": "Content Overlays"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To toggle transitions on hover, use the `.z-transition-toggle` class and `tabindex=\"0\"`. This triggers the transition when the element is hovered or focused.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slider>\n  <div class=\"z-slider-items\">\n    <div class=\"z-transition-toggle [w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\" tabindex=\"0\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-panel z-position-center\">\n        <h1 class=\"z-transition-slide-bottom-small z-h1 color\" style=\"--color: var(--color-white)\">1</h1>\n      </div>\n    </div>\n    <div class=\"z-transition-toggle [w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\" tabindex=\"0\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-panel z-position-center\">\n        <h1 class=\"z-transition-slide-bottom-small z-h1 color\" style=\"--color: var(--color-white)\">2</h1>\n      </div>\n    </div>\n    <div class=\"z-transition-toggle [w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\" tabindex=\"0\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-panel z-position-center\">\n        <h1 class=\"z-transition-slide-bottom-small z-h1 color\" style=\"--color: var(--color-white)\">3</h1>\n      </div>\n    </div>\n    <div class=\"z-transition-toggle [w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\" tabindex=\"0\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-panel z-position-center\">\n        <h1 class=\"z-transition-slide-bottom-small z-h1 color\" style=\"--color: var(--color-white)\">4</h1>\n      </div>\n    </div>\n    <div class=\"z-transition-toggle [w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\" tabindex=\"0\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-panel z-position-center\">\n        <h1 class=\"z-transition-slide-bottom-small z-h1 color\" style=\"--color: var(--color-white)\">5</h1>\n      </div>\n    </div>\n    <div class=\"z-transition-toggle [w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\" tabindex=\"0\">\n      <img src=\"https://picsum.photos/id/1015/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-panel z-position-center\">\n        <h1 class=\"z-transition-slide-bottom-small z-h1 color\" style=\"--color: var(--color-white)\">6</h1>\n      </div>\n    </div>\n    <div class=\"z-transition-toggle [w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\" tabindex=\"0\">\n      <img src=\"https://picsum.photos/id/1016/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-panel z-position-center\">\n        <h1 class=\"z-transition-slide-bottom-small z-h1 color\" style=\"--color: var(--color-white)\">7</h1>\n      </div>\n    </div>\n    <div class=\"z-transition-toggle [w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\" tabindex=\"0\">\n      <img src=\"https://picsum.photos/id/1018/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-panel z-position-center\">\n        <h1 class=\"z-transition-slide-bottom-small z-h1 color\" style=\"--color: var(--color-white)\">8</h1>\n      </div>\n    </div>\n    <div class=\"z-transition-toggle [w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\" tabindex=\"0\">\n      <img src=\"https://picsum.photos/id/1019/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-panel z-position-center\">\n        <h1 class=\"z-transition-slide-bottom-small z-h1 color\" style=\"--color: var(--color-white)\">9</h1>\n      </div>\n    </div>\n    <div class=\"z-transition-toggle [w] sm:[w] md:[w]\" style=\"--w: 50%; --sm-w: 33.3333%; --md-w: 25%\" tabindex=\"0\">\n      <img src=\"https://picsum.photos/id/1020/400/600\" width=\"400\" height=\"600\" alt=\"\">\n      <div class=\"z-panel z-position-center\">\n        <h1 class=\"z-transition-slide-bottom-small z-h1 color\" style=\"--color: var(--color-white)\">10</h1>\n      </div>\n    </div>\n  </div>\n\n  <ul class=\"z-slider-nav z-dotnav mt justify-center\" style=\"--mt: 4\"></ul>\n</z-slider>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Trigger transition classes on hover/focus with .z-transition-toggle.",
+      "id": "12-toggle-hover",
+      "order": 12,
+      "title": "Toggle on Hover"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Transition classes (`.z-transition-slide-bottom` etc.) play inside slides. The legacy `clsActivated: z-transition-active` option auto-triggered them after the slider animation.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slider class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\" center>\n  <div class=\"z-slider-items ml\" style=\"--ml: -4\">\n    <div class=\"[w] pl\" style=\"--w: 75%; --pl: 4\">\n      <div class=\"relative\">\n        <img src=\"https://picsum.photos/id/1015/1800/1200\" width=\"1800\" height=\"1200\" alt=\"\">\n        <div class=\"z-position-bottom z-transition-slide-bottom bg/o p text-center color\" style=\"--bg: var(--color-black); --bg-o: 80%; --color: var(--color-white); --p: 4\">\n          <h3 class=\"z-h3\">Bottom</h3>\n          <p class=\"mt\" style=\"--mt: 4\">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>\n        </div>\n      </div>\n    </div>\n    <div class=\"[w] pl\" style=\"--w: 75%; --pl: 4\">\n      <div class=\"relative\">\n        <img src=\"https://picsum.photos/id/1016/1800/1200\" width=\"1800\" height=\"1200\" alt=\"\">\n        <div class=\"z-position-bottom z-transition-slide-bottom bg/o p text-center color\" style=\"--bg: var(--color-black); --bg-o: 80%; --color: var(--color-white); --p: 4\">\n          <h3 class=\"z-h3\">Bottom</h3>\n          <p class=\"mt\" style=\"--mt: 4\">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>\n        </div>\n      </div>\n    </div>\n    <div class=\"[w] pl\" style=\"--w: 75%; --pl: 4\">\n      <div class=\"relative\">\n        <img src=\"https://picsum.photos/id/1018/1800/1200\" width=\"1800\" height=\"1200\" alt=\"\">\n        <div class=\"z-position-bottom z-transition-slide-bottom bg/o p text-center color\" style=\"--bg: var(--color-black); --bg-o: 80%; --color: var(--color-white); --p: 4\">\n          <h3 class=\"z-h3\">Bottom</h3>\n          <p class=\"mt\" style=\"--mt: 4\">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>\n        </div>\n      </div>\n    </div>\n    <div class=\"[w] pl\" style=\"--w: 75%; --pl: 4\">\n      <div class=\"relative\">\n        <img src=\"https://picsum.photos/id/1019/1800/1200\" width=\"1800\" height=\"1200\" alt=\"\">\n        <div class=\"z-position-bottom z-transition-slide-bottom bg/o p text-center color\" style=\"--bg: var(--color-black); --bg-o: 80%; --color: var(--color-white); --p: 4\">\n          <h3 class=\"z-h3\">Bottom</h3>\n          <p class=\"mt\" style=\"--mt: 4\">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>\n        </div>\n      </div>\n    </div>\n    <div class=\"[w] pl\" style=\"--w: 75%; --pl: 4\">\n      <div class=\"relative\">\n        <img src=\"https://picsum.photos/id/1020/1800/1200\" width=\"1800\" height=\"1200\" alt=\"\">\n        <div class=\"z-position-bottom z-transition-slide-bottom bg/o p text-center color\" style=\"--bg: var(--color-black); --bg-o: 80%; --color: var(--color-white); --p: 4\">\n          <h3 class=\"z-h3\">Bottom</h3>\n          <p class=\"mt\" style=\"--mt: 4\">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>\n        </div>\n      </div>\n    </div>\n  </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slider-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slider-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n</z-slider>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "md": "Flagged: `clsActivated` is not in the 0.8 slider API — the automatic transition activation is unsupported. The markup is lifted verbatim for inspection; the transition classes remain available for manual composition.",
+          "type": "note",
+          "variant": "warning"
+        }
+      ],
+      "description": "Transition classes inside slides (legacy clsActivated auto-trigger flagged).",
+      "id": "13-content-transitions",
+      "order": 13,
+      "title": "Content Transitions"
+    }
+  ],
+  "related": [
+    "slideshow",
+    "switcher"
+  ],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/slider.css"
+    ],
+    "cssSelectors": [
+      ".z-slider",
+      ".z-slider-*"
+    ],
+    "ts": "src/js/controllers/components/slider.ts"
+  },
+  "summary": "Scroll-snap carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.",
+  "tag": "z-slider",
+  "title": "Slider"
+}

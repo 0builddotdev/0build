@@ -1,0 +1,228 @@
+{
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [],
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-tag",
+      "class": ".z-tag",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-tag",
+      "class": ".z-tag-danger",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-tag",
+      "class": ".z-tag-info",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-tag",
+      "class": ".z-tag-muted",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-tag",
+      "class": ".z-tag-primary",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-tag",
+      "class": ".z-tag-secondary",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-tag",
+      "class": ".z-tag-success",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-tag",
+      "class": ".z-tag-warning",
+      "description": "",
+      "role": "modifier"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "transparent",
+      "description": "",
+      "file": "src/css/kit-components/tag.css",
+      "kind": "base",
+      "name": "--z-tag-bg",
+      "scope": ".z-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "0%",
+      "description": "",
+      "file": "src/css/kit-components/tag.css",
+      "kind": "base",
+      "name": "--z-tag-bg-o",
+      "scope": ".z-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-bg-f)",
+      "description": "",
+      "file": "src/css/kit-components/tag.css",
+      "kind": "base",
+      "name": "--z-tag-color",
+      "scope": ".z-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/tag.css",
+      "kind": "base",
+      "name": "--z-tag-color-o",
+      "scope": ".z-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "font-size"
+      ],
+      "default": "var(--z-global-font-size-small)",
+      "description": "",
+      "file": "src/css/kit-components/tag.css",
+      "kind": "base",
+      "name": "--z-tag-font-size",
+      "scope": ".z-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "gap"
+      ],
+      "default": "0.5rem",
+      "description": "",
+      "file": "src/css/kit-components/tag.css",
+      "kind": "base",
+      "name": "--z-tag-gap",
+      "scope": ".z-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "min-height"
+      ],
+      "default": "1.75rem",
+      "description": "",
+      "file": "src/css/kit-components/tag.css",
+      "kind": "base",
+      "name": "--z-tag-height",
+      "scope": ".z-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transition-duration"
+      ],
+      "default": "150ms",
+      "description": "",
+      "file": "src/css/kit-components/tag.css",
+      "kind": "base",
+      "name": "--z-tag-hover-duration",
+      "scope": ".z-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "opacity"
+      ],
+      "default": "0.8",
+      "description": "",
+      "file": "src/css/kit-components/tag.css",
+      "kind": "base",
+      "name": "--z-tag-hover-opacity",
+      "scope": ".z-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "line-height"
+      ],
+      "default": "var(--z-global-line-height-small)",
+      "description": "",
+      "file": "src/css/kit-components/tag.css",
+      "kind": "base",
+      "name": "--z-tag-line-height",
+      "scope": ".z-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "0.25rem 0.5rem",
+      "description": "",
+      "file": "src/css/kit-components/tag.css",
+      "kind": "base",
+      "name": "--z-tag-padding",
+      "scope": ".z-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "var(--z-global-radius-small)",
+      "description": "",
+      "file": "src/css/kit-components/tag.css",
+      "kind": "base",
+      "name": "--z-tag-radius",
+      "scope": ".z-tag",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "tag",
+  "inherits": [],
+  "kind": "css",
+  "methods": [],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/tag.css"
+    ],
+    "cssSelectors": [
+      ".z-tag",
+      ".z-tag-*"
+    ],
+    "ts": null
+  },
+  "tag": null
+}

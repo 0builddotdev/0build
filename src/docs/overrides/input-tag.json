@@ -1,0 +1,117 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "input-tag",
+  "title": "Tag Input",
+  "category": "inputs",
+  "summary": "Token input that turns typed text into removable, editable tags, with validation, slugify, and duplicate control.",
+  "descriptions": {
+    "attributes": {
+      "maxlength": "Maximum characters per tag (default 20).",
+      "minlength": "Minimum characters per tag (default 1).",
+      "slugify": "Slugifies tag values (lowercase, hyphenated) before committing.",
+      "slugify-options": "JSON options passed to the slugify helper (e.g. replacement characters).",
+      "delimiters": "Characters that commit the current text as a tag (default `,`).",
+      "allow-duplicates": "Allows the same tag more than once.",
+      "max-tags": "Maximum number of tags (0 = unlimited).",
+      "add-on-blur": "Commits the pending text as a tag when the input loses focus (default true)."
+    },
+    "events": {
+      "z-input-tag:input": "Fires when the tag list changes; `detail.value` carries the tags as a string array."
+    },
+    "parts": {
+      "wrapper": "The tag field wrapper (default `z-input-tag`); the default `cls`/`stl` target.",
+      "host-inner": "Rendered root wrapper.",
+      "tag-list": "List of committed tags (default `z-input-tag-list`).",
+      "tag": "One tag chip (default `z-tag z-tag-secondary`).",
+      "tag-text": "Tag label, click to edit (button role).",
+      "tag-remove": "Tag remove button.",
+      "input": "The text input for new tags.",
+      "error": "Validation message region (default `sr-only`)."
+    },
+    "i18n": {
+      "placeholder": "Placeholder of the tag input.",
+      "input-label": "Accessible label of the tag input.",
+      "tag-list-label": "Accessible label of the tag list.",
+      "edit-label": "Prefix of the edit-tag button label.",
+      "remove-label": "Prefix of the remove-tag button label.",
+      "duplicate-error": "Error shown for a duplicate tag.",
+      "min-length-error": "Error template with `{min}` for too-short tags.",
+      "max-length-error": "Error template with `{max}` for too-long tags.",
+      "max-tags-error": "Error template with `{max}` when the tag limit is reached."
+    },
+    "dataHooks": {
+      "data-tag-index": "Set by the component on each tag to its index.",
+      "data-disabled": "Set on the wrapper while the control is disabled.",
+      "data-has-error": "Set on the wrapper while a validation error is shown."
+    },
+    "cssClasses": {
+      ".z-input-tag": "Root class of the tag field.",
+      ".z-input-tag-list": "The flex list of tag chips."
+    },
+    "cssVars": {
+      "--z-input-tag-padding": "Inner padding of the tag field.",
+      "--z-input-tag-min-height": "Minimum height of the tag field.",
+      "--z-input-tag-radius": "Corner radius of the tag field.",
+      "--z-input-tag-shadow": "Box shadow of the tag field.",
+      "--z-input-tag-gap": "Gap between the tag list and the input.",
+      "--z-input-tag-list-gap": "Gap between tag chips.",
+      "--z-input-tag-border-width": "Border width of the tag field.",
+      "--z-input-tag-border-color": "Border base color, mixed with transparency using `--z-input-tag-border-color-o`.",
+      "--z-input-tag-border-color-o": "Border opacity percentage used in the border color mix.",
+      "--z-input-tag-focus-ring-color": "Focus ring base color, mixed with transparency using `--z-input-tag-focus-ring-color-o`.",
+      "--z-input-tag-focus-ring-color-o": "Focus ring opacity percentage used in the mix.",
+      "--z-input-tag-input-padding": "Padding of the inner text input.",
+      "--z-input-tag-input-min-height": "Minimum height of the inner text input.",
+      "--z-input-tag-input-color": "Text base color of the inner input, mixed with transparency using `--z-input-tag-input-color-o`.",
+      "--z-input-tag-input-color-o": "Text opacity percentage used in the input color mix."
+    },
+    "aria": {
+      "wrapper": "Tag field wrapper; no ARIA attributes.",
+      "host-inner": "Root wrapper; no ARIA attributes.",
+      "tag-list": "Tag list: `role=\"list\"` labeled by `tag-list-label`.",
+      "tag": "Tag chip: `role=\"listitem\"`.",
+      "tag-text": "Tag label: `role=\"button\"` labeled `edit-label: <tag>`.",
+      "tag-remove": "Remove button labeled `remove-label: <tag>`.",
+      "input": "Text input: `role=\"textbox\"` labeled by `input-label`, `aria-invalid` and `aria-describedby` point at the error while invalid.",
+      "error": "Validation message: `role=\"alert\"` with `aria-live=\"polite\"`."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-input-tag-padding": "<length>",
+      "--z-input-tag-min-height": "<length>",
+      "--z-input-tag-radius": "<length>",
+      "--z-input-tag-gap": "<length>",
+      "--z-input-tag-list-gap": "<length>",
+      "--z-input-tag-border-width": "<length>",
+      "--z-input-tag-border-color": "<color>",
+      "--z-input-tag-border-color-o": "<percentage>",
+      "--z-input-tag-focus-ring-color": "<color>",
+      "--z-input-tag-focus-ring-color-o": "<percentage>",
+      "--z-input-tag-input-padding": "<length>",
+      "--z-input-tag-input-min-height": "<length>",
+      "--z-input-tag-input-color": "<color>",
+      "--z-input-tag-input-color-o": "<percentage>"
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["Enter"],
+      "action": "Commits the pending text as a tag."
+    },
+    {
+      "keys": ["Backspace"],
+      "action": "Removes the last tag when the input is empty.",
+      "when": "The input is empty."
+    }
+  ],
+  "accessibilityNotes": [
+    "Validation errors are announced through the alert region and linked to the input with `aria-describedby`.",
+    "The value submits through hidden inputs named `name[]`."
+  ],
+  "notes": [
+    "Tags are committed on delimiter characters, Enter, or blur (when `add-on-blur`); clicking a tag's text edits it in place.",
+    "Length, duplicate, and count violations show the matching i18n error and block the commit."
+  ],
+  "related": ["select", "input-pin"]
+}

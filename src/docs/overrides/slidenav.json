@@ -1,0 +1,43 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "slidenav",
+  "title": "Slide Nav",
+  "category": "navigation",
+  "summary": "Arrow-style previous/next buttons for carousels and lightboxes, with a large variant and container positioning.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-slidenav": "Root class of an arrow button.",
+      ".z-slidenav-lg": "Large arrow variant.",
+      ".z-slidenav-container": "Wrapper positioning arrows over the content edges."
+    },
+    "cssVars": {
+      "--z-slidenav-width": "Width of the arrow button.",
+      "--z-slidenav-height": "Height of the arrow button.",
+      "--z-slidenav-radius": "Corner radius of the arrow button.",
+      "--z-slidenav-shadow": "Box shadow of the arrow button.",
+      "--z-slidenav-border-width": "Border width of the arrow button.",
+      "--z-slidenav-border-color": "Border base color, mixed with transparency using `--z-slidenav-border-color-o`.",
+      "--z-slidenav-border-color-o": "Border opacity percentage used in the mix.",
+      "--z-slidenav-bg": "Background base color, mixed with transparency using `--z-slidenav-bg-o`.",
+      "--z-slidenav-bg-o": "Background opacity percentage used in the mix.",
+      "--z-slidenav-hover-bg": "Hover background base color, mixed with transparency using `--z-slidenav-hover-bg-o`.",
+      "--z-slidenav-hover-bg-o": "Hover background opacity percentage used in the mix.",
+      "--z-slidenav-hover-color": "Hover icon base color, mixed with transparency using `--z-slidenav-hover-color-o`.",
+      "--z-slidenav-hover-color-o": "Hover icon opacity percentage used in the mix.",
+      "--z-slidenav-active-bg": "Active background base color, mixed with transparency using `--z-slidenav-active-bg-o`.",
+      "--z-slidenav-active-bg-o": "Active background opacity percentage used in the mix.",
+      "--z-slidenav-active-color": "Active icon base color, mixed with transparency using `--z-slidenav-active-color-o`.",
+      "--z-slidenav-active-color-o": "Active icon opacity percentage used in the mix.",
+      "--z-slidenav-svg-width": "Width of the arrow icon.",
+      "--z-slidenav-svg-height": "Height of the arrow icon.",
+      "--z-slidenav-large-padding": "Padding of the large variant."
+    }
+  },
+  "accessibilityNotes": [
+    "Carousel/lightbox arrows receive `aria-label` and `aria-controls` from their controller; standalone arrows need their own labels."
+  ],
+  "notes": [
+    "Slidenav is a CSS layer; `data-part=\"previous\"`/`data-part=\"next\"` wires arrows into slider/slideshow, and the lightbox uses the same class for its chrome buttons."
+  ],
+  "related": ["slider", "slideshow", "lightbox"]
+}

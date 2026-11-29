@@ -84,47 +84,7 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [
-    {
-      "blocks": [
-        {
-          "md": "Wrap each crumb in an `li` inside `.z-breadcrumb`. Dividers are inserted automatically before every crumb except the first; the last crumb is emphasized.",
-          "type": "text"
-        },
-        {
-          "code": "<nav aria-label=\"Breadcrumb\">\n  <ul class=\"z-breadcrumb\">\n    <li><a href=\"#home\">Home</a></li>\n    <li><a href=\"#docs\">Docs</a></li>\n    <li><span aria-current=\"page\">Components</span></li>\n  </ul>\n</nav>",
-          "lang": "html",
-          "type": "code"
-        },
-        {
-          "md": "Render the current page as a `span` (or an anchor without `href`) and mark it with `aria-current=\"page\"`.",
-          "type": "note",
-          "variant": "tip"
-        }
-      ],
-      "description": "A navigation trail with automatic dividers and an emphasized current page.",
-      "id": "01-basic",
-      "order": 1,
-      "title": "Basic Trail"
-    },
-    {
-      "blocks": [
-        {
-          "md": "Set `--z-breadcrumb-divider` to any quoted character and adjust its spacing with the margin variables. Add `z-disabled` to a crumb's `li` to mute it and block pointer events.",
-          "type": "text"
-        },
-        {
-          "code": "<nav aria-label=\"Breadcrumb\">\n  <ul\n    class=\"z-breadcrumb\"\n    style=\"--z-breadcrumb-divider: '›'; --z-breadcrumb-divider-margin-start: 0.75rem\"\n  >\n    <li><a href=\"#account\">Account</a></li>\n    <li class=\"z-disabled\"><a href=\"#billing\">Billing</a></li>\n    <li><span aria-current=\"page\">Invoices</span></li>\n  </ul>\n</nav>",
-          "lang": "html",
-          "type": "code"
-        }
-      ],
-      "description": "Change the divider character and spacing, and mute unavailable crumbs.",
-      "id": "02-custom-divider",
-      "order": 2,
-      "title": "Custom Divider & Disabled Crumb"
-    }
-  ],
+  "recipes": [],
   "related": [],
   "schemaVersion": 1,
   "sources": {

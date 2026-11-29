@@ -161,47 +161,7 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [
-    {
-      "blocks": [
-        {
-          "md": "Add `z-label` to an inline element for a solid-filled pill. `z-label-primary` and `z-label-secondary` use the brand palettes.",
-          "type": "text"
-        },
-        {
-          "code": "<span class=\"z-label\">Default</span>\n<span class=\"z-label z-label-primary\">Primary</span>\n<span class=\"z-label z-label-secondary\">Secondary</span>",
-          "lang": "html",
-          "type": "code"
-        }
-      ],
-      "description": "The default label and the primary/secondary schemes.",
-      "id": "01-basic",
-      "order": 1,
-      "title": "Solid Labels"
-    },
-    {
-      "blocks": [
-        {
-          "md": "Semantic schemes fill the label with the scheme color and switch text to white: `z-label-danger`, `z-label-warning`, `z-label-info`, `z-label-success`. `z-label-destructive` draws from the separate destructive palette tokens.",
-          "type": "text"
-        },
-        {
-          "code": "<span class=\"z-label z-label-danger\">Failed</span>\n<span class=\"z-label z-label-warning\">Pending</span>\n<span class=\"z-label z-label-info\">Beta</span>\n<span class=\"z-label z-label-success\">Active</span>\n<span class=\"z-label z-label-destructive\">Delete</span>",
-          "lang": "html",
-          "type": "code"
-        },
-        {
-          "md": "For faint-tinted pills use the badge component instead.",
-          "type": "note",
-          "variant": "note"
-        }
-      ],
-      "description": "Solid semantic labels, including the destructive palette.",
-      "id": "02-schemes",
-      "order": 2,
-      "title": "Semantic Schemes"
-    }
-  ],
+  "recipes": [],
   "related": [],
   "schemaVersion": 1,
   "sources": {

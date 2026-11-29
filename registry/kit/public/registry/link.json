@@ -116,25 +116,7 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [
-    {
-      "blocks": [
-        {
-          "md": "`z-link` underlines; `z-link-muted` softens the color; `z-link-text` underlines only on hover; `z-link-reset` strips link styling. Wrap a group in `z-link-toggle` so hovering the parent reveals the child links.",
-          "type": "text"
-        },
-        {
-          "code": "<p><a href=\"#docs\" class=\"z-link\">Underlined link</a></p>\n<p><a href=\"#docs\" class=\"z-link-muted\">Muted link</a></p>\n<p><a href=\"#docs\" class=\"z-link-text\">Hover to underline</a></p>\n<p><a href=\"#docs\" class=\"z-link-reset\">Reset link</a></p>\n<p class=\"z-link-toggle\">\n  <a href=\"#docs\" class=\"z-link-text\">Toggle parent</a>\n  <span> · </span>\n  <a href=\"#docs\" class=\"z-link-muted\">muted child</a>\n</p>",
-          "lang": "html",
-          "type": "code"
-        }
-      ],
-      "description": "Underlined, muted, hover-underline, reset, and parent toggle.",
-      "id": "01-basic",
-      "order": 1,
-      "title": "Link Styles"
-    }
-  ],
+  "recipes": [],
   "related": [],
   "schemaVersion": 1,
   "sources": {

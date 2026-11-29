@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-custom-class",
+  "component": "sortable",
+  "title": "Custom class",
+  "description": "Apply a custom class to the floating drag clone while an item is being dragged.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "You can apply one or more custom classes to the floating drag clone while an item is being dragged. The legacy `cls-custom` option maps to the `drag` styling part: `cls=\"drag: z-placeholder\"`."
+    },
+    { "type": "code", "file": "code.html" },
+    { "type": "snippet", "file": "snippet-custom-class.html" }
+  ]
+}

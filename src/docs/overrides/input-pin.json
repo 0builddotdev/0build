@@ -1,0 +1,86 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "input-pin",
+  "title": "PIN Input",
+  "category": "inputs",
+  "summary": "Segmented one-character fields for verification codes, with auto-advance, paste distribution, and completion events.",
+  "descriptions": {
+    "attributes": {
+      "autofocus": "Focuses the first field on mount.",
+      "length": "Number of digit fields (default 6).",
+      "input-mode": "Virtual keyboard mode: `numeric` (default) or `text`."
+    },
+    "parts": {
+      "wrapper": "The fields wrapper (default `z-input-pin`); the default `cls`/`stl` target.",
+      "host-inner": "Rendered root wrapper.",
+      "input": "One single-character field.",
+      "label": "Group label (default `sr-only`).",
+      "description": "Group description (default `sr-only`)."
+    },
+    "i18n": {
+      "label": "Accessible group label.",
+      "description": "Group description template with `{length}`.",
+      "field-label": "Per-field label template with `{n}` and `{total}`.",
+      "field-filled": "Announcement template when a field is filled, with `{n}`.",
+      "complete": "Announcement when all fields are filled.",
+      "loaded": "Announcement when the input is ready."
+    },
+    "events": {
+      "z-input-pin:change": "Fires when the committed code changes; `detail.value` carries the joined code.",
+      "z-input-pin:complete": "Fires when every field is filled; `detail.value` carries the joined code."
+    },
+    "dataHooks": {
+      "data-pin-input": "Marks each single-character field."
+    },
+    "cssClasses": {
+      ".z-input-pin": "Root class of the fields wrapper.",
+      ".z-input-pin-separated": "Separated presentation: individual boxed fields with a gap."
+    },
+    "cssVars": {
+      "--z-input-pin-radius": "Corner radius of the fields.",
+      "--z-input-pin-shadow": "Box shadow of the joined field.",
+      "--z-input-pin-input-border-color": "Field border base color, mixed with transparency using `--z-input-pin-input-border-color-o`.",
+      "--z-input-pin-input-border-color-o": "Field border opacity percentage used in the mix.",
+      "--z-input-pin-focus-ring-color": "Focus ring base color, mixed with transparency using `--z-input-pin-focus-ring-color-o`.",
+      "--z-input-pin-focus-ring-color-o": "Focus ring opacity percentage used in the mix.",
+      "--z-input-pin-separated-gap": "Gap between separated fields.",
+      "--z-input-pin-separated-input-shadow": "Box shadow of each separated field."
+    },
+    "aria": {
+      "wrapper": "Fields wrapper: `role=\"presentation\"`.",
+      "host-inner": "Group container: `role=\"group\"` labeled by the label and description.",
+      "input": "Single-character field with a per-digit `aria-label`.",
+      "label": "Visually hidden group label.",
+      "description": "Visually hidden group description."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-input-pin-radius": "<length>",
+      "--z-input-pin-input-border-color": "<color>",
+      "--z-input-pin-input-border-color-o": "<percentage>",
+      "--z-input-pin-focus-ring-color": "<color>",
+      "--z-input-pin-focus-ring-color-o": "<percentage>",
+      "--z-input-pin-separated-gap": "<length>"
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["ArrowLeft", "ArrowRight"],
+      "action": "Move between fields."
+    },
+    {
+      "keys": ["Backspace"],
+      "action": "Clears the current field and steps back."
+    }
+  ],
+  "accessibilityNotes": [
+    "The group is labeled and described; each field announces its digit position, and completion is announced politely.",
+    "Pasted codes are distributed across the fields."
+  ],
+  "notes": [
+    "Typing auto-advances to the next field; the joined value submits through the hidden form input and fires `change` plus `complete`.",
+    "Add `.z-input-pin-separated` for boxed, spaced fields."
+  ],
+  "related": ["input-tag", "input-time"]
+}

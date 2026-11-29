@@ -1,0 +1,53 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "tag",
+  "title": "Tag",
+  "category": "content",
+  "summary": "Compact label chips with status color variants, used standalone or inside the tag input.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-tag": "Root class of the tag chip.",
+      ".z-tag-primary": "Primary color variant.",
+      ".z-tag-secondary": "Secondary color variant.",
+      ".z-tag-danger": "Danger color variant.",
+      ".z-tag-success": "Success color variant.",
+      ".z-tag-warning": "Warning color variant.",
+      ".z-tag-info": "Info color variant.",
+      ".z-tag-muted": "Muted color variant."
+    },
+    "cssVars": {
+      "--z-tag-height": "Minimum height of the tag.",
+      "--z-tag-padding": "Inner padding of the tag.",
+      "--z-tag-gap": "Gap between tag content (text, icons, remove button).",
+      "--z-tag-radius": "Corner radius of the tag.",
+      "--z-tag-font-size": "Font size of the tag text.",
+      "--z-tag-line-height": "Line height of the tag text.",
+      "--z-tag-bg": "Background base color, mixed with transparency using `--z-tag-bg-o`.",
+      "--z-tag-bg-o": "Background opacity percentage used in the mix.",
+      "--z-tag-color": "Text base color, mixed with transparency using `--z-tag-color-o`.",
+      "--z-tag-color-o": "Text opacity percentage used in the mix.",
+      "--z-tag-hover-opacity": "Opacity applied while hovered.",
+      "--z-tag-hover-duration": "Duration of the hover transition."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-tag-height": "<length>",
+      "--z-tag-padding": "<length>",
+      "--z-tag-gap": "<length>",
+      "--z-tag-radius": "<length>",
+      "--z-tag-font-size": "<length>",
+      "--z-tag-line-height": "<length>",
+      "--z-tag-bg": "<color>",
+      "--z-tag-bg-o": "<percentage>",
+      "--z-tag-color": "<color>",
+      "--z-tag-color-o": "<percentage>",
+      "--z-tag-hover-opacity": "<number>",
+      "--z-tag-hover-duration": "<time>"
+    }
+  },
+  "notes": [
+    "Tag is a CSS layer; `z-input-tag` renders its chips with `.z-tag z-tag-secondary` by default."
+  ],
+  "related": ["input-tag", "badge"]
+}

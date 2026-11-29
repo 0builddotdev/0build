@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "09-masonry-grid",
+  "component": "filter",
+  "title": "Masonry Grid",
+  "description": "Comprehensive example: color and size filters plus ascending/descending sort controls.",
+  "order": 9,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "A filter is often applied to a grid of mixed-height items. The filter transition works with any kind of layout no matter how the items are positioned. This comprehensive example combines color and size filters with ascending/descending sort controls (the sort icons use `<z-icon>`)."
+    },
+    {
+      "type": "note",
+      "variant": "warning",
+      "md": "The legacy demo used the masonry grid engine (`data-z-grid`), which is retired in 0.8. The items keep their heights and render in the normal `display-grid` layout; filtering and sorting are unchanged."
+    },
+    { "type": "code", "file": "code.html" }
+  ]
+}

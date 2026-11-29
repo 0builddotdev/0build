@@ -5,20 +5,6 @@
 - **Kind:** css
 - **Category:** feedback
 
-## Examples
-
-### Determinate & Indeterminate
-
-Add `z-progress` to a native `<progress>` element. Set `value` and `max` for determinate progress; omit `value` for an indeterminate bar. The value bar animates when the value changes.
-
-```html
-<progress class="z-progress" value="40" max="100">40%</progress>
-<progress class="z-progress" value="75" max="100">75%</progress>
-<progress class="z-progress">Loading…</progress>
-```
-
-> **Tip:** Recolor with `--z-progress-track-color` and `--z-progress-value-color`; resize with `--z-progress-height`.
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |

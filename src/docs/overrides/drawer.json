@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "drawer",
+  "title": "Drawer",
+  "category": "overlays",
+  "summary": "Panel sliding in from a screen edge with a drag handle, swipe-to-dismiss, and offcanvas-style presentations.",
+  "descriptions": {
+    "attributes": {
+      "placement": "Edge the drawer slides from: `bottom` (default), `top`, `left`, or `right`.",
+      "no-handle": "Hides the drag handle bar.",
+      "no-swipe": "Disables drag/swipe dismissal.",
+      "blur": "Applies a backdrop blur to the overlay."
+    },
+    "parts": {
+      "overlay": "The backdrop overlay (default `z-modal z-drawer-overlay`).",
+      "drawer": "The sliding panel (default `z-drawer`); the default `cls`/`stl` target.",
+      "handle": "The drag-handle hit area at the panel's outer edge (default `z-drawer-handle`).",
+      "handle-bar": "The visible handle pill inside the hit area (default `z-drawer-handle-bar`).",
+      "content": "The scrollable content region inside the panel (default `z-drawer-content`)."
+    },
+    "dataHooks": {
+      "data-part": "Marks adopted server-rendered structure: `overlay`, `drawer`, `handle`, and `content`.",
+      "data-side": "Set by the component to the resolved placement; selects the edge-specific styling."
+    },
+    "aria": {
+      "drawer": "Sliding panel: `aria-modal=\"true\"` with the configured `dialog`/`alertdialog` role, named via `aria-label` or `aria-labelledby`.",
+      "overlay": "Backdrop wrapper; no ARIA attributes of its own.",
+      "handle": "Drag-handle hit area, `aria-hidden=\"true\"` (decorative; the panel itself is draggable).",
+      "handle-bar": "Visual handle pill; no ARIA attributes.",
+      "content": "Scrollable content region; no ARIA attributes."
+    },
+    "cssClasses": {
+      ".z-drawer": "Root class of the sliding panel.",
+      ".z-drawer-overlay": "The drawer's backdrop overlay.",
+      ".z-drawer-handle": "Drag-handle hit area along the panel's outer edge.",
+      ".z-drawer-handle-bar": "The visible handle pill.",
+      ".z-drawer-content": "Scrollable content region of the panel.",
+      ".z-offcanvas": "Fixed side-bar overlay root (offcanvas presentation).",
+      ".z-offcanvas-bar": "The sliding side bar itself.",
+      ".z-offcanvas-bar-animation": "Enables the bar's slide transition.",
+      ".z-offcanvas-reveal": "Reveal presentation: the bar's wrapper grows in width instead of sliding.",
+      ".z-offcanvas-overlay": "Overlay presentation: dims the page behind the bar.",
+      ".z-offcanvas-page": "Page root class clipping horizontal overflow while an offcanvas is open.",
+      ".z-offcanvas-container": "Page container that can be pushed aside by the bar.",
+      ".z-offcanvas-container-animation": "Pushes the container by the bar width while open.",
+      ".z-offcanvas-flip": "Mirrors the offcanvas to the right edge."
+    },
+    "cssVars": {
+      "--z-drawer-bg": "Background color of the panel.",
+      "--z-drawer-color": "Text color of the panel.",
+      "--z-drawer-width": "Width of left/right drawers.",
+      "--z-drawer-max-width": "Maximum width of left/right drawers.",
+      "--z-drawer-max-height": "Maximum height of top/bottom drawers.",
+      "--z-drawer-radius": "Corner radius of the panel's outer corners.",
+      "--z-drawer-side-radius": "Corner radius applied on the placement side.",
+      "--z-drawer-shadow": "Box shadow of the panel.",
+      "--z-drawer-border-width": "Border width on the panel's inner edge.",
+      "--z-drawer-border-color": "Border base color, mixed with transparency using `--z-drawer-border-color-o`.",
+      "--z-drawer-border-color-o": "Border opacity percentage used in the border color mix.",
+      "--z-drawer-transition": "Transition timing of the panel slide.",
+      "--z-drawer-handle-length": "Length of the handle pill.",
+      "--z-drawer-handle-thickness": "Thickness of the handle pill.",
+      "--z-drawer-handle-radius": "Corner radius of the handle pill.",
+      "--z-drawer-handle-bg": "Handle base color, mixed with transparency using `--z-drawer-handle-bg-o`.",
+      "--z-drawer-handle-bg-o": "Handle opacity percentage used in the color mix.",
+      "--z-drawer-handle-hover-bg-o": "Handle opacity percentage while hovered.",
+      "--z-offcanvas-bar-width": "Width of the offcanvas bar.",
+      "--z-offcanvas-bar-border-width": "Border width of the offcanvas bar's inner edge.",
+      "--z-offcanvas-bar-transition": "Transition of the offcanvas bar slide.",
+      "--z-offcanvas-z-index": "Stacking order of the offcanvas overlay.",
+      "--z-offcanvas-reveal-transition": "Transition of the reveal wrapper's width.",
+      "--z-offcanvas-overlay-bg": "Offcanvas backdrop base color, mixed with transparency using `--z-offcanvas-overlay-bg-o`.",
+      "--z-offcanvas-overlay-bg-o": "Backdrop opacity percentage used in the background mix.",
+      "--z-offcanvas-overlay-opacity": "Final opacity of the backdrop when open.",
+      "--z-offcanvas-overlay-transition": "Transition of the backdrop opacity.",
+      "--z-offcanvas-overlay-blur": "Backdrop blur radius of the offcanvas overlay.",
+      "--z-offcanvas-container-transition": "Transition of the pushed page container."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-drawer-bg": "<color>",
+      "--z-drawer-color": "<color>",
+      "--z-drawer-width": "<length>",
+      "--z-drawer-max-width": "<length>",
+      "--z-drawer-max-height": "<length>",
+      "--z-drawer-radius": "<length>",
+      "--z-drawer-side-radius": "<length>",
+      "--z-drawer-border-width": "<length>",
+      "--z-drawer-border-color": "<color>",
+      "--z-drawer-border-color-o": "<percentage>",
+      "--z-drawer-handle-length": "<length>",
+      "--z-drawer-handle-thickness": "<length>",
+      "--z-drawer-handle-radius": "<length>",
+      "--z-drawer-handle-bg": "<color>",
+      "--z-drawer-handle-bg-o": "<percentage>",
+      "--z-drawer-handle-hover-bg-o": "<percentage>",
+      "--z-offcanvas-bar-width": "<length>",
+      "--z-offcanvas-bar-border-width": "<length>",
+      "--z-offcanvas-z-index": "<integer>",
+      "--z-offcanvas-overlay-bg": "<color>",
+      "--z-offcanvas-overlay-bg-o": "<percentage>",
+      "--z-offcanvas-overlay-opacity": "<number>"
+    }
+  },
+  "accessibilityNotes": [
+    "Shares the dialog accessibility model: modal panel with the configured role, focus moved in on open and restored to the opener on close.",
+    "Swipe dismissal ignores interactive content and scrollable regions that can still scroll toward the dismiss direction."
+  ],
+  "notes": [
+    "Drag the handle (or the panel when no handle is present) toward the placement edge to dismiss; a fast flick dismisses even below the halfway point.",
+    "Content placed inside the host is adopted into `.z-drawer-content`; an existing `.z-drawer`/`.z-offcanvas-bar` structure is preserved.",
+    "The offcanvas classes style side-bar presentations (slide, reveal, overlay, push) and mirror with `.z-offcanvas-flip`."
+  ],
+  "related": ["dialog", "drop"]
+}

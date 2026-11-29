@@ -43,6 +43,7 @@ There is no npm step. `0build.dev` pulls the bundle from `../0build/registry/kit
 | **1.6** | **AI** | Recipes and guides for the four pilots, migrated from the legacy pages (including `command.md`) | `src/docs/recipes/**`, `src/docs/guides/**`, parity report |
 | **1.7** | **AI**, then ✋ **You (D)** | Markdown renderer, `llms*.txt`, registry JSON, VS Code data, manifest. You read the generated `command.md` next to your hand-written one | `registry/kit/` bundle |
 | **1.8** | **AI** per component, ✋ **You (E)** | Roll out to every other component, one component (or one batch of similar ones) per AI session. You review each generated `.md` | All components in the bundle |
+| **1.9** | **AI** per batch, ✋ **You (E2)** | Rebuild recipes from the `0.7.x/` legacy corpus; runtime recipe harness (`docs:verify`) available for optional smoke. You audit the regenerated pages **in Astro (Phase 2)** and report recipe + framework bugs | Every recipe rebuilt from the corpus, then executed in Astro — not just name-checked |
 
 **Phase 1 is done** when `pnpm docs:release` passes, `manifest.json` says `validated: true`, and you have reviewed every component's generated `.md`.
 
@@ -242,6 +243,8 @@ All shapes are defined once in Zod (`src/docs/schema/`) and exported as TS types
   "related": ["datepicker", "input-time"]
 }
 ```
+
+`sources.singleton` (optional, additive — no `schemaVersion` bump): for css-kind components whose behavior lives in a singleton rather than a component class, `{ "file": "src/js/singletons/close.ts", "scope": ".z-alert", "api": "ZToast" (optional) }` names the driving file, the class scope used to filter its events/hooks, and an exported API interface whose members are extracted as `methods`. The record stays `kind: "css"` with `tag: null`.
 
 ### 4.2 Attributes — `attributes[]`
 
@@ -443,7 +446,7 @@ Some components read **markup you place inside them** as configuration. `z-cmd` 
     "description": "Hidden source of commands. Nothing is rendered until the palette opens.",
     "attributes": [
       { "name": "data-fn", "required": true, "values": ["data-source"], "description": "Marks the element as the data source." },
-      { "name": "hidden", "required": true, "type": "boolean", "description": "Keeps the source out of the visible page." }
+      { "name": "hidden", "required": false, "type": "boolean", "description": "Convention: keeps the source out of the visible page. The component reads the select whether or not it is hidden, so this is not extracted as required." }
     ],
     "children": [
       {
@@ -904,6 +907,7 @@ All content validation lives in `0build` and runs with **`pnpm docs:validate`**.
 12. **Micro-syntax candidates:** string attributes parsed with `split` or regex (e.g. `shortcut`) are flagged as "needs `tokens`" in `docs:todo`.
 13. **Shared bases:** report every base class or mixin that contributes attributes, events, or methods, so `_shared/<Base>.json` stubs exist.
 14. **External triggers:** hooks such as `data-toggle` and `data-open` found in shared base code surface as `dataHooks` with `appliesTo: "external-trigger"`.
+15. **Singleton sources (`sources.singleton`):** for css-kind components driven by a singleton, extract from the driving file: (a) `CustomEvent` literals and function-wrapper templates whose names start with the scope-derived prefix (`.z-alert` → `z-alert:`); (b) `data-*` reads/writes — read-only reads are `config`/`external-trigger`, attributes the singleton sets are `marker`/`descendant`; (c) shared toggle-delegate trigger attributes whose `if (x !== null)` branch calls a function referencing the scope class, plus marker attributes co-occurring with the scope class in delegate selectors; (d) when `api` names an exported interface, its call signatures become `methods` (the interface is recorded in `sources.singleton.api`, not as an inherited base, so no `_shared` override is required). Event `detail` identifiers resolve to their object initializer (including shorthand `{ detail }`). Covered by `__fixtures__/singleton-*` and real-source tests for close/tooltip/toast.
 
 ### `tools/docs/extract-css.ts` (`postcss`)
 
@@ -916,7 +920,7 @@ All content validation lives in `0build` and runs with **`pnpm docs:validate`**.
 
 ### `tools/docs/build-registry.ts` and `build-bundle.ts`
 
-`build-registry.ts` merges extracted facts + overrides + `_shared` descriptions into compiled component records. `build-bundle.ts` then adds recipes and guides, renders Markdown (`render-markdown.ts`, §7.2), emits every file in §7.1, and writes `manifest.json` last. The build is **deterministic**: sorted keys, stable ordering, and no timestamps except `manifest.builtAt`.
+`build-registry.ts` merges extracted facts + overrides + `_shared` descriptions into compiled component records. `build-bundle.ts` then adds recipes and guides, renders Markdown (`render-markdown.ts`, §7.2), emits every file in §7.1, and writes `manifest.json` last. The build is **deterministic**: sorted keys, stable ordering, and no timestamps except `manifest.builtAt`. Line endings are normalized to LF when copying recipe/guide sources into `data/` and before hashing, so a Windows autocrlf (CRLF) checkout produces the same bundle bytes and manifest hashes as an LF checkout; `.gitattributes` keeps the pipeline paths LF on disk.
 
 ---
 
@@ -1178,7 +1182,9 @@ AI may write **only** the authored layer. It never writes extracted facts.
 
 ### 9.1 Migrating a legacy page (`.md` / `.mdx`)
 
-Input: the legacy page plus the compiled component JSON. Legacy pages live in `../0build.dev` and are **read-only references**. Output: recipe folders and any missing override descriptions.
+Input: the legacy page plus the compiled component JSON. The legacy corpus lives in `0.7.x/kit-implementation/` (65 pages, **read-only references**). Output: recipe folders and any missing override descriptions.
+
+**Translate the engine, not just the names.** The 0.7.x and 0.8 engines share features, not APIs: attribute-engine pages use `data-z-*` with option strings (`collapsible: false`) where 0.8 uses custom elements and controllers (`<z-accordion no-collapsible>`). Mine those pages for **scenarios and prose only** — author their demos fresh from the extracted facts and the source, then execute them (Step 1.9). Pure-CSS demos and legacy-hwc pages (the same custom element already existed) may be **lifted after an API diff**, per the Step 1.9 strategy table. Never copy attribute-engine markup.
 
 1. Split the legacy page into teaching sections (usage, shortcut, icons, footer behavior, i18n, …). Each becomes a recipe.
 2. For each pair of code blocks (a short example followed by a full demo), the short one becomes a `snippet` and the full one becomes `code`.
@@ -1201,7 +1207,7 @@ Each step lists its **tasks** and **acceptance checks**. An agent finishes a ste
 5. Run `pnpm docs:release` before declaring a task done.
 6. Do exactly **one step per session**, then report and stop. Never continue past a ✋.
 7. Do not modify component source or CSS. If extraction needs a source convention (for example a comment or a naming rule), propose it in the report and wait.
-8. Legacy docs in `../0build.dev` are read-only references.
+8. Legacy docs (`0.7.x/kit-implementation/` and `../0build.dev`) are read-only references.
 
 ---
 
@@ -1318,30 +1324,31 @@ Each step lists its **tasks** and **acceptance checks**. An agent finishes a ste
 | Component | Kind | CSS | Status |
 | --- | --- | --- | --- |
 | accordion | controller | accordion.css | ✅ pilot |
-| filter | controller | filter.css | pending |
-| scrollspy | controller | scrollspy.css | pending |
-| slider | controller | slider.css | pending |
-| slideshow | controller | slideshow.css | pending |
-| sortable | controller | sortable.css | pending |
-| sticky | controller | sticky.css | pending |
-| switcher | controller | switcher.css, tab.css | pending |
+| filter | controller | filter.css | ✅ batch 5 |
+| scrollspy | controller | scrollspy.css | ✅ batch 3 |
+| slider | controller | slider.css | ✅ batch 5 |
+| slideshow | controller | slideshow.css | ✅ batch 5 |
+| sortable | controller | sortable.css | ✅ batch 5 |
+| sticky | controller | sticky.css | ✅ batch 3 |
+| switcher | controller | switcher.css | ✅ batch 3 |
+| tab | css | tab.css | ✅ batch 3 |
 | calendar | hwc | date.css | ✅ pilot |
 | command | hwc | cmd.css | ✅ pilot |
-| chart | hwc | — (ApexCharts) | pending |
-| dialog | hwc | modal.css | pending |
-| drawer | hwc | drawer.css, offcanvas.css | pending |
-| drop | hwc | drop.css | pending |
-| icon | hwc | icon.css, svg.css | pending |
-| input-date | hwc | date.css | pending |
-| input-pin | hwc | input-pin.css | pending |
-| input-range | hwc | input-range.css | pending |
-| input-tag | hwc | input-tag.css | pending |
-| input-time | hwc | date.css | pending |
-| keyval | hwc | keyval.css | pending |
-| lightbox | hwc | lightbox.css | pending |
-| lsh | hwc | — | pending |
-| rte | hwc | — (TipTap) | pending |
-| select | hwc | select.css | pending |
+| chart | hwc | — (ApexCharts) | ✅ batch 8 |
+| dialog | hwc | modal.css | ✅ batch 6 |
+| drawer | hwc | drawer.css, offcanvas.css | ✅ batch 6 |
+| drop | hwc | drop.css | ✅ batch 6 |
+| icon | hwc | icon.css, svg.css | ✅ batch 8 |
+| input-date | hwc | date.css | ✅ batch 7 |
+| input-pin | hwc | input-pin.css | ✅ batch 7 |
+| input-range | hwc | input-range.css | ✅ batch 7 |
+| input-tag | hwc | input-tag.css | ✅ batch 7 |
+| input-time | hwc | date.css | ✅ batch 7 |
+| keyval | hwc | keyval.css | ✅ batch 8 |
+| lightbox | hwc | lightbox.css | ✅ batch 6 |
+| lsh | hwc | — | ✅ batch 8 |
+| rte | hwc | — (TipTap) | ✅ batch 8 |
+| select | hwc | select.css | ✅ batch 7 |
 | button | css | button.css | ✅ pilot |
 | avatar | css | avatar.css | ✅ batch 1 |
 | badge | css | badge.css | ✅ batch 1 |
@@ -1353,37 +1360,166 @@ Each step lists its **tasks** and **acceptance checks**. An agent finishes a ste
 | list | css | list.css | ✅ batch 2 |
 | progress | css | progress.css | ✅ batch 2 |
 | table | css | table.css | ✅ batch 2 |
-| comment | css | comment.css | pending |
-| dotnav | css | dotnav.css | pending |
-| form | css | form.css (native controls) | pending |
-| leader | css | leader.css | pending |
-| nav | css | nav.css | pending |
-| notification | css | notification.css | pending |
-| pagination | css | pagination.css | pending |
-| placeholder | css | placeholder.css | pending |
-| slidenav | css | slidenav.css | pending |
-| spinner | css | spinner.css | pending |
-| tag | css | tag.css | pending |
-| thumbnav | css | thumbnav.css | pending |
-| alert | css + singleton | alert.css, `singletons/close.ts` | ⚠ modeling gap |
-| toast | css + singleton | toaster.css, `singletons/toast.ts` | ⚠ modeling gap |
-| tooltip | css + singleton | tooltip.css, `singletons/tooltip.ts` | ⚠ modeling gap |
+| comment | css | comment.css | ✅ batch 10 |
+| dotnav | css | dotnav.css | ✅ batch 9 |
+| form | css | form.css (native controls) | ✅ batch 3 |
+| leader | css | leader.css | ✅ batch 10 |
+| nav | css | nav.css | ✅ batch 9 |
+| notification | css | notification.css | ⛔ excluded — retiring, replaced by toaster |
+| pagination | css | pagination.css | ✅ batch 9 |
+| placeholder | css | placeholder.css | ✅ batch 10 |
+| slidenav | css | slidenav.css | ✅ batch 9 |
+| spinner | css | spinner.css | ✅ batch 10 |
+| tag | css | tag.css | ✅ batch 10 |
+| thumbnav | css | thumbnav.css | ✅ batch 9 |
+| alert | css + singleton | alert.css, `singletons/close.ts` | ✅ batch 4 |
+| toast | css + singleton | toaster.css, `singletons/toast.ts` | ✅ batch 4 |
+| tooltip | css + singleton | tooltip.css, `singletons/tooltip.ts` | ✅ batch 4 |
 
 Notes:
-- **⚠ modeling gap**: behavior lives in a singleton, not a component class; the extractor does not capture it yet. Per task 5, add a fixture + golden and decide the modeling before documenting these (dedicated batch).
+- **⚠ modeling gap — RESOLVED 2026-11-30**: the singleton source model is implemented (`sources.singleton {file, scope, api?}`, §4.1/§6 rule 15) and proven by fixtures plus real-source tests for close.ts (alert), tooltip.ts, and toast.ts. Documented in batch 4 (2026-11-30): alert (2 recipes), toast (3), tooltip (2). API-interface methods carry no `from` (the interface is named in `sources.singleton.api`), so no `_shared` override is needed.
 - Class reuse across components (e.g. `z-table` inside keyval, `z-card` inside lightbox, `z-nav` in accordion/cmd/select) is styling, not behavior — such components stay css-kind.
+- Tab styling (`tab.css`) is its own css component (`tab`, batch 3). The `switcher` controller still lists `tab.css` as a source for the `z-switcher` host rule and drives the `--z-tab-indicator-*` hooks documented under `tab`.
 - **Excluded** (utility/infrastructure layers, not components): animation, container, cover, position, transition, typography, skeleton (pre-mount layout reservation for hwc hosts).
+- **Excluded by user decision 2026-11-30:** `notification` — it will be retired and replaced by `toaster`; do not document it.
 
 **Open concerns** — every concern gets noted here so any session can pick it up (user instruction, 2026-11-29):
 
-1. **Singleton-driven components (alert, toast, tooltip).** Behavior and events live in `src/js/singletons/{close,toast,tooltip}.ts`, not a component class; the extractor has no model for this (alert fires `z-alert:before-hide`/`hide` via `close.ts`). Proposed direction: a `singleton` source field on `ComponentSource` naming the driving file plus the class scope to filter its events/hooks; record stays css-kind with an explicit behavior source. Fixture + golden first (task 5), then the extractor change. **Blocks the alert/toast/tooltip batches.**
+1. **Singleton-driven components (alert, toast, tooltip) — RESOLVED 2026-11-30.** Implemented the proposed direction: `sources.singleton {file, scope, api?}` (§4.1), extractor rule 15 (§6), fixtures `singleton-{driver,wrapper,delegate,api}` + real-source tests proving alert (`z-alert:before-hide`/`hide`, `data-close` trigger, `data-dismissible` marker), tooltip (`z-tooltip:show`/`hide`, `data-tooltip` config), and toast (ZToast API as methods, no DOM events). Schema additive, `schemaVersion` stays 1. **No longer blocks the alert/toast/tooltip batches.**
 2. **CSS class discovery used only the first `cssSelector` root** (divider's `.z-hr` vars extracted but the class was missing). **FIXED 2026-11-29**: ownership now honors every exact root and wildcard prefix; covered by `__fixtures__/multi-root.css` + fixture test; divider goldens regenerated.
-3. **`--z-cal-jumper-input-width` declared but unused** (`date.css`): no rule consumes it. Decide whether to wire it to the jumper year input's width or remove it. Source change — propose and wait (rule 7).
-4. **`optgroup@data-keywords` missing from the children contract**: `select.ts` merges group-level keywords into every option, but the extractor lists only `label`/`disabled`/`data-key` for optgroup. Fixture + golden, then extractor fix. (Also recorded in `src/docs/recipes/command/PARITY.md`.)
-5. **`data-source@hidden` not extracted**: §4.8b marks `hidden` as required on the data source, but the contract omits it (the content validator accepts it as a global HTML attribute). Decide: extract the required-ness convention or amend §4.8b.
-6. **Rollout paused at 14/50** (user decision, 2026-11-29): Phase 2 (Astro sync + website) is next; resume Step 1.8 batches afterwards. The inventory above is the resume point.
+3. **`--z-cal-jumper-input-width` declared but unused — DECIDED 2026-11-30: keep.** The calendar override already describes it honestly ("declared … not consumed by any current rule"). Wiring or removing it is a component-source change outside the docs pipeline (rule 7); it stays a reserved token documented as unused.
+4. **`optgroup@data-keywords` missing from the children contract — FIXED 2026-11-30.** `selectToObject` runs the same data-attribute processor on optgroup, so group-level `data-keywords` is part of the contract; the extractor now lists it (fixture `data-source-contract`, command goldens regenerated, override added). Premise corrected: group keywords are stored in `group.data.keywords` and carried with the group — they are **not** merged into option keywords in current code; the option override wording was fixed to match.
+5. **`data-source@hidden` not extracted — DECIDED 2026-11-30: amended §4.8b.** `hwc.ts` queries `select[data-fn="data-source"]` without `[hidden]`, so hidden is a documentation convention, not a code requirement; extracting it as required would invent a fact (rule 4). §4.8b now shows `required: false` with the convention noted; the data-source guide already teaches it.
+6. **Rollout resumed 2026-11-30 — batch 3 landed** (switcher, tab, sticky, scrollspy, form; table re-verified from batch 2). Bundle now at 19 components / 50 recipes, 173/173 tests, `docs:release` clean. `tab` was split out of `switcher` as its own css component, so the inventory is now 51 entries (8 controllers, 17 hwc, 23 css-only, 3 singleton-driven). Next: remaining controllers (filter, slider, slideshow, sortable), the hwc batch, and remaining css-only; alert/toast/tooltip still blocked by concern 1.
+7. **CRLF/autocrlf line-ending fragility — FIXED 2026-11-30.** With `core.autocrlf=true`, git checks out the LF goldens and authored `code.html` as CRLF; `stripDocsOnly` then produced a spurious extra blank line (command) and the raw-string markdown golden test failed for all 14 existing components. Fix: `build-bundle.ts` `compileBlocks` normalizes CRLF→LF before `stripDocsOnly` (deterministic LF bundle on any platform), and `render-markdown.test.ts` normalizes both sides of the golden comparison. Goldens and public `.md` are LF-canonical.
+8. **`--z-radio-card-checked-border-color` declared but unused — DECIDED 2026-11-30: keep.** Same resolution as concern 3: the form override already states it is declared but not consumed; wiring/removal is component-source work outside the docs pipeline (rule 7).
+9. **Form CSS extraction gaps — FIXED 2026-11-30.** (a) `selectorClasses` now also reads class tokens from `[class=…]`/`[class*=…]`/`[class^=…]`/`[class~=…]` attribute selectors, so the `[class*='z-inline']` base rule is scoped. (b) `resolveAffects` follows every custom-property consumer (not just `-computed`), so `--z-form-input-padding-block`/`-inline` now resolve to `padding`. Fixture `css-attr-transitive.css` + test first (task 5); affected goldens regenerated (button, calendar, divider, form, scrollspy, sticky, switcher — mostly transitive `affects` gains and resolved event-detail fields).
+10. **Switcher `data-toggle` / `data-open` modeling nuance — DECIDED 2026-11-30: keep current modeling.** The hooks are genuinely read by switcher code and the override descriptions already state the exclusion semantics accurately; an "exclusion check" role would add extractor complexity without improving the docs. No change.
 
-**Phase 1 gate:** `pnpm docs:release` passes, `manifest.validated` is `true`, and the review in Step 1.8 is complete.
+11. **Concern-clearing session 2026-11-30.** Concerns 1/4/9 fixed in the extractors (fixture-first per task 5), 5 resolved by amending §4.8b, 3/8/10 decided as above. Schema gained additive `sources.singleton`; JSON schemas regenerated (`docs:schema`). Goldens regenerated through the pipeline code paths.
+
+12. **Batch 4 landed 2026-11-30:** alert, toast, tooltip (the singleton-driven batch) — 22 documented, 57 recipes, 200/200 tests, `docs:release` clean. `notification` excluded by user decision (retiring, replaced by toaster).
+
+13. **Batches 5–10 landed 2026-11-30 — Step 1.8 inventory COMPLETE** (user authorized finishing in sealed batches): batch 5 = filter/slider/slideshow/sortable (new `_shared/CarouselBase.json`); batch 6 = dialog/drawer/drop/lightbox; batch 7 = select/input-tag/input-pin/input-range/input-date/input-time; batch 8 = icon/keyval/chart/rte/lsh; batch 9 = nav/dotnav/slidenav/thumbnav/pagination; batch 10 = comment/leader/placeholder/spinner/tag. Final: **51 components / 86 recipes / 346 tests, `docs:release` clean (0 errors / 0 warnings)**; `notification` stays excluded (retiring → toaster). Pipeline refinements along the way: generic Hwc child contract moved into `_shared/Hwc.json`; `validate-content` allows free content children on hosts with a `target` attribute (regression-tested); `css-selectors-empty` skipped for CSS-less components (chart/rte/lsh); drop's cssSelectors widened to the dropbar/dropdown/dropnav roots; InputMixin event descriptions kept per-component (`input` vs `change` emitters differ). Next: checkpoint E review of the generated pages, then Phase 2 (website) per §8.
+
+14. **Step 1.9 tasks 1–2 landed 2026-11-30 — runtime harness + legacy-engine guard.** `npm run docs:verify` (`tools/docs/verify.ts` + `tools/docs/verify/`) serves a Vite harness that loads the same CSS and dist IIFE packs as `index.html` (asset list is parsed from it, so it cannot drift). Each recipe's `code.html` is staged in a fresh iframe with `data-docs-only` kept; universal smoke captures console errors, unhandled rejections, failed asset loads, and `z-*` hosts that never reach `:defined`. Manual pass/fail + notes persist in localStorage; **Smoke all** (or `?audit=1`) runs every recipe and saves `tools/docs/verify/report.json` via the dev-server middleware; a built-in self-test stages the healthy calendar pilot plus a deliberately broken recipe (undefined tag + `console.error` + async throw) to prove the capture catches breakage. Static guard: `data-z-*` attributes or `zUIkit` references in any authored code/snippet/preview file → `legacy-engine` error in `docs:validate` (3 new tests; 349/349 pass, validator 0 errors / 0 warnings). No Playwright, no new devDependency. **The AI does not drive browsers for recipe testing — user decision 2026-11-30; the user runs any runtime checks personally.** Baseline-audit handoff superseded by concern 15. Rebuild batches R1–R8 remain unstarted.
+
+15. **Step 1.9 re-sequenced — user decision 2026-11-30: rebuild first, audit once in Astro.** The baseline audit of the 86 pre-rebuild recipes is skipped (task 3): they were authored blind and are known-bad, so auditing them cannot separate example bugs from framework bugs. New sequence: **R1–R8 rebuild batches** (static gates only: `docs:test` + `docs:release` + legacy guard; parity notes; goldens via pipeline) → `npm run sync:docs` in `0build.dev` → **user's Astro audit** of every regenerated recipe page, reporting recipe bugs *and* framework bugs → AI fix batches (framework-source fixes explicitly authorized, scoped to reported bugs; then re-extract + `docs:todo` delta per the maintenance loop). **The Astro site already exists** (verified 2026-11-30: Astro 7, `sync:docs`/`sync:check`, component/guide pages, `/preview/[component]/[recipe]` routes, RecipeStage/ApiTable/Sidebar, synced `src/data/0build/`); the plan's earlier "empty scaffold" claims were outdated and are corrected. No Phase 2 build work blocks the audit — only the sync after each rebuild. The `docs:verify` harness stays available for optional one-click smoke (e.g. after R1) but gates nothing. E2-a retired; E2-b = the Astro audit. Tracker statuses: `✅ R<n>` on rebuild, then `audited ✅/❌`. **Next session: batch R1 (dialog, drawer, drop, lightbox) — inspiration strategy, legacy sources `0.7.x/kit-implementation/{modal,offcanvas,drop,lightbox}.md`.**
+
+16. **Batch R1 landed 2026-11-30 — dialog/drawer/drop/lightbox rebuilt from the corpus.** 4 → 21 recipes (dialog 8, drawer 4, drop 4, lightbox 5), all markup authored fresh against extracted facts + component source (inspiration strategy); the four 1.8 `01-basic` recipes were kept with iframe preview mode added. Per-component `PARITY.md` maps every legacy section to kept/replaced/dropped. Notable parity decisions: offcanvas `push`/`reveal`/`none` modes dropped (drawer placement CSS wins over `.z-offcanvas-*` in the compiled layer — source-verified); `zUIkit.modal.alert/confirm/prompt` and drop events dropped (retired in 0.8); lightbox gallery autoplay and `data-attrs` dropped; lightbox defaults changed (dotnav + counter on). Goldens regenerated through the pipeline render path. **349/349 tests, `docs:release` clean: 51 components / 103 recipes / 0 errors / 0 warnings.** Also corrected stale "empty scaffold" claims: `0build.dev` is a live Astro site (Phase 2 pages/sync already built); after each batch only `npm run sync:docs` there is needed before the user's audit. Next: batch R2 (accordion, switcher, tab, nav) on user go.
+
+17. **Batch R2 landed 2026-11-30 — accordion/switcher/tab/nav rebuilt.** 11 → 24 recipes (accordion 7, switcher 8, tab 5, nav 4); the 1.8 basics were kept (accordion gained indicator/parent icons, tab's disabled item lost its `href`). Tab and nav are CSS-only in 0.8 — behavior rewired onto `z-switcher`/`z-accordion`/`z-drop` and cross-linked. Key parity decisions: switcher activation default **flipped** (0.8 auto-activates on arrows; `manual` decouples — legacy defaulted to manual); `toggle`/`itemNav`/`swiping` options retired; `.z-nav-subtitle` and `.z-nav-primary` dropped (absent from 0.8 CSS, verified); animation presets source-verified in `shared/helpers/animation.ts`. Validator caught a real authoring error (`z-icon` takes `icon`, not `key`) — fixed. **Retracted finding (user correction 2026-11-30):** the report claimed `index.html` uses `<z-icon key="search">`; verified false — `index.html` contains no `<z-icon>` and neither repo has any `z-icon key=` usage. The only `key=` attributes in authored HTML are the correct `data-key` icon-repository markers. No code fix was needed; do not carry this "bug" into the audit list. 349/349 tests, `docs:release` clean: 51 components / 116 recipes / 0 errors / 0 warnings. Next: batch R3 (slider, slideshow, sortable, filter) on user go.
+
+18. **Batch R3 landed 2026-11-30 — slider/slideshow/sortable/filter rebuilt.** 4 → 19 recipes (slider 5, slideshow 5, sortable 4, filter 5); all four 1.8 basics kept. Shared CarouselBase API (autoplay pausing, finite, show/next/previous, change events) taught once on slider and cross-linked from slideshow. Key parity decisions: parallax/content-parallax/advanced-effects dropped (no parallax component in 0.8); Ken Burns kept as `.z-animation-kenburns` (verified in animation.css); `.z-slider-container-offset` dropped (absent from slider.css); slider gap trick → flex `gap`; masonry dropped (filter is layout-agnostic); sortable cls-* options → `cls` parts; filter default group key `''` source-verified for the setState demo. 349/349 tests, `docs:release` clean: 51 components / 131 recipes / 0 errors / 0 warnings. Next: batch R4 (sticky, scrollspy, tooltip, alert) on user go.
+
+19. **Step 1.9 REPLANNED + recipes WIPED — user directive 2026-11-30.** The R1–R3 "author fresh from facts" approach was rejected: invented demos (text cards instead of image slides, reimagined layouts) diverge from the legacy originals and block runtime debugging. New rules: (a) every recipe is a **near-1:1 lift** of the legacy demo markup with only API rewiring — images, overlays, dimensions, structure preserved (original `/images/*` are gone from both repos, verified → picsum fixed IDs at original dimensions); (b) **all 131 recipes deleted** from `src/docs/recipes/` (including PARITY files); (c) **fast gate**: `docs:release` only per batch — no `docs:test`, no golden regeneration until the final stage L7 (markdown goldens intentionally stale mid-phase); (d) larger batches L1–L6 + final L7, one shared parity log per batch; (e) recipe count follows the legacy page, prose = legacy heading + intro. Harness + legacy guard (tasks 1–2) stay. Tracker reset. Next: **L1** (slider/slideshow/sortable/filter/sticky/scrollspy) on user go.
+
+20. **L1 started 2026-11-30 — slider + slideshow lifted near-1:1 (24 recipes).** User re-prioritized: controllers/singletons first; utilities/classes/styles preserved verbatim, only the JS/engine API rewired; unsupported behavior flagged, not silently substituted. Slider 13 recipes (usage, container, gap, center, autoplay, finite, sets, navigation, navigation-outside, card, content-overlays, toggle-hover, content-transitions), slideshow 11 (usage, animations×5, autoplay, finite, ratio, min/max-height, navigation, videos, ken-burns, content-overlays, content-transitions). Image slides restored (picsum fixed IDs at original dimensions; legacy remote video/iframe URLs kept). Rewired: hosts, option→attribute, `data-z-*-item`→`data-*-item`, slidenav auto-icon→`.z-slidenav`+svg, `data-z-cover`→inline cover. **Flagged:** slider `clsActivated` + slideshow transition auto-trigger (not in 0.8 API), `.z-slider-container-offset` (absent). **Dropped (parallax engine retired):** slider/slideshow parallax + content-parallax + slideshow advanced-effects. Shared log `src/docs/recipes/PARITY-L1.md`. Fast gate `docs:release` green: 24 recipes / 0 errors (49 no-recipes warnings expected). No docs:test/goldens (deferred to L7). Next: rest of L1 (sortable/filter/sticky/scrollspy) on user go.
+
+#### Step 1.9 — Recipe rebuild from the 0.7.x corpus  ✋ You (E2)
+
+**Why.** Step 1.8 recipes were authored from API facts alone — the legacy corpus was unavailable at the time (`../0build.dev` had been reset to a scaffold; it is now a live Astro site again — corrected 2026-11-30, see concern 15). Result: thin coverage (86 recipes, most components have only a `01-basic`) and demos that pass name validation but do not work at runtime. User verdict 2026-11-30: the API documentation is good; the recipes are lacking and mostly incorrect. The real legacy pages are now attached at `0.7.x/kit-implementation/` (65 files, read-only, currently untracked — kept as a local reference; not committed).
+
+**What the corpus is.** Each page = usage + variant sections, each with a short-snippet/full-demo pair, an options table, and a JS API section — exactly the §9.1 shape. The 0.7.x and 0.8 engines share **features, not APIs**: the attribute-engine pages use `data-z-*` with option strings (`data-z-accordion="collapsible: false"`) where 0.8 uses custom elements and controllers (`<z-accordion no-collapsible>`, string-valued `active`, element methods instead of `zUIkit.*`). A corpus scan (2026-11-30) shows the split is per archetype, so the migration strategy is too:
+
+**Migration strategy by archetype**
+
+| Page class | Pages | 0.8 target | Strategy |
+| --- | --- | --- | --- |
+| Pure CSS demos (no `data-z-*` engine) | avatar, badge, breadcrumb, card, comment, dotnav, label, link, list, placeholder, progress, table | css components | **Lift.** Copy the demo markup, diff class names against extracted `cssClasses`, strip 0.7.x utilities (`[h]` wrappers, IE notes), runtime-verify. |
+| Legacy hwc (same custom element already existed in 0.7.x) | calendar, chart, icon, input-date/pin/range/tag/time, kv→keyval, lsh, rte, select | the same hwc | **Lift + API diff.** The element and most attributes survived (e.g. `z-input-pin` `name`/`length`/`form` all still exist). Diff every attribute, the `cls` syntax (0.7.x bare-class strings → 0.8 `key: classes`), child contracts, and wrapper utilities against the facts; fix, then runtime-verify. |
+| Attribute-engine → new controllers | accordion, switcher, slider, slideshow, sortable, filter, sticky, scrollspy | `src/js/controllers/components/` | **Near-1:1 lift + API rewire.** Lift the legacy demo markup; change only the engine wiring (host element, option strings → 0.8 attributes, hooks, methods). |
+| Attribute-engine → new hwc | modal→dialog, offcanvas→drawer, drop, lightbox | dialog-family hwc | **Near-1:1 lift + API rewire.** Same lift rule; rewire through the 0.8 child contracts and `data-toggle`/`data-open`/`data-close` triggers. |
+| Mixed: css markup + engine wiring | button (dropdown demos), form, nav, subnav, tab, pagination | css components driven by controllers/hwc | **Lift classes, rewire behavior.** Static markup lifts; anything `data-z-*`-driven is re-expressed through its 0.8 owner (nav → accordion nav-mode, tab → switcher, dropdowns → drop). Pagination's prev/next hooks have no 0.8 engine — parity note decides dropped vs consumer-driven. |
+| Singletons | close→alert, alert, tooltip; toast (no legacy page) | close/toast/tooltip singletons | **Partial lift.** Hooks survived renamed: `data-z-close`→`data-close`, `data-z-tooltip`→`data-tooltip`, plus `data-dismissible`. Scenarios lift; API prose is authored from source (`ZToast`, …). |
+
+**How the near-1:1 lift works (user directive 2026-11-30, supersedes the earlier "inspiration" method).** The R1–R3 batches authored fresh demos from facts; the user rejected the result — invented examples (text cards instead of image slides, reimagined layouts) diverge from the originals and make runtime debugging impossible. The corpus demos are now the **source of the examples**, not just a feature checklist:
+
+1. Lift each legacy full-demo markup as the recipe `code.html` (and the short-snippet pair as the snippet block), changing **only** what the 0.8 API requires: `data-z-<name>` → host/controller, option strings → 0.8 attributes per the extracted facts (`collapsible: false` → `no-collapsible`, `active: 1` → `active="1"`), `data-z-*` hooks → 0.8 hooks, `zUIkit.*` → element methods.
+2. Keep every class that exists in 0.8 (check extracted `cssClasses` / `constants.css`); replace only retired utilities (`[h]` wrappers, `[w]`-style 0.7 syntax) with the nearest 0.8 equivalent or inline style.
+3. **Content fidelity:** keep images, overlays, dimensions, and structure. The original `/images/*` assets no longer exist in either repo (verified 2026-11-30) → use `picsum.photos` fixed IDs at the original dimensions (slider portrait 400×600, slideshow 16:9, …). Never substitute text cards for photo demos.
+4. Retired features (parallax, masonry, …) drop the demo and get a "dropped: reason" entry in the batch parity log. Nothing else is dropped or reimagined.
+5. Recipe prose = the legacy section heading + its intro sentence, trimmed. No invented scenarios, no API-restating prose (tables are generated).
+
+**The verification gap.** `validate-content.ts` checks that names exist (tags, attributes, `cls`/`stl`/i18n/icon keys, child contracts, trigger ids). Nothing ever executes a demo, so "valid" ≠ "works". This step adds the missing runtime layer and rebuilds the recipes on top of it.
+
+**Corpus triage** (user decisions 2026-11-30):
+
+| Legacy page | Disposition |
+| --- | --- |
+| `modal` | → mine as `dialog` |
+| `offcanvas` | → mine as `drawer` |
+| `close` | → mine into `alert` (the close singleton) |
+| `subnav` | → mine into `nav` |
+| `kv` | → mine as `keyval` |
+| `image`, `javascript`, `leader`, `masonry-grid`, `notification`, `parallax`, `video`, `svg`, `toggle`, `spinner` | ⛔ **skip — do not mine** (user decision). Behavior that survives elsewhere is unaffected: svg lives in `icon`, toggle's trigger mechanism in the `triggers` guide; `leader`/`spinner` keep their batch-10 recipes (runtime-verify only). |
+| `transition`, `position` | ⛔ retiring CSS-only (backwards compatibility); no recipes |
+| `animation`, `container`, `typography` | utility layers, already excluded from the inventory |
+| `theming`, `web-components` | guide material, not recipes (`theming` → a future guide alongside `lsh`; `web-components` → framework guide) |
+| `scroll` | ⛔ **sunset** — no matching 0.8 component (smooth scroll retired). |
+| `thumbnav`, `slidenav` | ⛔ **leave alone / deferred** — user unsure about their future; do not mine for now. |
+| all other pages with a matching inventory id | mine |
+| *(no legacy page)* `command`, `divider`, `toast`, `tag` | keep existing recipes; runtime-verify only (`command` already has `PARITY.md`) |
+
+**Tasks**
+
+1. **Runtime harness — `npm run docs:verify`.** A lightweight Vite-served harness page (`tools/docs/verify/`) that loads the same dist IIFE packs as `index.html`, lists every recipe, and renders each recipe's `code.html` (with `data-docs-only` kept) in a fresh stage for **manual verification**.
+   - *Universal smoke* (every recipe): the harness auto-captures console errors and unhandled rejections while a recipe is staged; every `z-*` host must reach `:defined`.
+   - *Manual pass/fail*: each recipe has a pass/fail toggle and a notes field. The reviewer marks recipes after interacting with them.
+   - No Playwright, no new devDependency. `docs:verify` stays out of the deterministic offline bundle build (principle 7); it launches the harness and validates static rules only.
+2. **Static legacy-engine guard.** Add a validation rule and a test: `data-z-*` attributes or `zUIkit` references in any authored `code.html`/snippet → **error** (legacy-engine leakage). This guard runs in `pnpm docs:validate`.
+3. ~~**Baseline audit.**~~ **SKIPPED — user decision 2026-11-30.** Auditing the pre-rebuild recipes is pointless: they were authored from API facts alone and are known to be mostly incorrect, so failures cannot distinguish bad examples from framework bugs. The runtime audit happens **once, in the Astro site (Phase 2), after all recipes are lifted/regenerated**: the user interacts with every recipe page and reports both recipe bugs and framework bugs; the AI then fixes them in batches. Framework-source fixes are explicitly authorized by this decision, scoped to reported bugs (the rule-7 freeze applies to docs-pipeline sessions, not to this bug-fix loop). The harness remains available for an optional one-click smoke (`Smoke all`) at any time — e.g. after R1 to catch systemic issues early — but it is not a batch gate. Batch order follows the proposed R1–R8 list below.
+4. **Wipe — DONE 2026-11-30 (user directive).** Every recipe under `src/docs/recipes/` was deleted (the 131 recipes from 1.8 + R1–R3, including all PARITY files). The bundle rebuilds with zero recipes; the legacy corpus is the only source of examples. This task list supersedes the §9.1 per-batch golden/parity flow for the duration of the rebuild.
+5. **Near-1:1 lift in large batches** (method above). One batch per session by default; the user may authorize continuing into the next batch in the same session. Per batch: lift every demo of every component in the batch → one shared parity log `src/docs/recipes/PARITY-L<n>.md` (rewired hooks/attributes + dropped sections only, no per-component files) → tracker update → report → stop.
+   - Order (user directive 2026-11-30: **controllers and singletons first** — they are the new engines; the rest are pure lifts): **L1** slider/slideshow (first session) then sortable/filter/sticky/scrollspy · **L2** singletons alert(+close)/tooltip (+ toast facts-driven) · **L3** accordion/switcher/tab/nav(+subnav) · **L4** dialog/drawer/drop/lightbox · **L5** select/pagination/input-tag/input-pin/input-range/input-date/input-time/calendar/keyval · **L6** icon/lsh/rte/chart · **L7** css-only remainder (button, form, table, card, list, avatar, badge, breadcrumb, label, link, progress, comment, dotnav, placeholder) + no-legacy-page components (command, divider, tag, leader, spinner — minimal facts-driven demos, the only exception to the lift rule).
+   - Recipe count follows the legacy page (one recipe per demo section), not a 3–8 target.
+   - **Fidelity rule (user directive):** utilities and classes are preserved wherever they exist in 0.8; only the JS/engine API changes. Anything the 0.8 engine or CSS no longer supports is **flagged** in the batch parity log and the session report (never silently substituted). Verified 0.8 equivalents: `data-z-slider-item` → `data-slider-item` (accepts `previous`/`next`), slidenav arrows = `.z-slidenav` + inline svg, position classes survive (`z-position-center-left/right`, `z-position-small`, `z-position-relative`), responsive width utilities are `w-*`/`sm:w-*`/`md:w-*`. Flagged gone: `[w]`/`ml`/`pl`/`color` 0.7 utilities, `z-visible-toggle`/`z-hidden-hover`, `data-z-cover`, `--color-white` token, `z-slider-container-offset`, parallax.
+6. **Fast gate.** Per batch: `npm run docs:release` (build + validate, ~30 s) green — includes the legacy-engine guard and content validation. **No `docs:test` and no golden regeneration mid-phase**: the markdown goldens are intentionally stale until the final stage (extraction/record goldens are unaffected by recipe changes). Runtime audit stays deferred to Astro (task 3).
+7. **Final stage (L7).** Regenerate all markdown goldens through the pipeline code paths (never hand-edit) → full `docs:test` green → `docs:release` green → tracker complete → hand over to the user's Astro audit (E2-b).
+
+**Acceptance**
+- Every recipe is a near-1:1 lift of a legacy demo (only API rewiring), or a dropped entry in the batch parity log; no-legacy-page components have minimal facts-driven demos.
+- Photo/overlay demos keep real images at the original dimensions and structure — no text-card substitutes.
+- `docs:release` green per batch; no `data-z-*` / `zUIkit` leakage; no stale 0.7.x `cls` syntax or retired utilities.
+- Final stage: all goldens regenerated via the pipeline and `docs:test` green.
+- Every recipe is runtime-audited by the user **in Astro** after the final stage; reported recipe bugs and framework bugs are fixed and re-verified (task 3 decision).
+
+*Your checkpoints:* **E2-a** — retired. **E2-b** — the user's Astro audit of the lifted pages (after the final stage + `sync:docs`): recipe bugs and framework bugs reported, then fixed in batches.
+
+**Recipe rebuild tracker** — reset by the wipe; update as lift batches land. Status: `✅ L<n>` when lifted and `docs:release`-green, then `audited ✅/❌` from the user's Astro audit.
+
+| Component | Legacy source | Strategy | Status |
+| --- | --- | --- | --- |
+| slider | slider.md | near-1:1 lift | ✅ L1 (13 recipes) |
+| slideshow | slideshow.md | near-1:1 lift | ✅ L1 (11 recipes) |
+| sortable | sortable.md | near-1:1 lift | ⬜ L1 |
+| filter | filter.md | near-1:1 lift | ⬜ L1 |
+| sticky | sticky.md | near-1:1 lift | ⬜ L1 |
+| scrollspy | scrollspy.md | near-1:1 lift | ⬜ L1 |
+| dialog | modal.md | near-1:1 lift | ⬜ L2 |
+| drawer | offcanvas.md | near-1:1 lift | ⬜ L2 |
+| drop | drop.md | near-1:1 lift | ⬜ L2 |
+| lightbox | lightbox.md | near-1:1 lift | ⬜ L2 |
+| tooltip | tooltip.md | near-1:1 lift | ⬜ L2 |
+| alert | alert.md, close.md | near-1:1 lift | ⬜ L2 |
+| accordion | accordion.md | near-1:1 lift | ⬜ L3 |
+| switcher | switcher.md | near-1:1 lift | ⬜ L3 |
+| tab | tab.md | near-1:1 lift (rewire switcher) | ⬜ L3 |
+| nav | nav.md, subnav.md | near-1:1 lift (rewire accordion/drop) | ⬜ L3 |
+| select | select.md | near-1:1 lift | ⬜ L3 |
+| pagination | pagination.md | near-1:1 lift (prev/next parity decision) | ⬜ L3 |
+| input-tag / input-pin / input-range / input-date / input-time | input-*.md | near-1:1 lift | ⬜ L4 |
+| calendar | calendar.md | near-1:1 lift | ⬜ L4 |
+| keyval | kv.md | near-1:1 lift | ⬜ L4 |
+| icon | icon.md | near-1:1 lift | ⬜ L5 |
+| lsh | lsh.md | near-1:1 lift | ⬜ L5 |
+| rte | rte.md | near-1:1 lift | ⬜ L5 |
+| chart | chart.md | near-1:1 lift | ⬜ L5 |
+| css-only remainder | button/form/table/card/list/avatar/badge/breadcrumb/label/link/progress/comment/dotnav/placeholder.md | near-1:1 lift (rewire embedded dropdowns) | ⬜ L6 |
+| command / divider / toast / tag | — (no legacy page) | minimal facts-driven demos | ⬜ L6 |
+| leader / spinner | skipped pages | minimal facts-driven demos | ⬜ L6 |
+
+**Phase 1 gate:** `pnpm docs:release` passes, `manifest.validated` is `true`, the review in Step 1.8 is complete, and every recipe is rebuilt from the corpus with static checks green (Step 1.9). The runtime audit moves to Phase 2: every recipe executed in Astro, reported recipe + framework bugs fixed.
 
 ---
 
@@ -1447,7 +1583,7 @@ Notes:
 
 1. **Token-budget tuning:** measure `.md` token budgets and tune the compact layer (compact variants and section shards ship in Step 1.7).
 2. **MCP server:** a small local package in `0build` with `list_components`, `get_component_docs`, `get_component_examples`, and `search_css_variables`, reading `registry/kit/data/registry.json`.
-3. **Visual/a11y regression:** Playwright over every `/preview/*` route, plus keyboard-map assertions from `keyboard[]`.
+3. **Visual/a11y regression:** Playwright over every `/preview/*` route, plus keyboard-map assertions from `keyboard[]`. The recipe smoke layer ships earlier, in Step 1.9 (manual `docs:verify`); this item adds visual and a11y coverage on the website routes.
 4. **Theme builder integration:** `play.0build.dev/theme-builder` reads `registry.json#cssVars` (with `scope` and `description`) to build its controls.
 
 ---

@@ -1,0 +1,1007 @@
+{
+  "accessibility": {
+    "aria": [
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${ifDefined(aria.ariaLabel)}"
+          },
+          {
+            "name": "aria-labelledby",
+            "value": "${ifDefined(aria.labelledBy)}"
+          },
+          {
+            "name": "aria-modal",
+            "value": "true"
+          },
+          {
+            "name": "role",
+            "value": "${aria.role}"
+          }
+        ],
+        "description": "",
+        "part": "dialog"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "overlay"
+      }
+    ],
+    "notes": []
+  },
+  "attributes": [
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "open",
+      "property": "open",
+      "reflect": true,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "center",
+      "property": "center",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "container",
+      "property": "container",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "full",
+      "property": "full",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "stack",
+      "property": "stack",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "inline",
+      "property": "inline",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "no-bg-close",
+      "property": "no-bg-close",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "no-esc-close",
+      "property": "no-esc-close",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "unmount",
+      "property": "unmount",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "'dialog'",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "dialog-role",
+      "property": "dialogRole",
+      "reflect": false,
+      "tokens": null,
+      "type": "'dialog' | 'alertdialog'",
+      "values": [
+        "dialog",
+        "alertdialog"
+      ]
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "aria-label",
+      "property": "ariaLabelText",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "aria-labelledby",
+      "property": "ariaLabelledbyText",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "i18n",
+      "property": "i18n",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "floating",
+      "property": "floating",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "Hwc",
+      "name": "force-prevent-rerender",
+      "property": "force-prevent-rerender",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "children": [
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "config"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "script",
+      "id": "config",
+      "required": false,
+      "selector": "script[data-fn=\"config\"][type=\"application/json\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "data-source"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "children": [
+            {
+              "attributes": [
+                {
+                  "description": "",
+                  "name": "value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "disabled",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "selected",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "data-keywords",
+                  "required": false,
+                  "type": "comma-separated string"
+                }
+              ],
+              "description": "",
+              "element": "option",
+              "repeatable": true
+            }
+          ],
+          "description": "",
+          "element": "optgroup",
+          "repeatable": true
+        },
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "selected",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "description": "",
+          "element": "option",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "select",
+      "id": "data-source",
+      "required": false,
+      "selector": "select[data-fn=\"data-source\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "icons"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "data-key",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "description": "",
+          "element": "*",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "icons",
+      "required": false,
+      "selector": "template[data-fn=\"icons\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "template"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "template",
+      "required": false,
+      "selector": "template[data-fn=\"template\"]"
+    }
+  ],
+  "cssClasses": [
+    {
+      "appliesTo": "z-dialog",
+      "class": ".z-modal",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-modal",
+      "class": ".z-modal-blur",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-modal",
+      "class": ".z-modal-body",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-modal",
+      "class": ".z-modal-container",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-modal",
+      "class": ".z-modal-dialog",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-modal",
+      "class": ".z-modal-footer",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-modal",
+      "class": ".z-modal-full",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-modal",
+      "class": ".z-modal-header",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-modal",
+      "class": ".z-modal-page",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-modal",
+      "class": ".z-modal-title",
+      "description": "",
+      "role": "element"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border)",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-dialog-border-color",
+      "scope": ".z-modal-dialog",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-dialog-border-color-o",
+      "scope": ".z-modal-dialog",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-width"
+      ],
+      "default": "1px",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-dialog-border-width",
+      "scope": ".z-modal-dialog",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transform"
+      ],
+      "default": "scale(0.96)",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-dialog-transform",
+      "scope": ".z-modal-dialog",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transition"
+      ],
+      "default": "0.12s cubic-bezier(0.16, 1, 0.3, 1)",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-dialog-transition",
+      "scope": ".z-modal-dialog",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "width"
+      ],
+      "default": "32rem",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-dialog-width",
+      "scope": ".z-modal-dialog",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "#000",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-overlay-bg",
+      "scope": ".z-modal",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "80%",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-overlay-bg-o",
+      "scope": ".z-modal",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "-webkit-backdrop-filter",
+        "backdrop-filter"
+      ],
+      "default": "var(--z-global-blur)",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-overlay-blur",
+      "scope": ".z-modal",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding",
+        "padding-top"
+      ],
+      "default": "1rem",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-padding",
+      "scope": ".z-modal",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "var(--z-modal-padding)",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-padding-body",
+      "scope": ".z-modal",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding-bottom"
+      ],
+      "default": "0",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-padding-bottom-scrollable",
+      "scope": ".z-modal",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "var(--z-modal-padding)",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-padding-footer",
+      "scope": ".z-modal",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "var(--z-modal-padding)",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-padding-header",
+      "scope": ".z-modal",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding-top"
+      ],
+      "default": "0",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-padding-top-after-header",
+      "scope": ".z-modal",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding-top"
+      ],
+      "default": "var(--z-modal-padding)",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-padding-top-after-scrollable",
+      "scope": ".z-modal",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding-top"
+      ],
+      "default": "0",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-padding-top-between",
+      "scope": ".z-modal",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "var(--z-global-radius)",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-radius",
+      "scope": ".z-modal",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "line-height"
+      ],
+      "default": "1",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-title-line-height",
+      "scope": ".z-modal-title",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "font-size"
+      ],
+      "default": "1.125rem",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-title-size",
+      "scope": ".z-modal-title",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "letter-spacing"
+      ],
+      "default": "-0.025em",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-title-tracking",
+      "scope": ".z-modal-title",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "font-weight"
+      ],
+      "default": "600",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-title-weight",
+      "scope": ".z-modal-title",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transition"
+      ],
+      "default": "opacity 0.12s cubic-bezier(0.16, 1, 0.3, 1)",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-transition",
+      "scope": ".z-modal",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "z-index"
+      ],
+      "default": "1010",
+      "description": "",
+      "file": "src/css/kit-components/modal.css",
+      "kind": "base",
+      "name": "--z-modal-z-index",
+      "scope": ".z-modal",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "external-trigger",
+      "attribute": "data-close",
+      "description": "",
+      "from": "DialogMixin",
+      "role": "trigger",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-host-inner",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "external-trigger",
+      "attribute": "data-open",
+      "description": "",
+      "from": "DialogMixin",
+      "role": "trigger",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-part",
+      "description": "",
+      "role": "marker",
+      "values": [
+        "dialog",
+        "overlay"
+      ]
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-reactive",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "external-trigger",
+      "attribute": "data-toggle",
+      "description": "",
+      "from": "DialogMixin",
+      "role": "trigger",
+      "values": []
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-dialog:before-hide"
+    },
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-dialog:before-show"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-dialog:destroy"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-dialog:hidden"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-dialog:hide"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-dialog:mount"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-dialog:show"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-dialog:shown"
+    }
+  ],
+  "i18n": [],
+  "icons": [],
+  "id": "dialog",
+  "inherits": [
+    "DialogMixin",
+    "Hwc",
+    "Base"
+  ],
+  "kind": "hwc",
+  "methods": [
+    {
+      "description": "",
+      "from": "DialogMixin",
+      "name": "destroy",
+      "params": [
+        {
+          "default": "false",
+          "name": "removeHost",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<void>",
+      "static": false
+    },
+    {
+      "description": "",
+      "from": "DialogMixin",
+      "name": "hide",
+      "params": [],
+      "returns": "Promise<void>",
+      "static": false
+    },
+    {
+      "description": "",
+      "from": "DialogMixin",
+      "name": "show",
+      "params": [
+        {
+          "default": null,
+          "name": "trigger",
+          "optional": true,
+          "type": "HTMLElement | null"
+        }
+      ],
+      "returns": "Promise<void>",
+      "static": false
+    },
+    {
+      "description": "",
+      "from": "DialogMixin",
+      "name": "toggle",
+      "params": [
+        {
+          "default": null,
+          "name": "trigger",
+          "optional": true,
+          "type": "HTMLElement | null"
+        }
+      ],
+      "returns": "Promise<void>",
+      "static": false
+    }
+  ],
+  "parts": {
+    "defaultClsTarget": "dialog",
+    "defaultStlTarget": "dialog",
+    "items": [
+      {
+        "defaultCls": "z-modal-dialog",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "dialog",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-modal",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "overlay",
+        "supportsCls": true,
+        "supportsStl": true
+      }
+    ]
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/modal.css"
+    ],
+    "cssSelectors": [
+      ".z-modal",
+      ".z-modal-*"
+    ],
+    "ts": "src/js/hwc/components/dialog.ts"
+  },
+  "tag": "z-dialog"
+}

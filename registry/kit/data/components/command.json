@@ -559,6 +559,12 @@
               "name": "data-key",
               "required": false,
               "type": "string"
+            },
+            {
+              "description": "Comma-separated keywords stored with the group's data.",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
             }
           ],
           "children": [
@@ -583,7 +589,7 @@
                   "type": "boolean"
                 },
                 {
-                  "description": "Extra search terms, comma-separated; merged with the group's keywords.",
+                  "description": "Extra search terms, comma-separated; searched alongside the label and value.",
                   "name": "data-keywords",
                   "required": false,
                   "type": "comma-separated string"

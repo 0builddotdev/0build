@@ -127,7 +127,7 @@ export function validateComponent(input: ValidateInput): Issue[] {
     }
   }
 
-  if (scopedRuleCount === 0) {
+  if (facts.sources.css.length > 0 && scopedRuleCount === 0) {
     add('error', 'css-selectors-empty', `sources.cssSelectors match zero rules in ${facts.sources.css.join(', ')}`);
   }
 

@@ -37,6 +37,24 @@
           "items": {
             "type": "string"
           }
+        },
+        "singleton": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "api": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "file",
+            "scope"
+          ]
         }
       },
       "required": [

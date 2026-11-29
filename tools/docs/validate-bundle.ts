@@ -1,8 +1,8 @@
-import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { ManifestSchema } from '../../src/docs/schema/index.ts';
+import { hashBundleFile } from './build-bundle.ts';
 import type { DocsConfig } from './render-markdown.ts';
 import { docsDir, readJsonFile, registryDir, repoRoot } from './util.ts';
 import type { Issue } from './validate.ts';
@@ -102,7 +102,7 @@ export function validateBundle(): Issue[] {
       add('bundle', 'manifest-missing-file', `manifest lists missing file "${rel}"`);
       continue;
     }
-    const actual = createHash('sha256').update(readFileSync(abs)).digest('hex');
+    const actual = hashBundleFile(abs);
 
     if (actual !== hash) {
       add('bundle', 'manifest-hash-mismatch', `"${rel}" content does not match its manifest hash`);

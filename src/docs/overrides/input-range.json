@@ -1,0 +1,118 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "input-range",
+  "title": "Range Slider",
+  "category": "inputs",
+  "summary": "Custom slider with a draggable knob, filled track, optional value label, and a two-knob range mode.",
+  "descriptions": {
+    "attributes": {
+      "multiple": "Enables two knobs (low/high) selecting a range; the value submits as two entries.",
+      "min": "Minimum value (default 0).",
+      "max": "Maximum value (default 100).",
+      "step": "Step increment (default 1).",
+      "label": "Shows a value label following the knob.",
+      "label-position": "Label placement relative to the track: `top` (default) or `bottom`.",
+      "aria-label": "Accessible label of the slider group (defaults to the `aria-label` i18n text)."
+    },
+    "events": {
+      "z-input-range:input": "Fires when the value changes; `detail.value` carries the value (two entries in range mode)."
+    },
+    "parts": {
+      "host-inner": "The slider root (default `z-input-range`); the default `cls`/`stl` target.",
+      "runnable": "The clickable/draggable track area.",
+      "fill": "The filled portion of the track.",
+      "knob": "The draggable knob.",
+      "knob-dragging": "Class applied to the knob while dragging.",
+      "label": "The value label.",
+      "label-top": "Class positioning the label above the track.",
+      "label-bottom": "Class positioning the label below the track."
+    },
+    "i18n": {
+      "aria-label": "Default accessible label of the slider group.",
+      "aria-value-text": "Single-knob value text template with `{value}`.",
+      "aria-range-text": "Range value text template with `{low}` and `{high}`.",
+      "low-knob-label": "Accessible label of the low knob.",
+      "high-knob-label": "Accessible label of the high knob."
+    },
+    "dataHooks": {
+      "data-range-track": "Marks the track element.",
+      "data-fill-track": "Marks the fill element.",
+      "data-dragging": "Set while a knob is being dragged.",
+      "data-disabled": "Set while the control is disabled.",
+      "data-multiple": "Set in two-knob range mode.",
+      "data-label-position": "Set to the label position (`top`/`bottom`)."
+    },
+    "cssClasses": {
+      ".z-input-range": "Root class of the slider.",
+      ".z-input-range-runnable": "The interactive track area.",
+      ".z-input-range-fill": "The filled track portion.",
+      ".z-input-range-knob": "The draggable knob.",
+      ".z-input-range-label": "The value label.",
+      ".z-input-range-label-top": "Label above the track.",
+      ".z-input-range-label-bottom": "Label below the track."
+    },
+    "cssVars": {
+      "--z-input-range-track-height": "Height of the track.",
+      "--z-input-range-track-radius": "Corner radius of the track.",
+      "--z-input-range-track-bg": "Track base color, mixed with transparency using `--z-input-range-track-bg-o`.",
+      "--z-input-range-track-bg-o": "Track opacity percentage used in the color mix.",
+      "--z-input-range-fill-bg": "Fill base color, mixed with transparency using `--z-input-range-fill-bg-o`.",
+      "--z-input-range-fill-bg-o": "Fill opacity percentage used in the color mix.",
+      "--z-input-range-knob-size": "Diameter of the knob.",
+      "--z-input-range-knob-radius": "Corner radius of the knob.",
+      "--z-input-range-knob-shadow": "Box shadow of the knob.",
+      "--z-input-range-knob-bg": "Knob base color, mixed with transparency using `--z-input-range-knob-bg-o`.",
+      "--z-input-range-knob-bg-o": "Knob opacity percentage used in the color mix.",
+      "--z-input-range-knob-border-color": "Knob border base color, mixed with transparency using `--z-input-range-knob-border-color-o`.",
+      "--z-input-range-knob-border-color-o": "Knob border opacity percentage used in the mix.",
+      "--z-input-range-label-offset-y": "Vertical offset of the value label from the track."
+    },
+    "aria": {
+      "host-inner": "Slider group: `role=\"group\"` labeled by `aria-label`.",
+      "knob": "Knob: `role=\"slider\"` with `aria-valuemin`/`aria-valuemax`/`aria-valuenow`/`aria-valuetext`, labeled per knob, `aria-disabled` when disabled.",
+      "fill": "Fill element; no ARIA attributes.",
+      "runnable": "Track area; no ARIA attributes.",
+      "label": "Value label; no ARIA attributes."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-input-range-track-height": "<length>",
+      "--z-input-range-track-radius": "<length>",
+      "--z-input-range-track-bg": "<color>",
+      "--z-input-range-track-bg-o": "<percentage>",
+      "--z-input-range-fill-bg": "<color>",
+      "--z-input-range-fill-bg-o": "<percentage>",
+      "--z-input-range-knob-size": "<length>",
+      "--z-input-range-knob-radius": "<length>",
+      "--z-input-range-knob-bg": "<color>",
+      "--z-input-range-knob-bg-o": "<percentage>",
+      "--z-input-range-knob-border-color": "<color>",
+      "--z-input-range-knob-border-color-o": "<percentage>",
+      "--z-input-range-label-offset-y": "<length>"
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"],
+      "action": "Adjusts the focused knob by one step."
+    },
+    {
+      "keys": ["PageUp", "PageDown"],
+      "action": "Adjusts the focused knob by ten steps."
+    },
+    {
+      "keys": ["Home", "End"],
+      "action": "Jumps to the minimum (low knob: its own minimum) or maximum."
+    }
+  ],
+  "accessibilityNotes": [
+    "Each knob is a slider with live value text; in range mode the group text announces `low` to `high`.",
+    "The value submits through the hidden form input(s)."
+  ],
+  "notes": [
+    "Clicking the track moves the nearest knob; dragging suppresses the follow-up click.",
+    "In range mode the knobs cannot cross; the fill spans between them."
+  ],
+  "related": ["input-pin", "input-time"]
+}

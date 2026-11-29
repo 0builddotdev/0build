@@ -294,7 +294,9 @@
       "syntax": "<length>"
     },
     {
-      "affects": [],
+      "affects": [
+        "padding"
+      ],
       "default": "calc( var(--z-global-font-size) * var(--z-interactive-padding-block-multiplier) )",
       "description": "Vertical padding; feeds `--z-button-padding`.",
       "file": "src/css/kit-components/button.css",
@@ -304,7 +306,9 @@
       "syntax": "<length>"
     },
     {
-      "affects": [],
+      "affects": [
+        "padding"
+      ],
       "default": "calc( var(--z-global-font-size) * var(--z-interactive-padding-inline-multiplier) )",
       "description": "Horizontal padding; feeds `--z-button-padding`.",
       "file": "src/css/kit-components/button.css",

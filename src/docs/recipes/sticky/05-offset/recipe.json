@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-offset",
+  "component": "sticky",
+  "title": "Offset",
+  "description": "Set the distance from the viewport edge where the element sticks.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To set an offset to the viewport's edge when the element is sticky, set `offset`. The value can be in vh, % and px and supports basic mathematics (+ and -)."
+    },
+    { "type": "code", "file": "code.html" },
+    { "type": "snippet", "file": "snippet-offset.html" }
+  ]
+}

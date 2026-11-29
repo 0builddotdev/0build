@@ -1,0 +1,19 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "spinner",
+  "title": "Spinner",
+  "category": "feedback",
+  "summary": "Animated loading indicator drawn with pure CSS.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-spinner": "Root class of the spinner element."
+    }
+  },
+  "accessibilityNotes": [
+    "Pair the spinner with a visually hidden status text or `aria-label` so loading is announced; the animation respects reduced-motion preferences."
+  ],
+  "notes": [
+    "Spinner is a CSS layer: an empty element (e.g. `div` or `span`) with `.z-spinner`; size it via font-size or width/height."
+  ],
+  "related": ["placeholder", "chart"]
+}

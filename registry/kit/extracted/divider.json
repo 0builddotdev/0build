@@ -8,6 +8,12 @@
   "cssClasses": [
     {
       "appliesTo": ".z-divider",
+      "class": ".z-divider",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-divider",
       "class": ".z-divider-small",
       "description": "",
       "role": "element"

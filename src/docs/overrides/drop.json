@@ -1,0 +1,130 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "drop",
+  "title": "Drop",
+  "category": "overlays",
+  "summary": "Floating panel positioned against a trigger with Floating UI — dropdowns, dropbars, and hover/click drops with delays and stretch sizing.",
+  "descriptions": {
+    "attributes": {
+      "open": "Reflects the open state; setting it shows or hides the drop.",
+      "dropdown": "Adds the `z-dropdown` class for dropdown styling.",
+      "placement": "Floating UI placement: `top`/`right`/`bottom`/`left` with optional `-start`/`-end` (default `bottom-start`).",
+      "mode": "Comma-separated activation modes: `click` (default) and/or `hover`.",
+      "trigger": "Selector or id of the trigger element. Defaults to an element with `data-toggle`/`data-open` pointing at this drop, else the previous element sibling; `false` disables automatic binding.",
+      "manual": "Disables automatic trigger binding; open/close only via attributes, methods, or `data-toggle`/`data-open`/`data-close`.",
+      "delay-show": "Delay in milliseconds before showing on hover (default 0).",
+      "delay-hide": "Delay in milliseconds before hiding when the pointer leaves (default 150), allowing travel into the drop.",
+      "stretch": "Sizing against the trigger: empty/`trigger` sets the drop's min-width to the trigger width; `fill` stretches it to the available viewport width. Both cap max-height to the available space.",
+      "offset": "Distance in pixels from the trigger; defaults to the CSS enter-slide offset.",
+      "inline": "Keeps the drop in its original DOM position instead of teleporting it to `document.body`.",
+      "unmount": "Removes the rendered DOM after the close transition; the next show mounts it again.",
+      "close-on-scroll": "Closes the drop when the page scrolls.",
+      "no-esc-close": "Disables closing with the Esc key.",
+      "no-bg-close": "Disables closing on outside clicks."
+    },
+    "parts": {
+      "drop": "The floating panel (default `z-drop`); the default `cls`/`stl` target."
+    },
+    "methods": {
+      "containsNode": "Returns whether a node is inside the host or the floating panel (used for outside-click detection).",
+      "destroy": "Closes and unmounts the drop DOM.",
+      "getAnchorElement": "Returns the element the drop is positioned against.",
+      "hide": "Closes the drop.",
+      "show": "Opens the drop and positions it against the trigger.",
+      "toggle": "Opens the drop if closed, otherwise closes it."
+    },
+    "dataHooks": {
+      "data-close": "Clicking the element closes the drop matched by the selector (usually `#id`).",
+      "data-open": "Clicking the element opens the drop matched by the selector without toggling.",
+      "data-part": "Marks the floating panel in adopted server-rendered DOM (`data-part=\"drop\"`).",
+      "data-side": "Set by the component to the resolved placement side (`top`, `right`, `bottom`, `left`); selects the enter-animation direction.",
+      "data-toggle": "Clicking the element toggles the drop matched by the selector (usually `#id`)."
+    },
+    "aria": {
+      "drop": "Floating panel; no static ARIA attributes (the trigger carries the expanded state)."
+    },
+    "cssClasses": {
+      ".z-drop": "Root class of the floating panel.",
+      ".z-drop-grid": "Grid layout for drop content columns.",
+      ".z-drop-stack": "Stacks grid columns vertically on small screens.",
+      ".z-drop-parent-icon": "Chevron icon on a parent trigger, rotated while its drop is open.",
+      ".z-dropbar": "Full-width bar presentation anchored below the trigger.",
+      ".z-dropbar-lg": "Large-padding variant of the dropbar.",
+      ".z-dropdown": "Dropdown presentation: padded, bordered, rounded panel.",
+      ".z-dropdown-dropbar": "Dropdown rendered as a full-width dropbar.",
+      ".z-dropdown-nav": "Nav list inside a dropdown; marks the selected item.",
+      ".z-dropnav-dropbar": "Dropnav rendered as a full-width dropbar."
+    },
+    "cssVars": {
+      "--z-drop-enter-duration": "Duration of the enter animation.",
+      "--z-drop-enter-timing": "Easing of the enter animation.",
+      "--z-drop-slide-x": "Horizontal enter-slide offset for the current side.",
+      "--z-drop-slide-y": "Vertical enter-slide offset for the current side.",
+      "--z-drop-width": "Default width of the drop panel.",
+      "--z-drop-z-index": "Stacking order of the drop panel.",
+      "--z-drop-icon-margin": "Inline-start margin of the parent chevron icon.",
+      "--z-drop-icon-transition": "Transition of the parent chevron rotation.",
+      "--z-dropbar-lg-padding": "Padding of the large dropbar variant.",
+      "--z-dropdown-bg": "Dropdown background base color, mixed with transparency using `--z-dropdown-bg-o`.",
+      "--z-dropdown-bg-o": "Dropdown background opacity percentage used in the mix.",
+      "--z-dropdown-color": "Dropdown text base color, mixed with transparency using `--z-dropdown-color-o`.",
+      "--z-dropdown-color-o": "Dropdown text opacity percentage used in the mix.",
+      "--z-dropdown-border-color": "Dropdown border base color, mixed with transparency using `--z-dropdown-border-color-o`.",
+      "--z-dropdown-border-color-o": "Dropdown border opacity percentage used in the mix.",
+      "--z-dropdown-border-width": "Dropdown border width.",
+      "--z-dropdown-radius": "Dropdown corner radius.",
+      "--z-dropdown-shadow": "Dropdown box shadow.",
+      "--z-dropdown-width": "Dropdown width.",
+      "--z-dropdown-dropbar-bg": "Dropbar-dropdown background base color, mixed with transparency using `--z-dropdown-dropbar-bg-o`.",
+      "--z-dropdown-dropbar-bg-o": "Dropbar-dropdown background opacity percentage used in the mix.",
+      "--z-dropdown-dropbar-shadow": "Dropbar-dropdown box shadow.",
+      "--z-dropdown-dropbar-width": "Dropbar-dropdown width.",
+      "--z-dropnav-z": "Stacking order of the dropnav presentation."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-drop-enter-duration": "<time>",
+      "--z-drop-slide-x": "<length>",
+      "--z-drop-slide-y": "<length>",
+      "--z-drop-width": "<length>",
+      "--z-drop-z-index": "<integer>",
+      "--z-drop-icon-margin": "<length>",
+      "--z-dropbar-lg-padding": "<length>",
+      "--z-dropdown-bg": "<color>",
+      "--z-dropdown-bg-o": "<percentage>",
+      "--z-dropdown-color": "<color>",
+      "--z-dropdown-color-o": "<percentage>",
+      "--z-dropdown-border-color": "<color>",
+      "--z-dropdown-border-color-o": "<percentage>",
+      "--z-dropdown-border-width": "<length>",
+      "--z-dropdown-radius": "<length>",
+      "--z-dropdown-width": "<length>",
+      "--z-dropdown-dropbar-bg": "<color>",
+      "--z-dropdown-dropbar-bg-o": "<percentage>",
+      "--z-dropdown-dropbar-width": "<length>",
+      "--z-dropnav-z": "<integer>"
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["Escape"],
+      "action": "Closes the open drop (unless `no-esc-close`)."
+    },
+    {
+      "keys": ["ArrowDown", "ArrowUp", "Home", "End"],
+      "action": "Moves through `.z-dropdown-nav` links/buttons or `[role=\"menuitem\"]` entries.",
+      "when": "Focus is inside the drop."
+    }
+  ],
+  "accessibilityNotes": [
+    "Register as an active drop so the shared toggle system can manage Esc/outside clicks and stacking above open modals.",
+    "Give the trigger `aria-expanded`/`aria-controls` as appropriate; nav items in a dropdown receive `aria-selected` styling."
+  ],
+  "notes": [
+    "The panel teleports to `document.body` unless `inline` is set, and is kept positioned with Floating UI `autoUpdate`.",
+    "Hover mode keeps the drop open while the pointer travels between trigger and panel; the follow-up click after a drag is suppressed.",
+    "Drops stack above open modals by computing a z-index over `.z-modal.z-open`."
+  ],
+  "related": ["dialog", "drawer"]
+}

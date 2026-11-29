@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "leader",
+  "title": "Leader",
+  "category": "content",
+  "summary": "Dot-leader fill between a label and a value, as in tables of contents.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-leader": "Root class of the leader row.",
+      ".z-leader-fill": "The dotted fill element stretching between label and value.",
+      ".z-leader-hide": "Hides the leader fill (e.g. on small screens)."
+    },
+    "cssVars": {
+      "--z-leader-spacing": "Inline-start margin separating the fill from the label."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-leader-spacing": "<length>"
+    }
+  },
+  "notes": [
+    "Leader is a CSS layer: a flex row with a label, `.z-leader-fill`, and a value."
+  ],
+  "related": ["list"]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-nav",
+  "component": "scrollspy",
+  "title": "Scrollspy nav",
+  "description": "Highlight the nav item whose section is currently in view as you scroll.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To automatically update the active menu item depending on the scroll position, add `nav` to a `<z-scrollspy>` wrapping any navigation. Each menu item must link to the ID of its corresponding section. `closest=\"li\"` applies the active class to the list item; `scroll` smooth-scrolls to a section on click. Scroll the page to watch the active item change."
+    },
+    {
+      "type": "note",
+      "variant": "note",
+      "md": "The legacy page demonstrated scrollspy nav with its own fixed side navigation rather than a standalone demo, so this is a minimal facts-driven example."
+    },
+    { "type": "code", "file": "code.html" },
+    { "type": "snippet", "file": "snippet-nav.html" }
+  ]
+}

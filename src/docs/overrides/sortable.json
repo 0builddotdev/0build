@@ -1,0 +1,103 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "sortable",
+  "title": "Sortable",
+  "category": "data",
+  "summary": "Drag-and-drop reordering for lists, grids, and tables, with handles, cross-list groups, keyboard grabbing, and animated moves.",
+  "descriptions": {
+    "attributes": {
+      "target": "Selector of the sortable container inside the host. Defaults to `[data-sortable-target]`, a single `ul`/`ol`/`table` child (tables use their first `tbody`), or the host itself.",
+      "group": "Shared group name; items can be dragged between sortables with the same non-empty group.",
+      "handle": "Selector for drag handles inside each item. Defaults to `[data-sortable-handle]`; with no handles the whole item is draggable.",
+      "threshold": "Pointer movement in pixels before a drag starts (default 5), so clicks on items still work.",
+      "duration": "Move animation duration in milliseconds (default 150).",
+      "no-animation": "Disables move animations.",
+      "disabled": "Disables dragging and keyboard grabbing; cancels any active session."
+    },
+    "parts": {
+      "base": "Class applied to the managed container (default `z-sortable`).",
+      "item": "Class applied to each sortable item (default `z-sortable-item`).",
+      "placeholder": "Class of the gap element left at the drag position (default `z-sortable-placeholder`).",
+      "drag": "Class of the floating drag clone (default `z-sortable-drag`).",
+      "drag-state": "Class applied to `<html>` while a drag is active (default `z-drag`), forcing grabbing cursors.",
+      "no-drag": "Class applied to non-draggable items (default `z-sortable-nodrag`).",
+      "empty": "Class applied to the container when it has no items (default `z-sortable-empty`).",
+      "custom": "Extra class applied to the container; the default `cls` target for this component (empty by default)."
+    },
+    "events": {
+      "z-sortable:start": "Cancelable; fires when a drag or keyboard grab begins. Detail: `item`, `index`, `sortable`. `preventDefault()` cancels the session.",
+      "z-sortable:move": "Fires while the dragged item hovers a new position (and on keyboard moves). Detail includes the item and target index.",
+      "z-sortable:moved": "Fires after an item is moved (drag drop, keyboard drop, or `move()`). Detail: `item`, `index`, `previousIndex`, `sortable`.",
+      "z-sortable:added": "Fires on the receiving sortable when an item arrives from another group member. Detail includes the item and its new index.",
+      "z-sortable:removed": "Fires on the origin sortable when an item leaves for another group member.",
+      "z-sortable:cancel": "Fires when a session is cancelled (Escape or a vetoed start) and the item returns to its origin.",
+      "z-sortable:change": "Fires after any reorder with `item`, `action` (`moved`/`added`/`removed`), indices, and the serialized `values`.",
+      "z-sortable:stop": "Fires when a drag or keyboard session ends, whether dropped or cancelled."
+    },
+    "methods": {
+      "hasAnimatingItems": "Returns whether move animations are still running.",
+      "insertItemAnimated": "Inserts an element at an index with the move animation.",
+      "items": "Returns the current item elements in DOM order.",
+      "move": "Moves the item at `fromIndex` to `toIndex`, optionally without animation; fires `moved`/`change`/`stop`.",
+      "refresh": "Re-syncs container/item classes, handles, and observers.",
+      "removeItemAnimated": "Removes an element with the move animation.",
+      "serialize": "Returns the item order as strings: the given attribute (default `data-id`), falling back to `data-value` then `id`."
+    },
+    "dataHooks": {
+      "data-sortable-handle": "Marks a drag handle inside an item; only handles start drags when present.",
+      "data-sortable-item": "Marks (and is auto-added to) sortable items.",
+      "data-sortable-nodrag": "Excludes an item from dragging.",
+      "data-sortable-target": "Marks the sortable container when `target` is unset.",
+      "data-value": "Fallback identity used by `serialize()` when the serialized attribute is absent."
+    },
+    "cssClasses": {
+      ".z-sortable": "Root class on the managed container.",
+      ".z-sortable-drag": "The floating clone that follows the pointer during a drag.",
+      ".z-sortable-empty": "State class on an empty container; reserves a minimum drop area.",
+      ".z-sortable-handle": "Drag-handle affordance with a grab cursor.",
+      ".z-sortable-placeholder": "The gap element marking the current drop position."
+    },
+    "cssVars": {
+      "--z-sortable-drag-z-index": "Stacking order of the floating drag clone.",
+      "--z-sortable-empty-min-height": "Minimum height reserved by an empty container as a drop target.",
+      "--z-sortable-placeholder-opacity": "Opacity of the drop-position placeholder."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-sortable-drag-z-index": "<integer>",
+      "--z-sortable-empty-min-height": "<length>",
+      "--z-sortable-placeholder-opacity": "<number>"
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["Space", "Enter"],
+      "action": "Grab the focused item (or its handle); press again to drop."
+    },
+    {
+      "keys": ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End"],
+      "action": "Move the grabbed item within the list.",
+      "when": "An item is grabbed."
+    },
+    {
+      "keys": ["PageUp", "PageDown"],
+      "action": "Move the grabbed item to the previous/next sortable in the same group (Alt+arrows also works).",
+      "when": "An item is grabbed and `group` is set."
+    },
+    {
+      "keys": ["Escape"],
+      "action": "Cancel the grab or drag and return the item to its origin."
+    }
+  ],
+  "accessibilityNotes": [
+    "Handles are kept button-accessible; keyboard grabbing moves items with live position feedback and restores focus after drops.",
+    "Interactive content inside items (inputs, buttons, links, editable regions) never starts a drag."
+  ],
+  "notes": [
+    "Dragging uses a floating clone plus a placeholder; the original item stays in the DOM until drop.",
+    "Near viewport edges the page auto-scrolls while dragging.",
+    "A MutationObserver keeps classes and handles in sync when items change; the follow-up click after a drag is suppressed."
+  ],
+  "related": ["filter"]
+}

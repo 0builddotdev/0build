@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-finite",
+  "component": "slider",
+  "title": "Infinite Scrolling",
+  "description": "Disable the infinite loop with finite; the slider stops at the first/last slide.",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "By default, infinite scrolling is enabled. To disable this behavior, add `finite`. Boundary controls are hidden and disabled at the ends."
+    },
+    { "type": "code", "file": "code.html" },
+    { "type": "snippet", "file": "snippet-finite.html" }
+  ]
+}

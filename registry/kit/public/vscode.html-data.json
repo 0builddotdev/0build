@@ -248,6 +248,1716 @@
       ],
       "description": "Lazy-mounted modal command palette with live multi-token search, grouped actions, descriptions, and keycap hints.",
       "name": "z-cmd"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Index of the active tab, kept in sync with the shown panel. Set `-1` to collapse all when `collapsible` is on; an invalid or disabled index falls back to the first enabled tab.",
+          "name": "active"
+        },
+        {
+          "description": "CSS selector for external panel containers, matched against the whole document. When empty, panels are taken from `.z-switcher` containers inside the host or from a following `.z-switcher` sibling.",
+          "name": "connect"
+        },
+        {
+          "description": "Disables panel switching: the tablist still manages active state and keyboard focus, but no panels are shown or hidden.",
+          "name": "no-connect"
+        },
+        {
+          "description": "Keyboard navigation moves focus without activating tabs; press Enter or Space to show the focused tab.",
+          "name": "manual"
+        },
+        {
+          "description": "Allows the active tab to be closed by clicking it again (or pressing Enter/Space on it), leaving no panel open and `active` at `-1`.",
+          "name": "collapsible"
+        },
+        {
+          "description": "Overrides the tablist orientation used for keyboard navigation and `aria-orientation`. When empty, `.z-tab-left`, `.z-tab-right`, and `.z-nav` (without `.z-subnav`) infer vertical; everything else is horizontal.",
+          "name": "orientation",
+          "values": [
+            {
+              "name": ""
+            },
+            {
+              "name": "horizontal"
+            },
+            {
+              "name": "vertical"
+            }
+          ]
+        },
+        {
+          "description": "Media query that gates a left/right tablist's vertical side layout: while it matches the side class is kept, and when it stops matching the side class is removed.",
+          "name": "media"
+        },
+        {
+          "description": "Animation preset applied to a panel as it becomes active. A comma-separated pair uses the first class when moving forward and the second when moving backward.",
+          "name": "animation"
+        },
+        {
+          "description": "Panel animation duration in milliseconds; non-finite or negative values fall back to 150.",
+          "name": "duration"
+        },
+        {
+          "description": "Disables the sliding indicator on `.z-tab` and `.z-tab-alt` tablists, leaving the active tab's static border or background in place.",
+          "name": "no-indicator"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Tabbed content switcher with a sliding indicator, keyboard navigation, collapsible and manual modes, and animated panel transitions.",
+      "name": "z-switcher"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Edge the element sticks to: `top` once scrolled past its natural position, or `bottom` of the viewport.",
+          "name": "position",
+          "values": [
+            {
+              "name": "top"
+            },
+            {
+              "name": "bottom"
+            }
+          ]
+        },
+        {
+          "description": "Distance from the sticking edge. Accepts a length (`px`, `rem`, `em`, viewport units, or `%` of the viewport height), a CSS selector whose visible height is used, `selector + length` / `selector - length`, or `!selector` for the nearest matching ancestor.",
+          "name": "offset"
+        },
+        {
+          "description": "Distance from the opposite edge, used when computing overflow and the bottom sticking position; accepts the same syntax as `offset`.",
+          "name": "offset-end"
+        },
+        {
+          "description": "Scroll boundary where sticking begins: a length past the natural position (`%` of the element height), `true`/`parent` for the parent's inner bottom edge, or a selector for an element's edge.",
+          "name": "start"
+        },
+        {
+          "description": "Scroll boundary where sticking stops: empty/`true`/`parent` for the parent's inner bottom, `false`/`none` for the document end, a length past the element, or a selector for an element's bottom edge.",
+          "name": "end"
+        },
+        {
+          "description": "Only sticks while scrolling up; scrolling down hides the fixed element, playing the leave animation when `animation` is set.",
+          "name": "show-on-up"
+        },
+        {
+          "description": "When the element is taller than the viewport, flips it to stick from the opposite edge so its far end stays reachable instead of scrolling the overflow.",
+          "name": "overflow-flip"
+        },
+        {
+          "description": "Animation preset played when the fixed element enters or leaves (with `show-on-up`, or when scrolling below its natural position).",
+          "name": "animation"
+        },
+        {
+          "description": "Animation duration in milliseconds; non-finite or negative values fall back to 150.",
+          "name": "duration"
+        },
+        {
+          "description": "Media query that enables sticking; accepts a full query, a breakpoint shorthand (`sm`, `md`, `lg`, `xl`, `2xl`), or a bare pixel number. When it stops matching, the element returns to its natural position and is marked inactive.",
+          "name": "media"
+        },
+        {
+          "description": "Enables hash-navigation compensation: after jumping to an anchor, scrolls back so the sticky element does not cover the target. `true` adds no extra gap, a length adds clearance, and `false` disables it.",
+          "name": "target-offset"
+        },
+        {
+          "description": "CSS selector for a descendant that receives the active/inactive classes instead of the host.",
+          "name": "sel-target"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Sticks an element to the viewport edge on scroll, with start/end boundaries, show-on-up reveal, overflow handling, and native-sticky fallback.",
+      "name": "z-sticky"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Forces a mode: `nav` highlights links whose targets scroll into view, `reveal` animates elements as they enter the viewport. When empty, the mode is inferred from the attributes and markup.",
+          "name": "mode",
+          "values": [
+            {
+              "name": ""
+            },
+            {
+              "name": "nav"
+            },
+            {
+              "name": "reveal"
+            }
+          ]
+        },
+        {
+          "description": "Shorthand for `mode=\"nav\"`.",
+          "name": "nav"
+        },
+        {
+          "description": "CSS selector for the elements to watch: the animated targets in reveal mode (default: the host), or the links in nav mode (default: owned `a[href]`).",
+          "name": "target"
+        },
+        {
+          "description": "Animation preset(s) applied to reveal targets as they enter view; its presence also helps infer reveal mode.",
+          "name": "animation"
+        },
+        {
+          "description": "Keeps reveal targets visible before they enter view instead of hiding them with `opacity: 0`.",
+          "name": "no-hidden"
+        },
+        {
+          "description": "IntersectionObserver root margin for reveal mode; the default `-1px` shrinks the viewport by a pixel.",
+          "name": "margin"
+        },
+        {
+          "description": "IntersectionObserver threshold (0–1) for reveal mode: the fraction of the target that must be visible to trigger.",
+          "name": "threshold"
+        },
+        {
+          "description": "Re-runs the reveal animation every time a target re-enters view, instead of revealing once.",
+          "name": "repeat"
+        },
+        {
+          "description": "Delay in milliseconds before each target reveals; targets reveal in sequence through a queue.",
+          "name": "delay"
+        },
+        {
+          "description": "Overrides the reveal animation duration in milliseconds; `0` uses the animation's own duration.",
+          "name": "duration"
+        },
+        {
+          "description": "CSS selector for the nav item that receives the active class, resolved with `closest()` from each link. `self`/`false` targets the link itself; by default the parent `<li>` is used when present.",
+          "name": "closest"
+        },
+        {
+          "description": "Offset from the viewport top used to decide which nav target is active and where smooth scrolling lands; accepts a length, `%` of the viewport height, a selector, or `selector ± length`.",
+          "name": "offset"
+        },
+        {
+          "description": "Enables smooth scrolling to a nav target on click and updates the URL hash; falls back to instant scrolling when the user prefers reduced motion.",
+          "name": "scroll"
+        },
+        {
+          "description": "Also applies the active class to ancestor `li.z-parent` items that contain the active link.",
+          "name": "active-parent"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Scroll-driven behavior in two modes: nav highlights links whose sections are in view, and reveal animates elements as they enter the viewport.",
+      "name": "z-scrollspy"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Selector of the container(s) whose children are filtered. Defaults to owned `[data-filter-target]` descendants; a selector with no internal match falls back to the document, so external lists work too.",
+          "name": "target"
+        },
+        {
+          "description": "Selector seeding the initial state from matching controls (e.g. `.z-active`); `false` disables seeding. Without it, controls carrying the active class seed the state.",
+          "name": "sel-active"
+        },
+        {
+          "description": "Transition style when items show/hide: `slide` (FLIP move/resize), `fade`, `delayed-fade` (staggered fade), or `none`/`false`/empty for instant updates.",
+          "name": "animation",
+          "values": [
+            {
+              "name": ""
+            },
+            {
+              "name": "slide"
+            },
+            {
+              "name": "fade"
+            },
+            {
+              "name": "delayed-fade"
+            },
+            {
+              "name": "none"
+            },
+            {
+              "name": "false"
+            }
+          ]
+        },
+        {
+          "description": "Disables all transition animation regardless of `animation`.",
+          "name": "no-animation"
+        },
+        {
+          "description": "Transition duration in milliseconds (default 250).",
+          "name": "duration"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Filters and sorts a list of items from declarative controls, with animated show/hide, grouped filters, and empty-state handling.",
+      "name": "z-filter"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Navigates by viewport-wide sets of items instead of one item at a time; snap points land on set anchors.",
+          "name": "sets"
+        },
+        {
+          "description": "Centers the active item in the viewport instead of aligning it to the start.",
+          "name": "center"
+        },
+        {
+          "description": "Which visible items get the active class: `all` visible items (default) or only the `first`.",
+          "name": "active-mode",
+          "values": [
+            {
+              "name": "all"
+            },
+            {
+              "name": "first"
+            }
+          ]
+        },
+        {
+          "description": "Index of the active slide; setting it navigates to that slide. `-1` before initialization.",
+          "name": "active"
+        },
+        {
+          "description": "Stops at the first/last slide instead of looping; boundary controls are hidden and disabled.",
+          "name": "finite"
+        },
+        {
+          "description": "Advances automatically every `autoplay-interval` ms; ticks pause while hovered, focused within, dragging, or the document is hidden.",
+          "name": "autoplay"
+        },
+        {
+          "description": "Autoplay interval in milliseconds (minimum 500, default 7000).",
+          "name": "autoplay-interval"
+        },
+        {
+          "description": "Keeps autoplay running while the pointer is over the carousel.",
+          "name": "no-pause-on-hover"
+        },
+        {
+          "description": "Disables pointer drag/swipe navigation.",
+          "name": "no-drag"
+        },
+        {
+          "description": "Transition duration in ms. When unset, the component default (slider 350, slideshow 450) divided by `velocity` is used; an explicit `0` makes transitions instant.",
+          "name": "duration"
+        },
+        {
+          "description": "Speed multiplier applied to the default duration (default 1); ignored when `duration` is set.",
+          "name": "velocity"
+        },
+        {
+          "description": "CSS easing for programmatic transitions; empty uses the component default.",
+          "name": "easing"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Scroll-snap carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.",
+      "name": "z-slider"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Deck transition: `slide` (default), `fade`, `scale`, `pull`, or `push`.",
+          "name": "animation",
+          "values": [
+            {
+              "name": "slide"
+            },
+            {
+              "name": "fade"
+            },
+            {
+              "name": "scale"
+            },
+            {
+              "name": "pull"
+            },
+            {
+              "name": "push"
+            }
+          ]
+        },
+        {
+          "description": "Aspect ratio of the items container, e.g. `16:9`; `false`/`none` removes the ratio. Sets `--z-slideshow-ratio` and `aspect-ratio` on the list.",
+          "name": "ratio"
+        },
+        {
+          "description": "Minimum height of the items container; bare numbers are treated as pixels.",
+          "name": "min-height"
+        },
+        {
+          "description": "Maximum height of the items container; bare numbers are treated as pixels.",
+          "name": "max-height"
+        },
+        {
+          "description": "Index of the active slide; setting it navigates to that slide. `-1` before initialization.",
+          "name": "active"
+        },
+        {
+          "description": "Stops at the first/last slide instead of looping; boundary controls are hidden and disabled.",
+          "name": "finite"
+        },
+        {
+          "description": "Advances automatically every `autoplay-interval` ms; ticks pause while hovered, focused within, dragging, or the document is hidden.",
+          "name": "autoplay"
+        },
+        {
+          "description": "Autoplay interval in milliseconds (minimum 500, default 7000).",
+          "name": "autoplay-interval"
+        },
+        {
+          "description": "Keeps autoplay running while the pointer is over the carousel.",
+          "name": "no-pause-on-hover"
+        },
+        {
+          "description": "Disables pointer drag/swipe navigation.",
+          "name": "no-drag"
+        },
+        {
+          "description": "Transition duration in ms. When unset, the component default (slider 350, slideshow 450) divided by `velocity` is used; an explicit `0` makes transitions instant.",
+          "name": "duration"
+        },
+        {
+          "description": "Speed multiplier applied to the default duration (default 1); ignored when `duration` is set.",
+          "name": "velocity"
+        },
+        {
+          "description": "CSS easing for programmatic transitions; empty uses the component default.",
+          "name": "easing"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Full-width deck carousel with slide/fade/scale/pull/push transitions, aspect-ratio sizing, drag/swipe, and autoplay.",
+      "name": "z-slideshow"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Selector of the sortable container inside the host. Defaults to `[data-sortable-target]`, a single `ul`/`ol`/`table` child (tables use their first `tbody`), or the host itself.",
+          "name": "target"
+        },
+        {
+          "description": "Shared group name; items can be dragged between sortables with the same non-empty group.",
+          "name": "group"
+        },
+        {
+          "description": "Selector for drag handles inside each item. Defaults to `[data-sortable-handle]`; with no handles the whole item is draggable.",
+          "name": "handle"
+        },
+        {
+          "description": "Pointer movement in pixels before a drag starts (default 5), so clicks on items still work.",
+          "name": "threshold"
+        },
+        {
+          "description": "Move animation duration in milliseconds (default 150).",
+          "name": "duration"
+        },
+        {
+          "description": "Disables move animations.",
+          "name": "no-animation"
+        },
+        {
+          "description": "Disables dragging and keyboard grabbing; cancels any active session.",
+          "name": "disabled"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Drag-and-drop reordering for lists, grids, and tables, with handles, cross-list groups, keyboard grabbing, and animated moves.",
+      "name": "z-sortable"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Opens the dialog on first render and stays in sync with `show()` and `hide()`.",
+          "name": "open"
+        },
+        {
+          "description": "Vertically centers the panel within the overlay.",
+          "name": "center"
+        },
+        {
+          "description": "Adds `z-modal-container` to the overlay for a contained presentation.",
+          "name": "container"
+        },
+        {
+          "description": "Adds `z-modal-full` to the overlay for a full-screen presentation.",
+          "name": "full"
+        },
+        {
+          "description": "Keeps other open dialogs open; without it, showing this dialog hides them. Stacked overlays receive increasing z-index.",
+          "name": "stack"
+        },
+        {
+          "description": "Keeps the component in its original DOM position instead of teleporting it to `document.body`.",
+          "name": "inline"
+        },
+        {
+          "description": "Disables closing when the overlay background is clicked.",
+          "name": "no-bg-close"
+        },
+        {
+          "description": "Disables closing with the Esc key.",
+          "name": "no-esc-close"
+        },
+        {
+          "description": "Removes the rendered DOM after the close transition; the next show mounts it again.",
+          "name": "unmount"
+        },
+        {
+          "description": "ARIA role of the panel: `dialog` or `alertdialog`.",
+          "name": "dialog-role",
+          "values": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "alertdialog"
+            }
+          ]
+        },
+        {
+          "description": "Accessible name for the panel when no `aria-labelledby` is set.",
+          "name": "aria-label"
+        },
+        {
+          "description": "Id of the element that names the panel; takes precedence over `aria-label`.",
+          "name": "aria-labelledby"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Modal dialog with a backdrop overlay, centered/contained/full presentations, focus management, and stacked overlays.",
+      "name": "z-dialog"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Edge the drawer slides from: `bottom` (default), `top`, `left`, or `right`.",
+          "name": "placement",
+          "values": [
+            {
+              "name": "bottom"
+            },
+            {
+              "name": "top"
+            },
+            {
+              "name": "left"
+            },
+            {
+              "name": "right"
+            }
+          ]
+        },
+        {
+          "description": "Hides the drag handle bar.",
+          "name": "no-handle"
+        },
+        {
+          "description": "Disables drag/swipe dismissal.",
+          "name": "no-swipe"
+        },
+        {
+          "description": "Applies a backdrop blur to the overlay.",
+          "name": "blur"
+        },
+        {
+          "description": "Opens the dialog on first render and stays in sync with `show()` and `hide()`.",
+          "name": "open"
+        },
+        {
+          "description": "Vertically centers the panel within the overlay.",
+          "name": "center"
+        },
+        {
+          "description": "Adds `z-modal-container` to the overlay for a contained presentation.",
+          "name": "container"
+        },
+        {
+          "description": "Adds `z-modal-full` to the overlay for a full-screen presentation.",
+          "name": "full"
+        },
+        {
+          "description": "Keeps other open dialogs open; without it, showing this dialog hides them. Stacked overlays receive increasing z-index.",
+          "name": "stack"
+        },
+        {
+          "description": "Keeps the component in its original DOM position instead of teleporting it to `document.body`.",
+          "name": "inline"
+        },
+        {
+          "description": "Disables closing when the overlay background is clicked.",
+          "name": "no-bg-close"
+        },
+        {
+          "description": "Disables closing with the Esc key.",
+          "name": "no-esc-close"
+        },
+        {
+          "description": "Removes the rendered DOM after the close transition; the next show mounts it again.",
+          "name": "unmount"
+        },
+        {
+          "description": "ARIA role of the panel: `dialog` or `alertdialog`.",
+          "name": "dialog-role",
+          "values": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "alertdialog"
+            }
+          ]
+        },
+        {
+          "description": "Accessible name for the panel when no `aria-labelledby` is set.",
+          "name": "aria-label"
+        },
+        {
+          "description": "Id of the element that names the panel; takes precedence over `aria-label`.",
+          "name": "aria-labelledby"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Panel sliding in from a screen edge with a drag handle, swipe-to-dismiss, and offcanvas-style presentations.",
+      "name": "z-drawer"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Reflects the open state; setting it shows or hides the drop.",
+          "name": "open"
+        },
+        {
+          "description": "Adds the `z-dropdown` class for dropdown styling.",
+          "name": "dropdown"
+        },
+        {
+          "description": "Floating UI placement: `top`/`right`/`bottom`/`left` with optional `-start`/`-end` (default `bottom-start`).",
+          "name": "placement",
+          "values": [
+            {
+              "name": "top"
+            },
+            {
+              "name": "right"
+            },
+            {
+              "name": "bottom"
+            },
+            {
+              "name": "left"
+            },
+            {
+              "name": "top-start"
+            },
+            {
+              "name": "top-end"
+            },
+            {
+              "name": "right-start"
+            },
+            {
+              "name": "right-end"
+            },
+            {
+              "name": "bottom-start"
+            },
+            {
+              "name": "bottom-end"
+            },
+            {
+              "name": "left-start"
+            },
+            {
+              "name": "left-end"
+            }
+          ]
+        },
+        {
+          "description": "Comma-separated activation modes: `click` (default) and/or `hover`.",
+          "name": "mode"
+        },
+        {
+          "description": "Selector or id of the trigger element. Defaults to an element with `data-toggle`/`data-open` pointing at this drop, else the previous element sibling; `false` disables automatic binding.",
+          "name": "trigger"
+        },
+        {
+          "description": "Disables automatic trigger binding; open/close only via attributes, methods, or `data-toggle`/`data-open`/`data-close`.",
+          "name": "manual"
+        },
+        {
+          "description": "Delay in milliseconds before showing on hover (default 0).",
+          "name": "delay-show"
+        },
+        {
+          "description": "Delay in milliseconds before hiding when the pointer leaves (default 150), allowing travel into the drop.",
+          "name": "delay-hide"
+        },
+        {
+          "description": "Sizing against the trigger: empty/`trigger` sets the drop's min-width to the trigger width; `fill` stretches it to the available viewport width. Both cap max-height to the available space.",
+          "name": "stretch"
+        },
+        {
+          "description": "Distance in pixels from the trigger; defaults to the CSS enter-slide offset.",
+          "name": "offset"
+        },
+        {
+          "description": "Keeps the drop in its original DOM position instead of teleporting it to `document.body`.",
+          "name": "inline"
+        },
+        {
+          "description": "Removes the rendered DOM after the close transition; the next show mounts it again.",
+          "name": "unmount"
+        },
+        {
+          "description": "Closes the drop when the page scrolls.",
+          "name": "close-on-scroll"
+        },
+        {
+          "description": "Disables closing with the Esc key.",
+          "name": "no-esc-close"
+        },
+        {
+          "description": "Disables closing on outside clicks.",
+          "name": "no-bg-close"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Floating panel positioned against a trigger with Floating UI — dropdowns, dropbars, and hover/click drops with delays and stretch sizing.",
+      "name": "z-drop"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Selector for trigger elements inside the host (default `a[href]`); each match becomes one lightbox item.",
+          "name": "target"
+        },
+        {
+          "description": "Index of the item shown when opening; setting it while open navigates to that item.",
+          "name": "active"
+        },
+        {
+          "description": "Item transition: `slide` (default), `fade`, or `scale`.",
+          "name": "animation",
+          "values": [
+            {
+              "name": "slide"
+            },
+            {
+              "name": "fade"
+            },
+            {
+              "name": "scale"
+            }
+          ]
+        },
+        {
+          "description": "Stops at the first/last item instead of wrapping.",
+          "name": "finite"
+        },
+        {
+          "description": "Hides the `current / total` counter.",
+          "name": "no-counter"
+        },
+        {
+          "description": "Navigation style: `dotnav` (default), `thumbnav`, or `none`/`false`/empty to hide it.",
+          "name": "nav",
+          "values": [
+            {
+              "name": ""
+            },
+            {
+              "name": "dotnav"
+            },
+            {
+              "name": "thumbnav"
+            },
+            {
+              "name": "none"
+            },
+            {
+              "name": "false"
+            }
+          ]
+        },
+        {
+          "description": "Hides the previous/next arrow buttons.",
+          "name": "no-slidenav"
+        },
+        {
+          "description": "Disables the zoom toggle for images.",
+          "name": "no-zoom"
+        },
+        {
+          "description": "Disables swipe navigation between items.",
+          "name": "no-swipe"
+        },
+        {
+          "description": "Milliseconds of inactivity before the toolbar/chrome auto-hides (default 3000); pointer movement reveals it again.",
+          "name": "delay-controls"
+        },
+        {
+          "description": "Number of neighboring items to preload on each side of the active item (default 1).",
+          "name": "preload"
+        },
+        {
+          "description": "Autoplays video items when shown.",
+          "name": "video-autoplay"
+        },
+        {
+          "description": "Item transition duration in milliseconds (default 280).",
+          "name": "duration"
+        },
+        {
+          "description": "Accessible name of the viewer overlay (default `Media viewer`).",
+          "name": "aria-label"
+        },
+        {
+          "description": "Opens the dialog on first render and stays in sync with `show()` and `hide()`.",
+          "name": "open"
+        },
+        {
+          "description": "Vertically centers the panel within the overlay.",
+          "name": "center"
+        },
+        {
+          "description": "Adds `z-modal-container` to the overlay for a contained presentation.",
+          "name": "container"
+        },
+        {
+          "description": "Adds `z-modal-full` to the overlay for a full-screen presentation.",
+          "name": "full"
+        },
+        {
+          "description": "Keeps other open dialogs open; without it, showing this dialog hides them. Stacked overlays receive increasing z-index.",
+          "name": "stack"
+        },
+        {
+          "description": "Keeps the component in its original DOM position instead of teleporting it to `document.body`.",
+          "name": "inline"
+        },
+        {
+          "description": "Disables closing when the overlay background is clicked.",
+          "name": "no-bg-close"
+        },
+        {
+          "description": "Disables closing with the Esc key.",
+          "name": "no-esc-close"
+        },
+        {
+          "description": "Removes the rendered DOM after the close transition; the next show mounts it again.",
+          "name": "unmount"
+        },
+        {
+          "description": "ARIA role of the panel: `dialog` or `alertdialog`.",
+          "name": "dialog-role",
+          "values": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "alertdialog"
+            }
+          ]
+        },
+        {
+          "description": "Id of the element that names the panel; takes precedence over `aria-label`.",
+          "name": "aria-labelledby"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Media viewer overlay for images, videos, YouTube/Vimeo embeds, and iframes, collected from links, with zoom, swipe, captions, and dot/thumb navigation.",
+      "name": "z-lightbox"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Shows a search field that filters options by text, value, and keywords.",
+          "name": "searchable"
+        },
+        {
+          "description": "Allows inserting the current search term as a new option (forces `searchable`); with `send-url` the term is sent to the server first.",
+          "name": "insertable"
+        },
+        {
+          "description": "JSON object of request headers for the insert request (defaults to `Content-Type: application/json`).",
+          "name": "send-headers"
+        },
+        {
+          "description": "Endpoint that receives `{ term }` when inserting; the JSON response must be an option item, otherwise a local option is created from the term.",
+          "name": "send-url"
+        },
+        {
+          "description": "HTTP method for the insert request (default `POST`).",
+          "name": "send-method"
+        },
+        {
+          "description": "Allows selecting several options; the value submits as `name[]`.",
+          "name": "multiple"
+        },
+        {
+          "description": "Icon key for the trigger affordance; defaults to the built-in `chevrons-up-down` icon.",
+          "name": "icon"
+        },
+        {
+          "description": "Disables the control so it cannot be interacted with.",
+          "name": "disabled"
+        },
+        {
+          "description": "Associates the hidden form input with a form by id, even when the component sits outside that form.",
+          "name": "form"
+        },
+        {
+          "description": "Field name for the hidden form input; array values submit as `name[]`.",
+          "name": "name"
+        },
+        {
+          "description": "Placeholder text for the control's empty state.",
+          "name": "placeholder"
+        },
+        {
+          "description": "Marks the control as required.",
+          "name": "required"
+        },
+        {
+          "description": "Initial value of the control, synchronized with the hidden form input.",
+          "name": "value"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Custom select with a searchable, keyboard-navigable listbox, optional multi-select, insertable options, and remote option insertion.",
+      "name": "z-select"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Maximum characters per tag (default 20).",
+          "name": "maxlength"
+        },
+        {
+          "description": "Minimum characters per tag (default 1).",
+          "name": "minlength"
+        },
+        {
+          "description": "Slugifies tag values (lowercase, hyphenated) before committing.",
+          "name": "slugify"
+        },
+        {
+          "description": "JSON options passed to the slugify helper (e.g. replacement characters).",
+          "name": "slugify-options"
+        },
+        {
+          "description": "Characters that commit the current text as a tag (default `,`).",
+          "name": "delimiters"
+        },
+        {
+          "description": "Allows the same tag more than once.",
+          "name": "allow-duplicates"
+        },
+        {
+          "description": "Maximum number of tags (0 = unlimited).",
+          "name": "max-tags"
+        },
+        {
+          "description": "Commits the pending text as a tag when the input loses focus (default true).",
+          "name": "add-on-blur"
+        },
+        {
+          "description": "Disables the control so it cannot be interacted with.",
+          "name": "disabled"
+        },
+        {
+          "description": "Associates the hidden form input with a form by id, even when the component sits outside that form.",
+          "name": "form"
+        },
+        {
+          "description": "Field name for the hidden form input; array values submit as `name[]`.",
+          "name": "name"
+        },
+        {
+          "description": "Placeholder text for the control's empty state.",
+          "name": "placeholder"
+        },
+        {
+          "description": "Marks the control as required.",
+          "name": "required"
+        },
+        {
+          "description": "Initial value of the control, synchronized with the hidden form input.",
+          "name": "value"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Token input that turns typed text into removable, editable tags, with validation, slugify, and duplicate control.",
+      "name": "z-input-tag"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Focuses the first field on mount.",
+          "name": "autofocus"
+        },
+        {
+          "description": "Number of digit fields (default 6).",
+          "name": "length"
+        },
+        {
+          "description": "Virtual keyboard mode: `numeric` (default) or `text`.",
+          "name": "input-mode",
+          "values": [
+            {
+              "name": "numeric"
+            },
+            {
+              "name": "text"
+            }
+          ]
+        },
+        {
+          "description": "Disables the control so it cannot be interacted with.",
+          "name": "disabled"
+        },
+        {
+          "description": "Associates the hidden form input with a form by id, even when the component sits outside that form.",
+          "name": "form"
+        },
+        {
+          "description": "Field name for the hidden form input; array values submit as `name[]`.",
+          "name": "name"
+        },
+        {
+          "description": "Placeholder text for the control's empty state.",
+          "name": "placeholder"
+        },
+        {
+          "description": "Marks the control as required.",
+          "name": "required"
+        },
+        {
+          "description": "Initial value of the control, synchronized with the hidden form input.",
+          "name": "value"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Segmented one-character fields for verification codes, with auto-advance, paste distribution, and completion events.",
+      "name": "z-input-pin"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Enables two knobs (low/high) selecting a range; the value submits as two entries.",
+          "name": "multiple"
+        },
+        {
+          "description": "Minimum value (default 0).",
+          "name": "min"
+        },
+        {
+          "description": "Maximum value (default 100).",
+          "name": "max"
+        },
+        {
+          "description": "Step increment (default 1).",
+          "name": "step"
+        },
+        {
+          "description": "Shows a value label following the knob.",
+          "name": "label"
+        },
+        {
+          "description": "Label placement relative to the track: `top` (default) or `bottom`.",
+          "name": "label-position",
+          "values": [
+            {
+              "name": "top"
+            },
+            {
+              "name": "bottom"
+            }
+          ]
+        },
+        {
+          "description": "Accessible label of the slider group (defaults to the `aria-label` i18n text).",
+          "name": "aria-label"
+        },
+        {
+          "description": "Disables the control so it cannot be interacted with.",
+          "name": "disabled"
+        },
+        {
+          "description": "Associates the hidden form input with a form by id, even when the component sits outside that form.",
+          "name": "form"
+        },
+        {
+          "description": "Field name for the hidden form input; array values submit as `name[]`.",
+          "name": "name"
+        },
+        {
+          "description": "Placeholder text for the control's empty state.",
+          "name": "placeholder"
+        },
+        {
+          "description": "Marks the control as required.",
+          "name": "required"
+        },
+        {
+          "description": "Initial value of the control, synchronized with the hidden form input.",
+          "name": "value"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Custom slider with a draggable knob, filled track, optional value label, and a two-knob range mode.",
+      "name": "z-input-range"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Display format for the trigger text (default `MMMM DD, YYYY`); the submitted value stays ISO.",
+          "name": "display-format"
+        },
+        {
+          "description": "Adds time selection below the calendar.",
+          "name": "with-time"
+        },
+        {
+          "description": "Time notation when `with-time` is set: `12h` (default) or `24h`.",
+          "name": "clock",
+          "values": [
+            {
+              "name": "12h"
+            },
+            {
+              "name": "24h"
+            }
+          ]
+        },
+        {
+          "description": "Requires a time before the value commits (with `with-time`).",
+          "name": "require-time"
+        },
+        {
+          "description": "Selects today's date on initialization when no `value` is given.",
+          "name": "today"
+        },
+        {
+          "description": "Replaces the prev/next month buttons with a month select and a four-digit year input, each with its own stepper buttons.",
+          "name": "jumpable"
+        },
+        {
+          "description": "First day of the week, from 0 (Sunday) to 6 (Saturday).",
+          "name": "starts-with"
+        },
+        {
+          "description": "Comma-separated ISO dates (YYYY-MM-DD) that cannot be selected.",
+          "name": "disabled-dates"
+        },
+        {
+          "description": "Comma-separated ISO dates (YYYY-MM-DD) rendered with an indicator dot.",
+          "name": "marked-dates"
+        },
+        {
+          "description": "ISO date (YYYY-MM-DD) whose month is displayed; defaults to today in UTC.",
+          "name": "view-date"
+        },
+        {
+          "description": "Earliest selectable date (ISO, inclusive).",
+          "name": "min"
+        },
+        {
+          "description": "Latest selectable date (ISO, inclusive).",
+          "name": "max"
+        },
+        {
+          "description": "Length of the weekday names in the header: `long`, `short`, or `narrow`.",
+          "name": "weekday-format",
+          "values": [
+            {
+              "name": "long"
+            },
+            {
+              "name": "short"
+            },
+            {
+              "name": "narrow"
+            }
+          ]
+        },
+        {
+          "description": "BCP-47 locale for month names, weekday names, and day labels.",
+          "name": "lang"
+        },
+        {
+          "description": "Disables the control so it cannot be interacted with.",
+          "name": "disabled"
+        },
+        {
+          "description": "Associates the hidden form input with a form by id, even when the component sits outside that form.",
+          "name": "form"
+        },
+        {
+          "description": "Field name for the hidden form input; array values submit as `name[]`.",
+          "name": "name"
+        },
+        {
+          "description": "Placeholder text for the control's empty state.",
+          "name": "placeholder"
+        },
+        {
+          "description": "Marks the control as required.",
+          "name": "required"
+        },
+        {
+          "description": "Initial value of the control, synchronized with the hidden form input.",
+          "name": "value"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Date picker combining a trigger button with the calendar dropdown, optional time selection, and formatted display values.",
+      "name": "z-input-date"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Focuses the hour field on mount.",
+          "name": "autofocus"
+        },
+        {
+          "description": "Initializes the value to the current time.",
+          "name": "now"
+        },
+        {
+          "description": "Clock notation: `12h` (default, with AM/PM toggle) or `24h`.",
+          "name": "clock",
+          "values": [
+            {
+              "name": "12h"
+            },
+            {
+              "name": "24h"
+            }
+          ]
+        },
+        {
+          "description": "Earliest allowed time (`HH:MM`), validated on commit.",
+          "name": "min"
+        },
+        {
+          "description": "Latest allowed time (`HH:MM`), validated on commit.",
+          "name": "max"
+        },
+        {
+          "description": "Disables the control so it cannot be interacted with.",
+          "name": "disabled"
+        },
+        {
+          "description": "Associates the hidden form input with a form by id, even when the component sits outside that form.",
+          "name": "form"
+        },
+        {
+          "description": "Field name for the hidden form input; array values submit as `name[]`.",
+          "name": "name"
+        },
+        {
+          "description": "Placeholder text for the control's empty state.",
+          "name": "placeholder"
+        },
+        {
+          "description": "Marks the control as required.",
+          "name": "required"
+        },
+        {
+          "description": "Initial value of the control, synchronized with the hidden form input.",
+          "name": "value"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Segmented hour/minute time field with 12h/24h clocks, meridiem toggle, and min/max validation.",
+      "name": "z-input-time"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Lucide icon name in kebab-case (e.g. `chevron-down`); resolved against the Lucide icon set.",
+          "name": "icon"
+        },
+        {
+          "description": "Accessible label; renders the icon as `role=\"img\"` with `aria-label` unless `decorative` or `role` override it.",
+          "name": "label"
+        },
+        {
+          "description": "Marks the icon decorative: `aria-hidden=\"true\"`, no role or label.",
+          "name": "decorative"
+        },
+        {
+          "description": "Explicit ARIA role for the SVG (defaults to `img` when a label is present).",
+          "name": "role"
+        },
+        {
+          "description": "SVG stroke width (default `2`).",
+          "name": "stroke-width"
+        },
+        {
+          "description": "SVG height in pixels (default `16`); overridden by `size`.",
+          "name": "height"
+        },
+        {
+          "description": "SVG width in pixels (default `16`); overridden by `size`.",
+          "name": "width"
+        },
+        {
+          "description": "Sets both width and height at once.",
+          "name": "size"
+        },
+        {
+          "description": "CSS color applied to the SVG (stroke inherits `currentColor`).",
+          "name": "color"
+        },
+        {
+          "description": "SVG fill (default `none`).",
+          "name": "fill"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Renders a Lucide icon as inline SVG with sizing, coloring, and accessible labeling.",
+      "name": "z-icon"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Hides the add-row affordances and blocks inserting rows.",
+          "name": "noninsertable"
+        },
+        {
+          "description": "Maximum number of rows (0 = unlimited).",
+          "name": "max"
+        },
+        {
+          "description": "Minimum number of rows; removal is blocked at the limit (default 1).",
+          "name": "min"
+        },
+        {
+          "description": "Accessible label of the table (defaults to the `table-label` i18n text).",
+          "name": "aria-label"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Editable key/value table with add/remove rows, value masking, random value generation, and row limits.",
+      "name": "z-kv"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Defers chart initialization until set back to false; shows the loading state meanwhile.",
+          "name": "loading"
+        },
+        {
+          "description": "Chart width passed to ApexCharts (default `100%`).",
+          "name": "width"
+        },
+        {
+          "description": "Chart height passed to ApexCharts (default `auto`).",
+          "name": "height"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "ApexCharts wrapper configured through a JSON config script, with loading/error states and live option/series updates.",
+      "name": "z-chart"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Custom toolbar as grouped JSON arrays, e.g. `[[\"bold\",\"italic\"],[\"list\"]]`. Items: bold, italic, underline, strikethrough, list, list-ordered, h1–h6, align-left/center/right/justify, blockquote (aliases like `strike` and `bullet-list` are accepted).",
+          "name": "toolbar"
+        },
+        {
+          "description": "Makes the editor non-editable while keeping the toolbar visible.",
+          "name": "readonly"
+        },
+        {
+          "description": "Disables the control so it cannot be interacted with.",
+          "name": "disabled"
+        },
+        {
+          "description": "Associates the hidden form input with a form by id, even when the component sits outside that form.",
+          "name": "form"
+        },
+        {
+          "description": "Field name for the hidden form input; array values submit as `name[]`.",
+          "name": "name"
+        },
+        {
+          "description": "Placeholder text for the control's empty state.",
+          "name": "placeholder"
+        },
+        {
+          "description": "Marks the control as required.",
+          "name": "required"
+        },
+        {
+          "description": "Initial value of the control, synchronized with the hidden form input.",
+          "name": "value"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "TipTap-based rich text editor with a configurable grouped toolbar, word counter, and HTML value submission.",
+      "name": "z-rte"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Value applied to the group when clicked (e.g. `dark`, `light`, or a theme class like `theme-ocean`).",
+          "name": "value"
+        },
+        {
+          "description": "Configuration group the value belongs to; `mode` is special-cased to toggle the `dark` class on `<html>`.",
+          "name": "group"
+        },
+        {
+          "description": "Opts out of listening to other instances' `z-lsh:change` events.",
+          "name": "prevent-autoupdate"
+        },
+        {
+          "description": "In the `mode` group, flips between dark and light instead of applying a fixed value.",
+          "name": "toggle"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Button that applies a theme/group value as a class on the document root, persisted in localStorage and synced across instances.",
+      "name": "z-lsh"
     }
   ],
   "version": 1.1

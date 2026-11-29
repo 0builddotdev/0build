@@ -1,0 +1,85 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "input-time",
+  "title": "Time Input",
+  "category": "inputs",
+  "summary": "Segmented hour/minute time field with 12h/24h clocks, meridiem toggle, and min/max validation.",
+  "descriptions": {
+    "attributes": {
+      "autofocus": "Focuses the hour field on mount.",
+      "now": "Initializes the value to the current time.",
+      "clock": "Clock notation: `12h` (default, with AM/PM toggle) or `24h`.",
+      "min": "Earliest allowed time (`HH:MM`), validated on commit.",
+      "max": "Latest allowed time (`HH:MM`), validated on commit."
+    },
+    "events": {
+      "z-input-time:input": "Fires when the time changes; `detail.value` carries the `HH:MM` string."
+    },
+    "parts": {
+      "container": "The field container (default `z-input-time`); the default `cls`/`stl` target.",
+      "input": "Shared input styling class (default `z-input`).",
+      "hour-input": "The hour field.",
+      "minute-input": "The minute field.",
+      "separator": "The colon separator between fields.",
+      "meridiem-button": "AM/PM toggle in 12h mode (default `z-input-fake`).",
+      "button": "Fallback class/style key used for the meridiem button when `meridiem-button` is unset."
+    },
+    "i18n": {
+      "time-label": "Accessible label of the time field group.",
+      "hour-label": "Accessible label of the hour field.",
+      "minute-label": "Accessible label of the minute field.",
+      "meridiem-label": "Accessible label of the AM/PM toggle.",
+      "hour-placeholder": "Placeholder of the hour field.",
+      "minute-placeholder": "Placeholder of the minute field.",
+      "am": "AM toggle text.",
+      "pm": "PM toggle text.",
+      "invalid-time": "Error message for out-of-range or malformed times."
+    },
+    "dataHooks": {
+      "data-field": "Marks the hour/minute fields.",
+      "data-clock": "Set to the clock mode (`12h`/`24h`).",
+      "data-meridiem": "Set to the current meridiem (`am`/`pm`).",
+      "data-valid": "Reflects whether the current time is valid.",
+      "data-disabled": "Set while the control is disabled.",
+      "data-key": "Marks keyboard-interactive segments."
+    },
+    "cssClasses": {
+      ".z-input-time": "Root class of the time field.",
+      ".z-input-fake": "Input-styled affordance used for the meridiem toggle."
+    },
+    "cssVars": {
+      "--z-input-time-column-gap": "Gap between the hour, separator, minute, and meridiem segments.",
+      "--z-input-time-input-width": "Width of each time segment."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-input-time-column-gap": "<length>",
+      "--z-input-time-input-width": "<length>"
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["ArrowUp", "ArrowDown"],
+      "action": "Increments/decrements the focused hour or minute (wrapping)."
+    },
+    {
+      "keys": ["PageUp", "PageDown"],
+      "action": "Larger steps: ±1 hour, ±15 minutes."
+    },
+    {
+      "keys": ["ArrowUp", "ArrowDown", "Space"],
+      "action": "Toggles AM/PM.",
+      "when": "The meridiem button is focused (12h clock)."
+    }
+  ],
+  "accessibilityNotes": [
+    "Each segment is labeled; the group carries the `time-label` name.",
+    "The value submits as `HH:MM` through the hidden form input."
+  ],
+  "notes": [
+    "Typing two digits auto-advances to the next segment; the meridiem toggle cycles AM/PM in 12h mode.",
+    "Times outside `min`/`max` mark the field invalid and show the `invalid-time` message."
+  ],
+  "related": ["input-date", "input-pin"]
+}

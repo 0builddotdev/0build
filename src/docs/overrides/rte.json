@@ -1,0 +1,84 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "rte",
+  "title": "Rich Text Editor",
+  "category": "inputs",
+  "summary": "TipTap-based rich text editor with a configurable grouped toolbar, word counter, and HTML value submission.",
+  "descriptions": {
+    "attributes": {
+      "toolbar": "Custom toolbar as grouped JSON arrays, e.g. `[[\"bold\",\"italic\"],[\"list\"]]`. Items: bold, italic, underline, strikethrough, list, list-ordered, h1–h6, align-left/center/right/justify, blockquote (aliases like `strike` and `bullet-list` are accepted).",
+      "readonly": "Makes the editor non-editable while keeping the toolbar visible."
+    },
+    "parts": {
+      "host-inner": "Editor root (default `z-rte`); the default `cls`/`stl` target.",
+      "header": "Header region above the toolbar.",
+      "toolbar": "The toolbar (default `z-rte-toolbar`).",
+      "toolbar-group": "One toolbar button group (default `z-rte-toolbar-group`).",
+      "button": "Toolbar button (default `z-button z-button-default z-button-icon z-button-xsmall`).",
+      "editor": "The editable content region.",
+      "body": "Editor body wrapper (default `z-rte-body`).",
+      "footer": "Footer region with the word counter (default `z-rte-footer`)."
+    },
+    "i18n": {
+      "aria-editor": "Accessible label of the editable region.",
+      "aria-toolbar": "Accessible label of the toolbar.",
+      "tooltip-bold": "Bold button tooltip.",
+      "tooltip-italic": "Italic button tooltip.",
+      "tooltip-underline": "Underline button tooltip.",
+      "tooltip-strikethrough": "Strikethrough button tooltip.",
+      "tooltip-list": "Bullet list button tooltip.",
+      "tooltip-list-ordered": "Ordered list button tooltip.",
+      "tooltip-h1": "Heading 1 button tooltip.",
+      "tooltip-h2": "Heading 2 button tooltip.",
+      "tooltip-h3": "Heading 3 button tooltip.",
+      "tooltip-h4": "Heading 4 button tooltip.",
+      "tooltip-h5": "Heading 5 button tooltip.",
+      "tooltip-h6": "Heading 6 button tooltip.",
+      "tooltip-align-left": "Align left button tooltip.",
+      "tooltip-align-center": "Align center button tooltip.",
+      "tooltip-align-right": "Align right button tooltip.",
+      "tooltip-align-justify": "Align justify button tooltip.",
+      "tooltip-blockquote": "Blockquote button tooltip.",
+      "word-counter-singular": "Word counter singular unit.",
+      "word-counter-plural": "Word counter plural unit."
+    },
+    "events": {
+      "z-rte:input": "Fires when the content changes; `detail.value` carries the HTML string."
+    },
+    "dataHooks": {
+      "data-part": "Marks the editor body in adopted server-rendered DOM (`data-part=\"body\"`).",
+      "data-disabled": "Set while the control is disabled.",
+      "data-readonly": "Set while the editor is read-only.",
+      "data-tooltip": "Tooltip text on toolbar buttons (consumed by the tooltip singleton)."
+    },
+    "children": {
+      "value": "Initial HTML content template (`<template data-fn=\"value\">`).",
+      "value@data-fn": "Marks the template as the initial value (value: `value`).",
+      "value@data-reactive": "Re-reads the initial content when the template mutates."
+    },
+    "aria": {
+      "host-inner": "Editor root; no static ARIA attributes.",
+      "header": "Header region; no ARIA attributes.",
+      "toolbar": "Toolbar: `role=\"toolbar\"` labeled by `aria-toolbar`.",
+      "toolbar-group": "Button group: `role=\"group\"`.",
+      "button": "Toolbar button labeled by its tooltip text, `aria-pressed` reflects the active mark/node.",
+      "body": "Editor body; no static ARIA attributes.",
+      "footer": "Word counter: `aria-live` with `aria-atomic` for polite updates."
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["Mod+B", "Mod+I", "Mod+U"],
+      "action": "TipTap shortcuts for bold/italic/underline inside the editor."
+    }
+  ],
+  "accessibilityNotes": [
+    "Toolbar buttons expose their state with `aria-pressed`; the word counter updates politely.",
+    "The HTML value submits through the hidden form input."
+  ],
+  "notes": [
+    "TipTap is an optional dependency loaded by the editor pack; there is no kit CSS layer — style via the parts.",
+    "Toolbar buttons carry `data-tooltip`, so the shared tooltip singleton shows their labels on hover/focus."
+  ],
+  "related": ["input-tag"]
+}

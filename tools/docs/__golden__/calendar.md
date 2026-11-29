@@ -194,7 +194,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 | Event | Cancelable | Detail | Description |
 | --- | --- | --- | --- |
-| `z-calendar:change` | — | `{ value: string \| string[] }` | Fires when the committed value changes; `detail.value` carries the new value as a string or string array. |
+| `z-calendar:change` | — | `{ value: string \| string[] }` | Fires when the selected date changes; `detail.value` carries the ISO date string. |
 
 ## Data Hooks
 
@@ -227,6 +227,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
     | `label` | ✓ | `string` | Group header text; also the default group key. |
     | `disabled` | — | `boolean` | Disables every option in the group. |
     | `data-key` | — | `string` | Overrides the group key used in the parsed data. |
+    | `data-keywords` | — | `comma-separated string` | Comma-separated keywords stored with the group's data. |
 
     - `<option>` — One option entry within the group.
 
@@ -235,7 +236,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
       | `value` | — | `string` | Value carried by this option in the parsed data. |
       | `disabled` | — | `boolean` | Makes the option non-selectable. |
       | `selected` | — | `boolean` | Marks the option as initially selected. |
-      | `data-keywords` | — | `comma-separated string` | Extra search terms, comma-separated; merged with the group's keywords. |
+      | `data-keywords` | — | `comma-separated string` | Extra search terms, comma-separated; searched alongside the label and value. |
 
   - `<option>` — One ungrouped option entry.
 

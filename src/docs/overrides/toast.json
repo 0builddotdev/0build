@@ -1,0 +1,126 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "toast",
+  "title": "Toast",
+  "category": "feedback",
+  "summary": "Sonner-style stacked notifications created imperatively through `window.zToast`, grouped by screen position, with swipe dismissal and promise helpers.",
+  "descriptions": {
+    "methods": {
+      "message": "Shows a neutral toast and returns its id. Accepts a message string or a full options object.",
+      "success": "Shows a toast with the success status icon and coloring; returns its id.",
+      "danger": "Shows a toast with the danger status icon and coloring; returns its id.",
+      "error": "Alias of `danger`.",
+      "warning": "Shows a toast with the warning status icon and coloring; returns its id.",
+      "info": "Shows a toast with the info status icon and coloring; returns its id.",
+      "loading": "Shows a persistent loading toast with no auto-dismiss timeout; returns its id.",
+      "promise": "Shows a loading toast that updates to success or danger when the promise settles. Branches accept strings, options objects, or functions of the settled value; a missing branch dismisses the toast. Returns the id plus a thenable with `unwrap()`.",
+      "update": "Updates an existing toast in place (same id), merging options and restarting its timer.",
+      "dismiss": "Dismisses one toast by id, or every toast when called without an id.",
+      "config": "Reads or updates the global defaults (position, duration, max, expand, dismissible, closeButton, richColors, blur, gap, offset, cls, stl, i18n) and returns the current configuration."
+    },
+    "dataHooks": {
+      "data-toast-id": "The toast's id, set on its `li` element.",
+      "data-status": "Toast status (`default`, `success`, `danger`, `warning`, `info`, `loading`); colors the icon and, with rich colors, the whole toast.",
+      "data-position": "On the toaster group: the screen position (`bottom-right` by default, plus `bottom-left`, `bottom-center`, `top-right`, `top-left`, `top-center`).",
+      "data-y-position": "On each toast: `top` or `bottom`, derived from its group; flips the stacking direction and transform origin.",
+      "data-x-position": "On each toast: `left`, `right`, or `center`; used for swipe-direction resistance.",
+      "data-mounted": "`false` until the first animation frame, then `true`; drives the enter transition.",
+      "data-expanded": "Whether the group is expanded (hover/focus) or collapsed to the peek stack.",
+      "data-front": "Whether this toast is the front (newest) item of the collapsed stack.",
+      "data-visible": "Set `false` for toasts beyond the `max` visible count.",
+      "data-removed": "Set `true` while the toast plays its leave transition.",
+      "data-swiping": "Set `true` during an active swipe; disables transitions.",
+      "data-swipe-out": "Set `true` when a swipe dismisses the toast; plays the swipe-out transform.",
+      "data-rich-colors": "Whether status colors tint the whole toast (from the `richColors` option).",
+      "data-dismissible": "Whether swipe dismissal is enabled for the toast.",
+      "data-close-button": "Whether the toast renders a close button."
+    },
+    "cssClasses": {
+      ".z-toaster": "Root class of the fixed toaster group (`ol` appended to `body`); positions the stack at a screen corner or edge.",
+      ".z-toaster-blur": "Applies the backdrop blur to every toast in the group.",
+      ".z-toast": "Root class of a single toast (`li`); absolutely positioned in the stack with enter/leave transitions.",
+      ".z-toast-blur": "Applies a backdrop blur and a slightly translucent background to one toast.",
+      ".z-toast-icon": "Status icon slot at the start of the toast; colored by `data-status`.",
+      ".z-toast-content": "Column holding the title and description.",
+      ".z-toast-title": "Medium-weight toast title.",
+      ".z-toast-description": "Muted secondary line under the title.",
+      ".z-toast-actions": "Row holding the action and cancel buttons.",
+      ".z-toast-action": "Primary action button of the toast.",
+      ".z-toast-cancel": "Cancel button of the toast.",
+      ".z-toast-close": "Close button in the top inline-end corner, shown when `closeButton` is enabled."
+    },
+    "cssVars": {
+      "--z-toaster-z-index": "Stacking order of the toaster group.",
+      "--z-toaster-width": "Width of the toaster group on wide viewports.",
+      "--z-toaster-offset-x": "Horizontal distance from the viewport edge.",
+      "--z-toaster-offset-y": "Vertical distance from the viewport edge.",
+      "--z-toaster-gap": "Gap between toasts when the stack is expanded.",
+      "--z-toaster-peek": "Visible sliver of each stacked toast when the group is collapsed.",
+      "--z-toast-padding": "Inner padding of a toast.",
+      "--z-toast-radius": "Corner radius of a toast.",
+      "--z-toast-shadow": "Box shadow of a toast.",
+      "--z-toast-bg": "Background color of a toast; re-tinted by rich colors.",
+      "--z-toast-color": "Text color of a toast; re-tinted by rich colors.",
+      "--z-toast-border-color": "Border base color, mixed with transparency using `--z-toast-border-o`.",
+      "--z-toast-border-o": "Border opacity percentage used in the border color mix.",
+      "--z-toast-blur": "Backdrop blur radius used by the blur classes.",
+      "--z-toast-description-color": "Text color of the description line.",
+      "--z-toast-index": "Set by the singleton: depth of the toast in the stack (0 = front); drives stacking order, peek offset, and scale.",
+      "--z-toast-offset": "Set by the singleton: expanded-stack offset of the toast from the group edge.",
+      "--z-toast-base-y": "Computed vertical rest position of the toast (peek or expanded offset).",
+      "--z-toast-scale": "Computed scale of the toast; collapsed stacks shrink by 5% per depth.",
+      "--z-toast-dir": "Stacking direction: `-1` for bottom groups, `1` for top groups.",
+      "--z-toast-swipe-x": "Set by the singleton: live horizontal swipe offset.",
+      "--z-toast-swipe-y": "Set by the singleton: live vertical swipe offset.",
+      "--z-toast-swipe-out-x": "Set by the singleton: horizontal exit target of a swipe dismissal.",
+      "--z-toast-swipe-out-y": "Set by the singleton: vertical exit target of a swipe dismissal.",
+      "--z-toast-front-height": "Set by the singleton: measured height of the front toast, used to clip stacked toasts behind it.",
+      "--z-toast-initial-height": "Set by the singleton: measured natural height of the toast, restored when the stack expands."
+    }
+  },
+  "roleOverrides": {
+    "cssClasses": {
+      ".z-toast": "root"
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-toaster-z-index": "<integer>",
+      "--z-toaster-width": "<length>",
+      "--z-toaster-offset-x": "<length>",
+      "--z-toaster-offset-y": "<length>",
+      "--z-toaster-gap": "<length>",
+      "--z-toaster-peek": "<length>",
+      "--z-toast-padding": "<length>+",
+      "--z-toast-radius": "<length>",
+      "--z-toast-bg": "<color>",
+      "--z-toast-color": "<color>",
+      "--z-toast-border-color": "<color>",
+      "--z-toast-border-o": "<percentage>",
+      "--z-toast-description-color": "<color>",
+      "--z-toast-index": "<integer>",
+      "--z-toast-offset": "<length>",
+      "--z-toast-base-y": "<length>",
+      "--z-toast-scale": "<number>",
+      "--z-toast-dir": "<integer>",
+      "--z-toast-swipe-x": "<length>",
+      "--z-toast-swipe-y": "<length>",
+      "--z-toast-swipe-out-x": "<length-percentage>",
+      "--z-toast-swipe-out-y": "<length-percentage>",
+      "--z-toast-front-height": "<length>",
+      "--z-toast-initial-height": "<length>"
+    }
+  },
+  "accessibilityNotes": [
+    "The toaster group is a `role=\"region\"` list with a localized `aria-label` (`Notifications` by default); each toast is a `role=\"status\"` listitem with `aria-live=\"polite\"` (`assertive` for danger and warning).",
+    "Close, action, and cancel buttons are real buttons with localized labels and visible focus outlines."
+  ],
+  "notes": [
+    "Toasts are created imperatively (`zToast.success('Saved')`); the toaster group is created on demand and appended to `body`, so no markup is required. The toast pack exposes `window.zToast`.",
+    "Collapsed stacks peek by `--z-toaster-peek` per item and scale down by 5% per depth; hovering or focusing the group expands it.",
+    "Auto-dismiss timers pause while the group is expanded or hovered, or the page is hidden; `loading` toasts never auto-dismiss. Default duration is 4000 ms (danger 6000 ms).",
+    "Toasts can be swiped away along the group's edge direction; `dismissible: false` or interactive content under the pointer blocks the swipe.",
+    "On viewports up to 40rem wide the group spans the viewport with 1rem side offsets."
+  ],
+  "related": ["alert"]
+}

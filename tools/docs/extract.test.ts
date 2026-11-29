@@ -7,11 +7,15 @@ import { ComponentRecordSchema } from '../../src/docs/schema/index.ts';
 import { buildRecord } from './build-registry.ts';
 import { components, type ComponentSource } from './components.ts';
 import { extractCssFacts } from './extract-css.ts';
-import { cssOnlyFacts, extractTsFacts } from './extract-ts.ts';
+import { cssOnlyFacts, extractTsFacts, singletonFacts } from './extract-ts.ts';
 import { repoRoot, sortKeys } from './util.ts';
 
 function extract(source: ComponentSource) {
-  const ts = source.ts ? extractTsFacts(source) : cssOnlyFacts(source);
+  const ts = source.ts
+    ? extractTsFacts(source)
+    : source.singleton
+      ? singletonFacts(source)
+      : cssOnlyFacts(source);
   const clsDefaults = ts.parts.items.map(item => item.defaultCls).filter(Boolean);
   const css = extractCssFacts(source, ts.tag, clsDefaults);
   return { ...ts, ...css };

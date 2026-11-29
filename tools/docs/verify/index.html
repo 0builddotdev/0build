@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>0build — recipe verify</title>
+    <link rel="stylesheet" href="./harness.css" />
+  </head>
+  <body>
+    <header id="top">
+      <h1>Recipe verify</h1>
+      <span id="stats">loading…</span>
+      <span class="spacer"></span>
+      <button id="btn-audit" type="button">Smoke all</button>
+      <button id="btn-selftest" type="button">Self-test</button>
+      <button id="btn-save" type="button">Save report</button>
+      <button id="btn-copy" type="button">Copy report</button>
+    </header>
+
+    <div id="layout">
+      <nav id="list" aria-label="Recipes"></nav>
+
+      <main id="main">
+        <div id="banner" hidden></div>
+        <div id="meta">
+          <div id="crumb"></div>
+          <h2 id="title"></h2>
+          <p id="desc"></p>
+          <div id="nav">
+            <button id="btn-prev" type="button">← Prev</button>
+            <button id="btn-next" type="button">Next →</button>
+          </div>
+        </div>
+        <div id="stages"></div>
+        <section id="smoke-panel">
+          <h3>Smoke</h3>
+          <div id="smoke"></div>
+        </section>
+        <section id="verdict-panel">
+          <h3>Manual verdict</h3>
+          <div id="verdict">
+            <button id="btn-pass" type="button">Pass</button>
+            <button id="btn-fail" type="button">Fail</button>
+            <button id="btn-clear" type="button">Clear</button>
+          </div>
+          <textarea id="notes" rows="3" placeholder="Notes (what you clicked, what broke)…"></textarea>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./harness.js"></script>
+  </body>
+</html>

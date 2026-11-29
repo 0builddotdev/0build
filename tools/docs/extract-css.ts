@@ -58,7 +58,12 @@ function collectCssFiles(dir: string): string[] {
 }
 
 function selectorClasses(selector: string): string[] {
-  return [...selector.matchAll(/\.([A-Za-z_][\w-]*)/g)].map(m => m[1]);
+  const out = [...selector.matchAll(/\.([A-Za-z_][\w-]*)/g)].map(m => m[1]);
+  // Attribute selectors like [class*='z-inline'] also reference class tokens.
+  for (const m of selector.matchAll(/\[class[*^~|]?=\s*['"]([^'"]+)['"]\]/g)) {
+    out.push(...m[1].split(/\s+/).filter(Boolean));
+  }
+  return [...new Set(out)];
 }
 
 function matchesScope(selector: string, patterns: string[], tag: string | null): boolean {
@@ -153,9 +158,11 @@ export function extractCssFacts(
     const out = new Set<string>();
     if (depth > 5) return [];
     for (const prop of consumers.get(name) ?? []) {
-      if (prop.startsWith('--') && isComputed(prop)) {
+      // Follow every custom-property consumer, not just -computed intermediates,
+      // so plain var chains (a -> b -> padding) resolve to the final properties.
+      if (prop.startsWith('--')) {
         for (const p of resolveAffects(prop, depth + 1)) out.add(p);
-      } else if (!prop.startsWith('--')) {
+      } else {
         out.add(prop);
       }
     }

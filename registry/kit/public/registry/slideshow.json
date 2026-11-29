@@ -1,0 +1,788 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [],
+    "notes": [
+      "The host is a `role=\"region\"` with `aria-roledescription=\"carousel\"`; slides are `tabpanel`s (with nav) or `group`s labeled `n of total`.",
+      "Nav lists become `role=\"tablist\"` with roving tabindex; the items list is `aria-live=\"polite\"`, switched to `off` while autoplay runs."
+    ]
+  },
+  "attributes": [
+    {
+      "default": "'slide'",
+      "description": "Deck transition: `slide` (default), `fade`, `scale`, `pull`, or `push`.",
+      "from": null,
+      "name": "animation",
+      "property": "animation",
+      "reflect": false,
+      "tokens": null,
+      "type": "SlideshowAnimation",
+      "values": [
+        "slide",
+        "fade",
+        "scale",
+        "pull",
+        "push"
+      ]
+    },
+    {
+      "default": "'16:9'",
+      "description": "Aspect ratio of the items container, e.g. `16:9`; `false`/`none` removes the ratio. Sets `--z-slideshow-ratio` and `aspect-ratio` on the list.",
+      "from": null,
+      "name": "ratio",
+      "property": "ratio",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Minimum height of the items container; bare numbers are treated as pixels.",
+      "from": null,
+      "name": "min-height",
+      "property": "min-height",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Maximum height of the items container; bare numbers are treated as pixels.",
+      "from": null,
+      "name": "max-height",
+      "property": "max-height",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": null,
+      "description": "Index of the active slide; setting it navigates to that slide. `-1` before initialization.",
+      "from": "CarouselBase",
+      "name": "active",
+      "property": "active",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Stops at the first/last slide instead of looping; boundary controls are hidden and disabled.",
+      "from": "CarouselBase",
+      "name": "finite",
+      "property": "finite",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Advances automatically every `autoplay-interval` ms; ticks pause while hovered, focused within, dragging, or the document is hidden.",
+      "from": "CarouselBase",
+      "name": "autoplay",
+      "property": "autoplay",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "7000",
+      "description": "Autoplay interval in milliseconds (minimum 500, default 7000).",
+      "from": "CarouselBase",
+      "name": "autoplay-interval",
+      "property": "autoplay-interval",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Keeps autoplay running while the pointer is over the carousel.",
+      "from": "CarouselBase",
+      "name": "no-pause-on-hover",
+      "property": "no-pause-on-hover",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Disables pointer drag/swipe navigation.",
+      "from": "CarouselBase",
+      "name": "no-drag",
+      "property": "no-drag",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "0",
+      "description": "Transition duration in ms. When unset, the component default (slider 350, slideshow 450) divided by `velocity` is used; an explicit `0` makes transitions instant.",
+      "from": "CarouselBase",
+      "name": "duration",
+      "property": "duration",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "1",
+      "description": "Speed multiplier applied to the default duration (default 1); ignored when `duration` is set.",
+      "from": "CarouselBase",
+      "name": "velocity",
+      "property": "velocity",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "CSS easing for programmatic transitions; empty uses the component default.",
+      "from": "CarouselBase",
+      "name": "easing",
+      "property": "easing",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "category": "navigation",
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-slideshow",
+      "class": ".z-active",
+      "description": "State class on the visible slide.",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-slideshow",
+      "class": ".z-dragging",
+      "description": "State class on the deck during a drag.",
+      "role": "state"
+    },
+    {
+      "appliesTo": "z-slideshow",
+      "class": ".z-slideshow",
+      "description": "Root class, also styled on the `z-slideshow` host.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-slideshow",
+      "class": ".z-slideshow-items",
+      "description": "The deck container holding the slides; sized by `ratio`/`min-height`/`max-height`.",
+      "role": "element"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "aspect-ratio"
+      ],
+      "default": "16 / 9",
+      "description": "Aspect ratio applied to the items container, set from the `ratio` attribute.",
+      "file": "src/css/kit-components/slideshow.css",
+      "kind": "hook",
+      "name": "--z-slideshow-ratio",
+      "scope": "z-slideshow .z-slideshow-items",
+      "syntax": "<ratio>"
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-auto-nav-item",
+      "description": "Marks nav items generated by the carousel; a fully auto nav is rebuilt to match the slide count.",
+      "from": "CarouselBase",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-autoplay",
+      "description": "On a slide video: plays it while the slide is active.",
+      "from": "CarouselBase",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-fn",
+      "description": "Marks a deferred `<template>` child whose content is mounted into the container on demand.",
+      "from": "Controller",
+      "role": "config",
+      "values": [
+        "template"
+      ]
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-keep-playing",
+      "description": "On a slide video: keeps it playing when the slide becomes inactive.",
+      "from": "CarouselBase",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-part",
+      "description": "Marks arrow controls: `data-part=\"previous\"` and `data-part=\"next\"`.",
+      "from": "CarouselBase",
+      "role": "marker",
+      "values": [
+        "next",
+        "previous"
+      ]
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-value",
+      "description": "On a slide: its command value, usable as a `show()` target and carried in event detail.",
+      "from": "CarouselBase",
+      "role": "read-only",
+      "values": []
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "description": "Cancelable; fires before the active slide changes. Detail carries `index`, `previousIndex`, `slide`, `previousSlide`, `value`, and `dir`.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "name": "z-slideshow:before-change"
+    },
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "description": "Cancelable; fires before the outgoing slide hides, with the same detail as `before-change`.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "name": "z-slideshow:before-hide"
+    },
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "description": "Cancelable; fires before the incoming slide shows, with the same detail as `before-change`.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "name": "z-slideshow:before-show"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when the active slide changes, with the same detail as `before-change`.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "name": "z-slideshow:change"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires after the outgoing slide's transition completes.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "name": "z-slideshow:hidden"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when the outgoing slide starts hiding.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "name": "z-slideshow:hide"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when deferred template content is mounted into the container.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "from": "Controller",
+      "name": "z-slideshow:mount"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when the incoming slide starts showing.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "name": "z-slideshow:show"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires after the incoming slide's transition completes.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "name": "z-slideshow:shown"
+    }
+  ],
+  "i18n": [],
+  "icons": [],
+  "id": "slideshow",
+  "inherits": [
+    "CarouselBase",
+    "Controller",
+    "Base"
+  ],
+  "keyboard": [
+    {
+      "action": "Previous/next slide (direction flips in RTL).",
+      "keys": [
+        "ArrowLeft",
+        "ArrowRight"
+      ]
+    },
+    {
+      "action": "Move within a nav tablist; Home/End jump to the first/last slide.",
+      "keys": [
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown",
+        "Home",
+        "End"
+      ],
+      "when": "Focus is inside a `.z-slideshow-nav` list."
+    }
+  ],
+  "kind": "controller",
+  "methods": [
+    {
+      "description": "Returns the number of slides.",
+      "from": "CarouselBase",
+      "name": "count",
+      "params": [],
+      "returns": "number",
+      "static": false
+    },
+    {
+      "description": "Returns the current active index.",
+      "from": "CarouselBase",
+      "name": "index",
+      "params": [],
+      "returns": "number",
+      "static": false
+    },
+    {
+      "description": "Advances to the next slide (wraps unless `finite`); resolves to whether the index changed.",
+      "from": "CarouselBase",
+      "name": "next",
+      "params": [
+        {
+          "default": "true",
+          "name": "animate",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<boolean>",
+      "static": false
+    },
+    {
+      "description": "Moves to the previous slide (wraps unless `finite`); resolves to whether the index changed.",
+      "from": "CarouselBase",
+      "name": "previous",
+      "params": [
+        {
+          "default": "true",
+          "name": "animate",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<boolean>",
+      "static": false
+    },
+    {
+      "description": "Finalizes any running transition and re-initializes sizing, navigation, and autoplay.",
+      "name": "refresh",
+      "params": [],
+      "returns": "void",
+      "static": false
+    },
+    {
+      "description": "Navigates to an index, `next`/`previous`/`first`/`last`, or a slide's `data-value`/id; resolves to whether the index changed. Cancelable `before-*` events can veto it.",
+      "name": "show",
+      "params": [
+        {
+          "default": null,
+          "name": "target",
+          "optional": false,
+          "type": "number | 'next' | 'previous' | 'first' | 'last' | string"
+        },
+        {
+          "default": "true",
+          "name": "animate",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<boolean>",
+      "static": false
+    },
+    {
+      "description": "Starts the autoplay timer; a no-op unless `autoplay` is enabled.",
+      "from": "CarouselBase",
+      "name": "startAutoplay",
+      "params": [],
+      "returns": "void",
+      "static": false
+    },
+    {
+      "description": "Stops the autoplay timer.",
+      "from": "CarouselBase",
+      "name": "stopAutoplay",
+      "params": [],
+      "returns": "void",
+      "static": false
+    }
+  ],
+  "notes": [
+    "The deck is `.z-slideshow-items` (or `[data-part=\"items\"]` / `[data-part=\"list\"]`); nav is `.z-slideshow-nav` (or `[data-part=\"nav\"]`).",
+    "Nav controls target slides with `data-slideshow-item=\"<index|value>\"`; `data-slideshow-ignore` excludes a child from the slide list.",
+    "Only one slide is visible at a time; without an explicit active slide the first child shows.",
+    "Drag navigation suppresses the follow-up click and ignores interactive content; slide videos follow `data-autoplay`/`data-keep-playing`."
+  ],
+  "parts": {
+    "defaultClsTarget": "active",
+    "defaultStlTarget": "host-inner",
+    "items": [
+      {
+        "defaultCls": "z-active",
+        "description": "Class applied to the active slide and nav controls (default `z-active`).",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "active",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-dragging",
+        "description": "Class applied to the items list while a pointer drag is in progress (default `z-dragging`).",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "dragging",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "Marker part for the next-arrow control (`data-part=\"next\"`).",
+        "foundIn": [
+          "render"
+        ],
+        "key": "next",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "Marker part for the previous-arrow control (`data-part=\"previous\"`).",
+        "foundIn": [
+          "render"
+        ],
+        "key": "previous",
+        "supportsCls": true,
+        "supportsStl": false
+      }
+    ]
+  },
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Add an image in the background of each slide. The legacy `data-z-cover` (Cover component) is retired in 0.8 — the cover sizing is applied inline (`object-fit: cover`). Images use `loading=\"lazy\"`; the slideshow removes it from adjacent slides.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slideshow class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\">\n    <div class=\"z-slideshow-items\">\n      <div>\n      <img src=\"https://picsum.photos/id/1015/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1016/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1018/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n    </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slideshow-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slideshow-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "A full-width slideshow with background images and previous/next navigation.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "By default the slideshow uses a `slide` animation. Set `animation` to `fade`, `scale`, `pull` or `push` for a different transition.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-grid grid-cols gap md:grid-cols\" style=\"--grid-cols: 1; --gap: 4; --md-grid-cols: 2\">\n  <div>\n    <div class=\"z-h3 mb\" style=\"--mb: 4\">Slide</div>\n\n    <z-slideshow class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\">\n    <div class=\"z-slideshow-items\">\n      <div>\n      <img src=\"https://picsum.photos/id/1015/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1016/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1018/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n    </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slideshow-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slideshow-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n    </z-slideshow>\n  </div>\n  <div>\n    <div class=\"z-h3 mb\" style=\"--mb: 4\">Fade</div>\n\n    <z-slideshow class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\" animation=\"fade\">\n    <div class=\"z-slideshow-items\">\n      <div>\n      <img src=\"https://picsum.photos/id/1015/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1016/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1018/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n    </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slideshow-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slideshow-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n    </z-slideshow>\n  </div>\n  <div>\n    <div class=\"z-h3 my\" style=\"--my: 4\">Scale</div>\n\n    <z-slideshow class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\" animation=\"scale\">\n    <div class=\"z-slideshow-items\">\n      <div>\n      <img src=\"https://picsum.photos/id/1015/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1016/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1018/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n    </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slideshow-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slideshow-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n    </z-slideshow>\n  </div>\n  <div>\n    <div class=\"z-h3 my\" style=\"--my: 4\">Pull</div>\n\n    <z-slideshow class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\" animation=\"pull\">\n    <div class=\"z-slideshow-items\">\n      <div>\n      <img src=\"https://picsum.photos/id/1015/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1016/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1018/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n    </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slideshow-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slideshow-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n    </z-slideshow>\n  </div>\n  <div>\n    <div class=\"z-h3 my\" style=\"--my: 4\">Push</div>\n\n    <z-slideshow class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\" animation=\"push\">\n    <div class=\"z-slideshow-items\">\n      <div>\n      <img src=\"https://picsum.photos/id/1015/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1016/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1018/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n    </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slideshow-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slideshow-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n    </z-slideshow>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-slideshow animation=\"fade\">\n  <!-- ... -->\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "slide, fade, scale, pull and push deck transitions.",
+      "id": "02-animations",
+      "order": 2,
+      "title": "Animations"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add `autoplay` to activate autoplay; set the interval with `autoplay-interval` (ms). Autoplay pauses while hovered or focused; `no-pause-on-hover` keeps it running under the pointer (0.8 inversion of the legacy `pause-on-hover`).",
+          "type": "text"
+        },
+        {
+          "code": "<z-slideshow class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\" autoplay autoplay-interval=\"6000\">\n    <div class=\"z-slideshow-items\">\n      <div>\n      <img src=\"https://picsum.photos/id/1015/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1016/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1018/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n    </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slideshow-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slideshow-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-slideshow autoplay autoplay-interval=\"6000\">\n  <!-- ... -->\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Activate autoplay with an optional interval; it pauses while hovered.",
+      "id": "03-autoplay",
+      "order": 3,
+      "title": "Autoplay"
+    },
+    {
+      "blocks": [
+        {
+          "md": "By default, infinite scrolling is enabled. To disable this behavior, add `finite`.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slideshow class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\" finite>\n    <div class=\"z-slideshow-items\">\n      <div>\n      <img src=\"https://picsum.photos/id/1015/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1016/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1018/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n    </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slideshow-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slideshow-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-slideshow finite>\n  <!-- ... -->\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Disable the infinite loop with finite.",
+      "id": "04-finite",
+      "order": 4,
+      "title": "Infinite Scrolling"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The slideshow takes the full width of its parent; the height adapts to the defined ratio. Change the default 16:9 with `ratio` — it is recommended to use the same ratio as the background images (e.g. their width and height, `1600:1200`).",
+          "type": "text"
+        },
+        {
+          "code": "<z-slideshow class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\" ratio=\"7:3\" animation=\"push\">\n    <div class=\"z-slideshow-items\">\n      <div>\n      <img src=\"https://picsum.photos/id/1015/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1016/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1018/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n    </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slideshow-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slideshow-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-slideshow ratio=\"7:3\">\n  <!-- ... -->\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Change the default 16:9 aspect ratio of the deck.",
+      "id": "05-ratio",
+      "order": 5,
+      "title": "Ratio"
+    },
+    {
+      "blocks": [
+        {
+          "md": "By default the slideshow height adopts the defined ratio. A minimum or maximum height can be set with `min-height` and `max-height` (bare numbers are pixels).",
+          "type": "text"
+        },
+        {
+          "code": "<z-slideshow class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\" min-height=\"300\" max-height=\"600\" animation=\"push\">\n    <div class=\"z-slideshow-items\">\n      <div>\n      <img src=\"https://picsum.photos/id/1015/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1016/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1018/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n    </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slideshow-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slideshow-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-slideshow min-height=\"300\" max-height=\"600\">\n  <!-- ... -->\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Constrain the deck height with min-height and max-height.",
+      "id": "06-min-max-height",
+      "order": 6,
+      "title": "Min/Max Height"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Use `data-slideshow-item` to target slides by index, or `next`/`previous`; controls must be inside the host. An empty `.z-slideshow-nav` list generates its items automatically — a useful shortcut with `.z-dotnav`. Slidenav, dotnav and thumbnav classes style the navigation.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slideshow animation=\"push\">\n  <div class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\">\n    <div class=\"z-slideshow-items\">\n      <div>\n      <img src=\"https://picsum.photos/id/1015/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1016/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n      <div>\n      <img src=\"https://picsum.photos/id/1018/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n    </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slideshow-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slideshow-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n  </div>\n\n  <ul class=\"z-slideshow-nav z-dotnav mt justify-center\" style=\"--mt: 4\"></ul>\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-slideshow>\n  <div class=\"z-slideshow-items\">\n    <!-- ... -->\n  </div>\n  <ul class=\"z-slideshow-nav z-dotnav\"></ul>\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Navigate with data-slideshow-item controls or an auto-generated dotnav.",
+      "id": "07-navigation",
+      "order": 7,
+      "title": "Navigation"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The slideshow is not restricted to images. Videos are muted and play automatically, pausing whenever not visible and resuming once visible again. In 0.8 use `data-autoplay` on a slide video to play while active (and `data-keep-playing` to keep it running across slides); the legacy Cover component sizing is applied inline.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slideshow class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\" animation=\"push\">\n  <div class=\"z-slideshow-items\">\n    <div>\n      <img src=\"https://picsum.photos/id/1015/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n    </div>\n    <div>\n      <video src=\"https://yootheme.com/site/images/media/yootheme-pro.mp4\" loop muted playsinline style=\"width: 100%; height: 100%; object-fit: cover\"></video>\n    </div>\n    <div>\n      <iframe src=\"https://www.youtube-nocookie.com/embed/c2pz2mlSfXA?autoplay=1&amp;controls=0&amp;showinfo=0&amp;rel=0&amp;loop=1&amp;modestbranding=1&amp;wmode=transparent&amp;playsinline=1\" width=\"1920\" height=\"1080\" allowfullscreen style=\"width: 100%; height: 100%\"></iframe>\n    </div>\n  </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slideshow-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slideshow-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Video and iframe slides; videos pause when not visible and resume when shown.",
+      "id": "08-videos",
+      "order": 8,
+      "title": "Videos"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To add a Ken Burns effect, wrap the image with a `div` and add `.z-position-cover` and `.z-animation-kenburns`. Apply `.z-animation-reverse` or one of the `.z-transform-origin-*` classes to modify the effect.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slideshow class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\" animation=\"push\">\n  <div class=\"z-slideshow-items\">\n    <div>\n      <div class=\"z-animation-kenburns z-animation-reverse z-position-cover z-transform-origin-center-left\">\n        <img src=\"https://picsum.photos/id/1015/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n    </div>\n    <div>\n      <div class=\"z-animation-kenburns z-animation-reverse z-position-cover z-transform-origin-top-right\">\n        <img src=\"https://picsum.photos/id/1016/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n    </div>\n    <div>\n      <div class=\"z-animation-kenburns z-animation-reverse z-position-cover z-transform-origin-bottom-left\">\n        <img src=\"https://picsum.photos/id/1018/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      </div>\n    </div>\n  </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slideshow-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slideshow-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Wrap the image and add .z-animation-kenburns with position/transform-origin classes.",
+      "id": "09-ken-burns",
+      "order": 9,
+      "title": "Ken Burns Effect"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add content overlays using the position classes (`.z-position-center`, `.z-position-bottom`, `.z-position-bottom-right` etc.). They allow you to place the content anywhere inside the slide.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slideshow class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\" animation=\"push\">\n  <div class=\"z-slideshow-items\">\n    <div>\n      <img src=\"https://picsum.photos/id/1015/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      <div class=\"z-position-center z-position-small text-center color\" style=\"--color: var(--color-white)\">\n        <h3 class=\"z-h3\">Center</h3>\n        <p class=\"mt\" style=\"--mt: 4\">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>\n      </div>\n    </div>\n    <div>\n      <img src=\"https://picsum.photos/id/1016/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      <div class=\"z-position-bottom z-position-md py text-center color\" style=\"--py: 4; --color: var(--color-white)\">\n        <h3 class=\"z-h3\">Bottom</h3>\n        <p class=\"mt\" style=\"--mt: 4\">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>\n      </div>\n    </div>\n    <div>\n      <img src=\"https://picsum.photos/id/1018/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      <div class=\"z-position-bottom bg/o py text-center color\" style=\"--bg: var(--color-black); --bg-o: 80%; --py: 4; --color: var(--color-white)\">\n        <h3 class=\"z-h3\">Overlay Bottom</h3>\n        <p class=\"mt\" style=\"--mt: 4\">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>\n      </div>\n    </div>\n    <div>\n      <img src=\"https://picsum.photos/id/1016/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      <div class=\"z-position-bottom-right z-position-small bg/o p\" style=\"--bg: var(--color-white); --bg-o: 80%; --p: 4\">\n        <h3 class=\"z-h3\">Overlay Bottom Right</h3>\n        <p class=\"mt\" style=\"--mt: 4\">Lorem ipsum dolor sit amet.</p>\n      </div>\n    </div>\n  </div>\n\n  <div class=\"z-light\">\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slideshow-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slideshow-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n  </div>\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Place content anywhere inside a slide with the position classes.",
+      "id": "10-content-overlays",
+      "order": 10,
+      "title": "Content Overlays"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Transition classes (`.z-transition-slide-bottom`, `.z-transition-slide-right` etc.) play inside slides, independently after the slideshow animation.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slideshow class=\"z-visible-toggle z-position-relative\" tabindex=\"-1\" animation=\"fade\">\n  <div class=\"z-slideshow-items\">\n    <div>\n      <img src=\"https://picsum.photos/id/1015/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      <div class=\"z-position-bottom z-transition-slide-bottom bg/o py text-center color\" style=\"--bg: var(--color-black); --bg-o: 80%; --py: 4; --color: var(--color-white)\">\n        <h3 class=\"z-h3\">Bottom</h3>\n        <p class=\"mt\" style=\"--mt: 4\">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>\n      </div>\n    </div>\n    <div>\n      <img src=\"https://picsum.photos/id/1016/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      <div class=\"z-position-bottom z-transition-slide-bottom bg/o py text-center color\" style=\"--bg: var(--color-black); --bg-o: 80%; --py: 4; --color: var(--color-white)\">\n        <h3 class=\"z-h3\">Bottom</h3>\n        <p class=\"mt\" style=\"--mt: 4\">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>\n      </div>\n    </div>\n    <div>\n      <img src=\"https://picsum.photos/id/1018/1600/900\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\">\n      <div class=\"z-position-right z-transition-slide-right w bg/o p text-center color\" style=\"--w: 80; --bg: var(--color-black); --bg-o: 80%; --p: 4; --color: var(--color-black)\">\n        <h3 class=\"z-h3\">Left</h3>\n        <p class=\"mt\" style=\"--mt: 4\">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>\n      </div>\n    </div>\n  </div>\n\n  <a class=\"z-slidenav z-hidden-hover z-position-center-left z-position-small\" href=\"#\" data-slideshow-item=\"previous\" aria-label=\"Previous slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n  </a>\n  <a class=\"z-slidenav z-hidden-hover z-position-center-right z-position-small\" href=\"#\" data-slideshow-item=\"next\" aria-label=\"Next slide\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg>\n  </a>\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "md": "Flagged: the legacy slideshow auto-triggered transition classes inside slides; this behavior is not in the extracted 0.8 API. The markup is lifted verbatim for inspection — verify at audit whether the transitions activate.",
+          "type": "note",
+          "variant": "warning"
+        }
+      ],
+      "description": "Transition classes inside slides (legacy auto-trigger flagged).",
+      "id": "11-content-transitions",
+      "order": 11,
+      "title": "Content Transitions"
+    }
+  ],
+  "related": [
+    "slider",
+    "switcher"
+  ],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/slideshow.css"
+    ],
+    "cssSelectors": [
+      ".z-slideshow",
+      ".z-slideshow-*"
+    ],
+    "ts": "src/js/controllers/components/slideshow.ts"
+  },
+  "summary": "Full-width deck carousel with slide/fade/scale/pull/push transitions, aspect-ratio sizing, drag/swipe, and autoplay.",
+  "tag": "z-slideshow",
+  "title": "Slideshow"
+}

@@ -1,0 +1,923 @@
+{
+  "accessibility": {
+    "aria": [
+      {
+        "attributes": [],
+        "description": "",
+        "part": "fill"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${ariaLabel}"
+          },
+          {
+            "name": "role",
+            "value": "group"
+          }
+        ],
+        "description": "",
+        "part": "host-inner"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-disabled",
+            "value": "${this.disabled}"
+          },
+          {
+            "name": "aria-label",
+            "value": "${this.getKnobAriaLabel(type)}"
+          },
+          {
+            "name": "aria-valuemax",
+            "value": "${max}"
+          },
+          {
+            "name": "aria-valuemin",
+            "value": "${min}"
+          },
+          {
+            "name": "aria-valuenow",
+            "value": "${value}"
+          },
+          {
+            "name": "aria-valuetext",
+            "value": "${this.getAriaValueText(value)}"
+          },
+          {
+            "name": "role",
+            "value": "slider"
+          }
+        ],
+        "description": "",
+        "part": "knob"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "label"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "runnable"
+      }
+    ],
+    "notes": []
+  },
+  "attributes": [
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "multiple",
+      "property": "multiple",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "0",
+      "description": "",
+      "from": null,
+      "name": "min",
+      "property": "min",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "100",
+      "description": "",
+      "from": null,
+      "name": "max",
+      "property": "max",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "1",
+      "description": "",
+      "from": null,
+      "name": "step",
+      "property": "step",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "label",
+      "property": "label",
+      "reflect": false,
+      "tokens": null,
+      "type": "string | boolean",
+      "values": null
+    },
+    {
+      "default": "'top'",
+      "description": "",
+      "from": null,
+      "name": "label-position",
+      "property": "label-position",
+      "reflect": false,
+      "tokens": null,
+      "type": "'top' | 'bottom'",
+      "values": [
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": null,
+      "name": "aria-label",
+      "property": "aria-label",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "InputMixin",
+      "name": "disabled",
+      "property": "disabled",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "InputMixin",
+      "name": "form",
+      "property": "form",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "InputMixin",
+      "name": "name",
+      "property": "name",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "InputMixin",
+      "name": "placeholder",
+      "property": "placeholder",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "InputMixin",
+      "name": "required",
+      "property": "required",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "InputMixin",
+      "name": "value",
+      "property": "value",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "i18n",
+      "property": "i18n",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "floating",
+      "property": "floating",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "Hwc",
+      "name": "force-prevent-rerender",
+      "property": "force-prevent-rerender",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "children": [
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "config"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "script",
+      "id": "config",
+      "required": false,
+      "selector": "script[data-fn=\"config\"][type=\"application/json\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "data-source"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "children": [
+            {
+              "attributes": [
+                {
+                  "description": "",
+                  "name": "value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "disabled",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "selected",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "data-keywords",
+                  "required": false,
+                  "type": "comma-separated string"
+                }
+              ],
+              "description": "",
+              "element": "option",
+              "repeatable": true
+            }
+          ],
+          "description": "",
+          "element": "optgroup",
+          "repeatable": true
+        },
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "selected",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "description": "",
+          "element": "option",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "select",
+      "id": "data-source",
+      "required": false,
+      "selector": "select[data-fn=\"data-source\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "icons"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "data-key",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "description": "",
+          "element": "*",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "icons",
+      "required": false,
+      "selector": "template[data-fn=\"icons\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "template"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "template",
+      "required": false,
+      "selector": "template[data-fn=\"template\"]"
+    }
+  ],
+  "cssClasses": [
+    {
+      "appliesTo": "z-input-range",
+      "class": ".z-input-range",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-input-range",
+      "class": ".z-input-range-fill",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input-range",
+      "class": ".z-input-range-knob",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input-range",
+      "class": ".z-input-range-label",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input-range",
+      "class": ".z-input-range-label-bottom",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input-range",
+      "class": ".z-input-range-label-top",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input-range",
+      "class": ".z-input-range-runnable",
+      "description": "",
+      "role": "element"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-primary)",
+      "description": "",
+      "file": "src/css/kit-components/input-range.css",
+      "kind": "base",
+      "name": "--z-input-range-fill-bg",
+      "scope": ".z-input-range-fill",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/input-range.css",
+      "kind": "base",
+      "name": "--z-input-range-fill-bg-o",
+      "scope": ".z-input-range-fill",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-bg)",
+      "description": "",
+      "file": "src/css/kit-components/input-range.css",
+      "kind": "base",
+      "name": "--z-input-range-knob-bg",
+      "scope": ".z-input-range-knob",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/input-range.css",
+      "kind": "base",
+      "name": "--z-input-range-knob-bg-o",
+      "scope": ".z-input-range-knob",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "var(--z-primary)",
+      "description": "",
+      "file": "src/css/kit-components/input-range.css",
+      "kind": "base",
+      "name": "--z-input-range-knob-border-color",
+      "scope": ".z-input-range-knob",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "50%",
+      "description": "",
+      "file": "src/css/kit-components/input-range.css",
+      "kind": "base",
+      "name": "--z-input-range-knob-border-color-o",
+      "scope": ".z-input-range-knob",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "9999px",
+      "description": "",
+      "file": "src/css/kit-components/input-range.css",
+      "kind": "base",
+      "name": "--z-input-range-knob-radius",
+      "scope": ".z-input-range-knob",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "var(--z-global-shadow)",
+      "description": "",
+      "file": "src/css/kit-components/input-range.css",
+      "kind": "base",
+      "name": "--z-input-range-knob-shadow",
+      "scope": ".z-input-range-knob",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height",
+        "width"
+      ],
+      "default": "1rem",
+      "description": "",
+      "file": "src/css/kit-components/input-range.css",
+      "kind": "base",
+      "name": "--z-input-range-knob-size",
+      "scope": ".z-input-range-knob",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "inset-block-start"
+      ],
+      "default": "2.5rem",
+      "description": "",
+      "file": "src/css/kit-components/input-range.css",
+      "kind": "base",
+      "name": "--z-input-range-label-offset-y",
+      "scope": ".z-input-range",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-primary)",
+      "description": "",
+      "file": "src/css/kit-components/input-range.css",
+      "kind": "base",
+      "name": "--z-input-range-track-bg",
+      "scope": ".z-input-range-runnable",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "20%",
+      "description": "",
+      "file": "src/css/kit-components/input-range.css",
+      "kind": "base",
+      "name": "--z-input-range-track-bg-o",
+      "scope": ".z-input-range-runnable",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height"
+      ],
+      "default": "0.375rem",
+      "description": "",
+      "file": "src/css/kit-components/input-range.css",
+      "kind": "base",
+      "name": "--z-input-range-track-height",
+      "scope": ".z-input-range",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "var(--z-global-radius)",
+      "description": "",
+      "file": "src/css/kit-components/input-range.css",
+      "kind": "base",
+      "name": "--z-input-range-track-radius",
+      "scope": ".z-input-range",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-disabled",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-dragging",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-fill-track",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-host-inner",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-label-position",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-multiple",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-range-track",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-reactive",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": {
+        "fields": [
+          {
+            "name": "value",
+            "type": "string | string[]"
+          }
+        ],
+        "type": "{ value: string | string[] }"
+      },
+      "from": "InputMixin",
+      "name": "z-input-range:input"
+    }
+  ],
+  "i18n": [
+    {
+      "default": "Range slider",
+      "description": "",
+      "key": "aria-label",
+      "placeholders": [],
+      "usedIn": [
+        "host-inner"
+      ]
+    },
+    {
+      "default": "Range from {low} to {high}",
+      "description": "",
+      "key": "aria-range-text",
+      "placeholders": [
+        "low",
+        "high"
+      ],
+      "usedIn": []
+    },
+    {
+      "default": "Value: {value}",
+      "description": "",
+      "key": "aria-value-text",
+      "placeholders": [
+        "value"
+      ],
+      "usedIn": []
+    },
+    {
+      "default": "Maximum value",
+      "description": "",
+      "key": "high-knob-label",
+      "placeholders": [],
+      "usedIn": []
+    },
+    {
+      "default": "Minimum value",
+      "description": "",
+      "key": "low-knob-label",
+      "placeholders": [],
+      "usedIn": []
+    }
+  ],
+  "icons": [],
+  "id": "input-range",
+  "inherits": [
+    "InputMixin",
+    "Hwc",
+    "Base"
+  ],
+  "kind": "hwc",
+  "methods": [],
+  "parts": {
+    "defaultClsTarget": "host-inner",
+    "defaultStlTarget": "host-inner",
+    "items": [
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "fill",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-input-range",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "host-inner",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "knob",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "knob-dragging",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "label",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "label-bottom",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "label-top",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "runnable",
+        "supportsCls": true,
+        "supportsStl": true
+      }
+    ]
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/input-range.css"
+    ],
+    "cssSelectors": [
+      ".z-input-range",
+      ".z-input-range-*"
+    ],
+    "ts": "src/js/hwc/components/input-range.ts"
+  },
+  "tag": "z-input-range"
+}

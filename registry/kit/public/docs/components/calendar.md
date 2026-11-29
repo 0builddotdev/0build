@@ -6,54 +6,6 @@
 - **Category:** inputs
 - **Inherits:** `BaseCalendarMixin`, `InputMixin`, `Hwc`, `Base`
 
-## Examples
-
-### Basic Calendar
-
-Set `value` to an ISO date (YYYY-MM-DD) to select a day and show its month. With `name`, the calendar renders a hidden input so the selected date submits with the form.
-
-```html
-<z-calendar name="appointment" value="2026-11-29"></z-calendar>
-```
-
-> **Note:** Dates are parsed and emitted in UTC to prevent timezone off-by-one shifts. The selected date is available as `value` and in the `z-calendar:change` event.
-
-### Jumpable Month & Year
-
-Add `jumpable` to replace the arrow buttons with a month dropdown and a year input, each with its own steppers. `starts-with` sets the first weekday (0 = Sunday, 1 = Monday).
-
-```html
-<z-calendar jumpable starts-with="1" lang="de" value="2026-11-29"></z-calendar>
-```
-
-> **Tip:** Combine with `lang` to localize month and weekday names, and `weekday-format` to choose long, short, or narrow labels.
-
-### Marked Dates
-
-`marked-dates` takes a comma-separated list of ISO dates. Each marked cell gets the `z-cal-marked` class and an indicator dot, styled by the `--z-cal-marked-*` variables.
-
-```html
-<z-calendar
-  view-date="2026-11-01"
-  marked-dates="2026-11-05,2026-11-12,2026-11-23"
-></z-calendar>
-```
-
-> **Tip:** Use `view-date` to show a specific month without selecting a day.
-
-### Ranges & Disabled Dates
-
-`min` and `max` bound the selectable range (both inclusive). `disabled-dates` disables individual ISO dates inside the range; disabled days are skipped by keyboard navigation.
-
-```html
-<z-calendar
-  view-date="2026-11-01"
-  min="2026-11-10"
-  max="2026-11-20"
-  disabled-dates="2026-11-14,2026-11-15"
-></z-calendar>
-```
-
 ## Attributes
 
 ### Inherited from `BaseCalendarMixin`
@@ -194,7 +146,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 | Event | Cancelable | Detail | Description |
 | --- | --- | --- | --- |
-| `z-calendar:change` | — | `{ value: string \| string[] }` | Fires when the committed value changes; `detail.value` carries the new value as a string or string array. |
+| `z-calendar:change` | — | `{ value: string \| string[] }` | Fires when the selected date changes; `detail.value` carries the ISO date string. |
 
 ## Data Hooks
 
@@ -227,6 +179,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
     | `label` | ✓ | `string` | Group header text; also the default group key. |
     | `disabled` | — | `boolean` | Disables every option in the group. |
     | `data-key` | — | `string` | Overrides the group key used in the parsed data. |
+    | `data-keywords` | — | `comma-separated string` | Comma-separated keywords stored with the group's data. |
 
     - `<option>` — One option entry within the group.
 
@@ -235,7 +188,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
       | `value` | — | `string` | Value carried by this option in the parsed data. |
       | `disabled` | — | `boolean` | Makes the option non-selectable. |
       | `selected` | — | `boolean` | Marks the option as initially selected. |
-      | `data-keywords` | — | `comma-separated string` | Extra search terms, comma-separated; merged with the group's keywords. |
+      | `data-keywords` | — | `comma-separated string` | Extra search terms, comma-separated; searched alongside the label and value. |
 
   - `<option>` — One ungrouped option entry.
 

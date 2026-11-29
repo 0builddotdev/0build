@@ -1,0 +1,285 @@
+{
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [],
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-dotnav",
+      "class": ".z-dotnav",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-dotnav",
+      "class": ".z-dotnav-bare",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-dotnav",
+      "class": ".z-dotnav-vertical",
+      "description": "",
+      "role": "element"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-bg)",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-bg",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "80%",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-bg-o",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "-webkit-backdrop-filter",
+        "backdrop-filter"
+      ],
+      "default": "var(--z-global-blur)",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-blur",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "var(--z-border)",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-border-color",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-border-color-o",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "1px",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-border-width",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-primary)",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-dot-active-color",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height",
+        "width"
+      ],
+      "default": "1.5rem",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-dot-active-length",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-dot-active-o",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-bg-f)",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-dot-color",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "45%",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-dot-hover-o",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "25%",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-dot-o",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "9999px",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-dot-radius",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height",
+        "width"
+      ],
+      "default": "0.5rem",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-dot-size",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "gap"
+      ],
+      "default": "0.375rem",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-gap",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "0.375rem 0.5rem",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-padding",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "9999px",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-radius",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "var(--z-global-shadow-small)",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-shadow",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transition"
+      ],
+      "default": "200ms cubic-bezier(0.16, 1, 0.3, 1)",
+      "description": "",
+      "file": "src/css/kit-components/dotnav.css",
+      "kind": "base",
+      "name": "--z-dotnav-transition",
+      "scope": ".z-dotnav",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "dotnav",
+  "inherits": [],
+  "kind": "css",
+  "methods": [],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/dotnav.css"
+    ],
+    "cssSelectors": [
+      ".z-dotnav",
+      ".z-dotnav-*"
+    ],
+    "ts": null
+  },
+  "tag": null
+}

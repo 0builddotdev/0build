@@ -1,0 +1,481 @@
+{
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [
+    {
+      "default": "''",
+      "description": "",
+      "from": null,
+      "name": "mode",
+      "property": "mode",
+      "reflect": false,
+      "tokens": null,
+      "type": "'' | 'nav' | 'reveal'",
+      "values": [
+        "",
+        "nav",
+        "reveal"
+      ]
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "nav",
+      "property": "nav",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": null,
+      "name": "target",
+      "property": "target",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": null,
+      "name": "animation",
+      "property": "animation",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "no-hidden",
+      "property": "no-hidden",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "'-1px'",
+      "description": "",
+      "from": null,
+      "name": "margin",
+      "property": "margin",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "0",
+      "description": "",
+      "from": null,
+      "name": "threshold",
+      "property": "threshold",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "repeat",
+      "property": "repeat",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "0",
+      "description": "",
+      "from": null,
+      "name": "delay",
+      "property": "delay",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "0",
+      "description": "",
+      "from": null,
+      "name": "duration",
+      "property": "duration",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": null,
+      "name": "closest",
+      "property": "closestSelector",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "'0'",
+      "description": "",
+      "from": null,
+      "name": "offset",
+      "property": "offset",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "scroll",
+      "property": "smoothScroll",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "active-parent",
+      "property": "active-parent",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "children": [],
+  "cssClasses": [],
+  "cssVars": [],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-fn",
+      "description": "",
+      "from": "Controller",
+      "role": "config",
+      "values": [
+        "template"
+      ]
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-scrollspy-class",
+      "description": "",
+      "role": "config",
+      "values": []
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": {
+        "fields": [
+          {
+            "name": "index",
+            "type": "number"
+          },
+          {
+            "name": "previousIndex",
+            "type": "number"
+          },
+          {
+            "name": "item",
+            "type": "HTMLElement | null"
+          },
+          {
+            "name": "link",
+            "type": "HTMLAnchorElement | null"
+          },
+          {
+            "name": "target",
+            "type": "HTMLElement | null"
+          },
+          {
+            "name": "id",
+            "type": "string | null"
+          }
+        ],
+        "type": "{ index: number; previousIndex: number; item: HTMLElement | null; link: HTMLAnchorElement | null; target: HTMLElement | null; id: string | null }"
+      },
+      "name": "z-scrollspy:active"
+    },
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "description": "",
+      "detail": {
+        "fields": [
+          {
+            "name": "index",
+            "type": "number"
+          },
+          {
+            "name": "item",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "link",
+            "type": "HTMLAnchorElement"
+          },
+          {
+            "name": "target",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "id",
+            "type": "string"
+          }
+        ],
+        "type": "{ index: number; item: HTMLElement; link: HTMLAnchorElement; target: HTMLElement; id: string }"
+      },
+      "name": "z-scrollspy:before-scroll"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": {
+        "fields": [
+          {
+            "name": "index",
+            "type": "number"
+          },
+          {
+            "name": "previousIndex",
+            "type": "number"
+          },
+          {
+            "name": "item",
+            "type": "HTMLElement | null"
+          },
+          {
+            "name": "link",
+            "type": "HTMLAnchorElement | null"
+          },
+          {
+            "name": "target",
+            "type": "HTMLElement | null"
+          },
+          {
+            "name": "id",
+            "type": "string | null"
+          }
+        ],
+        "type": "{ index: number; previousIndex: number; item: HTMLElement | null; link: HTMLAnchorElement | null; target: HTMLElement | null; id: string | null }"
+      },
+      "name": "z-scrollspy:change"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": {
+        "fields": [
+          {
+            "name": "index",
+            "type": "number"
+          },
+          {
+            "name": "target",
+            "type": "HTMLElement"
+          }
+        ],
+        "type": "{ index: number; target: HTMLElement }"
+      },
+      "name": "z-scrollspy:inview"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "from": "Controller",
+      "name": "z-scrollspy:mount"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": {
+        "fields": [
+          {
+            "name": "index",
+            "type": "number"
+          },
+          {
+            "name": "target",
+            "type": "HTMLElement"
+          }
+        ],
+        "type": "{ index: number; target: HTMLElement }"
+      },
+      "name": "z-scrollspy:outview"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": {
+        "fields": [
+          {
+            "name": "index",
+            "type": "number"
+          },
+          {
+            "name": "item",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "link",
+            "type": "HTMLAnchorElement"
+          },
+          {
+            "name": "target",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "id",
+            "type": "string"
+          }
+        ],
+        "type": "{ index: number; item: HTMLElement; link: HTMLAnchorElement; target: HTMLElement; id: string }"
+      },
+      "name": "z-scrollspy:scrolled"
+    }
+  ],
+  "i18n": [],
+  "icons": [],
+  "id": "scrollspy",
+  "inherits": [
+    "Controller",
+    "Base"
+  ],
+  "kind": "controller",
+  "methods": [
+    {
+      "description": "",
+      "name": "activeIndex",
+      "params": [],
+      "returns": "number",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "inviewElements",
+      "params": [],
+      "returns": "HTMLElement[]",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "refresh",
+      "params": [],
+      "returns": "void",
+      "static": false
+    }
+  ],
+  "parts": {
+    "defaultClsTarget": "default",
+    "defaultStlTarget": "host-inner",
+    "items": [
+      {
+        "defaultCls": "z-active",
+        "description": "",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "active",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "default",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-scrollspy-inview",
+        "description": "",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "inview",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "reveal",
+        "supportsCls": true,
+        "supportsStl": false
+      }
+    ]
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/scrollspy.css"
+    ],
+    "cssSelectors": [
+      ".z-scrollspy",
+      ".z-scrollspy-*"
+    ],
+    "ts": "src/js/controllers/components/scrollspy.ts"
+  },
+  "tag": "z-scrollspy"
+}

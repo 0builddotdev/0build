@@ -212,12 +212,21 @@ export function checkHtml(html: string, byTag: Map<string, Facts>, owner: string
     if (n.attrs['data-key']) dataKeys.add(n.attrs['data-key']);
   }
 
-  const checkChildren = (children: HtmlNode[], contracts: ContractNode[], host: string): void => {
+  const checkChildren = (
+    children: HtmlNode[],
+    contracts: ContractNode[],
+    host: string,
+    allowFreeChildren: boolean,
+  ): void => {
     for (const n of children) {
       const c = matchContract(n, contracts);
 
       if (!c) {
-        add('unknown-child-element', `<${n.name}> inside <${host}> is not part of the child content contract`);
+        // Hosts with a `target` attribute (e.g. lightbox) collect their own content
+        // children; the data-fn contract only governs the special containers.
+        if (!allowFreeChildren) {
+          add('unknown-child-element', `<${n.name}> inside <${host}> is not part of the child content contract`);
+        }
         continue;
       }
       const contractAttrs = new Map((c.attributes ?? []).map(a => [a.name, a]));
@@ -235,7 +244,7 @@ export function checkHtml(html: string, byTag: Map<string, Facts>, owner: string
         }
       }
 
-      if (c.children) checkChildren(n.children, c.children, host);
+      if (c.children) checkChildren(n.children, c.children, host, false);
     }
   };
 
@@ -292,7 +301,12 @@ export function checkHtml(html: string, byTag: Map<string, Facts>, owner: string
       }
 
       if (facts.children.length > 0) {
-        checkChildren(n.children, facts.children, n.name);
+        checkChildren(
+          n.children,
+          facts.children,
+          n.name,
+          facts.attributes.some(a => a.name === 'target'),
+        );
       }
     }
 
@@ -307,6 +321,31 @@ export function checkHtml(html: string, byTag: Map<string, Facts>, owner: string
         }
       }
     }
+  }
+
+  return issues;
+}
+
+export function checkLegacyEngine(text: string, owner: string, where: string): Issue[] {
+  const issues: Issue[] = [];
+  const legacyAttrs = new Set([...text.matchAll(/\bdata-z-[\w-]+/g)].map(m => m[0]));
+
+  for (const attr of legacyAttrs) {
+    issues.push({
+      level: 'error',
+      component: owner,
+      rule: 'legacy-engine',
+      message: `${where}: legacy 0.7.x attribute "${attr}" — re-express in the 0.8 API`,
+    });
+  }
+
+  if (/\bzUIkit\b/.test(text)) {
+    issues.push({
+      level: 'error',
+      component: owner,
+      rule: 'legacy-engine',
+      message: `${where}: legacy zUIkit API reference — use element methods or the singleton API`,
+    });
   }
 
   return issues;
@@ -356,6 +395,7 @@ function checkBlocks(
         add('missing-content-file', `blocks[${i}] references missing file "${block.file}"`);
         continue;
       }
+      issues.push(...checkLegacyEngine(content, owner, block.file));
       issues.push(...checkHtml(content, byTag, owner));
     }
   }
@@ -444,6 +484,7 @@ export function validateContent(): Issue[] {
       const preview = files.get('preview.html');
 
       if (preview !== undefined) {
+        issues.push(...checkLegacyEngine(preview, c.id, `${folder}/preview.html`));
         const markers = preview.match(/<!--\s*@code\s*-->/g) ?? [];
 
         if (markers.length > 1) {

@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-autoplay",
+  "component": "slider",
+  "title": "Autoplay",
+  "description": "Activate autoplay with an optional interval; it pauses while hovered.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To activate autoplay, add `autoplay`. Set the interval between slides with `autoplay-interval` (ms). Autoplay pauses while the slider is hovered or focused; `no-pause-on-hover` keeps it running under the pointer (0.8 inversion of the legacy `pause-on-hover`)."
+    },
+    { "type": "code", "file": "code.html" },
+    { "type": "snippet", "file": "snippet-autoplay.html" }
+  ]
+}

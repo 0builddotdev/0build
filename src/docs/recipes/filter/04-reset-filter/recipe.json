@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-reset-filter",
+  "component": "filter",
+  "title": "Reset filter",
+  "description": "A control with an empty selector resets the filter and shows all items.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To reset the filter and target all items, use the `data-filter-control` attribute without any specified selector."
+    },
+    { "type": "code", "file": "code.html" },
+    { "type": "snippet", "file": "snippet-reset.html" }
+  ]
+}

@@ -1,0 +1,373 @@
+{
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [],
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-comment",
+      "class": ".z-comment",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-comment",
+      "class": ".z-comment-avatar",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-comment",
+      "class": ".z-comment-body",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-comment",
+      "class": ".z-comment-header",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-comment",
+      "class": ".z-comment-list",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-comment",
+      "class": ".z-comment-meta",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-comment",
+      "class": ".z-comment-primary",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-comment",
+      "class": ".z-comment-title",
+      "description": "",
+      "role": "element"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-muted)",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-avatar-bg",
+      "scope": ".z-comment-avatar",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "4%",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-avatar-bg-o",
+      "scope": ".z-comment-avatar",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "9999px",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-avatar-radius",
+      "scope": ".z-comment-avatar",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height",
+        "width"
+      ],
+      "default": "2.5rem",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-avatar-size",
+      "scope": ".z-comment-avatar",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "margin-block-end"
+      ],
+      "default": "1.25rem",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-header-margin",
+      "scope": ".z-comment-header",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "margin-block-start"
+      ],
+      "default": "0.75rem",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-list-gap",
+      "scope": ".z-comment-list > :nth-child(n + 2)",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "font-size"
+      ],
+      "default": "0.75rem",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-meta-font-size",
+      "scope": ".z-comment-meta",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "line-height"
+      ],
+      "default": "1rem",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-meta-line-height",
+      "scope": ".z-comment-meta",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "margin-block-start"
+      ],
+      "default": "0.25rem",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-meta-margin-top",
+      "scope": ".z-comment-meta",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-inline-start-color"
+      ],
+      "default": "var(--z-border)",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-nested-border-color",
+      "scope": ".z-comment-list .z-comment ~ ul",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-inline-start-color"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-nested-border-color-o",
+      "scope": ".z-comment-list .z-comment ~ ul",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-inline-start-width"
+      ],
+      "default": "1px",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-nested-border-width",
+      "scope": ".z-comment-list .z-comment ~ ul",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "margin-block-start"
+      ],
+      "default": "1.5rem",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-nested-item-gap",
+      "scope": ".z-comment-list .z-comment ~ ul > :nth-child(n + 2)",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "margin-inline-start"
+      ],
+      "default": "0.75rem",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-nested-item-margin",
+      "scope": ".z-comment-list .z-comment ~ ul > li",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "margin-inline-start"
+      ],
+      "default": "1.5rem",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-nested-margin",
+      "scope": ".z-comment-list .z-comment ~ ul",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "margin-block-start"
+      ],
+      "default": "1.5rem",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-nested-margin-top",
+      "scope": ".z-comment-list .z-comment ~ ul",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "0.75rem",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-padding",
+      "scope": ".z-comment",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-primary)",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-primary-bg",
+      "scope": ".z-comment-primary",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-primary-bg-o",
+      "scope": ".z-comment-primary",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-primary-f)",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-primary-color",
+      "scope": ".z-comment-primary",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-primary-color-o",
+      "scope": ".z-comment-primary",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "var(--z-global-radius)",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-primary-radius",
+      "scope": ".z-comment-primary",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "font-size"
+      ],
+      "default": "1rem",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-title-font-size",
+      "scope": ".z-comment-title",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "font-weight"
+      ],
+      "default": "500",
+      "description": "",
+      "file": "src/css/kit-components/comment.css",
+      "kind": "base",
+      "name": "--z-comment-title-font-weight",
+      "scope": ".z-comment-title",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "comment",
+  "inherits": [],
+  "kind": "css",
+  "methods": [],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/comment.css"
+    ],
+    "cssSelectors": [
+      ".z-comment",
+      ".z-comment-*"
+    ],
+    "ts": null
+  },
+  "tag": null
+}

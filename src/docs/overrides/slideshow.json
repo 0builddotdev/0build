@@ -1,0 +1,66 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "slideshow",
+  "title": "Slideshow",
+  "category": "navigation",
+  "summary": "Full-width deck carousel with slide/fade/scale/pull/push transitions, aspect-ratio sizing, drag/swipe, and autoplay.",
+  "descriptions": {
+    "attributes": {
+      "animation": "Deck transition: `slide` (default), `fade`, `scale`, `pull`, or `push`.",
+      "ratio": "Aspect ratio of the items container, e.g. `16:9`; `false`/`none` removes the ratio. Sets `--z-slideshow-ratio` and `aspect-ratio` on the list.",
+      "min-height": "Minimum height of the items container; bare numbers are treated as pixels.",
+      "max-height": "Maximum height of the items container; bare numbers are treated as pixels."
+    },
+    "parts": {
+      "active": "Class applied to the active slide and nav controls (default `z-active`).",
+      "dragging": "Class applied to the items list while a pointer drag is in progress (default `z-dragging`).",
+      "next": "Marker part for the next-arrow control (`data-part=\"next\"`).",
+      "previous": "Marker part for the previous-arrow control (`data-part=\"previous\"`)."
+    },
+    "methods": {
+      "show": "Navigates to an index, `next`/`previous`/`first`/`last`, or a slide's `data-value`/id; resolves to whether the index changed. Cancelable `before-*` events can veto it.",
+      "refresh": "Finalizes any running transition and re-initializes sizing, navigation, and autoplay."
+    },
+    "cssClasses": {
+      ".z-slideshow": "Root class, also styled on the `z-slideshow` host.",
+      ".z-slideshow-items": "The deck container holding the slides; sized by `ratio`/`min-height`/`max-height`.",
+      ".z-active": "State class on the visible slide.",
+      ".z-dragging": "State class on the deck during a drag."
+    },
+    "cssVars": {
+      "--z-slideshow-ratio": "Aspect ratio applied to the items container, set from the `ratio` attribute."
+    }
+  },
+  "roleOverrides": {
+    "cssClasses": {
+      ".z-slideshow-items": "element"
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-slideshow-ratio": "<ratio>"
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["ArrowLeft", "ArrowRight"],
+      "action": "Previous/next slide (direction flips in RTL)."
+    },
+    {
+      "keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"],
+      "action": "Move within a nav tablist; Home/End jump to the first/last slide.",
+      "when": "Focus is inside a `.z-slideshow-nav` list."
+    }
+  ],
+  "accessibilityNotes": [
+    "The host is a `role=\"region\"` with `aria-roledescription=\"carousel\"`; slides are `tabpanel`s (with nav) or `group`s labeled `n of total`.",
+    "Nav lists become `role=\"tablist\"` with roving tabindex; the items list is `aria-live=\"polite\"`, switched to `off` while autoplay runs."
+  ],
+  "notes": [
+    "The deck is `.z-slideshow-items` (or `[data-part=\"items\"]` / `[data-part=\"list\"]`); nav is `.z-slideshow-nav` (or `[data-part=\"nav\"]`).",
+    "Nav controls target slides with `data-slideshow-item=\"<index|value>\"`; `data-slideshow-ignore` excludes a child from the slide list.",
+    "Only one slide is visible at a time; without an explicit active slide the first child shows.",
+    "Drag navigation suppresses the follow-up click and ignores interactive content; slide videos follow `data-autoplay`/`data-keep-playing`."
+  ],
+  "related": ["slider", "switcher"]
+}

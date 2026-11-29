@@ -131,30 +131,7 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [
-    {
-      "blocks": [
-        {
-          "md": "Add `z-progress` to a native `<progress>` element. Set `value` and `max` for determinate progress; omit `value` for an indeterminate bar. The value bar animates when the value changes.",
-          "type": "text"
-        },
-        {
-          "code": "<progress class=\"z-progress\" value=\"40\" max=\"100\">40%</progress>\n<progress class=\"z-progress\" value=\"75\" max=\"100\">75%</progress>\n<progress class=\"z-progress\">Loading…</progress>",
-          "lang": "html",
-          "type": "code"
-        },
-        {
-          "md": "Recolor with `--z-progress-track-color` and `--z-progress-value-color`; resize with `--z-progress-height`.",
-          "type": "note",
-          "variant": "tip"
-        }
-      ],
-      "description": "Styled native progress bars.",
-      "id": "01-basic",
-      "order": 1,
-      "title": "Determinate & Indeterminate"
-    }
-  ],
+  "recipes": [],
   "related": [],
   "schemaVersion": 1,
   "sources": {

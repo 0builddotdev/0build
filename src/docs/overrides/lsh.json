@@ -1,0 +1,46 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "lsh",
+  "title": "Theme Toggle",
+  "category": "navigation",
+  "summary": "Button that applies a theme/group value as a class on the document root, persisted in localStorage and synced across instances.",
+  "descriptions": {
+    "attributes": {
+      "value": "Value applied to the group when clicked (e.g. `dark`, `light`, or a theme class like `theme-ocean`).",
+      "group": "Configuration group the value belongs to; `mode` is special-cased to toggle the `dark` class on `<html>`.",
+      "prevent-autoupdate": "Opts out of listening to other instances' `z-lsh:change` events.",
+      "toggle": "In the `mode` group, flips between dark and light instead of applying a fixed value."
+    },
+    "parts": {
+      "button": "The toggle button (default `z-lsh`); the default `cls`/`stl` target. Receives `z-active` while its value is active."
+    },
+    "i18n": {
+      "aria-label": "Base accessible label of the button.",
+      "active-label": "Suffix appended when the value is active.",
+      "switch-to-dark": "Toggle-mode label suffix when currently light.",
+      "switch-to-light": "Toggle-mode label suffix when currently dark."
+    },
+    "events": {
+      "z-lsh:before-change": "Cancelable; fires before applying a value. Detail: `group`, `value`, `previousValue`, `config`.",
+      "z-lsh:change": "Fires after a value is applied and persisted, with the same detail; other instances sync from it."
+    },
+    "aria": {
+      "button": "Toggle button with a composed `aria-label` (base label, value, active suffix — or the switch-to label in toggle mode) and `aria-pressed` reflecting the active state."
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["Enter", "Space"],
+      "action": "Activates the toggle."
+    }
+  ],
+  "accessibilityNotes": [
+    "The button is a real `button` with `aria-pressed`; the label announces the current action in toggle mode."
+  ],
+  "notes": [
+    "Configuration is stored under the `__Z_THEME__` localStorage key as a group → value map.",
+    "Non-`mode` groups replace any existing class sharing the value's two-segment prefix (e.g. `theme-*`) on `<html>`.",
+    "Button content comes from the shared deferred `template` child."
+  ],
+  "related": []
+}

@@ -323,59 +323,7 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [
-    {
-      "blocks": [
-        {
-          "md": "Add `z-list` to a `ul` or `ol`. Items get consistent top margins, nested lists indent, and the last child of each item loses its bottom margin.",
-          "type": "text"
-        },
-        {
-          "code": "<ul class=\"z-list\">\n  <li>First item</li>\n  <li>\n    Second item\n    <ul>\n      <li>Nested item</li>\n      <li>Another nested item</li>\n    </ul>\n  </li>\n  <li>Third item</li>\n</ul>",
-          "lang": "html",
-          "type": "code"
-        }
-      ],
-      "description": "Base list spacing with nested lists.",
-      "id": "01-basic",
-      "order": 1,
-      "title": "Spacing & Nesting"
-    },
-    {
-      "blocks": [
-        {
-          "md": "Pick a marker style (`z-list-disc`, `-circle`, `-square`, `-decimal`, `-hyphen`) and optionally a marker color (`z-list-muted`, `-primary`, `-secondary`). Colors style the `::marker` pseudo-element.",
-          "type": "text"
-        },
-        {
-          "code": "<ul class=\"z-list z-list-disc z-list-primary\">\n  <li>Primary disc marker</li>\n  <li>Another item</li>\n</ul>\n<ul class=\"z-list z-list-square z-list-muted\">\n  <li>Muted square marker</li>\n  <li>Another item</li>\n</ul>\n<ol class=\"z-list z-list-decimal z-list-secondary\">\n  <li>Secondary decimal marker</li>\n  <li>Another item</li>\n</ol>\n<ul class=\"z-list z-list-hyphen\">\n  <li>Hyphen marker</li>\n  <li>Another item</li>\n</ul>",
-          "lang": "html",
-          "type": "code"
-        }
-      ],
-      "description": "Disc, circle, square, decimal, and hyphen markers with color variants.",
-      "id": "02-markers",
-      "order": 2,
-      "title": "Marker Styles & Colors"
-    },
-    {
-      "blocks": [
-        {
-          "md": "`z-list-divider` adds a top border and spacing between items; `z-list-striped` pads items and tints odd rows. Both are tunable through their `--z-list-divider-*` and `--z-list-striped-*` variables.",
-          "type": "text"
-        },
-        {
-          "code": "<ul class=\"z-list z-list-divider\">\n  <li>Separated item one</li>\n  <li>Separated item two</li>\n  <li>Separated item three</li>\n</ul>\n<ul class=\"z-list z-list-striped\">\n  <li>Striped item one</li>\n  <li>Striped item two</li>\n  <li>Striped item three</li>\n</ul>",
-          "lang": "html",
-          "type": "code"
-        }
-      ],
-      "description": "Separated or zebra-striped list items.",
-      "id": "03-divider-striped",
-      "order": 3,
-      "title": "Divider & Striped"
-    }
-  ],
+  "recipes": [],
   "related": [],
   "schemaVersion": 1,
   "sources": {

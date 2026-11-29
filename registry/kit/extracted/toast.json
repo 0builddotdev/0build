@@ -1,0 +1,753 @@
+{
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [],
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-toaster",
+      "class": ".z-toast",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-toaster",
+      "class": ".z-toast-action",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-toaster",
+      "class": ".z-toast-actions",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-toaster",
+      "class": ".z-toast-blur",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-toaster",
+      "class": ".z-toast-cancel",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-toaster",
+      "class": ".z-toast-close",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-toaster",
+      "class": ".z-toast-content",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-toaster",
+      "class": ".z-toast-description",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-toaster",
+      "class": ".z-toast-icon",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-toaster",
+      "class": ".z-toast-title",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-toaster",
+      "class": ".z-toaster",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-toaster",
+      "class": ".z-toaster-blur",
+      "description": "",
+      "role": "modifier"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "transform"
+      ],
+      "default": "0px",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toast-base-y",
+      "scope": ".z-toast",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-drop)",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toast-bg",
+      "scope": ".z-toast",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "-webkit-backdrop-filter",
+        "backdrop-filter"
+      ],
+      "default": "var(--z-global-blur)",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toast-blur",
+      "scope": ".z-toast",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "var(--z-border)",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toast-border-color",
+      "scope": ".z-toast",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toast-border-o",
+      "scope": ".z-toast",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-drop-f)",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toast-color",
+      "scope": ".z-toast",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-muted-f)",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toast-description-color",
+      "scope": ".z-toast",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transform"
+      ],
+      "default": "-1",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toast-dir",
+      "scope": ".z-toast",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height"
+      ],
+      "default": "auto",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "hook",
+      "name": "--z-toast-front-height",
+      "scope": ".z-toast[data-mounted='true'][data-expanded='false'][data-front='false']",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transform",
+        "z-index"
+      ],
+      "default": "0",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toast-index",
+      "scope": ".z-toast",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height"
+      ],
+      "default": "auto",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "hook",
+      "name": "--z-toast-initial-height",
+      "scope": ".z-toast[data-mounted='true'][data-expanded='true']",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transform"
+      ],
+      "default": "0px",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toast-offset",
+      "scope": ".z-toast",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "0.875rem 1rem",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toast-padding",
+      "scope": ".z-toast",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "var(--z-global-radius)",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toast-radius",
+      "scope": ".z-toast",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transform"
+      ],
+      "default": "1",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toast-scale",
+      "scope": ".z-toast",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "var(--z-global-shadow)",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toast-shadow",
+      "scope": ".z-toast",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transform"
+      ],
+      "default": "0px",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toast-swipe-out-x",
+      "scope": ".z-toast",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transform"
+      ],
+      "default": "0px",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toast-swipe-out-y",
+      "scope": ".z-toast",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transform"
+      ],
+      "default": "0px",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toast-swipe-x",
+      "scope": ".z-toast",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transform"
+      ],
+      "default": "0px",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toast-swipe-y",
+      "scope": ".z-toast",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height"
+      ],
+      "default": "0.75rem",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toaster-gap",
+      "scope": ".z-toaster",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "inset-inline-end",
+        "inset-inline-start",
+        "max-width"
+      ],
+      "default": "1.5rem",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toaster-offset-x",
+      "scope": ".z-toaster",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "bottom",
+        "top"
+      ],
+      "default": "1.5rem",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toaster-offset-y",
+      "scope": ".z-toaster",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transform"
+      ],
+      "default": "0.875rem",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toaster-peek",
+      "scope": ".z-toaster",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "width"
+      ],
+      "default": "22.25rem",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toaster-width",
+      "scope": ".z-toaster",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "z-index"
+      ],
+      "default": "1040",
+      "description": "",
+      "file": "src/css/kit-components/toaster.css",
+      "kind": "base",
+      "name": "--z-toaster-z-index",
+      "scope": ".z-toaster",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-close-button",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-dismissible",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-expanded",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-front",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-mounted",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-position",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-removed",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-rich-colors",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-status",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-swipe-out",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-swiping",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-toast-id",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-visible",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-x-position",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-y-position",
+      "description": "",
+      "role": "marker",
+      "values": []
+    }
+  ],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "toast",
+  "inherits": [],
+  "kind": "css",
+  "methods": [
+    {
+      "description": "",
+      "name": "config",
+      "params": [
+        {
+          "default": null,
+          "name": "options",
+          "optional": true,
+          "type": "ZToastGlobalConfig"
+        }
+      ],
+      "returns": "Readonly<InternalGlobalConfig>",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "danger",
+      "params": [
+        {
+          "default": null,
+          "name": "input",
+          "optional": false,
+          "type": "string | ZToastOptions"
+        },
+        {
+          "default": null,
+          "name": "options",
+          "optional": true,
+          "type": "ZToastOptions"
+        }
+      ],
+      "returns": "string",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "dismiss",
+      "params": [
+        {
+          "default": null,
+          "name": "id",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "returns": "void",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "error",
+      "params": [
+        {
+          "default": null,
+          "name": "input",
+          "optional": false,
+          "type": "string | ZToastOptions"
+        },
+        {
+          "default": null,
+          "name": "options",
+          "optional": true,
+          "type": "ZToastOptions"
+        }
+      ],
+      "returns": "string",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "info",
+      "params": [
+        {
+          "default": null,
+          "name": "input",
+          "optional": false,
+          "type": "string | ZToastOptions"
+        },
+        {
+          "default": null,
+          "name": "options",
+          "optional": true,
+          "type": "ZToastOptions"
+        }
+      ],
+      "returns": "string",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "loading",
+      "params": [
+        {
+          "default": null,
+          "name": "input",
+          "optional": false,
+          "type": "string | ZToastOptions"
+        },
+        {
+          "default": null,
+          "name": "options",
+          "optional": true,
+          "type": "ZToastOptions"
+        }
+      ],
+      "returns": "string",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "message",
+      "params": [
+        {
+          "default": null,
+          "name": "input",
+          "optional": false,
+          "type": "string | ZToastOptions"
+        },
+        {
+          "default": null,
+          "name": "options",
+          "optional": true,
+          "type": "ZToastOptions"
+        }
+      ],
+      "returns": "string",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "promise",
+      "params": [
+        {
+          "default": null,
+          "name": "promise",
+          "optional": false,
+          "type": "Promise<T> | (() => Promise<T>)"
+        },
+        {
+          "default": null,
+          "name": "options",
+          "optional": false,
+          "type": "ZToastPromiseOptions<T>"
+        }
+      ],
+      "returns": "ZToastPromiseResult<T>",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "success",
+      "params": [
+        {
+          "default": null,
+          "name": "input",
+          "optional": false,
+          "type": "string | ZToastOptions"
+        },
+        {
+          "default": null,
+          "name": "options",
+          "optional": true,
+          "type": "ZToastOptions"
+        }
+      ],
+      "returns": "string",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "update",
+      "params": [
+        {
+          "default": null,
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "default": null,
+          "name": "input",
+          "optional": false,
+          "type": "string | ZToastOptions"
+        },
+        {
+          "default": null,
+          "name": "options",
+          "optional": true,
+          "type": "ZToastOptions"
+        }
+      ],
+      "returns": "string",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "warning",
+      "params": [
+        {
+          "default": null,
+          "name": "input",
+          "optional": false,
+          "type": "string | ZToastOptions"
+        },
+        {
+          "default": null,
+          "name": "options",
+          "optional": true,
+          "type": "ZToastOptions"
+        }
+      ],
+      "returns": "string",
+      "static": false
+    }
+  ],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/toaster.css"
+    ],
+    "cssSelectors": [
+      ".z-toaster",
+      ".z-toaster-*",
+      ".z-toast",
+      ".z-toast-*"
+    ],
+    "singleton": {
+      "api": "ZToast",
+      "file": "src/js/singletons/toast.ts",
+      "scope": ".z-toast"
+    },
+    "ts": null
+  },
+  "tag": null
+}

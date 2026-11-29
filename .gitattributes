@@ -1,0 +1,5 @@
+# Docs pipeline files stay LF on disk so rebuilds and manifest hashes are
+# stable across Windows autocrlf checkouts (PLAN.md §6).
+registry/kit/** text eol=lf
+src/docs/** text eol=lf
+tools/docs/__golden__/** text eol=lf

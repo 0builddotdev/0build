@@ -1,0 +1,13 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "07-sets",
+  "component": "slider",
+  "title": "Slide Sets",
+  "description": "Loop through a set of slides instead of single items.",
+  "order": 7,
+  "blocks": [
+    { "type": "text", "md": "To loop through a set of slides instead of single items, add `sets`." },
+    { "type": "code", "file": "code.html" },
+    { "type": "snippet", "file": "snippet-sets.html" }
+  ]
+}

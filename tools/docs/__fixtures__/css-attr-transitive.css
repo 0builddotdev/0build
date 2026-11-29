@@ -1,0 +1,19 @@
+@layer components {
+  [class*='z-fix-attr'] {
+    --z-fix-attr-display: inline-block;
+    display: var(--z-fix-attr-display);
+    position: relative;
+  }
+
+  .z-fix-attr {
+    --z-fix-attr-pad: 1rem;
+    --z-fix-attr-pad-computed: var(--z-fix-attr-pad);
+    padding: var(--z-fix-attr-pad-computed);
+  }
+
+  .z-fix-attr-child {
+    --z-fix-attr-gap: 0.5rem;
+    --z-fix-attr-space: var(--z-fix-attr-gap);
+    margin: var(--z-fix-attr-space);
+  }
+}

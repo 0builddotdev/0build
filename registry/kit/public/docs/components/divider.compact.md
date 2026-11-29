@@ -5,39 +5,10 @@
 - **Kind:** css
 - **Category:** layout
 
-## Examples
-
-### Horizontal, Small & Vertical
-
-Use `hr.z-hr` for a full-width rule, `.z-divider-small` for a short centered line, and `.z-divider-vertical` for a vertical separator.
-
-```html
-<p>Above the rule</p>
-<hr class="z-hr" />
-<p>Below the rule</p>
-<div class="z-divider-small"></div>
-<div class="z-divider-vertical"></div>
-```
-
-### Custom Size & Color
-
-Set `--z-divider-small-width`, `--z-divider-vertical-height`, and the border-color variables inline or in a stylesheet.
-
-```html
-<div
-  class="z-divider-small"
-  style="--z-divider-small-width: 6rem; --z-divider-small-border-color: var(--z-primary)"
-></div>
-<div
-  class="z-divider-vertical"
-  style="--z-divider-vertical-height: 3rem; --z-divider-vertical-border-color: var(--z-danger)"
-></div>
-```
-
 ## Reference inventories
 
 - [CSS Variables (8)](https://0build.dev/docs/components/divider/css-vars.md)
-- [CSS Classes (3)](https://0build.dev/docs/components/divider/css-classes.md)
+- [CSS Classes (4)](https://0build.dev/docs/components/divider/css-classes.md)
 
 ## Notes
 

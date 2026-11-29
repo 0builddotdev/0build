@@ -1,0 +1,978 @@
+{
+  "accessibility": {
+    "aria": [
+      {
+        "attributes": [],
+        "description": "",
+        "part": "drop"
+      }
+    ],
+    "notes": []
+  },
+  "attributes": [
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "open",
+      "property": "open",
+      "reflect": true,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "dropdown",
+      "property": "dropdown",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "'bottom-start'",
+      "description": "",
+      "from": null,
+      "name": "placement",
+      "property": "placement",
+      "reflect": false,
+      "tokens": null,
+      "type": "Placement",
+      "values": [
+        "top",
+        "right",
+        "bottom",
+        "left",
+        "top-start",
+        "top-end",
+        "right-start",
+        "right-end",
+        "bottom-start",
+        "bottom-end",
+        "left-start",
+        "left-end"
+      ]
+    },
+    {
+      "default": "'click'",
+      "description": "",
+      "from": null,
+      "name": "mode",
+      "property": "mode",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": null,
+      "name": "trigger",
+      "property": "trigger",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "manual",
+      "property": "manual",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "0",
+      "description": "",
+      "from": null,
+      "name": "delay-show",
+      "property": "delay-show",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "150",
+      "description": "",
+      "from": null,
+      "name": "delay-hide",
+      "property": "delay-hide",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": null,
+      "name": "stretch",
+      "property": "stretch",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "undefined",
+      "description": "",
+      "from": null,
+      "name": "offset",
+      "property": "offset",
+      "reflect": false,
+      "tokens": null,
+      "type": "number | undefined",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "inline",
+      "property": "inline",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "unmount",
+      "property": "unmount",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "close-on-scroll",
+      "property": "close-on-scroll",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "no-esc-close",
+      "property": "no-esc-close",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "no-bg-close",
+      "property": "no-bg-close",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "i18n",
+      "property": "i18n",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "floating",
+      "property": "floating",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "Hwc",
+      "name": "force-prevent-rerender",
+      "property": "force-prevent-rerender",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "children": [
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "config"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "script",
+      "id": "config",
+      "required": false,
+      "selector": "script[data-fn=\"config\"][type=\"application/json\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "data-source"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "children": [
+            {
+              "attributes": [
+                {
+                  "description": "",
+                  "name": "value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "disabled",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "selected",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "data-keywords",
+                  "required": false,
+                  "type": "comma-separated string"
+                }
+              ],
+              "description": "",
+              "element": "option",
+              "repeatable": true
+            }
+          ],
+          "description": "",
+          "element": "optgroup",
+          "repeatable": true
+        },
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "selected",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "description": "",
+          "element": "option",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "select",
+      "id": "data-source",
+      "required": false,
+      "selector": "select[data-fn=\"data-source\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "icons"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "data-key",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "description": "",
+          "element": "*",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "icons",
+      "required": false,
+      "selector": "template[data-fn=\"icons\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "template"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "template",
+      "required": false,
+      "selector": "template[data-fn=\"template\"]"
+    }
+  ],
+  "cssClasses": [
+    {
+      "appliesTo": "z-drop",
+      "class": ".z-drop",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-drop",
+      "class": ".z-drop-grid",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-drop",
+      "class": ".z-drop-parent-icon",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-drop",
+      "class": ".z-drop-stack",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-drop",
+      "class": ".z-dropbar",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-drop",
+      "class": ".z-dropbar-lg",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-drop",
+      "class": ".z-dropdown",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-drop",
+      "class": ".z-dropdown-dropbar",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-drop",
+      "class": ".z-dropdown-nav",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-drop",
+      "class": ".z-dropnav-dropbar",
+      "description": "",
+      "role": "element"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "animation"
+      ],
+      "default": "120ms",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-drop-enter-duration",
+      "scope": "z-drop > .z-drop",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "animation"
+      ],
+      "default": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-drop-enter-timing",
+      "scope": "z-drop > .z-drop",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "margin-inline-start"
+      ],
+      "default": "0.5rem",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-drop-icon-margin",
+      "scope": ".z-drop-parent-icon",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transition"
+      ],
+      "default": "0.3s transform",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-drop-icon-transition",
+      "scope": ".z-drop-parent-icon",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "0",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-drop-slide-x",
+      "scope": "z-drop > .z-drop",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "-4px",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-drop-slide-y",
+      "scope": "z-drop > .z-drop",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "width"
+      ],
+      "default": "18rem",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-drop-width",
+      "scope": ".z-drop",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "z-index"
+      ],
+      "default": "1020",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-drop-z-index",
+      "scope": ".z-drop",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "2.5rem 0",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropbar-lg-padding",
+      "scope": ".z-dropbar-lg",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-drop)",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-bg",
+      "scope": ".z-dropdown",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-bg-o",
+      "scope": ".z-dropdown",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border)",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-border-color",
+      "scope": ".z-dropdown",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-border-color-o",
+      "scope": ".z-dropdown",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-width"
+      ],
+      "default": "1px",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-border-width",
+      "scope": ".z-dropdown",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-drop-f)",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-color",
+      "scope": ".z-dropdown",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-color-o",
+      "scope": ".z-dropdown",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "transparent",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-dropbar-bg",
+      "scope": ".z-dropdown-dropbar",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "0%",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-dropbar-bg-o",
+      "scope": ".z-dropdown-dropbar",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "none",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-dropbar-shadow",
+      "scope": ".z-dropdown-dropbar",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "width"
+      ],
+      "default": "auto",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-dropbar-width",
+      "scope": ".z-dropdown-dropbar",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "var(--z-global-radius)",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-radius",
+      "scope": ".z-dropdown",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "var(--z-global-shadow-small)",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-shadow",
+      "scope": ".z-dropdown",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "width"
+      ],
+      "default": "auto",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropdown-width",
+      "scope": ".z-dropdown",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "z-index"
+      ],
+      "default": "1020",
+      "description": "",
+      "file": "src/css/kit-components/drop.css",
+      "kind": "base",
+      "name": "--z-dropnav-z",
+      "scope": ".z-dropnav-dropbar",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "external-trigger",
+      "attribute": "data-close",
+      "description": "",
+      "role": "trigger",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-host-inner",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "external-trigger",
+      "attribute": "data-open",
+      "description": "",
+      "role": "trigger",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-part",
+      "description": "",
+      "role": "marker",
+      "values": [
+        "drop"
+      ]
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-reactive",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-side",
+      "description": "",
+      "role": "read-only",
+      "values": []
+    },
+    {
+      "appliesTo": "external-trigger",
+      "attribute": "data-toggle",
+      "description": "",
+      "role": "trigger",
+      "values": []
+    }
+  ],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "drop",
+  "inherits": [
+    "Hwc",
+    "Base"
+  ],
+  "kind": "hwc",
+  "methods": [
+    {
+      "description": "",
+      "name": "containsNode",
+      "params": [
+        {
+          "default": null,
+          "name": "node",
+          "optional": false,
+          "type": "Node | null"
+        }
+      ],
+      "returns": "boolean",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "destroy",
+      "params": [
+        {
+          "default": "false",
+          "name": "removeHost",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<void>",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "getAnchorElement",
+      "params": [],
+      "returns": "HTMLElement | null",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "hide",
+      "params": [
+        {
+          "default": "false",
+          "name": "restoreFocus",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<void>",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "show",
+      "params": [
+        {
+          "default": null,
+          "name": "trigger",
+          "optional": true,
+          "type": "HTMLElement | null"
+        }
+      ],
+      "returns": "Promise<void>",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "toggle",
+      "params": [
+        {
+          "default": null,
+          "name": "trigger",
+          "optional": true,
+          "type": "HTMLElement | null"
+        }
+      ],
+      "returns": "Promise<void>",
+      "static": false
+    }
+  ],
+  "parts": {
+    "defaultClsTarget": "drop",
+    "defaultStlTarget": "drop",
+    "items": [
+      {
+        "defaultCls": "z-drop",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "drop",
+        "supportsCls": true,
+        "supportsStl": true
+      }
+    ]
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/drop.css"
+    ],
+    "cssSelectors": [
+      ".z-drop",
+      ".z-drop-*",
+      ".z-dropbar",
+      ".z-dropbar-*",
+      ".z-dropdown",
+      ".z-dropdown-*",
+      ".z-dropnav",
+      ".z-dropnav-*"
+    ],
+    "ts": "src/js/hwc/components/drop.ts"
+  },
+  "tag": "z-drop"
+}

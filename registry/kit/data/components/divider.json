@@ -10,6 +10,12 @@
   "cssClasses": [
     {
       "appliesTo": ".z-divider",
+      "class": ".z-divider",
+      "description": "Base reset for any element whose class contains `z-divider`: no border, 1px height.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-divider",
       "class": ".z-divider-small",
       "description": "Short centered horizontal rule, 100px wide by default.",
       "role": "modifier"

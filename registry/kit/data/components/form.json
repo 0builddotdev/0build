@@ -1,0 +1,900 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [],
+    "notes": [
+      "Radio cards and toggle fields wrap their native control in a clickable row, so the label activates the control; a disabled control dims the whole row.",
+      "The asterisk added by `.z-form-label-required` is visual only; set the native `required` attribute for semantics."
+    ]
+  },
+  "attributes": [],
+  "category": "inputs",
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-checkbox",
+      "description": "Native checkbox styled as a custom square; the check and indeterminate marks come from background images.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-fieldset",
+      "description": "Fieldset wrapper with `min-width: 0` so it can shrink inside flex/grid layouts.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-blank",
+      "description": "Removes an input's background, border, and shadow, and suppresses the focus outline.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-custom",
+      "description": "Wrapper that overlays a native `<select>` or file `<input>` transparently on top of custom-styled content.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-danger",
+      "description": "Marks a field invalid: switches the focus ring (and radio-card border) to the danger color.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-help",
+      "description": "Small helper text below a field.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-icon",
+      "description": "Icon positioned inside an input's leading edge; the input pads itself to make room.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-icon-flip",
+      "description": "Moves the form icon to the trailing edge of the input.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-label",
+      "description": "Field label typography.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-label-required",
+      "description": "Appends a danger-colored asterisk to a required field's label.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-large",
+      "description": "Large control size: taller height and larger padding.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-medium",
+      "description": "Medium (default) control size.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-small",
+      "description": "Small control size with smaller font and line height.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-stacked",
+      "description": "Stacks labels above their fields by making `.z-form-label` block-level.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-form-xsmall",
+      "description": "Extra-small control size with smaller font and line height.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-inline",
+      "description": "Inline-block wrapper that keeps an input and its icon aligned on one line.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-input",
+      "description": "Root class for native text inputs; also the shared base style for selects, textareas, fake inputs, and radio cards.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-input-fake",
+      "description": "Non-input element styled to look like an input, such as a custom select trigger.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-radio",
+      "description": "Native radio styled as a custom circle; the checked dot comes from a background image.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-radio-card",
+      "description": "Selectable card wrapping a radio/checkbox with a label and description; highlights its border when checked.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-radio-card-body",
+      "description": "Text column of a radio card, holding the label and description.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-radio-card-control",
+      "description": "Leading column of a radio card that holds and vertically centers the radio/checkbox.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-radio-card-description",
+      "description": "Muted description text inside a radio card.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-radio-card-label",
+      "description": "Label text inside a radio card.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-range",
+      "description": "Native range slider with a custom track and thumb.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-select",
+      "description": "Native `<select>` styled to match inputs; single selects drop the native arrow, while `multiple`/`size` selects grow and resize vertically.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-textarea",
+      "description": "Native textarea styled to match inputs, with a two-line minimum height.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-toggle-field",
+      "description": "Row pairing a label/description with a toggle switch, spaced apart and clickable as a whole.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-toggle-field-body",
+      "description": "Text column of a toggle field, holding the label and description.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-toggle-field-control",
+      "description": "Trailing column of a toggle field that holds and centers the switch.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-toggle-field-description",
+      "description": "Muted description text inside a toggle field.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-toggle-field-label",
+      "description": "Label text inside a toggle field.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-toggle-switch",
+      "description": "Checkbox styled as a sliding toggle switch.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-toggle-switch-danger",
+      "description": "Colors the checked toggle switch with the danger color.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input",
+      "class": ".z-toggle-switch-primary",
+      "description": "Colors the checked toggle switch with the primary color.",
+      "role": "element"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "background-image"
+      ],
+      "default": "",
+      "description": "Background image drawn for a checked checkbox (the check mark).",
+      "file": "src/css/kit-components/form.css",
+      "kind": "hook",
+      "name": "--z-form-checkbox-image",
+      "scope": ".z-checkbox:checked",
+      "syntax": "<image>"
+    },
+    {
+      "affects": [
+        "background-image"
+      ],
+      "default": "",
+      "description": "Background image drawn for an indeterminate checkbox (the dash).",
+      "file": "src/css/kit-components/form.css",
+      "kind": "hook",
+      "name": "--z-form-checkbox-image-indeterminate",
+      "scope": ".z-checkbox:indeterminate",
+      "syntax": "<image>"
+    },
+    {
+      "affects": [
+        "outline-color"
+      ],
+      "default": "var(--z-danger)",
+      "description": "Focus ring color for fields marked `.z-form-danger`.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-danger-ring-color",
+      "scope": ".z-form-danger:focus",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "outline-color"
+      ],
+      "default": "100%",
+      "description": "Opacity applied to the danger focus ring color.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-danger-ring-color-o",
+      "scope": ".z-form-danger:focus",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "outline",
+        "outline-color"
+      ],
+      "default": "var(--z-focus)",
+      "description": "Focus ring color for inputs, selects, textareas, and fake inputs.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-focus-ring-color",
+      "scope": ".z-input:focus, .z-select:focus, .z-textarea:focus, .z-input-fake:focus",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "outline",
+        "outline-color"
+      ],
+      "default": "100%",
+      "description": "Opacity applied to the focus ring color.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-focus-ring-color-o",
+      "scope": ".z-input:focus, .z-select:focus, .z-textarea:focus, .z-input-fake:focus",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "padding-left",
+        "padding-right",
+        "width"
+      ],
+      "default": "2.5rem",
+      "description": "Width reserved for a leading or trailing form icon; the input pads itself by this amount.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-icon-width",
+      "scope": ".z-form-icon, .z-input",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "transparent",
+      "description": "Background color of inputs, selects, textareas, fake inputs, and radio cards.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-bg",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-input)",
+      "description": "Border color of the shared input base.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-border-color",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-input-o)",
+      "description": "Opacity applied to the input border color.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-border-color-o",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-bg-f)",
+      "description": "Text color of the shared input base.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-color",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "Opacity applied to the input text color.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-color-o",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "font-size"
+      ],
+      "default": "var(--z-global-font-size-small)",
+      "description": "Font size of controls; overridden by the small and extra-small size variants.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-font-size",
+      "scope": ".z-form-xsmall",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "height"
+      ],
+      "default": "calc(var(--z-global-font-size) * var(--z-interactive-height-multiplier))",
+      "description": "Computed control height from the global font size and the interactive height multiplier.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-height",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "line-height"
+      ],
+      "default": "var(--z-global-line-height-small)",
+      "description": "Line height of controls; overridden by the small and extra-small size variants.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-line-height",
+      "scope": ".z-form-xsmall",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "var(--z-form-input-padding-block) var(--z-form-input-padding-inline)",
+      "description": "Shorthand padding of the shared input base, composed from the block and inline padding variables.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-padding",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "calc( var(--z-global-font-size) * var(--z-interactive-padding-block-multiplier) )",
+      "description": "Block (vertical) padding of controls, derived from the interactive padding multiplier.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-padding-block",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "calc( var(--z-global-font-size) * var(--z-interactive-padding-inline-multiplier) )",
+      "description": "Inline (horizontal) padding of controls, derived from the interactive padding multiplier.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-input-padding-inline",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "",
+      "description": "Corner radius of the shared input base; supplied by the theme.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "hook",
+      "name": "--z-form-input-radius",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "",
+      "description": "Box shadow of the shared input base; supplied by the theme.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "hook",
+      "name": "--z-form-input-shadow",
+      "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "var(--z-input)",
+      "description": "Border color of radios and checkboxes.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-radio-border-color",
+      "scope": ".z-radio, .z-checkbox",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "var(--z-input-o)",
+      "description": "Opacity applied to the radio/checkbox border color.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-radio-border-color-o",
+      "scope": ".z-radio, .z-checkbox",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "outline"
+      ],
+      "default": "var(--z-form-radio-checked-border-color)",
+      "description": "Focus ring color for radios and checkboxes; defaults to the checked border color.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-radio-focus-ring-color",
+      "scope": ".z-radio:focus, .z-checkbox:focus",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "outline"
+      ],
+      "default": "30%",
+      "description": "Opacity applied to the radio/checkbox focus ring color.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-radio-focus-ring-color-o",
+      "scope": ".z-radio:focus, .z-checkbox:focus",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "background-image"
+      ],
+      "default": "",
+      "description": "Background image drawn for a checked radio (the dot).",
+      "file": "src/css/kit-components/form.css",
+      "kind": "hook",
+      "name": "--z-form-radio-image",
+      "scope": ".z-radio:checked",
+      "syntax": "<image>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-muted)",
+      "description": "Background color of an indeterminate checkbox.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-radio-indeterminate-bg",
+      "scope": ".z-checkbox:indeterminate",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "8%",
+      "description": "Opacity applied to the indeterminate background color.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-radio-indeterminate-bg-o",
+      "scope": ".z-checkbox:indeterminate",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-muted)",
+      "description": "Border color of an indeterminate checkbox.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-radio-indeterminate-border-color",
+      "scope": ".z-checkbox:indeterminate",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "32%",
+      "description": "Opacity applied to the indeterminate border color.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-form-radio-indeterminate-border-color-o",
+      "scope": ".z-checkbox:indeterminate",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "",
+      "description": "Corner radius of radios and checkboxes; supplied by the theme (radios override it to a circle).",
+      "file": "src/css/kit-components/form.css",
+      "kind": "hook",
+      "name": "--z-form-radio-radius",
+      "scope": ".z-radio, .z-checkbox",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "",
+      "description": "Box shadow of radios and checkboxes; supplied by the theme.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "hook",
+      "name": "--z-form-radio-shadow",
+      "scope": ".z-radio, .z-checkbox",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "",
+      "description": "Box shadow of the toggle switch; supplied by the theme.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "hook",
+      "name": "--z-form-toggle-switch-shadow",
+      "scope": ".z-toggle-switch",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "var(--z-bg-f)",
+      "description": "Border color token for a checked radio card, overridden by `.z-form-danger`; currently declared but not consumed by any rule.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-radio-card-checked-border-color",
+      "scope": ".z-radio-card",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "column-gap"
+      ],
+      "default": "0.5rem",
+      "description": "Gap between a radio card's control and its text column.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-radio-card-gap",
+      "scope": ".z-radio-card",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-bg)",
+      "description": "Background color of the range thumb.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-thumb-bg",
+      "scope": ".z-range",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "100%",
+      "description": "Opacity applied to the range thumb color.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-thumb-bg-o",
+      "scope": ".z-range",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "border",
+        "border-color"
+      ],
+      "default": "var(--z-primary)",
+      "description": "Border color of the range thumb.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-thumb-border-color",
+      "scope": ".z-range",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "border",
+        "border-color"
+      ],
+      "default": "50%",
+      "description": "Opacity applied to the range thumb border color.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-thumb-border-color-o",
+      "scope": ".z-range",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "margin-top"
+      ],
+      "default": "-7px",
+      "description": "Vertical offset that centers the range thumb on the track.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-thumb-margin-top",
+      "scope": ".z-range",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "500px",
+      "description": "Corner radius of the range thumb.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-thumb-radius",
+      "scope": ".z-range",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "height",
+        "width"
+      ],
+      "default": "1rem",
+      "description": "Height and width of the range thumb.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-thumb-size",
+      "scope": ".z-range",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-primary)",
+      "description": "Background color of the range track.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-track-bg",
+      "scope": ".z-range",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "20%",
+      "description": "Opacity applied to the range track color.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-track-bg-o",
+      "scope": ".z-range",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "height"
+      ],
+      "default": "3px",
+      "description": "Height of the range track.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-track-height",
+      "scope": ".z-range",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "500px",
+      "description": "Corner radius of the range track.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-range-track-radius",
+      "scope": ".z-range",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "column-gap"
+      ],
+      "default": "1rem",
+      "description": "Gap between a toggle field's text and its switch.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-toggle-field-gap",
+      "scope": ".z-toggle-field",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-input)",
+      "description": "Background color of the unchecked toggle switch track.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-toggle-switch-bg",
+      "scope": ".z-toggle-switch",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-input-o)",
+      "description": "Opacity applied to the toggle switch track color.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-toggle-switch-bg-o",
+      "scope": ".z-toggle-switch",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "height"
+      ],
+      "default": "1.25rem",
+      "description": "Height of the toggle switch track.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-toggle-switch-height",
+      "scope": ".z-toggle-switch",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-bg)",
+      "description": "Background color of the toggle switch knob.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-toggle-switch-knob-bg",
+      "scope": ".z-toggle-switch",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "100%",
+      "description": "Opacity applied to the toggle switch knob color.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-toggle-switch-knob-bg-o",
+      "scope": ".z-toggle-switch",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "width"
+      ],
+      "default": "2.25rem",
+      "description": "Width of the toggle switch track.",
+      "file": "src/css/kit-components/form.css",
+      "kind": "base",
+      "name": "--z-toggle-switch-width",
+      "scope": ".z-toggle-switch",
+      "syntax": "<length>"
+    }
+  ],
+  "dataHooks": [],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "form",
+  "inherits": [],
+  "keyboard": [],
+  "kind": "css",
+  "methods": [],
+  "notes": [
+    "These classes style native controls; the custom `z-select` dropdown and the `input-*` web components are separate components.",
+    "Control sizes (`.z-form-xsmall` through `.z-form-large`) work by overriding the global `--z-interactive-*-multiplier` tokens, which recompute the input height and padding.",
+    "Radio/checkbox marks, input radius and shadow, and the toggle-switch shadow are theme hooks (`--z-form-*-image`, `--z-form-input-radius`, `--z-form-input-shadow`, `--z-form-toggle-switch-shadow`) supplied outside this file."
+  ],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "related": [],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/form.css"
+    ],
+    "cssSelectors": [
+      ".z-input",
+      ".z-input-*",
+      ".z-select",
+      ".z-textarea",
+      ".z-radio",
+      ".z-radio-*",
+      ".z-checkbox",
+      ".z-fieldset",
+      ".z-form-*",
+      ".z-toggle-*",
+      ".z-range",
+      ".z-inline"
+    ],
+    "ts": null
+  },
+  "summary": "Styling for native form controls: inputs, selects, textareas, radios, checkboxes, ranges, toggle switches, labels, icons, sizes, and selectable card/field layouts.",
+  "tag": null,
+  "title": "Form"
+}

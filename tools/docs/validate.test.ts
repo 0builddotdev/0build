@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import type { Override, SharedOverride } from '../../src/docs/schema/index.ts';
 import { publicItems, type Facts } from './resolve.ts';
 import { readJsonFile } from './util.ts';
-import { checkHtml, checkInlineMd } from './validate-content.ts';
+import { checkHtml, checkInlineMd, checkLegacyEngine } from './validate-content.ts';
 import { validateComponent, type ValidateInput } from './validate.ts';
 
 const facts = readJsonFile<Facts>('tools/docs/__golden__/accordion.extracted.json');
@@ -177,6 +177,34 @@ test('recipe html: child contract rejects invented attributes and missing requir
   assert.ok(missing.includes('missing-child-attribute'));
 });
 
+test('recipe html: trigger-collecting hosts allow free content children', () => {
+  const lightboxLike: Facts = {
+    ...commandFacts,
+    tag: 'z-lightbox-test',
+    attributes: [
+      {
+        name: 'target',
+        property: 'target',
+        type: 'string',
+        values: null,
+        tokens: null,
+        default: "'a[href]'",
+        reflect: false,
+        from: null,
+        description: '',
+      },
+    ],
+  };
+  const map = new Map(byTag);
+  map.set('z-lightbox-test', lightboxLike);
+
+  const free = checkHtml('<z-lightbox-test><a href="x.jpg">View</a></z-lightbox-test>', map, 'test');
+  assert.deepEqual(free.map(i => i.rule), []);
+
+  const strict = checkHtml('<z-cmd><div>bogus</div></z-cmd>', byTag, 'test');
+  assert.ok(strict.map(i => i.rule).includes('unknown-child-element'));
+});
+
 test('recipe html: valid command markup passes', () => {
   const html = [
     '<button type="button" data-toggle="#cmd">Open</button>',
@@ -203,4 +231,36 @@ test('inline md: headings, raw HTML, and JSX are rejected; kbd and code are allo
   assert.ok(checkInlineMd('Use <div>x</div>').length > 0);
   assert.ok(checkInlineMd('Value {expr}').length > 0);
   assert.deepEqual(checkInlineMd('Press <kbd>Esc</kbd> or `mod+k`.'), []);
+});
+
+test('legacy engine: data-z-* attributes are errors, deduplicated per name', () => {
+  const issues = checkLegacyEngine(
+    '<div data-z-accordion="collapsible: false"></div><div data-z-accordion="multiple: true"></div><div data-z-slider></div>',
+    'accordion',
+    'code.html',
+  );
+
+  assert.equal(issues.length, 2);
+  assert.ok(issues.every(i => i.level === 'error' && i.rule === 'legacy-engine'));
+  assert.ok(issues[0].message.includes('data-z-accordion'));
+  assert.ok(issues[1].message.includes('data-z-slider'));
+});
+
+test('legacy engine: zUIkit references are errors', () => {
+  const issues = checkLegacyEngine("zUIkit.accordion('#x').toggle(1);", 'accordion', 'snippet-events.js');
+
+  assert.equal(issues.length, 1);
+  assert.equal(issues[0].rule, 'legacy-engine');
+  assert.ok(issues[0].message.includes('zUIkit'));
+});
+
+test('legacy engine: 0.8 markup passes', () => {
+  assert.deepEqual(
+    checkLegacyEngine(
+      '<z-accordion no-collapsible><button type="button" data-toggle="#a">x</button></z-accordion>',
+      'accordion',
+      'code.html',
+    ),
+    [],
+  );
 });

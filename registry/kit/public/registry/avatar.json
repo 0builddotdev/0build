@@ -235,52 +235,7 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [
-    {
-      "blocks": [
-        {
-          "md": "Put an `img` or a `.z-avatar-text` span inside `.z-avatar`. Add `z-avatar-rounded` for a circle and `z-avatar-bordered` for a border ring with inner padding.",
-          "type": "text"
-        },
-        {
-          "code": "<span class=\"z-avatar\">\n  <img\n    src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%236366f1'/%3E%3Ccircle cx='50' cy='38' r='16' fill='%23e0e7ff'/%3E%3Cellipse cx='50' cy='78' rx='26' ry='18' fill='%23e0e7ff'/%3E%3C/svg%3E\"\n    alt=\"Ada Lovelace\"\n  />\n</span>\n<span class=\"z-avatar z-avatar-rounded\">\n  <span class=\"z-avatar-text\">AL</span>\n</span>\n<span class=\"z-avatar z-avatar-rounded z-avatar-bordered\">\n  <span class=\"z-avatar-text\">GH</span>\n</span>",
-          "lang": "html",
-          "type": "code"
-        },
-        {
-          "md": "Images fill the container with `object-fit: cover`; size the avatar with `--z-avatar-size`.",
-          "type": "note",
-          "variant": "note"
-        }
-      ],
-      "description": "Avatars with an image or initials, square or circular, with an optional border ring.",
-      "id": "01-basic",
-      "order": 1,
-      "title": "Image & Initials"
-    },
-    {
-      "blocks": [
-        {
-          "md": "Combine one position class (`z-avatar-dot` defaults to bottom-right; also `-top`, `-top-right`, `-right`, `-bottom`, `-bottom-left`, `-left`, `-top-left`) with one color class (`-success`, `-danger`, `-warning`, `-info`, `-muted`).",
-          "type": "text"
-        },
-        {
-          "code": "<span class=\"z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-success\">\n  <span class=\"z-avatar-text\">ON</span>\n</span>\n<span class=\"z-avatar z-avatar-rounded z-avatar-dot-top-right z-avatar-dot-danger\">\n  <span class=\"z-avatar-text\">AL</span>\n</span>\n<span class=\"z-avatar z-avatar-rounded z-avatar-dot-bottom-left z-avatar-dot-warning\">\n  <span class=\"z-avatar-text\">GH</span>\n</span>\n<span class=\"z-avatar z-avatar-rounded z-avatar-dot-left z-avatar-dot-muted\">\n  <span class=\"z-avatar-text\">AF</span>\n</span>",
-          "lang": "html",
-          "type": "code"
-        },
-        {
-          "md": "Tune the dot with `--z-avatar-dot-size` and `--z-avatar-dot-border`.",
-          "type": "note",
-          "variant": "tip"
-        }
-      ],
-      "description": "Positionable, color-coded status indicator on the avatar edge.",
-      "id": "02-status-dot",
-      "order": 2,
-      "title": "Status Dot"
-    }
-  ],
+  "recipes": [],
   "related": [],
   "schemaVersion": 1,
   "sources": {

@@ -1,0 +1,1627 @@
+{
+  "accessibility": {
+    "aria": [
+      {
+        "attributes": [],
+        "description": "",
+        "part": "actions"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "caption"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${closeLabel}"
+          }
+        ],
+        "description": "",
+        "part": "close"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-live",
+            "value": "polite"
+          }
+        ],
+        "description": "",
+        "part": "counter"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "tablist"
+          }
+        ],
+        "description": "",
+        "part": "dotnav"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "footer"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "items"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-disabled",
+            "value": "${atLast ? 'true' : 'false'}"
+          },
+          {
+            "name": "aria-label",
+            "value": "${nextLabel}"
+          }
+        ],
+        "description": "",
+        "part": "next"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${this.ariaLabelText || 'Media viewer'}"
+          },
+          {
+            "name": "aria-modal",
+            "value": "true"
+          },
+          {
+            "name": "role",
+            "value": "dialog"
+          }
+        ],
+        "description": "",
+        "part": "overlay"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-disabled",
+            "value": "${atFirst ? 'true' : 'false'}"
+          },
+          {
+            "name": "aria-label",
+            "value": "${prevLabel}"
+          }
+        ],
+        "description": "",
+        "part": "prev"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "tablist"
+          }
+        ],
+        "description": "",
+        "part": "thumbnav"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "toolbar"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${zoomLabel}"
+          },
+          {
+            "name": "aria-pressed",
+            "value": "${this.isZoomed ? 'true' : 'false'}"
+          }
+        ],
+        "description": "",
+        "part": "zoom"
+      }
+    ],
+    "notes": []
+  },
+  "attributes": [
+    {
+      "default": "'a[href]'",
+      "description": "",
+      "from": null,
+      "name": "target",
+      "property": "target",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "0",
+      "description": "",
+      "from": null,
+      "name": "active",
+      "property": "active",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "'slide'",
+      "description": "",
+      "from": null,
+      "name": "animation",
+      "property": "animation",
+      "reflect": false,
+      "tokens": null,
+      "type": "'slide' | 'fade' | 'scale'",
+      "values": [
+        "slide",
+        "fade",
+        "scale"
+      ]
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "finite",
+      "property": "finite",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "no-counter",
+      "property": "no-counter",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "'dotnav'",
+      "description": "",
+      "from": null,
+      "name": "nav",
+      "property": "nav",
+      "reflect": false,
+      "tokens": null,
+      "type": "'' | 'dotnav' | 'thumbnav' | 'none' | 'false'",
+      "values": [
+        "",
+        "dotnav",
+        "thumbnav",
+        "none",
+        "false"
+      ]
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "no-slidenav",
+      "property": "no-slidenav",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "no-zoom",
+      "property": "no-zoom",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "no-swipe",
+      "property": "no-swipe",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "3000",
+      "description": "",
+      "from": null,
+      "name": "delay-controls",
+      "property": "delay-controls",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "1",
+      "description": "",
+      "from": null,
+      "name": "preload",
+      "property": "preload",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "video-autoplay",
+      "property": "video-autoplay",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "280",
+      "description": "",
+      "from": null,
+      "name": "duration",
+      "property": "duration",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "'Media viewer'",
+      "description": "",
+      "from": null,
+      "name": "aria-label",
+      "property": "ariaLabelText",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "open",
+      "property": "open",
+      "reflect": true,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "center",
+      "property": "center",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "container",
+      "property": "container",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "full",
+      "property": "full",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "stack",
+      "property": "stack",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "inline",
+      "property": "inline",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "no-bg-close",
+      "property": "no-bg-close",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "no-esc-close",
+      "property": "no-esc-close",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "unmount",
+      "property": "unmount",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "'dialog'",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "dialog-role",
+      "property": "dialogRole",
+      "reflect": false,
+      "tokens": null,
+      "type": "'dialog' | 'alertdialog'",
+      "values": [
+        "dialog",
+        "alertdialog"
+      ]
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "aria-labelledby",
+      "property": "ariaLabelledbyText",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "i18n",
+      "property": "i18n",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "floating",
+      "property": "floating",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "Hwc",
+      "name": "force-prevent-rerender",
+      "property": "force-prevent-rerender",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "children": [
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "config"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "script",
+      "id": "config",
+      "required": false,
+      "selector": "script[data-fn=\"config\"][type=\"application/json\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "data-source"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "children": [
+            {
+              "attributes": [
+                {
+                  "description": "",
+                  "name": "value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "disabled",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "selected",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "data-keywords",
+                  "required": false,
+                  "type": "comma-separated string"
+                }
+              ],
+              "description": "",
+              "element": "option",
+              "repeatable": true
+            }
+          ],
+          "description": "",
+          "element": "optgroup",
+          "repeatable": true
+        },
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "selected",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "description": "",
+          "element": "option",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "select",
+      "id": "data-source",
+      "required": false,
+      "selector": "select[data-fn=\"data-source\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "icons"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "data-key",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "description": "",
+          "element": "*",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "icons",
+      "required": false,
+      "selector": "template[data-fn=\"icons\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "template"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "template",
+      "required": false,
+      "selector": "template[data-fn=\"template\"]"
+    }
+  ],
+  "cssClasses": [
+    {
+      "appliesTo": "z-lightbox",
+      "class": ".z-lightbox",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-lightbox",
+      "class": ".z-lightbox-caption",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-lightbox",
+      "class": ".z-lightbox-chrome",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-lightbox",
+      "class": ".z-lightbox-controls-hidden",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-lightbox",
+      "class": ".z-lightbox-counter",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-lightbox",
+      "class": ".z-lightbox-dotnav",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-lightbox",
+      "class": ".z-lightbox-footer",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-lightbox",
+      "class": ".z-lightbox-iframe",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-lightbox",
+      "class": ".z-lightbox-items",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-lightbox",
+      "class": ".z-lightbox-items-fit",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-lightbox",
+      "class": ".z-lightbox-loader",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-lightbox",
+      "class": ".z-lightbox-page",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-lightbox",
+      "class": ".z-lightbox-slidenav",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-lightbox",
+      "class": ".z-lightbox-thumbnav",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-lightbox",
+      "class": ".z-lightbox-thumbnav-vertical",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-lightbox",
+      "class": ".z-lightbox-toolbar",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-lightbox",
+      "class": ".z-lightbox-toolbar-actions",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-lightbox",
+      "class": ".z-lightbox-zoom",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-lightbox",
+      "class": ".z-lightbox-zoomed",
+      "description": "",
+      "role": "element"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-bg)",
+      "description": "",
+      "file": "src/css/kit-components/lightbox.css",
+      "kind": "base",
+      "name": "--z-lightbox-bg",
+      "scope": ".z-lightbox",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "95%",
+      "description": "",
+      "file": "src/css/kit-components/lightbox.css",
+      "kind": "base",
+      "name": "--z-lightbox-bg-o",
+      "scope": ".z-lightbox",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "-webkit-backdrop-filter",
+        "backdrop-filter"
+      ],
+      "default": "var(--z-global-blur)",
+      "description": "",
+      "file": "src/css/kit-components/lightbox.css",
+      "kind": "base",
+      "name": "--z-lightbox-blur",
+      "scope": ".z-lightbox",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-bg)",
+      "description": "",
+      "file": "src/css/kit-components/lightbox.css",
+      "kind": "base",
+      "name": "--z-lightbox-caption-bg",
+      "scope": ".z-lightbox-caption",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "80%",
+      "description": "",
+      "file": "src/css/kit-components/lightbox.css",
+      "kind": "base",
+      "name": "--z-lightbox-caption-bg-o",
+      "scope": ".z-lightbox-caption",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-bg-f)",
+      "description": "",
+      "file": "src/css/kit-components/lightbox.css",
+      "kind": "base",
+      "name": "--z-lightbox-caption-color",
+      "scope": ".z-lightbox-caption",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/lightbox.css",
+      "kind": "base",
+      "name": "--z-lightbox-caption-color-o",
+      "scope": ".z-lightbox-caption",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "0.625rem 1rem",
+      "description": "",
+      "file": "src/css/kit-components/lightbox.css",
+      "kind": "base",
+      "name": "--z-lightbox-caption-padding",
+      "scope": ".z-lightbox-caption",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height"
+      ],
+      "default": "80%",
+      "description": "",
+      "file": "src/css/kit-components/lightbox.css",
+      "kind": "base",
+      "name": "--z-lightbox-iframe-height",
+      "scope": ".z-lightbox-iframe",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "width"
+      ],
+      "default": "80%",
+      "description": "",
+      "file": "src/css/kit-components/lightbox.css",
+      "kind": "base",
+      "name": "--z-lightbox-iframe-width",
+      "scope": ".z-lightbox-iframe",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "max-height"
+      ],
+      "default": "100px",
+      "description": "",
+      "file": "src/css/kit-components/lightbox.css",
+      "kind": "base",
+      "name": "--z-lightbox-thumb-max-height",
+      "scope": ".z-lightbox-thumbnav:not(.z-lightbox-thumbnav-vertical) :where(img, video)",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "max-width"
+      ],
+      "default": "100px",
+      "description": "",
+      "file": "src/css/kit-components/lightbox.css",
+      "kind": "base",
+      "name": "--z-lightbox-thumb-max-width",
+      "scope": ".z-lightbox-thumbnav-vertical :where(img, video)",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transition"
+      ],
+      "default": "opacity 150ms cubic-bezier(0.16, 1, 0.3, 1)",
+      "description": "",
+      "file": "src/css/kit-components/lightbox.css",
+      "kind": "base",
+      "name": "--z-lightbox-transition",
+      "scope": ".z-lightbox",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "z-index"
+      ],
+      "default": "1010",
+      "description": "",
+      "file": "src/css/kit-components/lightbox.css",
+      "kind": "base",
+      "name": "--z-lightbox-z-index",
+      "scope": ".z-lightbox",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transform"
+      ],
+      "default": "1",
+      "description": "",
+      "file": "src/css/kit-components/lightbox.css",
+      "kind": "hook",
+      "name": "--z-lightbox-zoom-scale",
+      "scope": ".z-lightbox-items > .z-lightbox-zoomed > img",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-alt",
+      "description": "",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-caption",
+      "description": "",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "external-trigger",
+      "attribute": "data-close",
+      "description": "",
+      "from": "DialogMixin",
+      "role": "trigger",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-host-inner",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-lightbox-ignore",
+      "description": "",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-lightbox-slide",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "external-trigger",
+      "attribute": "data-open",
+      "description": "",
+      "from": "DialogMixin",
+      "role": "trigger",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-part",
+      "description": "",
+      "role": "marker",
+      "values": [
+        "items",
+        "overlay"
+      ]
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-poster",
+      "description": "",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-reactive",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-sizes",
+      "description": "",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-source",
+      "description": "",
+      "role": "trigger",
+      "values": [
+        "#",
+        "#!"
+      ]
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-srcset",
+      "description": "",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-thumb",
+      "description": "",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "external-trigger",
+      "attribute": "data-toggle",
+      "description": "",
+      "from": "DialogMixin",
+      "role": "trigger",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-type",
+      "description": "",
+      "role": "trigger",
+      "values": [
+        "iframe",
+        "image",
+        "video",
+        "vimeo",
+        "youtube"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-lightbox:before-hide"
+    },
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "description": "",
+      "detail": {
+        "fields": [
+          {
+            "name": "index",
+            "type": "number"
+          },
+          {
+            "name": "previousIndex",
+            "type": "number"
+          },
+          {
+            "name": "item",
+            "type": "LightboxItem"
+          },
+          {
+            "name": "dir",
+            "type": "1 | -1"
+          }
+        ],
+        "type": "{ index: number; previousIndex: number; item: LightboxItem; dir: 1 | -1 }"
+      },
+      "name": "z-lightbox:before-item-change"
+    },
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-lightbox:before-show"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-lightbox:destroy"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-lightbox:hidden"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-lightbox:hide"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "name": "z-lightbox:item-change"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": {
+        "fields": [
+          {
+            "name": "index",
+            "type": "number"
+          },
+          {
+            "name": "item",
+            "type": "LightboxItem"
+          }
+        ],
+        "type": "{ index: number; item: LightboxItem }"
+      },
+      "name": "z-lightbox:item-error"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": {
+        "fields": [
+          {
+            "name": "index",
+            "type": "number"
+          },
+          {
+            "name": "item",
+            "type": "LightboxItem"
+          }
+        ],
+        "type": "{ index: number; item: LightboxItem }"
+      },
+      "name": "z-lightbox:item-load"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "name": "z-lightbox:item-shown"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-lightbox:mount"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-lightbox:show"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-lightbox:shown"
+    }
+  ],
+  "i18n": [
+    {
+      "default": "Close",
+      "description": "",
+      "key": "close",
+      "placeholders": [],
+      "usedIn": [
+        "close"
+      ]
+    },
+    {
+      "default": "{current} / {total}",
+      "description": "",
+      "key": "counter",
+      "placeholders": [
+        "current",
+        "total"
+      ],
+      "usedIn": [
+        "counter"
+      ]
+    },
+    {
+      "default": "Unable to load media.",
+      "description": "",
+      "key": "error",
+      "placeholders": [],
+      "usedIn": []
+    },
+    {
+      "default": "Next",
+      "description": "",
+      "key": "next",
+      "placeholders": [],
+      "usedIn": [
+        "next"
+      ]
+    },
+    {
+      "default": "Previous",
+      "description": "",
+      "key": "previous",
+      "placeholders": [],
+      "usedIn": [
+        "prev"
+      ]
+    },
+    {
+      "default": "Item {index} of {total}",
+      "description": "",
+      "key": "slideLabel",
+      "placeholders": [
+        "index",
+        "total"
+      ],
+      "usedIn": []
+    },
+    {
+      "default": "Zoom in",
+      "description": "",
+      "key": "zoomIn",
+      "placeholders": [],
+      "usedIn": []
+    },
+    {
+      "default": "Zoom out",
+      "description": "",
+      "key": "zoomOut",
+      "placeholders": [],
+      "usedIn": []
+    }
+  ],
+  "icons": [],
+  "id": "lightbox",
+  "inherits": [
+    "DialogMixin",
+    "Hwc",
+    "Base"
+  ],
+  "kind": "hwc",
+  "methods": [
+    {
+      "description": "",
+      "from": "DialogMixin",
+      "name": "destroy",
+      "params": [
+        {
+          "default": "false",
+          "name": "removeHost",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<void>",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "goTo",
+      "params": [
+        {
+          "default": null,
+          "name": "target",
+          "optional": false,
+          "type": "number | 'next' | 'previous' | 'first' | 'last'"
+        },
+        {
+          "default": "true",
+          "name": "animate",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<boolean>",
+      "static": false
+    },
+    {
+      "description": "",
+      "from": "DialogMixin",
+      "name": "hide",
+      "params": [],
+      "returns": "Promise<void>",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "index",
+      "params": [],
+      "returns": "number",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "next",
+      "params": [
+        {
+          "default": "true",
+          "name": "animate",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<boolean>",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "previous",
+      "params": [
+        {
+          "default": "true",
+          "name": "animate",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<boolean>",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "refresh",
+      "params": [],
+      "returns": "void",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "show",
+      "params": [
+        {
+          "default": null,
+          "name": "target",
+          "optional": true,
+          "type": "number | HTMLElement | null"
+        }
+      ],
+      "returns": "Promise<void>",
+      "static": false
+    },
+    {
+      "description": "",
+      "from": "DialogMixin",
+      "name": "toggle",
+      "params": [
+        {
+          "default": null,
+          "name": "trigger",
+          "optional": true,
+          "type": "HTMLElement | null"
+        }
+      ],
+      "returns": "Promise<void>",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "toggleZoom",
+      "params": [],
+      "returns": "void",
+      "static": false
+    }
+  ],
+  "parts": {
+    "defaultClsTarget": "overlay",
+    "defaultStlTarget": "overlay",
+    "items": [
+      {
+        "defaultCls": "z-lightbox-toolbar-actions",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "actions",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-lightbox-caption",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "caption",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-slidenav z-lightbox-close",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "close",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-lightbox-counter",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "counter",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-lightbox-dotnav z-dotnav",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "dotnav",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-lightbox-footer z-lightbox-chrome",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "footer",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-lightbox-items",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "items",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-slidenav z-lightbox-slidenav z-position-center-right z-position-small z-lightbox-chrome",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "next",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-lightbox",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "overlay",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-slidenav z-lightbox-slidenav z-position-center-left z-position-small z-lightbox-chrome",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "prev",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-lightbox-thumbnav z-thumbnav",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "thumbnav",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-lightbox-toolbar z-lightbox-chrome",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "toolbar",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-slidenav z-lightbox-zoom-btn",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "zoom",
+        "supportsCls": true,
+        "supportsStl": true
+      }
+    ]
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/lightbox.css"
+    ],
+    "cssSelectors": [
+      ".z-lightbox",
+      ".z-lightbox-*"
+    ],
+    "ts": "src/js/hwc/components/lightbox.ts"
+  },
+  "tag": "z-lightbox"
+}

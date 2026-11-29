@@ -1,0 +1,169 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "lightbox",
+  "title": "Lightbox",
+  "category": "overlays",
+  "summary": "Media viewer overlay for images, videos, YouTube/Vimeo embeds, and iframes, collected from links, with zoom, swipe, captions, and dot/thumb navigation.",
+  "descriptions": {
+    "attributes": {
+      "target": "Selector for trigger elements inside the host (default `a[href]`); each match becomes one lightbox item.",
+      "active": "Index of the item shown when opening; setting it while open navigates to that item.",
+      "animation": "Item transition: `slide` (default), `fade`, or `scale`.",
+      "finite": "Stops at the first/last item instead of wrapping.",
+      "no-counter": "Hides the `current / total` counter.",
+      "nav": "Navigation style: `dotnav` (default), `thumbnav`, or `none`/`false`/empty to hide it.",
+      "no-slidenav": "Hides the previous/next arrow buttons.",
+      "no-zoom": "Disables the zoom toggle for images.",
+      "no-swipe": "Disables swipe navigation between items.",
+      "delay-controls": "Milliseconds of inactivity before the toolbar/chrome auto-hides (default 3000); pointer movement reveals it again.",
+      "preload": "Number of neighboring items to preload on each side of the active item (default 1).",
+      "video-autoplay": "Autoplays video items when shown.",
+      "duration": "Item transition duration in milliseconds (default 280).",
+      "aria-label": "Accessible name of the viewer overlay (default `Media viewer`)."
+    },
+    "parts": {
+      "overlay": "The lightbox overlay root (default `z-lightbox`); the default `cls`/`stl` target.",
+      "items": "The deck holding the item slides (default `z-lightbox-items`).",
+      "toolbar": "Top toolbar with counter and actions (default `z-lightbox-toolbar z-lightbox-chrome`).",
+      "counter": "The `current / total` counter (default `z-lightbox-counter`).",
+      "actions": "Toolbar action group (default `z-lightbox-toolbar-actions`).",
+      "zoom": "Zoom toggle button (default `z-slidenav z-lightbox-zoom-btn`).",
+      "close": "Close button (default `z-slidenav z-lightbox-close`).",
+      "prev": "Previous arrow (default `z-slidenav z-lightbox-slidenav z-position-center-left z-position-small z-lightbox-chrome`).",
+      "next": "Next arrow (default `z-slidenav z-lightbox-slidenav z-position-center-right z-position-small z-lightbox-chrome`).",
+      "footer": "Bottom chrome holding the caption (default `z-lightbox-footer z-lightbox-chrome`).",
+      "caption": "Caption text under the active item (default `z-lightbox-caption`).",
+      "dotnav": "Dot navigation (default `z-lightbox-dotnav z-dotnav`).",
+      "thumbnav": "Thumbnail navigation (default `z-lightbox-thumbnav z-thumbnav`)."
+    },
+    "i18n": {
+      "close": "Label of the close button.",
+      "previous": "Label of the previous arrow.",
+      "next": "Label of the next arrow.",
+      "zoomIn": "Label of the zoom toggle when zooming in.",
+      "zoomOut": "Label of the zoom toggle when zooming out.",
+      "counter": "Counter template with `{current}` and `{total}` placeholders.",
+      "slideLabel": "Accessible slide label template with `{index}` and `{total}` placeholders.",
+      "error": "Message shown when an item fails to load."
+    },
+    "events": {
+      "z-lightbox:before-item-change": "Cancelable; fires before navigating to another item. Detail: `index`, `previousIndex`, `item`, `dir`.",
+      "z-lightbox:item-change": "Fires when the active item changes, with the same detail as `before-item-change`.",
+      "z-lightbox:item-shown": "Fires after the item transition completes, with the same detail as `before-item-change`.",
+      "z-lightbox:item-load": "Fires when an item's media finishes loading. Detail: `index`, `item`.",
+      "z-lightbox:item-error": "Fires when an item's media fails to load. Detail: `index`, `item`."
+    },
+    "methods": {
+      "goTo": "Navigates to an index (wraps unless `finite`); resolves to whether the item changed.",
+      "index": "Returns the current item index.",
+      "next": "Advances to the next item.",
+      "previous": "Moves to the previous item.",
+      "refresh": "Re-collects items from the trigger elements.",
+      "toggleZoom": "Toggles zoom on the active image item."
+    },
+    "dataHooks": {
+      "data-alt": "On a trigger: alt text for the image item.",
+      "data-caption": "On a trigger: caption shown under the item.",
+      "data-lightbox-ignore": "Excludes a trigger (or subtree) from item collection.",
+      "data-lightbox-slide": "Set by the component on each slide to its index.",
+      "data-part": "Marks the overlay and items deck in the rendered DOM (`data-part=\"overlay\"` / `data-part=\"items\"`).",
+      "data-poster": "On a trigger: poster image for a video item.",
+      "data-sizes": "On a trigger: `sizes` attribute for the responsive image.",
+      "data-source": "On a trigger: explicit media URL when the href is a placeholder (`#`/`#!`) or differs from the media.",
+      "data-srcset": "On a trigger: `srcset` attribute for the responsive image.",
+      "data-thumb": "On a trigger: thumbnail URL for thumbnav.",
+      "data-type": "On a trigger: media type override — `image`, `video`, `youtube`, `vimeo`, or `iframe`; otherwise inferred from the URL."
+    },
+    "aria": {
+      "overlay": "Viewer overlay: `role=\"dialog\"`, `aria-modal=\"true\"`, labeled by `aria-label` (default `Media viewer`).",
+      "items": "Slide deck; no static ARIA attributes (slides are labeled individually).",
+      "toolbar": "Top toolbar; no static ARIA attributes.",
+      "counter": "Item counter with `aria-live=\"polite\"`.",
+      "actions": "Toolbar action group; no static ARIA attributes.",
+      "zoom": "Zoom toggle labeled by the zoomIn/zoomOut i18n text; `aria-pressed` reflects the zoom state.",
+      "close": "Close button labeled by the close i18n text.",
+      "prev": "Previous arrow labeled by the previous i18n text; `aria-disabled` at the first item when `finite`.",
+      "next": "Next arrow labeled by the next i18n text; `aria-disabled` at the last item when `finite`.",
+      "footer": "Bottom chrome; no static ARIA attributes.",
+      "caption": "Caption text; no static ARIA attributes.",
+      "dotnav": "Dot navigation with `role=\"tablist\"`.",
+      "thumbnav": "Thumbnail navigation with `role=\"tablist\"`."
+    },
+    "cssClasses": {
+      ".z-lightbox": "Overlay root: fixed, dimmed, blurred viewer.",
+      ".z-lightbox-items": "The deck holding the item slides.",
+      ".z-lightbox-items-fit": "Fit mode sizing the deck to the media.",
+      ".z-lightbox-toolbar": "Top toolbar chrome.",
+      ".z-lightbox-toolbar-actions": "Toolbar action group.",
+      ".z-lightbox-counter": "The item counter.",
+      ".z-lightbox-footer": "Bottom chrome holding the caption.",
+      ".z-lightbox-caption": "Caption text styling.",
+      ".z-lightbox-chrome": "Shared chrome class faded out when controls auto-hide.",
+      ".z-lightbox-controls-hidden": "State class while the chrome is hidden.",
+      ".z-lightbox-slidenav": "Previous/next arrow buttons.",
+      ".z-lightbox-dotnav": "Dot navigation list.",
+      ".z-lightbox-thumbnav": "Thumbnail navigation list.",
+      ".z-lightbox-thumbnav-vertical": "Vertical thumbnail navigation.",
+      ".z-lightbox-loader": "Loading indicator shown while media loads.",
+      ".z-lightbox-iframe": "Sizing frame for iframe/embed items.",
+      ".z-lightbox-page": "Page root class clipping scroll while the viewer is open.",
+      ".z-lightbox-zoom": "Zoom affordance styling.",
+      ".z-lightbox-zoomed": "State class while an image is zoomed."
+    },
+    "cssVars": {
+      "--z-lightbox-bg": "Overlay base color, mixed with transparency using `--z-lightbox-bg-o`.",
+      "--z-lightbox-bg-o": "Overlay opacity percentage used in the background mix.",
+      "--z-lightbox-blur": "Overlay backdrop blur radius.",
+      "--z-lightbox-z-index": "Stacking order of the viewer.",
+      "--z-lightbox-transition": "Transition timing of the viewer chrome.",
+      "--z-lightbox-caption-bg": "Caption background base color, mixed with transparency using `--z-lightbox-caption-bg-o`.",
+      "--z-lightbox-caption-bg-o": "Caption background opacity percentage used in the mix.",
+      "--z-lightbox-caption-color": "Caption text base color, mixed with transparency using `--z-lightbox-caption-color-o`.",
+      "--z-lightbox-caption-color-o": "Caption text opacity percentage used in the mix.",
+      "--z-lightbox-caption-padding": "Caption padding.",
+      "--z-lightbox-iframe-width": "Width of iframe/embed items.",
+      "--z-lightbox-iframe-height": "Height of iframe/embed items.",
+      "--z-lightbox-thumb-max-width": "Maximum thumbnail width in thumbnav.",
+      "--z-lightbox-thumb-max-height": "Maximum thumbnail height in thumbnav.",
+      "--z-lightbox-zoom-scale": "Scale applied to a zoomed image."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-lightbox-bg": "<color>",
+      "--z-lightbox-bg-o": "<percentage>",
+      "--z-lightbox-z-index": "<integer>",
+      "--z-lightbox-caption-bg": "<color>",
+      "--z-lightbox-caption-bg-o": "<percentage>",
+      "--z-lightbox-caption-color": "<color>",
+      "--z-lightbox-caption-color-o": "<percentage>",
+      "--z-lightbox-caption-padding": "<length>",
+      "--z-lightbox-iframe-width": "<length>",
+      "--z-lightbox-iframe-height": "<length>",
+      "--z-lightbox-thumb-max-width": "<length>",
+      "--z-lightbox-thumb-max-height": "<length>",
+      "--z-lightbox-zoom-scale": "<number>"
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["ArrowLeft", "ArrowRight"],
+      "action": "Previous/next item (direction flips in RTL)."
+    },
+    {
+      "keys": ["Escape"],
+      "action": "Closes the viewer (or exits zoom first)."
+    }
+  ],
+  "accessibilityNotes": [
+    "Triggers are kept button-accessible and linked to the viewer; slides are labeled with the `slideLabel` template.",
+    "The viewer renders into a portal appended to `document.body`; the host stays in place as the trigger container."
+  ],
+  "notes": [
+    "Items are collected from the `target` matches: href (or `data-source`) plus optional `data-type`, `data-caption`, `data-alt`, `data-poster`, `data-thumb`, `data-srcset`, `data-sizes`.",
+    "YouTube/Vimeo URLs are converted to privacy-friendly embed URLs; unknown URLs fall back to iframe.",
+    "The viewer defaults to `inline` + `unmount`: it renders in a portal and tears down after closing.",
+    "Zoom applies to loaded images; swipe and arrow navigation wrap unless `finite` is set."
+  ],
+  "related": ["dialog", "slider"]
+}

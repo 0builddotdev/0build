@@ -1,0 +1,56 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "filter",
+  "title": "Filter",
+  "category": "data",
+  "summary": "Filters and sorts a list of items from declarative controls, with animated show/hide, grouped filters, and empty-state handling.",
+  "descriptions": {
+    "attributes": {
+      "target": "Selector of the container(s) whose children are filtered. Defaults to owned `[data-filter-target]` descendants; a selector with no internal match falls back to the document, so external lists work too.",
+      "sel-active": "Selector seeding the initial state from matching controls (e.g. `.z-active`); `false` disables seeding. Without it, controls carrying the active class seed the state.",
+      "animation": "Transition style when items show/hide: `slide` (FLIP move/resize), `fade`, `delayed-fade` (staggered fade), or `none`/`false`/empty for instant updates.",
+      "no-animation": "Disables all transition animation regardless of `animation`.",
+      "duration": "Transition duration in milliseconds (default 250)."
+    },
+    "parts": {
+      "active": "Class toggled on controls whose filter/sort configuration matches the current state (default `z-active`)."
+    },
+    "events": {
+      "z-filter:before-filter": "Cancelable; fires before a state change with `state` and `previousState` in detail. `preventDefault()` keeps the current state.",
+      "z-filter:after-filter": "Fires after the state is applied with `state`, `matchingCount`, and `totalCount`.",
+      "z-filter:change": "Fires after every applied state change, with the same detail as `after-filter`."
+    },
+    "methods": {
+      "apply": "Applies a control element's configuration (as if it were clicked), optionally without animation.",
+      "getState": "Returns a copy of the current state: `filter` (group → selector map) and `sort` (`[key, order]` or `[]`).",
+      "setState": "Sets the state directly, firing `before-filter`/`after-filter`/`change`; resolves when transitions finish.",
+      "reset": "Clears all filters and sorting (back to the original order).",
+      "refresh": "Re-indexes items, re-syncs control classes/ARIA, and re-applies the current state without events."
+    },
+    "dataHooks": {
+      "data-filter": "On a control: the CSS selector an item must match to stay visible. Empty value shows all items.",
+      "data-filter-control": "Marks a clickable control. The value is a filter selector, or `filter: …; group: …; sort: …; order: …` options; separate `data-filter`/`data-group`/`data-sort`/`data-order` attributes override the parsed keys.",
+      "data-filter-empty": "Marks an empty-state element; shown only when no items match.",
+      "data-filter-target": "Marks a container whose children are filtered when `target` is unset.",
+      "data-group": "On a control: names an independent filter group, so several groups can be active at once (AND-combined).",
+      "data-order": "Sort direction on a sort control: `asc` (default) or `desc`.",
+      "data-sort": "On a control: the attribute to sort by (`data-<key>` is also checked), or `:text` for text content. Empty value clears sorting. Numeric values sort numerically."
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["Enter", "Space"],
+      "action": "Activates the focused filter control (native buttons/links keep their default behavior)."
+    }
+  ],
+  "accessibilityNotes": [
+    "Controls get `aria-pressed` (or `aria-selected` for `role=\"tab\"`) reflecting whether their configuration is active, and are kept button-accessible.",
+    "Hidden items receive both `hidden` and `display: none` so they leave the layout and accessibility tree."
+  ],
+  "notes": [
+    "Sorting reorders the DOM; clearing the sort restores the original item order.",
+    "A MutationObserver re-applies the state when items are added or removed, including in external targets.",
+    "Items marked `data-filter-empty` and `<template>` children are never treated as filterable items."
+  ],
+  "related": ["sortable"]
+}

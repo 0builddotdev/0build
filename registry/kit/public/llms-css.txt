@@ -5,67 +5,6 @@
 - **Kind:** css
 - **Category:** general
 
-## Examples
-
-### Color Schemes
-
-Add `z-button` to any button or link, then pick a scheme: `z-button-default`, `z-button-primary`, `z-button-secondary`, `z-button-success`, `z-button-danger`, `z-button-warning`, or `z-button-info`.
-
-```html
-<button type="button" class="z-button z-button-default">Default</button>
-<button type="button" class="z-button z-button-primary">Primary</button>
-<button type="button" class="z-button z-button-secondary">Secondary</button>
-<button type="button" class="z-button z-button-success">Success</button>
-<button type="button" class="z-button z-button-danger">Danger</button>
-<button type="button" class="z-button z-button-warning">Warning</button>
-<button type="button" class="z-button z-button-info">Info</button>
-```
-
-> **Note:** Buttons are plain elements styled by class — there is no custom element or JavaScript API.
-
-### Outline, Ghost & Text
-
-`z-button-outline` keeps the border and text but drops the background; it combines with any color scheme. `z-button-ghost` removes background, border, and shadow until hover. `z-button-text` renders an inline text button with an animated underline.
-
-```html
-<button type="button" class="z-button z-button-outline z-button-primary">Outline primary</button>
-<button type="button" class="z-button z-button-outline z-button-secondary">Outline secondary</button>
-<button type="button" class="z-button z-button-outline z-button-danger">Outline danger</button>
-<button type="button" class="z-button z-button-ghost">Ghost</button>
-<button type="button" class="z-button z-button-text">Text button</button>
-```
-
-### Sizes & Icon Buttons
-
-Size modifiers scale height and padding: `z-button-xsmall`, `z-button-small`, `z-button-medium`, `z-button-large`. Add `z-button-icon` for a square icon-only button, and always give it an `aria-label`.
-
-```html
-<button type="button" class="z-button z-button-primary z-button-xsmall">XSmall</button>
-<button type="button" class="z-button z-button-primary z-button-small">Small</button>
-<button type="button" class="z-button z-button-primary z-button-medium">Medium</button>
-<button type="button" class="z-button z-button-primary z-button-large">Large</button>
-<button type="button" class="z-button z-button-secondary z-button-icon z-button-small" aria-label="Search">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-    <circle cx="11" cy="11" r="7"></circle>
-    <path d="m20 20-3.5-3.5"></path>
-  </svg>
-</button>
-```
-
-> **Tip:** The xsmall and small sizes also switch to the small global font size.
-
-### Button Group
-
-Wrap buttons in `z-button-group` to merge them into one segmented control: shared radius and shadow, collapsed borders between segments. Mark the active segment with `z-active`.
-
-```html
-<div class="z-button-group">
-  <button type="button" class="z-button z-button-secondary">Day</button>
-  <button type="button" class="z-button z-button-secondary z-active">Week</button>
-  <button type="button" class="z-button z-button-secondary">Month</button>
-</div>
-```
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -85,8 +24,8 @@ Wrap buttons in `z-button-group` to merge them into one segmented control: share
 | `--z-button-icon-size` | `1rem` | `.z-button` | `height`, `width` | Width and height of icons inside the button. |
 | `--z-button-line-height` | `var(--z-global-line-height)` | `.z-button` | `line-height` | Label line height. |
 | `--z-button-padding` | `var(--z-button-padding-block) var(--z-button-padding-inline)` | `.z-button` | `padding` | Shorthand padding assembled from the block and inline padding variables. |
-| `--z-button-padding-block` | `calc( var(--z-global-font-size) * var(--z-interactive-padding-block-multiplier) )` | `.z-button` | — | Vertical padding; feeds `--z-button-padding`. |
-| `--z-button-padding-inline` | `calc( var(--z-global-font-size) * var(--z-interactive-padding-inline-multiplier) )` | `.z-button` | — | Horizontal padding; feeds `--z-button-padding`. |
+| `--z-button-padding-block` | `calc( var(--z-global-font-size) * var(--z-interactive-padding-block-multiplier) )` | `.z-button` | `padding` | Vertical padding; feeds `--z-button-padding`. |
+| `--z-button-padding-inline` | `calc( var(--z-global-font-size) * var(--z-interactive-padding-inline-multiplier) )` | `.z-button` | `padding` | Horizontal padding; feeds `--z-button-padding`. |
 | `--z-button-radius` | `var(--z-global-radius)` | `.z-button` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` | Corner radius. |
 | `--z-button-shadow` | `var(--z-global-shadow-small)` | `.z-button` | `box-shadow` | Box shadow. |
 
@@ -134,50 +73,6 @@ Wrap buttons in `z-button-group` to merge them into one segmented control: share
 
 - **Kind:** css
 - **Category:** general
-
-## Examples
-
-### Image & Initials
-
-Put an `img` or a `.z-avatar-text` span inside `.z-avatar`. Add `z-avatar-rounded` for a circle and `z-avatar-bordered` for a border ring with inner padding.
-
-```html
-<span class="z-avatar">
-  <img
-    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%236366f1'/%3E%3Ccircle cx='50' cy='38' r='16' fill='%23e0e7ff'/%3E%3Cellipse cx='50' cy='78' rx='26' ry='18' fill='%23e0e7ff'/%3E%3C/svg%3E"
-    alt="Ada Lovelace"
-  />
-</span>
-<span class="z-avatar z-avatar-rounded">
-  <span class="z-avatar-text">AL</span>
-</span>
-<span class="z-avatar z-avatar-rounded z-avatar-bordered">
-  <span class="z-avatar-text">GH</span>
-</span>
-```
-
-> **Note:** Images fill the container with `object-fit: cover`; size the avatar with `--z-avatar-size`.
-
-### Status Dot
-
-Combine one position class (`z-avatar-dot` defaults to bottom-right; also `-top`, `-top-right`, `-right`, `-bottom`, `-bottom-left`, `-left`, `-top-left`) with one color class (`-success`, `-danger`, `-warning`, `-info`, `-muted`).
-
-```html
-<span class="z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-success">
-  <span class="z-avatar-text">ON</span>
-</span>
-<span class="z-avatar z-avatar-rounded z-avatar-dot-top-right z-avatar-dot-danger">
-  <span class="z-avatar-text">AL</span>
-</span>
-<span class="z-avatar z-avatar-rounded z-avatar-dot-bottom-left z-avatar-dot-warning">
-  <span class="z-avatar-text">GH</span>
-</span>
-<span class="z-avatar z-avatar-rounded z-avatar-dot-left z-avatar-dot-muted">
-  <span class="z-avatar-text">AF</span>
-</span>
-```
-
-> **Tip:** Tune the dot with `--z-avatar-dot-size` and `--z-avatar-dot-border`.
 
 ## CSS Variables
 
@@ -238,32 +133,6 @@ Combine one position class (`z-avatar-dot` defaults to bottom-right; also `-top`
 - **Kind:** css
 - **Category:** general
 
-## Examples
-
-### Counts & Statuses
-
-Add `z-badge` to an inline element. Badges size themselves to their content with a minimum width, so single digits stay circular.
-
-```html
-<span class="z-badge">4</span>
-<span class="z-badge">12</span>
-<span class="z-badge">99+</span>
-<span class="z-badge">New</span>
-```
-
-### Semantic Schemes
-
-Semantic schemes tint the background and border while keeping the text in the scheme color: `z-badge-danger`, `z-badge-warning`, `z-badge-info`, `z-badge-success`.
-
-```html
-<span class="z-badge z-badge-danger">Failed</span>
-<span class="z-badge z-badge-warning">Pending</span>
-<span class="z-badge z-badge-info">Beta</span>
-<span class="z-badge z-badge-success">Active</span>
-```
-
-> **Note:** For solid-filled pills use the label component instead.
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -308,41 +177,6 @@ Semantic schemes tint the background and border while keeping the text in the sc
 - **Kind:** css
 - **Category:** navigation
 
-## Examples
-
-### Basic Trail
-
-Wrap each crumb in an `li` inside `.z-breadcrumb`. Dividers are inserted automatically before every crumb except the first; the last crumb is emphasized.
-
-```html
-<nav aria-label="Breadcrumb">
-  <ul class="z-breadcrumb">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#docs">Docs</a></li>
-    <li><span aria-current="page">Components</span></li>
-  </ul>
-</nav>
-```
-
-> **Tip:** Render the current page as a `span` (or an anchor without `href`) and mark it with `aria-current="page"`.
-
-### Custom Divider & Disabled Crumb
-
-Set `--z-breadcrumb-divider` to any quoted character and adjust its spacing with the margin variables. Add `z-disabled` to a crumb's `li` to mute it and block pointer events.
-
-```html
-<nav aria-label="Breadcrumb">
-  <ul
-    class="z-breadcrumb"
-    style="--z-breadcrumb-divider: '›'; --z-breadcrumb-divider-margin-start: 0.75rem"
-  >
-    <li><a href="#account">Account</a></li>
-    <li class="z-disabled"><a href="#billing">Billing</a></li>
-    <li><span aria-current="page">Invoices</span></li>
-  </ul>
-</nav>
-```
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -381,42 +215,6 @@ Set `--z-breadcrumb-divider` to any quoted character and adjust its spacing with
 
 - **Kind:** css
 - **Category:** layout
-
-## Examples
-
-### Header, Body & Footer
-
-Compose `.z-card` from `.z-card-header`, `.z-card-body`, and `.z-card-footer`. Use `.z-card-title` for the heading. Adjacent regions collapse their shared padding automatically.
-
-```html
-<div class="z-card">
-  <div class="z-card-header">
-    <h3 class="z-card-title">Project update</h3>
-  </div>
-  <div class="z-card-body">
-    <p>The rollout reached all pilot components this week.</p>
-  </div>
-  <div class="z-card-footer">
-    <button type="button" class="z-button z-button-primary z-button-small">Read more</button>
-  </div>
-</div>
-```
-
-### Color Schemes
-
-Scheme modifiers recolor the surface, border, and text: `z-card-primary`, `z-card-secondary`, `z-card-danger`, `z-card-success`, `z-card-warning`, `z-card-info`, `z-card-muted`.
-
-```html
-<div class="z-card z-card-primary">
-  <div class="z-card-body">Primary surface</div>
-</div>
-<div class="z-card z-card-secondary">
-  <div class="z-card-body">Secondary surface</div>
-</div>
-<div class="z-card z-card-muted">
-  <div class="z-card-body">Muted surface</div>
-</div>
-```
 
 ## CSS Variables
 
@@ -478,32 +276,6 @@ Scheme modifiers recolor the surface, border, and text: `z-card-primary`, `z-car
 - **Kind:** css
 - **Category:** general
 
-## Examples
-
-### Solid Labels
-
-Add `z-label` to an inline element for a solid-filled pill. `z-label-primary` and `z-label-secondary` use the brand palettes.
-
-```html
-<span class="z-label">Default</span>
-<span class="z-label z-label-primary">Primary</span>
-<span class="z-label z-label-secondary">Secondary</span>
-```
-
-### Semantic Schemes
-
-Semantic schemes fill the label with the scheme color and switch text to white: `z-label-danger`, `z-label-warning`, `z-label-info`, `z-label-success`. `z-label-destructive` draws from the separate destructive palette tokens.
-
-```html
-<span class="z-label z-label-danger">Failed</span>
-<span class="z-label z-label-warning">Pending</span>
-<span class="z-label z-label-info">Beta</span>
-<span class="z-label z-label-success">Active</span>
-<span class="z-label z-label-destructive">Delete</span>
-```
-
-> **Note:** For faint-tinted pills use the badge component instead.
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -552,35 +324,6 @@ Semantic schemes fill the label with the scheme color and switch text to white: 
 - **Kind:** css
 - **Category:** layout
 
-## Examples
-
-### Horizontal, Small & Vertical
-
-Use `hr.z-hr` for a full-width rule, `.z-divider-small` for a short centered line, and `.z-divider-vertical` for a vertical separator.
-
-```html
-<p>Above the rule</p>
-<hr class="z-hr" />
-<p>Below the rule</p>
-<div class="z-divider-small"></div>
-<div class="z-divider-vertical"></div>
-```
-
-### Custom Size & Color
-
-Set `--z-divider-small-width`, `--z-divider-vertical-height`, and the border-color variables inline or in a stylesheet.
-
-```html
-<div
-  class="z-divider-small"
-  style="--z-divider-small-width: 6rem; --z-divider-small-border-color: var(--z-primary)"
-></div>
-<div
-  class="z-divider-vertical"
-  style="--z-divider-vertical-height: 3rem; --z-divider-vertical-border-color: var(--z-danger)"
-></div>
-```
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -598,6 +341,7 @@ Set `--z-divider-small-width`, `--z-divider-vertical-height`, and the border-col
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |
+| `.z-divider` | `root` | `.z-divider` | Base reset for any element whose class contains `z-divider`: no border, 1px height. |
 | `.z-divider-small` | `modifier` | `.z-divider` | Short centered horizontal rule, 100px wide by default. |
 | `.z-divider-vertical` | `modifier` | `.z-divider` | Vertical rule, 100px tall by default, centered horizontally. |
 | `.z-hr` | `element` | `.z-divider` | Full-width horizontal rule for `hr` elements. |
@@ -624,24 +368,6 @@ Set `--z-divider-small-width`, `--z-divider-vertical-height`, and the border-col
 
 - **Kind:** css
 - **Category:** general
-
-## Examples
-
-### Link Styles
-
-`z-link` underlines; `z-link-muted` softens the color; `z-link-text` underlines only on hover; `z-link-reset` strips link styling. Wrap a group in `z-link-toggle` so hovering the parent reveals the child links.
-
-```html
-<p><a href="#docs" class="z-link">Underlined link</a></p>
-<p><a href="#docs" class="z-link-muted">Muted link</a></p>
-<p><a href="#docs" class="z-link-text">Hover to underline</a></p>
-<p><a href="#docs" class="z-link-reset">Reset link</a></p>
-<p class="z-link-toggle">
-  <a href="#docs" class="z-link-text">Toggle parent</a>
-  <span> · </span>
-  <a href="#docs" class="z-link-muted">muted child</a>
-</p>
-```
 
 ## CSS Variables
 
@@ -680,66 +406,6 @@ Set `--z-divider-small-width`, `--z-divider-vertical-height`, and the border-col
 
 - **Kind:** css
 - **Category:** general
-
-## Examples
-
-### Spacing & Nesting
-
-Add `z-list` to a `ul` or `ol`. Items get consistent top margins, nested lists indent, and the last child of each item loses its bottom margin.
-
-```html
-<ul class="z-list">
-  <li>First item</li>
-  <li>
-    Second item
-    <ul>
-      <li>Nested item</li>
-      <li>Another nested item</li>
-    </ul>
-  </li>
-  <li>Third item</li>
-</ul>
-```
-
-### Marker Styles & Colors
-
-Pick a marker style (`z-list-disc`, `-circle`, `-square`, `-decimal`, `-hyphen`) and optionally a marker color (`z-list-muted`, `-primary`, `-secondary`). Colors style the `::marker` pseudo-element.
-
-```html
-<ul class="z-list z-list-disc z-list-primary">
-  <li>Primary disc marker</li>
-  <li>Another item</li>
-</ul>
-<ul class="z-list z-list-square z-list-muted">
-  <li>Muted square marker</li>
-  <li>Another item</li>
-</ul>
-<ol class="z-list z-list-decimal z-list-secondary">
-  <li>Secondary decimal marker</li>
-  <li>Another item</li>
-</ol>
-<ul class="z-list z-list-hyphen">
-  <li>Hyphen marker</li>
-  <li>Another item</li>
-</ul>
-```
-
-### Divider & Striped
-
-`z-list-divider` adds a top border and spacing between items; `z-list-striped` pads items and tints odd rows. Both are tunable through their `--z-list-divider-*` and `--z-list-striped-*` variables.
-
-```html
-<ul class="z-list z-list-divider">
-  <li>Separated item one</li>
-  <li>Separated item two</li>
-  <li>Separated item three</li>
-</ul>
-<ul class="z-list z-list-striped">
-  <li>Striped item one</li>
-  <li>Striped item two</li>
-  <li>Striped item three</li>
-</ul>
-```
 
 ## CSS Variables
 
@@ -803,20 +469,6 @@ Pick a marker style (`z-list-disc`, `-circle`, `-square`, `-decimal`, `-hyphen`)
 - **Kind:** css
 - **Category:** feedback
 
-## Examples
-
-### Determinate & Indeterminate
-
-Add `z-progress` to a native `<progress>` element. Set `value` and `max` for determinate progress; omit `value` for an indeterminate bar. The value bar animates when the value changes.
-
-```html
-<progress class="z-progress" value="40" max="100">40%</progress>
-<progress class="z-progress" value="75" max="100">75%</progress>
-<progress class="z-progress">Loading…</progress>
-```
-
-> **Tip:** Recolor with `--z-progress-track-color` and `--z-progress-value-color`; resize with `--z-progress-height`.
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -858,105 +510,6 @@ Add `z-progress` to a native `<progress>` element. Set `value` and `max` for det
 
 - **Kind:** css
 - **Category:** data
-
-## Examples
-
-### Basic Table
-
-Add `z-table` to a native `<table>`. Headers, caption, and footer get their own typography; cells share `--z-table-cell-padding`.
-
-```html
-<table class="z-table">
-  <caption>
-    Team roster
-  </caption>
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Role</th>
-      <th>Status</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Ada</td>
-      <td>Engineer</td>
-      <td>Active</td>
-    </tr>
-    <tr>
-      <td>Grace</td>
-      <td>Admiral</td>
-      <td>Active</td>
-    </tr>
-  </tbody>
-  <tfoot>
-    <tr>
-      <td colspan="3">2 members</td>
-    </tr>
-  </tfoot>
-</table>
-```
-
-### Divider, Striped, Hover & Sizes
-
-Combine modifiers on the table: `z-table-divider`, `z-table-striped`, `z-table-hover`, `z-table-middle`, `z-table-justify`, and the `z-table-small` / `z-table-large` padding sizes. Mark a selected row with `z-active`.
-
-```html
-<table class="z-table z-table-divider z-table-striped z-table-hover z-table-small">
-  <thead>
-    <tr>
-      <th class="z-table-expand">Plan</th>
-      <th class="z-table-shrink">Price</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Starter</td>
-      <td>$9</td>
-    </tr>
-    <tr class="z-active">
-      <td>Pro</td>
-      <td>$29</td>
-    </tr>
-    <tr>
-      <td>Team</td>
-      <td>$99</td>
-    </tr>
-  </tbody>
-</table>
-```
-
-> **Tip:** Use `z-table-shrink` on a cell to collapse its column and `z-table-expand` to claim the remaining width.
-
-### Responsive Labels
-
-Add `z-table-responsive` and give every body cell a `data-label` with its column header. Below 48rem the header hides and each cell shows its label beside the value. `z-table-responsive-compact` tightens the layout; `z-table-responsive-stack` puts labels above values.
-
-```html
-<table class="z-table z-table-responsive">
-  <thead>
-    <tr>
-      <th>Invoice</th>
-      <th>Date</th>
-      <th>Amount</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td data-label="Invoice">#1024</td>
-      <td data-label="Date">2026-11-01</td>
-      <td data-label="Amount">$120</td>
-    </tr>
-    <tr>
-      <td data-label="Invoice">#1025</td>
-      <td data-label="Date">2026-11-15</td>
-      <td data-label="Amount">$80</td>
-    </tr>
-  </tbody>
-</table>
-```
-
-> **Tip:** Drag the preview width across the 48rem breakpoint to see the layout switch.
 
 ## CSS Variables
 
@@ -1019,3 +572,1079 @@ Add `z-table-responsive` and give every body cell a `data-label` with its column
 - [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
 - [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
 - [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+---
+
+# Tab (`.z-tab`)
+
+> Underline and pill tablist styles with horizontal, bottom, and left/right layouts, plus a sliding active indicator driven by the Switcher controller.
+
+- **Kind:** css
+- **Category:** navigation
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-tab-active-border-color` | `var(--z-primary)` | `.z-tab > .z-active > a, .z-tab > .z-active > button` | `border-color` | Border color of the active tab's underline or side bar. |
+| `--z-tab-active-border-color-o` | `100%` | `.z-tab > .z-active > a, .z-tab > .z-active > button` | `border-color` | Opacity applied to the active border color. |
+| `--z-tab-alt-active-bg` | `var(--z-bg)` | `.z-tab-alt` | `background-color` | Background of the active pill, also used by the sliding indicator. |
+| `--z-tab-alt-active-shadow` | `var(--z-global-shadow-small)` | `.z-tab-alt` | `box-shadow` | Shadow of the active pill and the sliding indicator. |
+| `--z-tab-alt-padding` | `0.25rem` | `.z-tab-alt` | `padding` | Outer padding of the pill tablist track. |
+| `--z-tab-alt-padding-inner` | `0 0.75rem` | `.z-tab-alt` | `padding` | Inner padding of each pill tab link. |
+| `--z-tab-alt-radius` | `var(--z-global-radius)` | `.z-tab-alt` | `border-radius` | Corner radius of the pill tablist track. |
+| `--z-tab-alt-radius-inner` | `var(--z-global-radius-small)` | `.z-tab-alt` | `border-radius` | Corner radius of the active pill and the sliding indicator. |
+| `--z-tab-alt-transition` | `150ms cubic-bezier(0.16, 1, 0.3, 1)` | `.z-tab-alt` | `transition` | Transition timing for pill color and indicator movement. |
+| `--z-tab-border-color` | `var(--z-border)` | `.z-tab` | `border-bottom`, `border-left` | Color of the tablist baseline (the bottom border, or the side border in left/right layouts). |
+| `--z-tab-border-o` | `var(--z-border-o)` | `.z-tab` | `border-bottom`, `border-left` | Opacity applied to the baseline color. |
+| `--z-tab-font-size` | `var(--z-global-font-size-small)` | `.z-tab` | `font-size` | Font size of tab links. |
+| `--z-tab-indicator-color` | `var(--z-primary)` | `.z-tab` | `background-color` | Color of the sliding active indicator. |
+| `--z-tab-indicator-h` | `0px` | `.z-tab[data-indicator-ready]::after` | `height`, `transform` | Height of the active tab, written by the switcher at runtime to size the indicator. |
+| `--z-tab-indicator-o` | `100%` | `.z-tab` | `background-color` | Opacity applied to the indicator color. |
+| `--z-tab-indicator-w` | `0px` | `.z-tab[data-indicator-ready]::after` | `transform`, `width` | Width of the active tab, written by the switcher at runtime to size the indicator. |
+| `--z-tab-indicator-x` | `0px` | `.z-tab[data-indicator-ready]::after` | `transform` | Horizontal offset of the active tab, written by the switcher at runtime to position the indicator. |
+| `--z-tab-indicator-y` | `0px` | `.z-tab[data-indicator-ready]::after` | `transform` | Vertical offset of the active tab, written by the switcher at runtime to position the indicator. |
+| `--z-tab-item-padding` | `0.3125rem 0.625rem` | `.z-tab` | `padding` | Padding of each tab link. |
+| `--z-tab-link-color` | `var(--z-muted-f)` | `.z-tab > * > a, .z-tab > * > button` | `color` | Text color of inactive tab links. |
+| `--z-tab-link-color-o` | `100%` | `.z-tab > * > a, .z-tab > * > button` | `color` | Opacity applied to the inactive link color. |
+| `--z-tab-link-gap` | `0.25em` | `.z-tab` | `column-gap` | Gap between a tab link's icon and its label. |
+| `--z-tab-link-hover-color` | `var(--z-bg-f)` | `.z-tab > * > a, .z-tab > * > button` | `color` | Text color of tab links on hover. |
+| `--z-tab-link-hover-color-o` | `100%` | `.z-tab > * > a, .z-tab > * > button` | `color` | Opacity applied to the hover link color. |
+| `--z-tab-transition` | `150ms cubic-bezier(0.16, 1, 0.3, 1)` | `.z-tab` | `transition` | Transition timing for tab link color and indicator movement. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-tab` | `root` | `.z-tab` | Underline tablist: a flex list of links or buttons sharing a baseline, with an active underline. Mark the active item `.z-active` and disabled items `.z-disabled`. |
+| `.z-tab-alt` | `element` | `.z-tab` | Pill-style tablist variant: a rounded track whose active item is a raised pill. Use in place of `.z-tab`. |
+| `.z-tab-bottom` | `modifier` | `.z-tab` | Moves the baseline and the active border to the top edge of the tablist. |
+| `.z-tab-left` | `modifier` | `.z-tab` | Vertical tablist drawn on the left side, with the baseline and active bar on its right edge. |
+| `.z-tab-right` | `modifier` | `.z-tab` | Vertical tablist drawn on the right side, with the baseline and active bar on its left edge. |
+
+## Notes
+
+- This component is styling only: switching behavior, keyboard navigation, and the sliding indicator come from the Switcher controller (`z-switcher`).
+- The `--z-tab-indicator-x/y/w/h` variables and the `data-indicator-ready` / `data-indicator-animate` attributes are written by the switcher at runtime; theme them rather than setting them by hand.
+- Without the switcher, mark the active item `.z-active` yourself; the static underline or pill still renders.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+## Related
+
+- [Switcher](https://0build.dev/docs/components/switcher.md)
+
+---
+
+# Form (`.z-input`)
+
+> Styling for native form controls: inputs, selects, textareas, radios, checkboxes, ranges, toggle switches, labels, icons, sizes, and selectable card/field layouts.
+
+- **Kind:** css
+- **Category:** inputs
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-form-checkbox-image` | `` | `.z-checkbox:checked` | `background-image` | Background image drawn for a checked checkbox (the check mark). |
+| `--z-form-checkbox-image-indeterminate` | `` | `.z-checkbox:indeterminate` | `background-image` | Background image drawn for an indeterminate checkbox (the dash). |
+| `--z-form-danger-ring-color` | `var(--z-danger)` | `.z-form-danger:focus` | `outline-color` | Focus ring color for fields marked `.z-form-danger`. |
+| `--z-form-danger-ring-color-o` | `100%` | `.z-form-danger:focus` | `outline-color` | Opacity applied to the danger focus ring color. |
+| `--z-form-focus-ring-color` | `var(--z-focus)` | `.z-input:focus, .z-select:focus, .z-textarea:focus, .z-input-fake:focus` | `outline`, `outline-color` | Focus ring color for inputs, selects, textareas, and fake inputs. |
+| `--z-form-focus-ring-color-o` | `100%` | `.z-input:focus, .z-select:focus, .z-textarea:focus, .z-input-fake:focus` | `outline`, `outline-color` | Opacity applied to the focus ring color. |
+| `--z-form-icon-width` | `2.5rem` | `.z-form-icon, .z-input` | `padding-left`, `padding-right`, `width` | Width reserved for a leading or trailing form icon; the input pads itself by this amount. |
+| `--z-form-input-bg` | `transparent` | `.z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card` | `background-color` | Background color of inputs, selects, textareas, fake inputs, and radio cards. |
+| `--z-form-input-border-color` | `var(--z-input)` | `.z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card` | `border-color` | Border color of the shared input base. |
+| `--z-form-input-border-color-o` | `var(--z-input-o)` | `.z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card` | `border-color` | Opacity applied to the input border color. |
+| `--z-form-input-color` | `var(--z-bg-f)` | `.z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card` | `color` | Text color of the shared input base. |
+| `--z-form-input-color-o` | `100%` | `.z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card` | `color` | Opacity applied to the input text color. |
+| `--z-form-input-font-size` | `var(--z-global-font-size-small)` | `.z-form-xsmall` | `font-size` | Font size of controls; overridden by the small and extra-small size variants. |
+| `--z-form-input-height` | `calc(var(--z-global-font-size) * var(--z-interactive-height-multiplier))` | `.z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card` | `height` | Computed control height from the global font size and the interactive height multiplier. |
+| `--z-form-input-line-height` | `var(--z-global-line-height-small)` | `.z-form-xsmall` | `line-height` | Line height of controls; overridden by the small and extra-small size variants. |
+| `--z-form-input-padding` | `var(--z-form-input-padding-block) var(--z-form-input-padding-inline)` | `.z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card` | `padding` | Shorthand padding of the shared input base, composed from the block and inline padding variables. |
+| `--z-form-input-padding-block` | `calc( var(--z-global-font-size) * var(--z-interactive-padding-block-multiplier) )` | `.z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card` | `padding` | Block (vertical) padding of controls, derived from the interactive padding multiplier. |
+| `--z-form-input-padding-inline` | `calc( var(--z-global-font-size) * var(--z-interactive-padding-inline-multiplier) )` | `.z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card` | `padding` | Inline (horizontal) padding of controls, derived from the interactive padding multiplier. |
+| `--z-form-input-radius` | `` | `.z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card` | `border-radius` | Corner radius of the shared input base; supplied by the theme. |
+| `--z-form-input-shadow` | `` | `.z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card` | `box-shadow` | Box shadow of the shared input base; supplied by the theme. |
+| `--z-form-radio-border-color` | `var(--z-input)` | `.z-radio, .z-checkbox` | `border` | Border color of radios and checkboxes. |
+| `--z-form-radio-border-color-o` | `var(--z-input-o)` | `.z-radio, .z-checkbox` | `border` | Opacity applied to the radio/checkbox border color. |
+| `--z-form-radio-focus-ring-color` | `var(--z-form-radio-checked-border-color)` | `.z-radio:focus, .z-checkbox:focus` | `outline` | Focus ring color for radios and checkboxes; defaults to the checked border color. |
+| `--z-form-radio-focus-ring-color-o` | `30%` | `.z-radio:focus, .z-checkbox:focus` | `outline` | Opacity applied to the radio/checkbox focus ring color. |
+| `--z-form-radio-image` | `` | `.z-radio:checked` | `background-image` | Background image drawn for a checked radio (the dot). |
+| `--z-form-radio-indeterminate-bg` | `var(--z-muted)` | `.z-checkbox:indeterminate` | `background-color` | Background color of an indeterminate checkbox. |
+| `--z-form-radio-indeterminate-bg-o` | `8%` | `.z-checkbox:indeterminate` | `background-color` | Opacity applied to the indeterminate background color. |
+| `--z-form-radio-indeterminate-border-color` | `var(--z-muted)` | `.z-checkbox:indeterminate` | `border-color` | Border color of an indeterminate checkbox. |
+| `--z-form-radio-indeterminate-border-color-o` | `32%` | `.z-checkbox:indeterminate` | `border-color` | Opacity applied to the indeterminate border color. |
+| `--z-form-radio-radius` | `` | `.z-radio, .z-checkbox` | `border-radius` | Corner radius of radios and checkboxes; supplied by the theme (radios override it to a circle). |
+| `--z-form-radio-shadow` | `` | `.z-radio, .z-checkbox` | `box-shadow` | Box shadow of radios and checkboxes; supplied by the theme. |
+| `--z-form-toggle-switch-shadow` | `` | `.z-toggle-switch` | `box-shadow` | Box shadow of the toggle switch; supplied by the theme. |
+| `--z-radio-card-checked-border-color` | `var(--z-bg-f)` | `.z-radio-card` | — | Border color token for a checked radio card, overridden by `.z-form-danger`; currently declared but not consumed by any rule. |
+| `--z-radio-card-gap` | `0.5rem` | `.z-radio-card` | `column-gap` | Gap between a radio card's control and its text column. |
+| `--z-range-thumb-bg` | `var(--z-bg)` | `.z-range` | `background-color` | Background color of the range thumb. |
+| `--z-range-thumb-bg-o` | `100%` | `.z-range` | `background-color` | Opacity applied to the range thumb color. |
+| `--z-range-thumb-border-color` | `var(--z-primary)` | `.z-range` | `border`, `border-color` | Border color of the range thumb. |
+| `--z-range-thumb-border-color-o` | `50%` | `.z-range` | `border`, `border-color` | Opacity applied to the range thumb border color. |
+| `--z-range-thumb-margin-top` | `-7px` | `.z-range` | `margin-top` | Vertical offset that centers the range thumb on the track. |
+| `--z-range-thumb-radius` | `500px` | `.z-range` | `border-radius` | Corner radius of the range thumb. |
+| `--z-range-thumb-size` | `1rem` | `.z-range` | `height`, `width` | Height and width of the range thumb. |
+| `--z-range-track-bg` | `var(--z-primary)` | `.z-range` | `background-color` | Background color of the range track. |
+| `--z-range-track-bg-o` | `20%` | `.z-range` | `background-color` | Opacity applied to the range track color. |
+| `--z-range-track-height` | `3px` | `.z-range` | `height` | Height of the range track. |
+| `--z-range-track-radius` | `500px` | `.z-range` | `border-radius` | Corner radius of the range track. |
+| `--z-toggle-field-gap` | `1rem` | `.z-toggle-field` | `column-gap` | Gap between a toggle field's text and its switch. |
+| `--z-toggle-switch-bg` | `var(--z-input)` | `.z-toggle-switch` | `background-color` | Background color of the unchecked toggle switch track. |
+| `--z-toggle-switch-bg-o` | `var(--z-input-o)` | `.z-toggle-switch` | `background-color` | Opacity applied to the toggle switch track color. |
+| `--z-toggle-switch-height` | `1.25rem` | `.z-toggle-switch` | `height` | Height of the toggle switch track. |
+| `--z-toggle-switch-knob-bg` | `var(--z-bg)` | `.z-toggle-switch` | `background-color` | Background color of the toggle switch knob. |
+| `--z-toggle-switch-knob-bg-o` | `100%` | `.z-toggle-switch` | `background-color` | Opacity applied to the toggle switch knob color. |
+| `--z-toggle-switch-width` | `2.25rem` | `.z-toggle-switch` | `width` | Width of the toggle switch track. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-checkbox` | `element` | `.z-input` | Native checkbox styled as a custom square; the check and indeterminate marks come from background images. |
+| `.z-fieldset` | `element` | `.z-input` | Fieldset wrapper with `min-width: 0` so it can shrink inside flex/grid layouts. |
+| `.z-form-blank` | `element` | `.z-input` | Removes an input's background, border, and shadow, and suppresses the focus outline. |
+| `.z-form-custom` | `element` | `.z-input` | Wrapper that overlays a native `<select>` or file `<input>` transparently on top of custom-styled content. |
+| `.z-form-danger` | `modifier` | `.z-input` | Marks a field invalid: switches the focus ring (and radio-card border) to the danger color. |
+| `.z-form-help` | `element` | `.z-input` | Small helper text below a field. |
+| `.z-form-icon` | `modifier` | `.z-input` | Icon positioned inside an input's leading edge; the input pads itself to make room. |
+| `.z-form-icon-flip` | `element` | `.z-input` | Moves the form icon to the trailing edge of the input. |
+| `.z-form-label` | `element` | `.z-input` | Field label typography. |
+| `.z-form-label-required` | `element` | `.z-input` | Appends a danger-colored asterisk to a required field's label. |
+| `.z-form-large` | `modifier` | `.z-input` | Large control size: taller height and larger padding. |
+| `.z-form-medium` | `modifier` | `.z-input` | Medium (default) control size. |
+| `.z-form-small` | `modifier` | `.z-input` | Small control size with smaller font and line height. |
+| `.z-form-stacked` | `element` | `.z-input` | Stacks labels above their fields by making `.z-form-label` block-level. |
+| `.z-form-xsmall` | `modifier` | `.z-input` | Extra-small control size with smaller font and line height. |
+| `.z-inline` | `element` | `.z-input` | Inline-block wrapper that keeps an input and its icon aligned on one line. |
+| `.z-input` | `root` | `.z-input` | Root class for native text inputs; also the shared base style for selects, textareas, fake inputs, and radio cards. |
+| `.z-input-fake` | `element` | `.z-input` | Non-input element styled to look like an input, such as a custom select trigger. |
+| `.z-radio` | `element` | `.z-input` | Native radio styled as a custom circle; the checked dot comes from a background image. |
+| `.z-radio-card` | `modifier` | `.z-input` | Selectable card wrapping a radio/checkbox with a label and description; highlights its border when checked. |
+| `.z-radio-card-body` | `element` | `.z-input` | Text column of a radio card, holding the label and description. |
+| `.z-radio-card-control` | `element` | `.z-input` | Leading column of a radio card that holds and vertically centers the radio/checkbox. |
+| `.z-radio-card-description` | `element` | `.z-input` | Muted description text inside a radio card. |
+| `.z-radio-card-label` | `element` | `.z-input` | Label text inside a radio card. |
+| `.z-range` | `element` | `.z-input` | Native range slider with a custom track and thumb. |
+| `.z-select` | `element` | `.z-input` | Native `<select>` styled to match inputs; single selects drop the native arrow, while `multiple`/`size` selects grow and resize vertically. |
+| `.z-textarea` | `element` | `.z-input` | Native textarea styled to match inputs, with a two-line minimum height. |
+| `.z-toggle-field` | `element` | `.z-input` | Row pairing a label/description with a toggle switch, spaced apart and clickable as a whole. |
+| `.z-toggle-field-body` | `element` | `.z-input` | Text column of a toggle field, holding the label and description. |
+| `.z-toggle-field-control` | `element` | `.z-input` | Trailing column of a toggle field that holds and centers the switch. |
+| `.z-toggle-field-description` | `element` | `.z-input` | Muted description text inside a toggle field. |
+| `.z-toggle-field-label` | `element` | `.z-input` | Label text inside a toggle field. |
+| `.z-toggle-switch` | `element` | `.z-input` | Checkbox styled as a sliding toggle switch. |
+| `.z-toggle-switch-danger` | `element` | `.z-input` | Colors the checked toggle switch with the danger color. |
+| `.z-toggle-switch-primary` | `element` | `.z-input` | Colors the checked toggle switch with the primary color. |
+
+## Accessibility
+
+> Radio cards and toggle fields wrap their native control in a clickable row, so the label activates the control; a disabled control dims the whole row.
+
+> The asterisk added by `.z-form-label-required` is visual only; set the native `required` attribute for semantics.
+
+## Notes
+
+- These classes style native controls; the custom `z-select` dropdown and the `input-*` web components are separate components.
+- Control sizes (`.z-form-xsmall` through `.z-form-large`) work by overriding the global `--z-interactive-*-multiplier` tokens, which recompute the input height and padding.
+- Radio/checkbox marks, input radius and shadow, and the toggle-switch shadow are theme hooks (`--z-form-*-image`, `--z-form-input-radius`, `--z-form-input-shadow`, `--z-form-toggle-switch-shadow`) supplied outside this file.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+---
+
+# Alert (`.z-alert`)
+
+> Dismissible inline message with status variants, styled by CSS and dismissed by the shared close system.
+
+- **Kind:** css
+- **Category:** feedback
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-alert-bg` | `var(--z-muted)` | `.z-alert` | `background-color` | Background base color, mixed with transparency using `--z-alert-bg-o`. |
+| `--z-alert-bg-o` | `4%` | `.z-alert` | `background-color` | Background opacity percentage used in the background color mix. |
+| `--z-alert-border` | `var(--z-border)` | `.z-alert` | `border-color` | Border base color, mixed with transparency using `--z-alert-border-o`. |
+| `--z-alert-border-o` | `var(--z-border-o)` | `.z-alert` | `border-color` | Border opacity percentage used in the border color mix. |
+| `--z-alert-color` | `var(--z-muted-f)` | `.z-alert` | `color` | Text base color, mixed with transparency using `--z-alert-color-o`. |
+| `--z-alert-color-o` | `100%` | `.z-alert` | `color` | Text opacity percentage used in the text color mix. |
+| `--z-alert-radius` | `var(--z-global-radius)` | `.z-alert` | `border-radius` | Corner radius of the alert box. |
+
+## Events
+
+| Event | Cancelable | Detail | Description |
+| --- | --- | --- | --- |
+| `z-alert:before-hide` | ✓ | `{ target: HTMLElement; trigger: HTMLElement \| null }` | Fires on the alert before it is dismissed. Cancelable: `preventDefault()` keeps the alert in the page. Detail carries `target` (the alert) and `trigger` (the clicked close element, or `null`). |
+| `z-alert:hide` | — | `{ target: HTMLElement; trigger: HTMLElement \| null }` | Fires on the alert after dismissal is confirmed, before it is removed. Detail carries `target` and `trigger`. |
+
+## Data Hooks
+
+| Attribute | Values | Applies to | Role | Description |
+| --- | --- | --- | --- | --- |
+| `data-close` | — | `external-trigger` | `trigger` | Dismisses through the shared close system. An empty value closes the nearest `.z-alert` or `[data-dismissible]` ancestor of the trigger; a selector or `#id` value closes that target. Object syntax accepts `target`, `animation` (`false` to remove instantly), and `duration` in milliseconds (default 150). |
+| `data-dismissible` | — | `host` | `marker` | Marks an element as dismissible without the `.z-alert` class; the close system's ancestor search matches `.z-alert, [data-dismissible]`. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-alert` | `root` | `.z-alert` | Root class of the alert box: a padded, bordered, rounded container with a tinted background. |
+| `.z-alert-close` | `element` | `.z-alert` | Close affordance positioned in the top inline-end corner; put `data-close` on the button or link that uses it. |
+| `.z-alert-danger` | `modifier` | `.z-alert` | Danger variant: re-tints background, border, and text with the danger color. |
+| `.z-alert-info` | `modifier` | `.z-alert` | Info variant: re-tints background, border, and text with the info color. |
+| `.z-alert-success` | `modifier` | `.z-alert` | Success variant: re-tints background, border, and text with the success color. |
+| `.z-alert-warning` | `modifier` | `.z-alert` | Warning variant: re-tints background, border, and text with the warning color. |
+
+## Accessibility
+
+> While a timed dismissal runs the alert is set `inert`, removing it from the tab order and accessibility tree before it is removed from the DOM.
+
+## Notes
+
+- Alerts have no component class: dismissal is driven by the shared close singleton (`singletons/close.ts`) through the document-level toggle delegate installed by the essentials bundle.
+- Dismissal plays the `z-closing` transition (default 150 ms) and removes the alert when it ends; `animation: false` or `duration: 0` in the `data-close` value removes it instantly.
+- Unclassed links inside an alert are underlined and medium-weight so they stand out against the tinted background.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+## Related
+
+- [Toast](https://0build.dev/docs/components/toast.md)
+
+---
+
+# Toast (`.z-toaster`)
+
+> Sonner-style stacked notifications created imperatively through `window.zToast`, grouped by screen position, with swipe dismissal and promise helpers.
+
+- **Kind:** css
+- **Category:** feedback
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-toast-base-y` | `0px` | `.z-toast` | `transform` | Computed vertical rest position of the toast (peek or expanded offset). |
+| `--z-toast-bg` | `var(--z-drop)` | `.z-toast` | `background-color` | Background color of a toast; re-tinted by rich colors. |
+| `--z-toast-blur` | `var(--z-global-blur)` | `.z-toast` | `-webkit-backdrop-filter`, `backdrop-filter` | Backdrop blur radius used by the blur classes. |
+| `--z-toast-border-color` | `var(--z-border)` | `.z-toast` | `border` | Border base color, mixed with transparency using `--z-toast-border-o`. |
+| `--z-toast-border-o` | `var(--z-border-o)` | `.z-toast` | `border` | Border opacity percentage used in the border color mix. |
+| `--z-toast-color` | `var(--z-drop-f)` | `.z-toast` | `color` | Text color of a toast; re-tinted by rich colors. |
+| `--z-toast-description-color` | `var(--z-muted-f)` | `.z-toast` | `color` | Text color of the description line. |
+| `--z-toast-dir` | `-1` | `.z-toast` | `transform` | Stacking direction: `-1` for bottom groups, `1` for top groups. |
+| `--z-toast-front-height` | `auto` | `.z-toast[data-mounted='true'][data-expanded='false'][data-front='false']` | `height` | Set by the singleton: measured height of the front toast, used to clip stacked toasts behind it. |
+| `--z-toast-index` | `0` | `.z-toast` | `transform`, `z-index` | Set by the singleton: depth of the toast in the stack (0 = front); drives stacking order, peek offset, and scale. |
+| `--z-toast-initial-height` | `auto` | `.z-toast[data-mounted='true'][data-expanded='true']` | `height` | Set by the singleton: measured natural height of the toast, restored when the stack expands. |
+| `--z-toast-offset` | `0px` | `.z-toast` | `transform` | Set by the singleton: expanded-stack offset of the toast from the group edge. |
+| `--z-toast-padding` | `0.875rem 1rem` | `.z-toast` | `padding` | Inner padding of a toast. |
+| `--z-toast-radius` | `var(--z-global-radius)` | `.z-toast` | `border-radius` | Corner radius of a toast. |
+| `--z-toast-scale` | `1` | `.z-toast` | `transform` | Computed scale of the toast; collapsed stacks shrink by 5% per depth. |
+| `--z-toast-shadow` | `var(--z-global-shadow)` | `.z-toast` | `box-shadow` | Box shadow of a toast. |
+| `--z-toast-swipe-out-x` | `0px` | `.z-toast` | `transform` | Set by the singleton: horizontal exit target of a swipe dismissal. |
+| `--z-toast-swipe-out-y` | `0px` | `.z-toast` | `transform` | Set by the singleton: vertical exit target of a swipe dismissal. |
+| `--z-toast-swipe-x` | `0px` | `.z-toast` | `transform` | Set by the singleton: live horizontal swipe offset. |
+| `--z-toast-swipe-y` | `0px` | `.z-toast` | `transform` | Set by the singleton: live vertical swipe offset. |
+| `--z-toaster-gap` | `0.75rem` | `.z-toaster` | `height` | Gap between toasts when the stack is expanded. |
+| `--z-toaster-offset-x` | `1.5rem` | `.z-toaster` | `inset-inline-end`, `inset-inline-start`, `max-width` | Horizontal distance from the viewport edge. |
+| `--z-toaster-offset-y` | `1.5rem` | `.z-toaster` | `bottom`, `top` | Vertical distance from the viewport edge. |
+| `--z-toaster-peek` | `0.875rem` | `.z-toaster` | `transform` | Visible sliver of each stacked toast when the group is collapsed. |
+| `--z-toaster-width` | `22.25rem` | `.z-toaster` | `width` | Width of the toaster group on wide viewports. |
+| `--z-toaster-z-index` | `1040` | `.z-toaster` | `z-index` | Stacking order of the toaster group. |
+
+## Methods
+
+| Method | Params | Returns | Description |
+| --- | --- | --- | --- |
+| `config()` | `options?: ZToastGlobalConfig` | `Readonly<InternalGlobalConfig>` | Reads or updates the global defaults (position, duration, max, expand, dismissible, closeButton, richColors, blur, gap, offset, cls, stl, i18n) and returns the current configuration. |
+| `danger()` | `input: string \| ZToastOptions`, `options?: ZToastOptions` | `string` | Shows a toast with the danger status icon and coloring; returns its id. |
+| `dismiss()` | `id?: string` | `void` | Dismisses one toast by id, or every toast when called without an id. |
+| `error()` | `input: string \| ZToastOptions`, `options?: ZToastOptions` | `string` | Alias of `danger`. |
+| `info()` | `input: string \| ZToastOptions`, `options?: ZToastOptions` | `string` | Shows a toast with the info status icon and coloring; returns its id. |
+| `loading()` | `input: string \| ZToastOptions`, `options?: ZToastOptions` | `string` | Shows a persistent loading toast with no auto-dismiss timeout; returns its id. |
+| `message()` | `input: string \| ZToastOptions`, `options?: ZToastOptions` | `string` | Shows a neutral toast and returns its id. Accepts a message string or a full options object. |
+| `promise()` | `promise: Promise<T> \| (() => Promise<T>)`, `options: ZToastPromiseOptions<T>` | `ZToastPromiseResult<T>` | Shows a loading toast that updates to success or danger when the promise settles. Branches accept strings, options objects, or functions of the settled value; a missing branch dismisses the toast. Returns the id plus a thenable with `unwrap()`. |
+| `success()` | `input: string \| ZToastOptions`, `options?: ZToastOptions` | `string` | Shows a toast with the success status icon and coloring; returns its id. |
+| `update()` | `id: string`, `input: string \| ZToastOptions`, `options?: ZToastOptions` | `string` | Updates an existing toast in place (same id), merging options and restarting its timer. |
+| `warning()` | `input: string \| ZToastOptions`, `options?: ZToastOptions` | `string` | Shows a toast with the warning status icon and coloring; returns its id. |
+
+## Data Hooks
+
+| Attribute | Values | Applies to | Role | Description |
+| --- | --- | --- | --- | --- |
+| `data-close-button` | — | `descendant` | `marker` | Whether the toast renders a close button. |
+| `data-dismissible` | — | `descendant` | `marker` | Whether swipe dismissal is enabled for the toast. |
+| `data-expanded` | — | `descendant` | `marker` | Whether the group is expanded (hover/focus) or collapsed to the peek stack. |
+| `data-front` | — | `descendant` | `marker` | Whether this toast is the front (newest) item of the collapsed stack. |
+| `data-mounted` | — | `descendant` | `marker` | `false` until the first animation frame, then `true`; drives the enter transition. |
+| `data-position` | — | `descendant` | `marker` | On the toaster group: the screen position (`bottom-right` by default, plus `bottom-left`, `bottom-center`, `top-right`, `top-left`, `top-center`). |
+| `data-removed` | — | `descendant` | `marker` | Set `true` while the toast plays its leave transition. |
+| `data-rich-colors` | — | `descendant` | `marker` | Whether status colors tint the whole toast (from the `richColors` option). |
+| `data-status` | — | `descendant` | `marker` | Toast status (`default`, `success`, `danger`, `warning`, `info`, `loading`); colors the icon and, with rich colors, the whole toast. |
+| `data-swipe-out` | — | `descendant` | `marker` | Set `true` when a swipe dismisses the toast; plays the swipe-out transform. |
+| `data-swiping` | — | `descendant` | `marker` | Set `true` during an active swipe; disables transitions. |
+| `data-toast-id` | — | `descendant` | `marker` | The toast's id, set on its `li` element. |
+| `data-visible` | — | `descendant` | `marker` | Set `false` for toasts beyond the `max` visible count. |
+| `data-x-position` | — | `descendant` | `marker` | On each toast: `left`, `right`, or `center`; used for swipe-direction resistance. |
+| `data-y-position` | — | `descendant` | `marker` | On each toast: `top` or `bottom`, derived from its group; flips the stacking direction and transform origin. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-toast` | `root` | `.z-toaster` | Root class of a single toast (`li`); absolutely positioned in the stack with enter/leave transitions. |
+| `.z-toast-action` | `element` | `.z-toaster` | Primary action button of the toast. |
+| `.z-toast-actions` | `element` | `.z-toaster` | Row holding the action and cancel buttons. |
+| `.z-toast-blur` | `modifier` | `.z-toaster` | Applies a backdrop blur and a slightly translucent background to one toast. |
+| `.z-toast-cancel` | `element` | `.z-toaster` | Cancel button of the toast. |
+| `.z-toast-close` | `element` | `.z-toaster` | Close button in the top inline-end corner, shown when `closeButton` is enabled. |
+| `.z-toast-content` | `element` | `.z-toaster` | Column holding the title and description. |
+| `.z-toast-description` | `element` | `.z-toaster` | Muted secondary line under the title. |
+| `.z-toast-icon` | `element` | `.z-toaster` | Status icon slot at the start of the toast; colored by `data-status`. |
+| `.z-toast-title` | `element` | `.z-toaster` | Medium-weight toast title. |
+| `.z-toaster` | `root` | `.z-toaster` | Root class of the fixed toaster group (`ol` appended to `body`); positions the stack at a screen corner or edge. |
+| `.z-toaster-blur` | `modifier` | `.z-toaster` | Applies the backdrop blur to every toast in the group. |
+
+## Accessibility
+
+> The toaster group is a `role="region"` list with a localized `aria-label` (`Notifications` by default); each toast is a `role="status"` listitem with `aria-live="polite"` (`assertive` for danger and warning).
+
+> Close, action, and cancel buttons are real buttons with localized labels and visible focus outlines.
+
+## Notes
+
+- Toasts are created imperatively (`zToast.success('Saved')`); the toaster group is created on demand and appended to `body`, so no markup is required. The toast pack exposes `window.zToast`.
+- Collapsed stacks peek by `--z-toaster-peek` per item and scale down by 5% per depth; hovering or focusing the group expands it.
+- Auto-dismiss timers pause while the group is expanded or hovered, or the page is hidden; `loading` toasts never auto-dismiss. Default duration is 4000 ms (danger 6000 ms).
+- Toasts can be swiped away along the group's edge direction; `dismissible: false` or interactive content under the pointer blocks the swipe.
+- On viewports up to 40rem wide the group spans the viewport with 1rem side offsets.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+## Related
+
+- [Alert](https://0build.dev/docs/components/alert.md)
+
+---
+
+# Tooltip (`.z-tooltip`)
+
+> Singleton text hint shown on hover or keyboard focus of any `data-tooltip` element, positioned with Floating UI.
+
+- **Kind:** css
+- **Category:** overlays
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-tooltip-bg` | `var(--z-primary)` | `.z-tooltip` | `background-color` | Background base color, mixed with transparency using `--z-tooltip-bg-o`. |
+| `--z-tooltip-bg-o` | `100%` | `.z-tooltip` | `background-color` | Background opacity percentage used in the background color mix. |
+| `--z-tooltip-blur` | `var(--z-global-blur)` | `.z-tooltip` | `-webkit-backdrop-filter`, `backdrop-filter` | Backdrop blur radius used by `.z-tooltip-blur`. |
+| `--z-tooltip-color` | `var(--z-primary-f)` | `.z-tooltip` | `color` | Text base color, mixed with transparency using `--z-tooltip-color-o`. |
+| `--z-tooltip-color-o` | `100%` | `.z-tooltip` | `color` | Text opacity percentage used in the text color mix. |
+| `--z-tooltip-font-size` | `0.75rem` | `.z-tooltip` | `font-size` | Font size of the tooltip text. |
+| `--z-tooltip-line-height` | `1rem` | `.z-tooltip` | `line-height` | Line height of the tooltip text. |
+| `--z-tooltip-max-width` | `208px` | `.z-tooltip` | `max-width` | Maximum width of the tooltip box; text wraps at this width. |
+| `--z-tooltip-padding` | `0.375rem 0.75rem` | `.z-tooltip` | `padding` | Inner padding of the tooltip box. |
+| `--z-tooltip-radius` | `var(--z-global-radius)` | `.z-tooltip` | `border-radius` | Corner radius of the tooltip box. |
+| `--z-tooltip-shadow` | `var(--z-global-shadow-small)` | `.z-tooltip` | `box-shadow` | Box shadow of the tooltip box. |
+| `--z-tooltip-slide-x` | `0` | `.z-tooltip[data-side='top']` | — | Horizontal enter-slide offset for the current side, used by the `z-tooltip-in` keyframes. |
+| `--z-tooltip-slide-y` | `4px` | `.z-tooltip[data-side='top']` | — | Vertical enter-slide offset for the current side, used by the `z-tooltip-in` keyframes. |
+| `--z-tooltip-z-index` | `1030` | `.z-tooltip` | `z-index` | Stacking order of the tooltip element. |
+
+## Events
+
+| Event | Cancelable | Detail | Description |
+| --- | --- | --- | --- |
+| `z-tooltip:hide` | — | `{ trigger: HTMLElement; tooltip: HTMLDivElement }` | Fires on the trigger when its tooltip is hidden, with the same detail shape as `show`. |
+| `z-tooltip:show` | — | `{ trigger: HTMLElement; tooltip: HTMLDivElement }` | Fires on the trigger when its tooltip is shown. Detail carries `trigger` and `tooltip` (the shared tooltip element). |
+
+## Data Hooks
+
+| Attribute | Values | Applies to | Role | Description |
+| --- | --- | --- | --- | --- |
+| `data-side` | — | `descendant` | `marker` | Set by the singleton on the tooltip element to the resolved placement side (`top`, `bottom`, `left`, `right`); selects fixed positioning and the enter-animation direction. |
+| `data-tooltip` | — | `external-trigger` | `config` | Activates the tooltip on the element. The value is the tooltip text, or an option string with `title`/`text`, `pos`/`placement`, `offset`, `delay`, `flip`, `shift`, `blur`, `cls`, and `stl`. A native `title` attribute is stashed and used as fallback text. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-tooltip` | `root` | `.z-tooltip` | Root class of the shared tooltip element (`div#z-tooltip-singleton` appended to `body`); hidden until the singleton adds `z-active`. |
+| `.z-tooltip-blur` | `modifier` | `.z-tooltip` | Applies a backdrop blur and a slightly translucent background; enabled by the `blur` option. |
+
+## Keyboard
+
+| Keys | Action | When |
+| --- | --- | --- |
+| `Escape` | Hides the visible (or pending) tooltip. | — |
+
+## Accessibility
+
+> While shown, the trigger gets `aria-describedby="z-tooltip-singleton"` and the tooltip element has `role="tooltip"`; both are restored on hide.
+
+> Keyboard focus shows the tooltip immediately when `:focus-visible` matches, so keyboard users get the same hint as pointer users.
+
+> A stashed native `title` is restored when the tooltip hides, keeping the browser fallback available.
+
+## Notes
+
+- One shared tooltip element is reused for every trigger; it is created on first use and kept positioned with Floating UI `autoUpdate`.
+- Hover shows after `delay` (default 100 ms); moving to another trigger within 350 ms of the last hide shows immediately (warmup).
+- Touch pointers are ignored, disabled triggers are skipped, and pointerdown hides the tooltip.
+- Placement names map to Floating UI placements (`top-left` → `top-start`, etc.); `flip` and `shift` keep the tooltip inside the viewport.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+---
+
+# Nav (`.z-nav`)
+
+> Vertical and horizontal navigation lists with headers, dividers, nested sub-navs, and dropdown/subnav presentations.
+
+- **Kind:** css
+- **Category:** navigation
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-dropdown-nav-divider-border-color` | `var(--z-border)` | `.z-dropdown-nav` | `border-color` | Dropdown divider base color, mixed with transparency using `--z-dropdown-nav-divider-border-color-o`. |
+| `--z-dropdown-nav-divider-border-color-o` | `var(--z-border-o)` | `.z-dropdown-nav` | `border-color` | Dropdown divider opacity percentage used in the mix. |
+| `--z-dropdown-nav-divider-border-width` | `1px` | `.z-dropdown-nav` | — | Border width of dropdown dividers. |
+| `--z-dropdown-nav-divider-margin` | `0` | `.z-dropdown-nav` | — | Margin of dropdown dividers. |
+| `--z-dropdown-nav-header-margin` | `0.25rem` | `.z-dropdown-nav` | `margin` | Margin of dropdown section headers. |
+| `--z-dropdown-nav-header-padding` | `0.375rem 0.25rem` | `.z-dropdown-nav` | `padding` | Padding of dropdown section headers. |
+| `--z-dropdown-nav-header-weight` | `600` | `.z-dropdown-nav` | — | Font weight of dropdown section headers. |
+| `--z-dropdown-nav-item-hover-bg` | `var(--z-accent)` | `.z-dropdown-nav` | `background-color` | Dropdown hover background base color, mixed with transparency using `--z-dropdown-nav-item-hover-bg-o`. |
+| `--z-dropdown-nav-item-hover-bg-o` | `var(--z-accent-o)` | `.z-dropdown-nav` | `background-color` | Dropdown hover background opacity percentage used in the mix. |
+| `--z-dropdown-nav-item-hover-color` | `var(--z-accent-f)` | `.z-dropdown-nav` | `color` | Dropdown hover text base color, mixed with transparency using `--z-dropdown-nav-item-hover-color-o`. |
+| `--z-dropdown-nav-item-hover-color-o` | `100%` | `.z-dropdown-nav` | `color` | Dropdown hover text opacity percentage used in the mix. |
+| `--z-dropdown-nav-item-margin` | `0.25rem` | `.z-dropdown-nav` | `margin` | Margin between dropdown nav items. |
+| `--z-dropdown-nav-item-padding` | `0.375rem 0.25rem` | `.z-dropdown-nav` | `padding` | Padding of dropdown nav item links. |
+| `--z-nav-divider-color` | `var(--z-border)` | `.z-nav-divider` | `border-color` | Divider base color, mixed with transparency using `--z-nav-divider-color-o`. |
+| `--z-nav-divider-color-o` | `var(--z-border-o)` | `.z-nav-divider` | `border-color` | Divider opacity percentage used in the mix. |
+| `--z-nav-header-margin` | `var(--z-nav-item-margin)` | `.z-nav-header` | `margin` | Margin of section headers. |
+| `--z-nav-header-padding` | `var(--z-nav-item-padding)` | `.z-nav-header` | `padding` | Padding of section headers. |
+| `--z-nav-item-active-bg` | `var(--z-primary)` | `.z-nav-alt` | `background-color` | Active background base color, mixed with transparency using `--z-nav-item-active-bg-o`. |
+| `--z-nav-item-active-bg-o` | `100%` | `.z-nav-alt` | `background-color` | Active background opacity percentage used in the mix. |
+| `--z-nav-item-active-color` | `var(--z-primary-f)` | `.z-nav-alt` | `color` | Active text base color, mixed with transparency using `--z-nav-item-active-color-o`. |
+| `--z-nav-item-active-color-o` | `100%` | `.z-nav-alt` | `color` | Active text opacity percentage used in the mix. |
+| `--z-nav-item-active-font-weight` | `400` | `.z-nav-alt` | `font-weight` | Font weight of the active item. |
+| `--z-nav-item-bg` | `var(--z-nav-item-active-bg)` | `.z-nav-alt > li.z-active` | `background-color` | Item background base color, mixed with transparency using `--z-nav-item-bg-o`. |
+| `--z-nav-item-bg-o` | `var(--z-nav-item-active-bg-o)` | `.z-nav-alt > li.z-active` | `background-color` | Item background opacity percentage used in the mix. |
+| `--z-nav-item-color` | `var(--z-muted-f)` | `.z-nav` | `color` | Item text base color, mixed with transparency using `--z-nav-item-color-o`. |
+| `--z-nav-item-color-o` | `100%` | `.z-nav` | `color` | Item text opacity percentage used in the mix. |
+| `--z-nav-item-font-weight` | `500` | `.z-nav-default > li.z-active` | — | Font weight of nav item links. |
+| `--z-nav-item-hover-bg` | `var(--z-accent)` | `.z-nav-alt` | `background-color` | Hover background base color, mixed with transparency using `--z-nav-item-hover-bg-o`. |
+| `--z-nav-item-hover-bg-o` | `4%` | `.z-nav-alt` | `background-color` | Hover background opacity percentage used in the mix. |
+| `--z-nav-item-hover-color` | `var(--z-bg-f)` | `.z-nav` | `color` | Hover text base color, mixed with transparency using `--z-nav-item-hover-color-o`. |
+| `--z-nav-item-hover-color-o` | `100%` | `.z-nav` | `color` | Hover text opacity percentage used in the mix. |
+| `--z-nav-item-margin` | `0` | `.z-nav` | `margin` | Margin between nav items. |
+| `--z-nav-item-padding` | `0.25rem 0.5rem` | `.z-nav` | `padding` | Padding of nav item links. |
+| `--z-nav-radius` | `var(--z-global-radius)` | `.z-nav` | `border-radius` | Corner radius of nav items. |
+| `--z-nav-sub-active-bg` | `var(--z-primary)` | `.z-nav-sub` | `background-color` | Active sub-nav background base color, mixed with transparency using `--z-nav-sub-active-bg-o`. |
+| `--z-nav-sub-active-bg-o` | `100%` | `.z-nav-sub` | `background-color` | Active sub-nav background opacity percentage used in the mix. |
+| `--z-nav-sub-border` | `var(--z-border)` | `.z-nav-sub, .z-nav-sub ul` | `border-color`, `border-inline-start-color` | Sub-nav border base color, mixed with transparency using `--z-nav-sub-border-o`. |
+| `--z-nav-sub-border-o` | `var(--z-border-o)` | `.z-nav-sub, .z-nav-sub ul` | `border-color`, `border-inline-start-color` | Sub-nav border opacity percentage used in the mix. |
+| `--z-nav-sub-border-w` | `1px` | `.z-nav` | `border-inline-start-width`, `inset-inline-start`, `width` | Sub-nav inline-start border width. |
+| `--z-nav-sub-item-margin` | `0` | `.z-nav` | `margin` | Margin between sub-nav items. |
+| `--z-nav-sub-item-padding` | `0.25rem 0.5rem` | `.z-nav` | `padding` | Padding of sub-nav item links. |
+| `--z-subnav-item-active-background` | `var(--z-primary)` | `.z-subnav-primary` | `background-color` | Active subnav background base color, mixed with transparency using `--z-subnav-item-active-background-o`. |
+| `--z-subnav-item-active-background-o` | `100%` | `.z-subnav-primary` | `background-color` | Active subnav background opacity percentage used in the mix. |
+| `--z-subnav-item-active-color` | `var(--z-primary-f)` | `.z-subnav-primary` | `color` | Active subnav text base color, mixed with transparency using `--z-subnav-item-active-color-o`. |
+| `--z-subnav-item-active-color-o` | `100%` | `.z-subnav-primary` | `color` | Active subnav text opacity percentage used in the mix. |
+| `--z-subnav-item-active-hover-background` | `var(--z-primary)` | `.z-subnav-primary` | `background-color` | Active-hover subnav background base color, mixed with transparency using `--z-subnav-item-active-hover-background-o`. |
+| `--z-subnav-item-active-hover-background-o` | `80%` | `.z-subnav-primary` | `background-color` | Active-hover subnav background opacity percentage used in the mix. |
+| `--z-subnav-item-active-hover-color` | `var(--z-primary-f)` | `.z-subnav-primary` | `color` | Active-hover subnav text base color, mixed with transparency using `--z-subnav-item-active-hover-color-o`. |
+| `--z-subnav-item-active-hover-color-o` | `100%` | `.z-subnav-primary` | `color` | Active-hover subnav text opacity percentage used in the mix. |
+| `--z-subnav-item-color` | `var(--z-muted-f)` | `.z-subnav > * > :first-child` | `color` | Subnav text base color, mixed with transparency using `--z-subnav-item-color-o`. |
+| `--z-subnav-item-color-o` | `100%` | `.z-subnav > * > :first-child` | `color` | Subnav text opacity percentage used in the mix. |
+| `--z-subnav-item-height` | `auto` | `.z-subnav > * > :first-child` | `height` | Height of subnav items. |
+| `--z-subnav-item-hover-color` | `var(--z-primary)` | `.z-subnav > * > :first-child` | `color` | Subnav hover text base color, mixed with transparency using `--z-subnav-item-hover-color-o`. |
+| `--z-subnav-item-hover-color-o` | `100%` | `.z-subnav > * > :first-child` | `color` | Subnav hover text opacity percentage used in the mix. |
+| `--z-subnav-item-padding` | `0 1rem` | `.z-subnav > * > :first-child` | `padding` | Padding of subnav items. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-dropdown-nav` | `element` | `.z-nav` | Nav presentation used inside dropdowns. |
+| `.z-nav` | `root` | `.z-nav` | Root class of the navigation list. |
+| `.z-nav-alt` | `modifier` | `.z-nav` | Alternate item presentation with active background styling. |
+| `.z-nav-default` | `modifier` | `.z-nav` | Default item presentation with padded, rounded links. |
+| `.z-nav-divider` | `element` | `.z-nav` | Separator between nav sections. |
+| `.z-nav-header` | `element` | `.z-nav` | Non-interactive section header inside the list. |
+| `.z-nav-parent-icon` | `element` | `.z-nav` | Chevron icon on parent items, rotated while open. |
+| `.z-nav-sub` | `element` | `.z-nav` | Nested sub-navigation list with an inline-start border. |
+| `.z-subnav` | `element` | `.z-nav` | Horizontal sub-navigation bar. |
+| `.z-subnav-primary` | `modifier` | `.z-nav` | Primary subnav presentation with active item styling. |
+
+## Accessibility
+
+> Mark the current page link with `aria-current="page"`; the active class is applied by consumers or the accordion controller in nav mode.
+
+> Nested sub-navs can be driven by `z-accordion` in nav mode (see the accordion recipes).
+
+## Notes
+
+- Nav is a CSS layer: structure is a `ul`/`li` list with links; headers use `.z-nav-header`, dividers `.z-nav-divider`.
+- `.z-dropdown-nav` is the presentation used inside `z-drop` dropdowns.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+## Related
+
+- [Accordion](https://0build.dev/docs/components/accordion.md)
+- [Drop](https://0build.dev/docs/components/drop.md)
+- [Pagination](https://0build.dev/docs/components/pagination.md)
+
+---
+
+# Dot Nav (`.z-dotnav`)
+
+> Dot-style indicator navigation for slideshows and lightboxes, horizontal or vertical.
+
+- **Kind:** css
+- **Category:** navigation
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-dotnav-bg` | `var(--z-bg)` | `.z-dotnav` | `background-color` | Container background base color, mixed with transparency using `--z-dotnav-bg-o`. |
+| `--z-dotnav-bg-o` | `80%` | `.z-dotnav` | `background-color` | Container background opacity percentage used in the mix. |
+| `--z-dotnav-blur` | `var(--z-global-blur)` | `.z-dotnav` | `-webkit-backdrop-filter`, `backdrop-filter` | Backdrop blur radius of the dot container. |
+| `--z-dotnav-border-color` | `var(--z-border)` | `.z-dotnav` | `border` | Container border base color, mixed with transparency using `--z-dotnav-border-color-o`. |
+| `--z-dotnav-border-color-o` | `var(--z-border-o)` | `.z-dotnav` | `border` | Container border opacity percentage used in the mix. |
+| `--z-dotnav-border-width` | `1px` | `.z-dotnav` | `border` | Border width of the dot container. |
+| `--z-dotnav-dot-active-color` | `var(--z-primary)` | `.z-dotnav` | `background-color` | Active dot base color, mixed with transparency using `--z-dotnav-dot-active-o`. |
+| `--z-dotnav-dot-active-length` | `1.5rem` | `.z-dotnav` | `height`, `width` | Length of the active dot (elongated pill). |
+| `--z-dotnav-dot-active-o` | `100%` | `.z-dotnav` | `background-color` | Active dot opacity percentage used in the color mix. |
+| `--z-dotnav-dot-color` | `var(--z-bg-f)` | `.z-dotnav` | `background-color` | Dot base color, mixed with transparency using `--z-dotnav-dot-o`. |
+| `--z-dotnav-dot-hover-o` | `45%` | `.z-dotnav` | `background-color` | Dot opacity percentage while hovered. |
+| `--z-dotnav-dot-o` | `25%` | `.z-dotnav` | `background-color` | Dot opacity percentage used in the color mix. |
+| `--z-dotnav-dot-radius` | `9999px` | `.z-dotnav` | `border-radius` | Corner radius of dots. |
+| `--z-dotnav-dot-size` | `0.5rem` | `.z-dotnav` | `height`, `width` | Diameter of inactive dots. |
+| `--z-dotnav-gap` | `0.375rem` | `.z-dotnav` | `gap` | Gap between dots. |
+| `--z-dotnav-padding` | `0.375rem 0.5rem` | `.z-dotnav` | `padding` | Padding of the dot container. |
+| `--z-dotnav-radius` | `9999px` | `.z-dotnav` | `border-radius` | Corner radius of the dot container. |
+| `--z-dotnav-shadow` | `var(--z-global-shadow-small)` | `.z-dotnav` | `box-shadow` | Box shadow of the dot container. |
+| `--z-dotnav-transition` | `200ms cubic-bezier(0.16, 1, 0.3, 1)` | `.z-dotnav` | `transition` | Transition timing of the dots. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-dotnav` | `root` | `.z-dotnav` | Root class of the dot navigation list. |
+| `.z-dotnav-bare` | `element` | `.z-dotnav` | Bare presentation without the container background/border. |
+| `.z-dotnav-vertical` | `element` | `.z-dotnav` | Vertical dot orientation. |
+
+## Accessibility
+
+> When generated by slider/slideshow/lightbox, the list becomes a `role="tablist"` with roving tabindex; standalone dotnavs should label their links.
+
+## Notes
+
+- Dotnav is a CSS layer; carousels generate and manage the items (see `data-auto-nav-item`).
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+## Related
+
+- [Slider](https://0build.dev/docs/components/slider.md)
+- [Slideshow](https://0build.dev/docs/components/slideshow.md)
+- [Lightbox](https://0build.dev/docs/components/lightbox.md)
+- [Thumb Nav](https://0build.dev/docs/components/thumbnav.md)
+
+---
+
+# Slide Nav (`.z-slidenav`)
+
+> Arrow-style previous/next buttons for carousels and lightboxes, with a large variant and container positioning.
+
+- **Kind:** css
+- **Category:** navigation
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-slidenav-active-bg` | `var(--z-bg)` | `.z-slidenav` | `background-color` | Active background base color, mixed with transparency using `--z-slidenav-active-bg-o`. |
+| `--z-slidenav-active-bg-o` | `100%` | `.z-slidenav` | `background-color` | Active background opacity percentage used in the mix. |
+| `--z-slidenav-active-color` | `var(--z-bg-f)` | `.z-slidenav` | `color` | Active icon base color, mixed with transparency using `--z-slidenav-active-color-o`. |
+| `--z-slidenav-active-color-o` | `100%` | `.z-slidenav` | `color` | Active icon opacity percentage used in the mix. |
+| `--z-slidenav-bg` | `var(--z-bg)` | `.z-slidenav` | `background-color` | Background base color, mixed with transparency using `--z-slidenav-bg-o`. |
+| `--z-slidenav-bg-o` | `100%` | `.z-slidenav` | `background-color` | Background opacity percentage used in the mix. |
+| `--z-slidenav-border-color` | `var(--z-border)` | `.z-slidenav` | `border-color` | Border base color, mixed with transparency using `--z-slidenav-border-color-o`. |
+| `--z-slidenav-border-color-o` | `var(--z-border-o)` | `.z-slidenav` | `border-color` | Border opacity percentage used in the mix. |
+| `--z-slidenav-border-width` | `1px` | `.z-slidenav` | `border-width` | Border width of the arrow button. |
+| `--z-slidenav-height` | `2.25rem` | `.z-slidenav` | `height` | Height of the arrow button. |
+| `--z-slidenav-hover-bg` | `var(--z-bg)` | `.z-slidenav` | `background-color` | Hover background base color, mixed with transparency using `--z-slidenav-hover-bg-o`. |
+| `--z-slidenav-hover-bg-o` | `100%` | `.z-slidenav` | `background-color` | Hover background opacity percentage used in the mix. |
+| `--z-slidenav-hover-color` | `var(--z-bg-f)` | `.z-slidenav` | `color` | Hover icon base color, mixed with transparency using `--z-slidenav-hover-color-o`. |
+| `--z-slidenav-hover-color-o` | `100%` | `.z-slidenav` | `color` | Hover icon opacity percentage used in the mix. |
+| `--z-slidenav-large-padding` | `10px` | `.z-slidenav-lg` | `padding` | Padding of the large variant. |
+| `--z-slidenav-radius` | `9999px` | `.z-slidenav` | `border-radius` | Corner radius of the arrow button. |
+| `--z-slidenav-shadow` | `var(--z-global-shadow-small)` | `.z-slidenav` | `box-shadow` | Box shadow of the arrow button. |
+| `--z-slidenav-svg-height` | `1rem` | `.z-slidenav` | `height` | Height of the arrow icon. |
+| `--z-slidenav-svg-width` | `1rem` | `.z-slidenav` | `width` | Width of the arrow icon. |
+| `--z-slidenav-width` | `2.25rem` | `.z-slidenav` | `width` | Width of the arrow button. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-slidenav` | `root` | `.z-slidenav` | Root class of an arrow button. |
+| `.z-slidenav-container` | `element` | `.z-slidenav` | Wrapper positioning arrows over the content edges. |
+| `.z-slidenav-lg` | `element` | `.z-slidenav` | Large arrow variant. |
+
+## Accessibility
+
+> Carousel/lightbox arrows receive `aria-label` and `aria-controls` from their controller; standalone arrows need their own labels.
+
+## Notes
+
+- Slidenav is a CSS layer; `data-part="previous"`/`data-part="next"` wires arrows into slider/slideshow, and the lightbox uses the same class for its chrome buttons.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+## Related
+
+- [Slider](https://0build.dev/docs/components/slider.md)
+- [Slideshow](https://0build.dev/docs/components/slideshow.md)
+- [Lightbox](https://0build.dev/docs/components/lightbox.md)
+
+---
+
+# Thumb Nav (`.z-thumbnav`)
+
+> Thumbnail navigation for lightboxes and galleries, with an overlay highlight on hover/active.
+
+- **Kind:** css
+- **Category:** navigation
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-thumbnav-item-padding-horizontal` | `1rem` | `.z-thumbnav` | `margin-inline-start`, `padding-inline-start` | Horizontal spacing between thumbnails (padding and margin). |
+| `--z-thumbnav-item-padding-vertical` | `1rem` | `.z-thumbnav-vertical` | `margin-block-start`, `padding-block-start` | Vertical spacing between thumbnails (padding and margin). |
+| `--z-thumbnav-overlay-active-opacity` | `0` | `.z-thumbnav` | `opacity` | Overlay opacity on the active thumbnail. |
+| `--z-thumbnav-overlay-bg` | `linear-gradient( 180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.4) )` | `.z-thumbnav > * > *::after` | `background-image` | Overlay background image (gradient) shown over thumbnails. |
+| `--z-thumbnav-overlay-hover-opacity` | `0` | `.z-thumbnav` | `opacity` | Overlay opacity while hovered. |
+| `--z-thumbnav-overlay-transition` | `opacity 0.1s ease-in-out` | `.z-thumbnav` | `transition` | Transition timing of the overlay. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-thumbnav` | `root` | `.z-thumbnav` | Root class of the thumbnail navigation list. |
+| `.z-thumbnav-vertical` | `element` | `.z-thumbnav` | Vertical thumbnail orientation. |
+
+## Accessibility
+
+> When generated by the lightbox, the list becomes a `role="tablist"`; standalone thumbnavs should label their links.
+
+## Notes
+
+- Thumbnav is a CSS layer; the lightbox generates items from `data-thumb` URLs.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+## Related
+
+- [Lightbox](https://0build.dev/docs/components/lightbox.md)
+- [Dot Nav](https://0build.dev/docs/components/dotnav.md)
+
+---
+
+# Pagination (`.z-pagination`)
+
+> Page navigation list with size and color variants, active/disabled states, and icon-friendly items.
+
+- **Kind:** css
+- **Category:** navigation
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-pagination-gap` | `calc(var(--z-global-font-size) * 0.25)` | `.z-pagination` | `gap` | Gap between pagination items. |
+| `--z-pagination-item-bg` | `var(--z-bg)` | `.z-pagination-default > * > *` | `background-color` | Item background base color, mixed with transparency using `--z-pagination-item-bg-o`. |
+| `--z-pagination-item-bg-o` | `100%` | `.z-pagination-default > * > *` | `background-color` | Item background opacity percentage used in the mix. |
+| `--z-pagination-item-border-color` | `var(--z-border)` | `.z-pagination-default > * > *` | `border-color` | Item border base color, mixed with transparency using `--z-pagination-item-border-color-o`. |
+| `--z-pagination-item-border-color-o` | `var(--z-border-o)` | `.z-pagination-default > * > *` | `border-color` | Item border opacity percentage used in the mix. |
+| `--z-pagination-item-color` | `var(--z-bg-f)` | `.z-pagination-default > * > *` | `color` | Item text base color, mixed with transparency using `--z-pagination-item-color-o`. |
+| `--z-pagination-item-color-o` | `100%` | `.z-pagination-default > * > *` | `color` | Item text opacity percentage used in the mix. |
+| `--z-pagination-item-font-size` | `var(--z-global-font-size)` | `.z-pagination` | `font-size` | Font size of pagination items. |
+| `--z-pagination-item-font-weight` | `500` | `.z-pagination` | `font-weight` | Font weight of pagination items. |
+| `--z-pagination-item-gap` | `calc(var(--z-global-font-size) * 0.5)` | `.z-pagination` | `gap` | Gap inside an item (icon + text). |
+| `--z-pagination-item-height` | `calc( var(--z-global-font-size) * var(--z-interactive-height-multiplier) )` | `.z-pagination` | `height` | Height of pagination items. |
+| `--z-pagination-item-hover-bg` | `var(--z-accent)` | `.z-pagination-default > * > *` | `background-color` | Hover background base color, mixed with transparency using `--z-pagination-item-hover-bg-o`. |
+| `--z-pagination-item-hover-bg-o` | `4%` | `.z-pagination-default > * > *` | `background-color` | Hover background opacity percentage used in the mix. |
+| `--z-pagination-item-hover-color` | `var(--z-accent-f)` | `.z-pagination-default > * > *` | `color` | Hover text base color, mixed with transparency using `--z-pagination-item-hover-color-o`. |
+| `--z-pagination-item-hover-color-o` | `100%` | `.z-pagination-default > * > *` | `color` | Hover text opacity percentage used in the mix. |
+| `--z-pagination-item-icon-size` | `calc(var(--z-global-font-size) * 1)` | `.z-pagination` | `height`, `width` | Size of icons inside items. |
+| `--z-pagination-item-line-height` | `var(--z-global-line-height)` | `.z-pagination` | `line-height` | Line height of pagination items. |
+| `--z-pagination-item-padding` | `var(--z-pagination-item-padding-block) var(--z-pagination-item-padding-inline)` | `.z-pagination` | `padding` | Padding of pagination items. |
+| `--z-pagination-item-padding-block` | `calc( var(--z-global-font-size) * var(--z-interactive-padding-block-multiplier) )` | `.z-pagination` | `padding` | Block padding of pagination items. |
+| `--z-pagination-item-padding-inline` | `calc( var(--z-global-font-size) * var(--z-interactive-padding-inline-multiplier) )` | `.z-pagination` | `padding` | Inline padding of pagination items. |
+| `--z-pagination-item-radius` | `var(--z-global-radius)` | `.z-pagination` | `border-radius` | Corner radius of pagination items. |
+| `--z-pagination-item-shadow` | `var(--z-global-shadow-small)` | `.z-pagination` | `box-shadow` | Box shadow of pagination items. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-pagination` | `root` | `.z-pagination` | Root class of the pagination list. |
+| `.z-pagination-danger` | `element` | `.z-pagination` | Danger color variant. |
+| `.z-pagination-default` | `element` | `.z-pagination` | Default color variant. |
+| `.z-pagination-ghost` | `element` | `.z-pagination` | Ghost (transparent) variant. |
+| `.z-pagination-info` | `element` | `.z-pagination` | Info color variant. |
+| `.z-pagination-large` | `modifier` | `.z-pagination` | Large item size. |
+| `.z-pagination-medium` | `modifier` | `.z-pagination` | Medium item size. |
+| `.z-pagination-primary` | `element` | `.z-pagination` | Primary color variant. |
+| `.z-pagination-secondary` | `element` | `.z-pagination` | Secondary color variant. |
+| `.z-pagination-small` | `modifier` | `.z-pagination` | Small item size. |
+| `.z-pagination-success` | `element` | `.z-pagination` | Success color variant. |
+| `.z-pagination-warning` | `element` | `.z-pagination` | Warning color variant. |
+| `.z-pagination-xsmall` | `modifier` | `.z-pagination` | Extra-small item size. |
+
+## Accessibility
+
+> Wrap in a `nav` with `aria-label="Pagination"`; mark the current page with `aria-current="page"` and the active class, and disabled steps with `aria-disabled`.
+
+## Notes
+
+- Pagination is a CSS layer: a `ul` of links/buttons; the active item gets `.z-active`, unavailable steps `.z-disabled`.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+## Related
+
+- [Nav](https://0build.dev/docs/components/nav.md)
+- [Button](https://0build.dev/docs/components/button.md)
+
+---
+
+# Comment (`.z-comment`)
+
+> Comment threads with avatar, header, meta, and body sections, nested replies, and a highlighted primary comment.
+
+- **Kind:** css
+- **Category:** content
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-comment-avatar-bg` | `var(--z-muted)` | `.z-comment-avatar` | `background-color` | Avatar background base color, mixed with transparency using `--z-comment-avatar-bg-o`. |
+| `--z-comment-avatar-bg-o` | `4%` | `.z-comment-avatar` | `background-color` | Avatar background opacity percentage used in the mix. |
+| `--z-comment-avatar-radius` | `9999px` | `.z-comment-avatar` | `border-radius` | Corner radius of the avatar. |
+| `--z-comment-avatar-size` | `2.5rem` | `.z-comment-avatar` | `height`, `width` | Width and height of the avatar. |
+| `--z-comment-header-margin` | `1.25rem` | `.z-comment-header` | `margin-block-end` | Block-end margin of the header. |
+| `--z-comment-list-gap` | `0.75rem` | `.z-comment-list > :nth-child(n + 2)` | `margin-block-start` | Block-start margin of the reply list. |
+| `--z-comment-meta-font-size` | `0.75rem` | `.z-comment-meta` | `font-size` | Font size of the meta line. |
+| `--z-comment-meta-line-height` | `1rem` | `.z-comment-meta` | `line-height` | Line height of the meta line. |
+| `--z-comment-meta-margin-top` | `0.25rem` | `.z-comment-meta` | `margin-block-start` | Block-start margin of the meta line. |
+| `--z-comment-nested-border-color` | `var(--z-border)` | `.z-comment-list .z-comment ~ ul` | `border-inline-start-color` | Reply thread border base color, mixed with transparency using `--z-comment-nested-border-color-o`. |
+| `--z-comment-nested-border-color-o` | `var(--z-border-o)` | `.z-comment-list .z-comment ~ ul` | `border-inline-start-color` | Reply thread border opacity percentage used in the mix. |
+| `--z-comment-nested-border-width` | `1px` | `.z-comment-list .z-comment ~ ul` | `border-inline-start-width` | Inline-start border width of the reply thread. |
+| `--z-comment-nested-item-gap` | `1.5rem` | `.z-comment-list .z-comment ~ ul > :nth-child(n + 2)` | `margin-block-start` | Block-start margin between nested items. |
+| `--z-comment-nested-item-margin` | `0.75rem` | `.z-comment-list .z-comment ~ ul > li` | `margin-inline-start` | Inline-start margin of each nested item. |
+| `--z-comment-nested-margin` | `1.5rem` | `.z-comment-list .z-comment ~ ul` | `margin-inline-start` | Inline-start margin of nested replies. |
+| `--z-comment-nested-margin-top` | `1.5rem` | `.z-comment-list .z-comment ~ ul` | `margin-block-start` | Block-start margin of nested replies. |
+| `--z-comment-padding` | `0.75rem` | `.z-comment` | `padding` | Padding of the comment body area. |
+| `--z-comment-primary-bg` | `var(--z-primary)` | `.z-comment-primary` | `background-color` | Primary comment background base color, mixed with transparency using `--z-comment-primary-bg-o`. |
+| `--z-comment-primary-bg-o` | `100%` | `.z-comment-primary` | `background-color` | Primary comment background opacity percentage used in the mix. |
+| `--z-comment-primary-color` | `var(--z-primary-f)` | `.z-comment-primary` | `color` | Primary comment text base color, mixed with transparency using `--z-comment-primary-color-o`. |
+| `--z-comment-primary-color-o` | `100%` | `.z-comment-primary` | `color` | Primary comment text opacity percentage used in the mix. |
+| `--z-comment-primary-radius` | `var(--z-global-radius)` | `.z-comment-primary` | `border-radius` | Corner radius of the primary comment. |
+| `--z-comment-title-font-size` | `1rem` | `.z-comment-title` | `font-size` | Font size of the title. |
+| `--z-comment-title-font-weight` | `500` | `.z-comment-title` | `font-weight` | Font weight of the title. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-comment` | `root` | `.z-comment` | Root class of one comment. |
+| `.z-comment-avatar` | `element` | `.z-comment` | Avatar slot beside the comment. |
+| `.z-comment-body` | `element` | `.z-comment` | Comment content body. |
+| `.z-comment-header` | `element` | `.z-comment` | Header row holding title and meta. |
+| `.z-comment-list` | `element` | `.z-comment` | List of nested replies. |
+| `.z-comment-meta` | `element` | `.z-comment` | Secondary meta line (date, actions). |
+| `.z-comment-primary` | `element` | `.z-comment` | Highlighted primary comment with tinted background. |
+| `.z-comment-title` | `element` | `.z-comment` | Author/title text. |
+
+## Accessibility
+
+> Structure threads as lists; give avatars alt text or mark them decorative, and keep meta actions keyboard-reachable.
+
+## Notes
+
+- Comment is a CSS layer: `.z-comment` articles with header/body sections; nest `.z-comment-list` for replies.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+## Related
+
+- [Avatar](https://0build.dev/docs/components/avatar.md)
+- [List](https://0build.dev/docs/components/list.md)
+
+---
+
+# Leader (`.z-leader`)
+
+> Dot-leader fill between a label and a value, as in tables of contents.
+
+- **Kind:** css
+- **Category:** content
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-leader-spacing` | `1rem` | `.z-leader-fill::after` | `margin-inline-start` | Inline-start margin separating the fill from the label. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-leader` | `root` | `.z-leader` | Root class of the leader row. |
+| `.z-leader-fill` | `modifier` | `.z-leader` | The dotted fill element stretching between label and value. |
+| `.z-leader-hide` | `modifier` | `.z-leader` | Hides the leader fill (e.g. on small screens). |
+
+## Notes
+
+- Leader is a CSS layer: a flex row with a label, `.z-leader-fill`, and a value.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+## Related
+
+- [List](https://0build.dev/docs/components/list.md)
+
+---
+
+# Placeholder (`.z-placeholder`)
+
+> Dashed empty-state box for content that is not yet available.
+
+- **Kind:** css
+- **Category:** content
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-placeholder-border-color` | `var(--z-border)` | `.z-placeholder` | `border` | Border base color, mixed with transparency using `--z-placeholder-border-color-o`. |
+| `--z-placeholder-border-color-o` | `var(--z-border-o)` | `.z-placeholder` | `border` | Border opacity percentage used in the border mix. |
+| `--z-placeholder-margin-bottom` | `1.25rem` | `.z-placeholder` | `margin-bottom` | Bottom margin of the placeholder. |
+| `--z-placeholder-padding` | `2rem` | `.z-placeholder` | `padding` | Inner padding of the placeholder. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-placeholder` | `root` | `.z-placeholder` | Root class of the placeholder box. |
+
+## Notes
+
+- Placeholder is a CSS layer: a dashed, centered box; put explanatory text or an action inside.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+## Related
+
+- [Spinner](https://0build.dev/docs/components/spinner.md)
+
+---
+
+# Spinner (`.z-spinner`)
+
+> Animated loading indicator drawn with pure CSS.
+
+- **Kind:** css
+- **Category:** feedback
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-spinner` | `root` | `.z-spinner` | Root class of the spinner element. |
+
+## Accessibility
+
+> Pair the spinner with a visually hidden status text or `aria-label` so loading is announced; the animation respects reduced-motion preferences.
+
+## Notes
+
+- Spinner is a CSS layer: an empty element (e.g. `div` or `span`) with `.z-spinner`; size it via font-size or width/height.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+## Related
+
+- [Placeholder](https://0build.dev/docs/components/placeholder.md)
+- [Chart](https://0build.dev/docs/components/chart.md)
+
+---
+
+# Tag (`.z-tag`)
+
+> Compact label chips with status color variants, used standalone or inside the tag input.
+
+- **Kind:** css
+- **Category:** content
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-tag-bg` | `transparent` | `.z-tag` | `background-color` | Background base color, mixed with transparency using `--z-tag-bg-o`. |
+| `--z-tag-bg-o` | `0%` | `.z-tag` | `background-color` | Background opacity percentage used in the mix. |
+| `--z-tag-color` | `var(--z-bg-f)` | `.z-tag` | `color` | Text base color, mixed with transparency using `--z-tag-color-o`. |
+| `--z-tag-color-o` | `100%` | `.z-tag` | `color` | Text opacity percentage used in the mix. |
+| `--z-tag-font-size` | `var(--z-global-font-size-small)` | `.z-tag` | `font-size` | Font size of the tag text. |
+| `--z-tag-gap` | `0.5rem` | `.z-tag` | `gap` | Gap between tag content (text, icons, remove button). |
+| `--z-tag-height` | `1.75rem` | `.z-tag` | `min-height` | Minimum height of the tag. |
+| `--z-tag-hover-duration` | `150ms` | `.z-tag` | `transition-duration` | Duration of the hover transition. |
+| `--z-tag-hover-opacity` | `0.8` | `.z-tag` | `opacity` | Opacity applied while hovered. |
+| `--z-tag-line-height` | `var(--z-global-line-height-small)` | `.z-tag` | `line-height` | Line height of the tag text. |
+| `--z-tag-padding` | `0.25rem 0.5rem` | `.z-tag` | `padding` | Inner padding of the tag. |
+| `--z-tag-radius` | `var(--z-global-radius-small)` | `.z-tag` | `border-radius` | Corner radius of the tag. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-tag` | `root` | `.z-tag` | Root class of the tag chip. |
+| `.z-tag-danger` | `modifier` | `.z-tag` | Danger color variant. |
+| `.z-tag-info` | `modifier` | `.z-tag` | Info color variant. |
+| `.z-tag-muted` | `modifier` | `.z-tag` | Muted color variant. |
+| `.z-tag-primary` | `modifier` | `.z-tag` | Primary color variant. |
+| `.z-tag-secondary` | `modifier` | `.z-tag` | Secondary color variant. |
+| `.z-tag-success` | `modifier` | `.z-tag` | Success color variant. |
+| `.z-tag-warning` | `modifier` | `.z-tag` | Warning color variant. |
+
+## Notes
+
+- Tag is a CSS layer; `z-input-tag` renders its chips with `.z-tag z-tag-secondary` by default.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+## Related
+
+- [Tag Input](https://0build.dev/docs/components/input-tag.md)
+- [Badge](https://0build.dev/docs/components/badge.md)

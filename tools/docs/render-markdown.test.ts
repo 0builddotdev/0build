@@ -36,9 +36,13 @@ function md(id: string, profile: 'full' | 'compact' = 'full'): string {
 
 for (const c of components) {
   test(`${c.id}: markdown matches the golden file`, () => {
-    const golden = readFileSync(join(repoRoot, `tools/docs/__golden__/${c.id}.md`), 'utf8');
+    // Normalize CRLF so a Windows autocrlf checkout of the LF goldens still compares equal.
+    const golden = readFileSync(join(repoRoot, `tools/docs/__golden__/${c.id}.md`), 'utf8').replace(
+      /\r\n/g,
+      '\n',
+    );
 
-    assert.equal(md(c.id), golden);
+    assert.equal(md(c.id).replace(/\r\n/g, '\n'), golden);
   });
 }
 

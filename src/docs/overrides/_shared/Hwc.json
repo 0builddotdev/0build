@@ -10,6 +10,37 @@
     "dataHooks": {
       "data-host-inner": "Marks the rendered inner wrapper so `force-prevent-rerender` can adopt server-rendered DOM without re-rendering.",
       "data-reactive": "Opts the marked child (config script, data source, icons, or template) into live re-parsing when its DOM mutates."
+    },
+    "children": {
+      "config": "JSON configuration script parsed by the base class (i18n, cls, stl, floating).",
+      "config@data-fn": "Marks the script as configuration (value: `config`).",
+      "config@data-reactive": "Re-parses the configuration when the script mutates.",
+      "data-source": "Hidden select parsed into grouped option data by the base class.",
+      "data-source@data-fn": "Marks the select as the data source (value: `data-source`).",
+      "data-source@data-reactive": "Re-parses the options when the select mutates.",
+      "data-source>optgroup": "Groups options under a label.",
+      "data-source>optgroup@label": "Group header text; also the default group key.",
+      "data-source>optgroup@disabled": "Disables every option in the group.",
+      "data-source>optgroup@data-key": "Overrides the group key used in the parsed data.",
+      "data-source>optgroup@data-keywords": "Comma-separated keywords stored with the group's data.",
+      "data-source>optgroup>option": "One option entry within the group.",
+      "data-source>optgroup>option@value": "Value carried by this option in the parsed data.",
+      "data-source>optgroup>option@disabled": "Makes the option non-selectable.",
+      "data-source>optgroup>option@selected": "Marks the option as initially selected.",
+      "data-source>optgroup>option@data-keywords": "Extra search terms, comma-separated; searched alongside the label and value.",
+      "data-source>option": "One ungrouped option entry.",
+      "data-source>option@value": "Value carried by this option in the parsed data.",
+      "data-source>option@disabled": "Makes the option non-selectable.",
+      "data-source>option@selected": "Marks the option as initially selected.",
+      "data-source>option@data-keywords": "Extra search terms, comma-separated.",
+      "icons": "Instance-level icon repository.",
+      "icons@data-fn": "Marks the template as an icon source (value: `icons`).",
+      "icons@data-reactive": "Re-parses the icons when the template mutates.",
+      "icons>*": "One icon element.",
+      "icons>*@data-key": "Icon key referenced by `$icons`.",
+      "template": "Deferred content template mounted by the base class.",
+      "template@data-fn": "Marks the template for deferred mounting (value: `template`).",
+      "template@data-reactive": "Re-parses the template when it mutates."
     }
   }
 }
