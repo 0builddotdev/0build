@@ -1,0 +1,82 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "button",
+  "title": "Button",
+  "category": "general",
+  "summary": "Styled button classes with color schemes, outline/ghost/text variants, four sizes, and icon-only and grouped layouts.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-button": "Base class for styled buttons and button-like links.",
+      ".z-button-danger": "Danger color scheme with white text.",
+      ".z-button-default": "Neutral surface color scheme.",
+      ".z-button-ghost": "Transparent background and border with no shadow; an accent tint appears on hover.",
+      ".z-button-group": "Joins adjacent buttons into one segmented unit with shared radius and shadow.",
+      ".z-button-icon": "Square icon-only button with no padding.",
+      ".z-button-info": "Info color scheme with white text.",
+      ".z-button-large": "Large size: taller height and wider padding.",
+      ".z-button-medium": "Medium size.",
+      ".z-button-outline": "Transparent background with colored border and text; combines with the color schemes.",
+      ".z-button-primary": "Primary color scheme.",
+      ".z-button-secondary": "Subtle secondary color scheme with a faint tinted background.",
+      ".z-button-small": "Small size with reduced font and padding.",
+      ".z-button-success": "Success color scheme with white text.",
+      ".z-button-text": "Inline text button with an animated underline and no background, border, or padding.",
+      ".z-button-warning": "Warning color scheme with white text.",
+      ".z-button-xsmall": "Extra-small size with reduced font and padding."
+    },
+    "cssVars": {
+      "--z-button-bg": "Background color of the button.",
+      "--z-button-bg-o": "Opacity applied to the background color.",
+      "--z-button-border": "Border color.",
+      "--z-button-border-o": "Opacity applied to the border color.",
+      "--z-button-color": "Text and icon color.",
+      "--z-button-disabled-o": "Opacity of disabled buttons.",
+      "--z-button-font-size": "Label font size.",
+      "--z-button-font-weight": "Label font weight.",
+      "--z-button-height": "Button height, derived from the font size and the interactive height multiplier.",
+      "--z-button-hover-bg": "Background color on hover.",
+      "--z-button-hover-bg-o": "Opacity applied to the hover background color.",
+      "--z-button-hover-color": "Text and icon color on hover.",
+      "--z-button-icon-size": "Width and height of icons inside the button.",
+      "--z-button-line-height": "Label line height.",
+      "--z-button-padding": "Shorthand padding assembled from the block and inline padding variables.",
+      "--z-button-padding-block": "Vertical padding; feeds `--z-button-padding`.",
+      "--z-button-padding-inline": "Horizontal padding; feeds `--z-button-padding`.",
+      "--z-button-radius": "Corner radius.",
+      "--z-button-shadow": "Box shadow."
+    }
+  },
+  "roleOverrides": {
+    "cssClasses": {
+      ".z-button-small": "modifier",
+      ".z-button-xsmall": "modifier"
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-button-bg": "<color>",
+      "--z-button-bg-o": "<percentage>",
+      "--z-button-border": "<color>",
+      "--z-button-border-o": "<percentage>",
+      "--z-button-color": "<color>",
+      "--z-button-disabled-o": "<percentage>",
+      "--z-button-font-size": "<length>",
+      "--z-button-font-weight": "<number>",
+      "--z-button-height": "<length>",
+      "--z-button-hover-bg": "<color>",
+      "--z-button-hover-bg-o": "<percentage>",
+      "--z-button-hover-color": "<color>",
+      "--z-button-icon-size": "<length>",
+      "--z-button-padding": "<length>",
+      "--z-button-padding-block": "<length>",
+      "--z-button-padding-inline": "<length>",
+      "--z-button-radius": "<length>",
+      "--z-button-shadow": "<shadow>"
+    }
+  },
+  "notes": [
+    "Buttons are plain elements styled by class; there is no custom element or JavaScript API.",
+    "Size classes adjust the interactive height and padding multipliers; xsmall and small also switch to the small global font size."
+  ],
+  "related": []
+}

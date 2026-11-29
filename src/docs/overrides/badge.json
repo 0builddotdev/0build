@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "badge",
+  "title": "Badge",
+  "category": "general",
+  "summary": "Small pill for counts and short statuses with four semantic color schemes.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-badge": "Inline pill for counts and short statuses.",
+      ".z-badge-danger": "Danger color scheme with a faint tinted background.",
+      ".z-badge-info": "Info color scheme with a faint tinted background.",
+      ".z-badge-success": "Success color scheme with a faint tinted background.",
+      ".z-badge-warning": "Warning color scheme with a faint tinted background."
+    },
+    "cssVars": {
+      "--z-badge-bg": "Background color of the badge.",
+      "--z-badge-bg-o": "Opacity applied to the background color.",
+      "--z-badge-border": "Border color.",
+      "--z-badge-border-o": "Opacity applied to the border color.",
+      "--z-badge-color": "Text color.",
+      "--z-badge-color-o": "Opacity applied to the text color.",
+      "--z-badge-shadow": "Box shadow; falls back to the global shadow."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-badge-bg": "<color>",
+      "--z-badge-bg-o": "<percentage>",
+      "--z-badge-border": "<color>",
+      "--z-badge-border-o": "<percentage>",
+      "--z-badge-color": "<color>",
+      "--z-badge-color-o": "<percentage>",
+      "--z-badge-shadow": "<shadow>"
+    }
+  },
+  "notes": [
+    "Hovering fades the badge to 80% opacity with a short background transition."
+  ],
+  "related": []
+}

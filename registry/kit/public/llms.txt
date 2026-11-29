@@ -1,0 +1,71 @@
+# 0build
+
+> Generated component documentation: API reference, recipes, and guides for the 0build kit.
+
+## Components
+
+- [Accordion](https://0build.dev/docs/components/accordion.md): Collapsible content panels with single or multiple open items, animated height transitions, and keyboard navigation.
+- [Button](https://0build.dev/docs/components/button.md): Styled button classes with color schemes, outline/ghost/text variants, four sizes, and icon-only and grouped layouts.
+- [Calendar](https://0build.dev/docs/components/calendar.md): Accessible date grid with keyboard navigation, a month/year jumper, marked and disabled dates, and i18n/icon overrides.
+- [Command](https://0build.dev/docs/components/command.md): Lazy-mounted modal command palette with live multi-token search, grouped actions, descriptions, and keycap hints.
+- [Avatar](https://0build.dev/docs/components/avatar.md): Image or initials avatar with rounded and bordered variants and a positionable status dot.
+- [Badge](https://0build.dev/docs/components/badge.md): Small pill for counts and short statuses with four semantic color schemes.
+- [Breadcrumb](https://0build.dev/docs/components/breadcrumb.md): Hierarchical navigation trail with automatic dividers and an emphasized current page.
+- [Card](https://0build.dev/docs/components/card.md): Content container with header, body, and footer regions and seven color schemes.
+- [Label](https://0build.dev/docs/components/label.md): Compact solid-filled pill label with seven color schemes.
+- [Divider](https://0build.dev/docs/components/divider.md): Horizontal rules and small or vertical dividers for separating content.
+- [Link](https://0build.dev/docs/components/link.md): Link styles: underlined, muted, hover-only underline, reset, and parent toggle.
+- [List](https://0build.dev/docs/components/list.md): List spacing and markers: style types, marker colors, divider and striped variants.
+- [Progress](https://0build.dev/docs/components/progress.md): Styled native progress bar with an animated value track.
+- [Table](https://0build.dev/docs/components/table.md): Table styling with divider, striped, hover, and size variants plus a responsive label layout.
+
+## Compact variants
+
+- [Accordion (compact)](https://0build.dev/docs/components/accordion.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Button (compact)](https://0build.dev/docs/components/button.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Calendar (compact)](https://0build.dev/docs/components/calendar.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Command (compact)](https://0build.dev/docs/components/command.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Avatar (compact)](https://0build.dev/docs/components/avatar.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Badge (compact)](https://0build.dev/docs/components/badge.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Breadcrumb (compact)](https://0build.dev/docs/components/breadcrumb.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Card (compact)](https://0build.dev/docs/components/card.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Label (compact)](https://0build.dev/docs/components/label.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Divider (compact)](https://0build.dev/docs/components/divider.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Link (compact)](https://0build.dev/docs/components/link.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [List (compact)](https://0build.dev/docs/components/list.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Progress (compact)](https://0build.dev/docs/components/progress.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Table (compact)](https://0build.dev/docs/components/table.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+## Registry
+
+- [Registry index](https://0build.dev/registry/index.json)
+- [Accordion JSON](https://0build.dev/registry/accordion.json)
+- [Button JSON](https://0build.dev/registry/button.json)
+- [Calendar JSON](https://0build.dev/registry/calendar.json)
+- [Command JSON](https://0build.dev/registry/command.json)
+- [Avatar JSON](https://0build.dev/registry/avatar.json)
+- [Badge JSON](https://0build.dev/registry/badge.json)
+- [Breadcrumb JSON](https://0build.dev/registry/breadcrumb.json)
+- [Card JSON](https://0build.dev/registry/card.json)
+- [Label JSON](https://0build.dev/registry/label.json)
+- [Divider JSON](https://0build.dev/registry/divider.json)
+- [Link JSON](https://0build.dev/registry/link.json)
+- [List JSON](https://0build.dev/registry/list.json)
+- [Progress JSON](https://0build.dev/registry/progress.json)
+- [Table JSON](https://0build.dev/registry/table.json)
+
+## Bundles
+
+- [llms-full.txt](https://0build.dev/llms-full.txt)
+- [llms-css.txt](https://0build.dev/llms-css.txt)
+- [llms-controllers.txt](https://0build.dev/llms-controllers.txt)
+- [llms-hwc.txt](https://0build.dev/llms-hwc.txt)

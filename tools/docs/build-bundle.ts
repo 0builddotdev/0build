@@ -1,0 +1,303 @@
+import { createHash } from 'node:crypto';
+import { execSync } from 'node:child_process';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { extname, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+import {
+  GuideSchema,
+  PublicRecordSchema,
+  RecipeSchema,
+  type CompiledBlock,
+  type CompiledRecipe,
+  type ComponentRecord,
+  type Manifest,
+  type RegistryIndex,
+} from '../../src/docs/schema/index.ts';
+import { components } from './components.ts';
+import {
+  renderComponentMarkdown,
+  renderGuideMarkdown,
+  renderLlmsBundle,
+  renderLlmsIndex,
+  renderShardMarkdown,
+  stripDocsOnly,
+  SHARD_SECTIONS,
+  type CompiledGuide,
+  type DocsConfig,
+} from './render-markdown.ts';
+import { docsDir, readJsonFile, registryDir, repoRoot, writeJsonFile, writeTextFile } from './util.ts';
+
+function langOf(file: string): string {
+  const map: Record<string, string> = {
+    '.html': 'html',
+    '.js': 'js',
+    '.ts': 'ts',
+    '.json': 'json',
+    '.css': 'css',
+  };
+
+  return map[extname(file)] ?? 'text';
+}
+
+function compileBlocks(
+  blocks: { type: string; file?: string }[],
+  read: (file: string) => string,
+): CompiledBlock[] {
+  return blocks.map(block => {
+    if (block.type === 'code' || block.type === 'snippet') {
+      const file = block.file as string;
+
+      return {
+        type: block.type,
+        lang: langOf(file),
+        code: stripDocsOnly(read(file)),
+      } as CompiledBlock;
+    }
+
+    return block as CompiledBlock;
+  });
+}
+
+export function compileRecipes(componentId: string): CompiledRecipe[] {
+  const dir = join(repoRoot, docsDir, 'recipes', componentId);
+
+  if (!existsSync(dir)) return [];
+  const folders = readdirSync(dir, { withFileTypes: true })
+    .filter(d => d.isDirectory() && existsSync(join(dir, d.name, 'recipe.json')))
+    .map(d => d.name)
+    .sort();
+  const recipes: CompiledRecipe[] = [];
+
+  for (const folder of folders) {
+    const recipeDir = join(dir, folder);
+    const parsed = RecipeSchema.parse(readJsonFile<unknown>(`${docsDir}/recipes/${componentId}/${folder}/recipe.json`));
+
+    recipes.push({
+      id: parsed.id,
+      title: parsed.title,
+      description: parsed.description,
+      order: parsed.order,
+      blocks: compileBlocks(parsed.blocks, file => readFileSync(join(recipeDir, file), 'utf8')),
+    });
+  }
+
+  return recipes.sort((a, b) => a.order - b.order);
+}
+
+export function compileGuides(): CompiledGuide[] {
+  const dir = join(repoRoot, docsDir, 'guides');
+
+  if (!existsSync(dir)) return [];
+  const files = readdirSync(dir).filter(f => f.endsWith('.json')).sort();
+  const guides: CompiledGuide[] = [];
+
+  for (const file of files) {
+    const parsed = GuideSchema.parse(readJsonFile<unknown>(`${docsDir}/guides/${file}`));
+
+    guides.push({
+      id: parsed.id,
+      title: parsed.title,
+      order: parsed.order,
+      summary: parsed.summary,
+      blocks: compileBlocks(parsed.blocks, name => readFileSync(join(dir, name), 'utf8')),
+    });
+  }
+
+  return guides.sort((a, b) => a.order - b.order);
+}
+
+function gitMeta(): { commit: string; dirty: boolean; commitDate: string } {
+  const run = (cmd: string) => execSync(cmd, { cwd: repoRoot, encoding: 'utf8' }).trim();
+
+  return {
+    commit: run('git rev-parse HEAD'),
+    dirty: run('git status --porcelain').length > 0,
+    commitDate: run('git show -s --format=%cI HEAD'),
+  };
+}
+
+function walkFiles(dir: string, base: string = dir): string[] {
+  const out: string[] = [];
+
+  for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    const abs = join(dir, entry.name);
+
+    if (entry.isDirectory()) out.push(...walkFiles(abs, base));
+    else out.push(abs.slice(base.length + 1).replace(/\\/g, '/'));
+  }
+
+  return out;
+}
+
+function buildBundle(): void {
+  const config = readJsonFile<DocsConfig>(`${docsDir}/docs.config.json`);
+  const pkg = readJsonFile<{ name: string; version: string }>('package.json');
+  const kitDir = join(repoRoot, registryDir);
+
+  const records: ComponentRecord[] = components.map(c => {
+    const p = `${registryDir}/data/components/${c.id}.json`;
+
+    if (!existsSync(join(repoRoot, p))) {
+      throw new Error(`${p} missing — run npm run docs:registry first`);
+    }
+
+    return readJsonFile<ComponentRecord>(p);
+  });
+  const recipesById = new Map(components.map(c => [c.id, compileRecipes(c.id)]));
+  const guides = compileGuides();
+  const recordsById = new Map(records.map(r => [r.id, r]));
+  const git = gitMeta();
+
+  rmSync(join(kitDir, 'public'), { recursive: true, force: true });
+  rmSync(join(kitDir, 'data/recipes'), { recursive: true, force: true });
+  rmSync(join(kitDir, 'data/guides'), { recursive: true, force: true });
+
+  for (const c of components) {
+    const srcDir = join(repoRoot, docsDir, 'recipes', c.id);
+
+    if (!existsSync(srcDir)) continue;
+
+    for (const folder of readdirSync(srcDir, { withFileTypes: true }).filter(d => d.isDirectory())) {
+      const from = join(srcDir, folder.name);
+      const to = join(kitDir, 'data/recipes', c.id, folder.name);
+
+      mkdirSync(to, { recursive: true });
+
+      for (const file of readdirSync(from).sort()) {
+        copyFileSync(join(from, file), join(to, file));
+      }
+    }
+  }
+  const guidesSrc = join(repoRoot, docsDir, 'guides');
+
+  mkdirSync(join(kitDir, 'data/guides'), { recursive: true });
+
+  for (const entry of readdirSync(guidesSrc, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    const to = join(kitDir, 'data/guides', entry.name);
+
+    if (entry.isDirectory()) {
+      mkdirSync(to, { recursive: true });
+
+      for (const file of readdirSync(join(guidesSrc, entry.name)).sort()) {
+        copyFileSync(join(guidesSrc, entry.name, file), join(to, file));
+      }
+    } else {
+      copyFileSync(join(guidesSrc, entry.name), to);
+    }
+  }
+
+  const iconMap = new Map<string, Set<string>>();
+
+  for (const r of records) {
+    for (const icon of r.icons) {
+      const set = iconMap.get(icon.key) ?? new Set<string>();
+
+      set.add(r.id);
+      iconMap.set(icon.key, set);
+    }
+  }
+  const index: RegistryIndex = {
+    schemaVersion: 1,
+    package: pkg.name,
+    version: pkg.version,
+    generatedAt: git.commitDate,
+    components: records.map(r => ({
+      id: r.id,
+      title: r.title,
+      tag: r.tag,
+      kind: r.kind,
+      category: r.category,
+      summary: r.summary,
+      path: `${config.componentsPath}/${r.id}`,
+    })),
+    icons: [...iconMap.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([key, usedBy]) => ({ key, usedBy: [...usedBy].sort() })),
+    cssVars: records.flatMap(r => r.cssVars.map(v => ({ name: v.name, component: r.id, scope: v.scope }))),
+  };
+
+  writeJsonFile(`${registryDir}/data/registry.json`, index);
+  writeJsonFile(`${registryDir}/public/registry/index.json`, index);
+
+  for (const r of records) {
+    const publicRecord = PublicRecordSchema.parse({ ...r, recipes: recipesById.get(r.id) ?? [] });
+
+    writeJsonFile(`${registryDir}/public/registry/${r.id}.json`, publicRecord);
+
+    const input = { record: r, recipes: recipesById.get(r.id) ?? [], guides, config, recordsById };
+
+    writeTextFile(`${registryDir}/public/docs/components/${r.id}.md`, renderComponentMarkdown(input, 'full'));
+    writeTextFile(`${registryDir}/public/docs/components/${r.id}.compact.md`, renderComponentMarkdown(input, 'compact'));
+
+    for (const shard of SHARD_SECTIONS) {
+      const empty =
+        shard === 'css-vars'
+          ? r.cssVars.length === 0
+          : shard === 'css-classes'
+            ? r.cssClasses.length === 0
+            : r.accessibility.aria.length === 0;
+
+      if (!empty) {
+        writeTextFile(`${registryDir}/public/docs/components/${r.id}/${shard}.md`, renderShardMarkdown(r, shard, config));
+      }
+    }
+  }
+
+  for (const g of guides) {
+    writeTextFile(`${registryDir}/public/docs/guides/${g.id}.md`, renderGuideMarkdown(g));
+  }
+
+  writeTextFile(`${registryDir}/public/llms.txt`, renderLlmsIndex(config, records, guides, pkg.name));
+  writeTextFile(`${registryDir}/public/llms-full.txt`, renderLlmsBundle(config, records, recipesById, guides));
+
+  for (const kind of ['css', 'controllers', 'hwc'] as const) {
+    writeTextFile(`${registryDir}/public/llms-${kind}.txt`, renderLlmsBundle(config, records, recipesById, guides, kind));
+  }
+
+  const vscode = {
+    version: 1.1,
+    tags: records
+      .filter(r => r.tag)
+      .map(r => ({
+        name: r.tag,
+        description: r.summary,
+        attributes: r.attributes.map(a => ({
+          name: a.name,
+          description: a.description,
+          ...(a.values ? { values: a.values.map(v => ({ name: v })) } : {}),
+        })),
+      })),
+  };
+
+  writeJsonFile(`${registryDir}/public/vscode.html-data.json`, vscode);
+
+  const files: Record<string, string> = {};
+
+  for (const sub of ['data', 'public']) {
+    const dir = join(kitDir, sub);
+
+    for (const rel of walkFiles(dir)) {
+      files[`${sub}/${rel}`] = createHash('sha256').update(readFileSync(join(dir, rel))).digest('hex');
+    }
+  }
+  const manifest: Manifest = {
+    package: pkg.name,
+    version: pkg.version,
+    commit: git.commit,
+    dirty: git.dirty,
+    builtAt: new Date().toISOString(),
+    validated: false,
+    files,
+  };
+
+  writeJsonFile(`${registryDir}/manifest.json`, manifest);
+
+  console.log(
+    `bundle: ${records.length} components, ${[...recipesById.values()].flat().length} recipes, ${guides.length} guides, ${Object.keys(files).length} hashed files`,
+  );
+}
+
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+
+if (isMain) buildBundle();

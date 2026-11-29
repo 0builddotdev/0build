@@ -1,0 +1,1536 @@
+{
+  "accessibility": {
+    "aria": [
+      {
+        "attributes": [
+          {
+            "name": "aria-selected",
+            "value": "dynamic"
+          },
+          {
+            "name": "role",
+            "value": "gridcell"
+          }
+        ],
+        "description": "",
+        "part": "day"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-disabled",
+            "value": "dynamic"
+          },
+          {
+            "name": "aria-label",
+            "value": "dynamic"
+          },
+          {
+            "name": "aria-pressed",
+            "value": "dynamic"
+          }
+        ],
+        "description": "",
+        "part": "day-button"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "header"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "Calendar"
+          },
+          {
+            "name": "role",
+            "value": "application"
+          }
+        ],
+        "description": "",
+        "part": "host-inner"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "jumper"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "dynamic"
+          }
+        ],
+        "description": "",
+        "part": "jumper-button"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "jumper-month"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "jumper-year"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "dynamic"
+          }
+        ],
+        "description": "",
+        "part": "month-select"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "dynamic"
+          }
+        ],
+        "description": "",
+        "part": "next-button"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "dynamic"
+          }
+        ],
+        "description": "",
+        "part": "previous-button"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "title"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "row"
+          }
+        ],
+        "description": "",
+        "part": "week"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "columnheader"
+          }
+        ],
+        "description": "",
+        "part": "weekday"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "dynamic"
+          }
+        ],
+        "description": "",
+        "part": "year-input"
+      }
+    ],
+    "notes": []
+  },
+  "attributes": [
+    {
+      "default": "false",
+      "description": "",
+      "from": "BaseCalendarMixin",
+      "name": "today",
+      "property": "today",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "BaseCalendarMixin",
+      "name": "jumpable",
+      "property": "jumpable",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "0",
+      "description": "",
+      "from": "BaseCalendarMixin",
+      "name": "starts-with",
+      "property": "starts-with",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "BaseCalendarMixin",
+      "name": "disabled-dates",
+      "property": "disabled-dates",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "BaseCalendarMixin",
+      "name": "marked-dates",
+      "property": "marked-dates",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "new Date().toISOString().split('T')[0]",
+      "description": "",
+      "from": "BaseCalendarMixin",
+      "name": "view-date",
+      "property": "view-date",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "BaseCalendarMixin",
+      "name": "min",
+      "property": "min",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "BaseCalendarMixin",
+      "name": "max",
+      "property": "max",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "'short'",
+      "description": "",
+      "from": "BaseCalendarMixin",
+      "name": "weekday-format",
+      "property": "weekday-format",
+      "reflect": false,
+      "tokens": null,
+      "type": "'long' | 'short' | 'narrow'",
+      "values": [
+        "long",
+        "short",
+        "narrow"
+      ]
+    },
+    {
+      "default": "'en-us'",
+      "description": "",
+      "from": "BaseCalendarMixin",
+      "name": "lang",
+      "property": "lang",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "InputMixin",
+      "name": "disabled",
+      "property": "disabled",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "InputMixin",
+      "name": "form",
+      "property": "form",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "InputMixin",
+      "name": "name",
+      "property": "name",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "InputMixin",
+      "name": "placeholder",
+      "property": "placeholder",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "InputMixin",
+      "name": "required",
+      "property": "required",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "InputMixin",
+      "name": "value",
+      "property": "value",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "i18n",
+      "property": "i18n",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "floating",
+      "property": "floating",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "Hwc",
+      "name": "force-prevent-rerender",
+      "property": "force-prevent-rerender",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "children": [
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "config"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "script",
+      "id": "config",
+      "required": false,
+      "selector": "script[data-fn=\"config\"][type=\"application/json\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "data-source"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-key",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "children": [
+            {
+              "attributes": [
+                {
+                  "description": "",
+                  "name": "value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "disabled",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "selected",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "data-keywords",
+                  "required": false,
+                  "type": "comma-separated string"
+                }
+              ],
+              "description": "",
+              "element": "option",
+              "repeatable": true
+            }
+          ],
+          "description": "",
+          "element": "optgroup",
+          "repeatable": true
+        },
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "selected",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "description": "",
+          "element": "option",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "select",
+      "id": "data-source",
+      "required": false,
+      "selector": "select[data-fn=\"data-source\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "icons"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "data-key",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "description": "",
+          "element": "*",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "icons",
+      "required": false,
+      "selector": "template[data-fn=\"icons\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "template"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "template",
+      "required": false,
+      "selector": "template[data-fn=\"template\"]"
+    }
+  ],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-cal",
+      "class": ".z-active",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": "z-calendar",
+      "class": ".z-cal",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-cal",
+      "class": ".z-cal-divider",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-cal",
+      "class": ".z-cal-header",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cal",
+      "class": ".z-cal-header-l",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-cal",
+      "class": ".z-cal-header-r",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-cal",
+      "class": ".z-cal-jumper",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cal",
+      "class": ".z-cal-jumper-month",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cal",
+      "class": ".z-cal-jumper-year",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cal",
+      "class": ".z-cal-marked",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cal",
+      "class": ".z-cal-oom",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cal",
+      "class": ".z-cal-title",
+      "description": "",
+      "role": "state"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-primary)",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-active-bg",
+      "scope": ".z-cal table tbody tr td.z-active button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-active-bg-o",
+      "scope": ".z-cal table tbody tr td.z-active button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-primary-f)",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-active-color",
+      "scope": ".z-cal table tbody tr td.z-active button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-active-color-o",
+      "scope": ".z-cal table tbody tr td.z-active button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "font-size"
+      ],
+      "default": "1rem",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-body-font-size",
+      "scope": ".z-cal table tbody tr td",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-muted-f)",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-header-color",
+      "scope": ".z-cal table thead th",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-header-color-o",
+      "scope": ".z-cal table thead th",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "font-size"
+      ],
+      "default": "0.875rem",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-header-font-size",
+      "scope": ".z-cal table thead th",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-accent)",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-hover-bg",
+      "scope": ".z-cal table tbody tr td button:hover",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-accent-o)",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-hover-bg-o",
+      "scope": ".z-cal table tbody tr td button:hover",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-accent-f)",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-hover-color",
+      "scope": ".z-cal table tbody tr td button:hover",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-hover-color-o",
+      "scope": ".z-cal table tbody tr td button:hover",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-muted-f)",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-oom-color",
+      "scope": ".z-cal table tbody tr td.z-cal-oom button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-oom-color-o",
+      "scope": ".z-cal table tbody tr td.z-cal-oom button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "0",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-padding",
+      "scope": ".z-cal table tbody tr td",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "var(--z-global-radius)",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-radius",
+      "scope": ".z-cal table tbody tr td",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height",
+        "max-width",
+        "width"
+      ],
+      "default": "2.5rem",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-size",
+      "scope": ".z-cal",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "margin-block-end"
+      ],
+      "default": "0.25rem",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-divider-cell-margin-bottom",
+      "scope": ".z-cal-divider table tbody tr td",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "gap"
+      ],
+      "default": "0.25rem",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-divider-table-body-row-gap",
+      "scope": ".z-cal-divider table tbody",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border)",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-divider-table-row-border-color",
+      "scope": ".z-cal-divider table tbody tr",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-divider-table-row-border-color-o",
+      "scope": ".z-cal-divider table tbody tr",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-bottom-width"
+      ],
+      "default": "1px",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-divider-table-row-border-width",
+      "scope": ".z-cal-divider table tbody tr",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "column-gap"
+      ],
+      "default": "0.5rem",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-header-column-gap",
+      "scope": ".z-cal-header",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transition-duration"
+      ],
+      "default": "150ms",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-hover-duration",
+      "scope": ".z-cal table tbody tr td button:hover",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "column-gap"
+      ],
+      "default": "0.5rem",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-jumper-column-gap",
+      "scope": ".z-cal-jumper",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "3rem",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-jumper-input-width",
+      "scope": ".z-cal-jumper",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-info)",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-marked-bg",
+      "scope": ".z-cal-marked",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "4%",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-marked-bg-o",
+      "scope": ".z-cal-marked",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "var(--z-info)",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-marked-border-color",
+      "scope": ".z-cal-marked",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "32%",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-marked-border-color-o",
+      "scope": ".z-cal-marked",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-info)",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-marked-dot-color",
+      "scope": ".z-cal-marked",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-marked-dot-color-o",
+      "scope": ".z-cal-marked",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "transform"
+      ],
+      "default": "0.75rem",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-marked-dot-offset",
+      "scope": ".z-cal-marked::after",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height",
+        "width"
+      ],
+      "default": "0.25rem",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-marked-dot-size",
+      "scope": ".z-cal-marked",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "gap"
+      ],
+      "default": "0.5rem",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-table-body-row-gap",
+      "scope": ".z-cal table tbody",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "gap"
+      ],
+      "default": "0.125rem",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-table-cell-gap",
+      "scope": ".z-cal table tbody tr, .z-cal table thead tr",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "gap"
+      ],
+      "default": "0.5rem",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-table-row-gap",
+      "scope": ".z-cal table",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "font-weight"
+      ],
+      "default": "500",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-title-font-weight",
+      "scope": ".z-cal-title",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-host-inner",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-iso",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-reactive",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": {
+        "fields": [
+          {
+            "name": "value",
+            "type": "string | string[]"
+          }
+        ],
+        "type": "{ value: string | string[] }"
+      },
+      "from": "InputMixin",
+      "name": "z-calendar:change"
+    }
+  ],
+  "i18n": [
+    {
+      "default": "Next month",
+      "description": "",
+      "key": "next-month",
+      "placeholders": [],
+      "usedIn": [
+        "jumper-button",
+        "next-button"
+      ]
+    },
+    {
+      "default": "Next year",
+      "description": "",
+      "key": "next-year",
+      "placeholders": [],
+      "usedIn": [
+        "jumper-button"
+      ]
+    },
+    {
+      "default": "Previous month",
+      "description": "",
+      "key": "prev-month",
+      "placeholders": [],
+      "usedIn": [
+        "jumper-button",
+        "previous-button"
+      ]
+    },
+    {
+      "default": "Previous year",
+      "description": "",
+      "key": "prev-year",
+      "placeholders": [],
+      "usedIn": [
+        "jumper-button"
+      ]
+    },
+    {
+      "default": "Select month",
+      "description": "",
+      "key": "select-month",
+      "placeholders": [],
+      "usedIn": [
+        "month-select"
+      ]
+    },
+    {
+      "default": "Select year",
+      "description": "",
+      "key": "select-year",
+      "placeholders": [],
+      "usedIn": [
+        "year-input"
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "",
+      "key": "chevron-left",
+      "usedIn": [
+        "jumper-button",
+        "previous-button"
+      ]
+    },
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "",
+      "key": "chevron-right",
+      "usedIn": [
+        "jumper-button",
+        "next-button"
+      ]
+    }
+  ],
+  "id": "calendar",
+  "inherits": [
+    "BaseCalendarMixin",
+    "InputMixin",
+    "Hwc",
+    "Base"
+  ],
+  "kind": "hwc",
+  "methods": [],
+  "parts": {
+    "defaultClsTarget": "host-inner",
+    "defaultStlTarget": "host-inner",
+    "items": [
+      {
+        "defaultCls": "z-nothing",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "button-marked",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-nothing",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "button-outside-month",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-nothing",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "button-selected",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-nothing",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "button-today",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "day",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "day-button",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cal-marked",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "day-marked",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-cal-oom",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "day-outside-month",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-active",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "day-selected",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-nothing",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "day-today",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "grid",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cal-header",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "header",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cal",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "host-inner",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cal-jumper",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "jumper",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-button z-button-secondary z-button-icon z-button-small",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "jumper-button",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cal-jumper-month",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "jumper-month",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cal-jumper-year",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "jumper-year",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-select z-form-small",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "month-select",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-button z-button-secondary z-button-icon z-button-small",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "next-button",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-button z-button-secondary z-button-icon z-button-small",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "previous-button",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cal-title",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "title",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "week",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "weekday",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "weekdays",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-input z-form-small",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "year-input",
+        "supportsCls": true,
+        "supportsStl": true
+      }
+    ]
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/date.css"
+    ],
+    "cssSelectors": [
+      ".z-cal",
+      ".z-cal-*"
+    ],
+    "ts": "src/js/hwc/components/calendar.ts"
+  },
+  "tag": "z-calendar"
+}

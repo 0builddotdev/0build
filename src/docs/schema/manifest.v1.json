@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "package": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "commit": {
+      "type": "string"
+    },
+    "dirty": {
+      "type": "boolean"
+    },
+    "builtAt": {
+      "type": "string"
+    },
+    "validated": {
+      "type": "boolean"
+    },
+    "files": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    }
+  },
+  "required": [
+    "package",
+    "version",
+    "commit",
+    "dirty",
+    "builtAt",
+    "validated",
+    "files"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-basic",
+  "component": "label",
+  "title": "Solid Labels",
+  "description": "The default label and the primary/secondary schemes.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `z-label` to an inline element for a solid-filled pill. `z-label-primary` and `z-label-secondary` use the brand palettes."
+    },
+    { "type": "code", "file": "code.html" }
+  ]
+}

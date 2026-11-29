@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schema/shared-override.v1.json",
+  "base": "InputMixin",
+  "descriptions": {
+    "attributes": {
+      "disabled": "Disables the control so it cannot be interacted with.",
+      "form": "Associates the hidden form input with a form by id, even when the component sits outside that form.",
+      "name": "Field name for the hidden form input; array values submit as `name[]`.",
+      "placeholder": "Placeholder text for the control's empty state.",
+      "required": "Marks the control as required.",
+      "value": "Initial value of the control, synchronized with the hidden form input."
+    },
+    "events": {
+      "change": "Fires when the committed value changes; `detail.value` carries the new value as a string or string array."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+@layer components {
+  .z-fix-multi {
+    --z-fix-multi-color: red;
+    color: var(--z-fix-multi-color);
+  }
+
+  .z-fix-multi-alt {
+    --z-fix-multi-alt-width: 10px;
+    width: var(--z-fix-multi-alt-width);
+  }
+
+  .z-hr-fix {
+    --z-hr-fix-color: blue;
+    border-color: var(--z-hr-fix-color);
+  }
+}

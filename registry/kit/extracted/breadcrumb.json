@@ -1,0 +1,90 @@
+{
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [],
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-breadcrumb",
+      "class": ".z-breadcrumb",
+      "description": "",
+      "role": "root"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "opacity"
+      ],
+      "default": "0.5",
+      "description": "",
+      "file": "src/css/kit-components/breadcrumb.css",
+      "kind": "hook",
+      "name": "--z-breadcrumb-disabled-opacity",
+      "scope": ".z-breadcrumb > .z-disabled > *",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "content"
+      ],
+      "default": "'/'",
+      "description": "",
+      "file": "src/css/kit-components/breadcrumb.css",
+      "kind": "hook",
+      "name": "--z-breadcrumb-divider",
+      "scope": ".z-breadcrumb > :nth-child(n + 2):not(.z-first-column)::before",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "margin-inline"
+      ],
+      "default": "0.75rem",
+      "description": "",
+      "file": "src/css/kit-components/breadcrumb.css",
+      "kind": "hook",
+      "name": "--z-breadcrumb-divider-margin-end",
+      "scope": ".z-breadcrumb > :nth-child(n + 2):not(.z-first-column)::before",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "margin-inline"
+      ],
+      "default": "0.5rem",
+      "description": "",
+      "file": "src/css/kit-components/breadcrumb.css",
+      "kind": "hook",
+      "name": "--z-breadcrumb-divider-margin-start",
+      "scope": ".z-breadcrumb > :nth-child(n + 2):not(.z-first-column)::before",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "breadcrumb",
+  "inherits": [],
+  "kind": "css",
+  "methods": [],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/breadcrumb.css"
+    ],
+    "cssSelectors": [
+      ".z-breadcrumb",
+      ".z-breadcrumb-*"
+    ],
+    "ts": null
+  },
+  "tag": null
+}

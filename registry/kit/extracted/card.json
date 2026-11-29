@@ -1,0 +1,300 @@
+{
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [],
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-card",
+      "class": ".z-card",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-card",
+      "class": ".z-card-body",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-card",
+      "class": ".z-card-danger",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-card",
+      "class": ".z-card-footer",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-card",
+      "class": ".z-card-header",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-card",
+      "class": ".z-card-info",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-card",
+      "class": ".z-card-muted",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-card",
+      "class": ".z-card-primary",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-card",
+      "class": ".z-card-secondary",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-card",
+      "class": ".z-card-success",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-card",
+      "class": ".z-card-title",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-card",
+      "class": ".z-card-warning",
+      "description": "",
+      "role": "modifier"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "padding-block-start"
+      ],
+      "default": "0",
+      "description": "",
+      "file": "src/css/kit-components/card.css",
+      "kind": "base",
+      "name": "--z-card-adjacent-padding",
+      "scope": ".z-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-card)",
+      "description": "",
+      "file": "src/css/kit-components/card.css",
+      "kind": "base",
+      "name": "--z-card-bg",
+      "scope": ".z-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/card.css",
+      "kind": "base",
+      "name": "--z-card-bg-o",
+      "scope": ".z-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "var(--z-border)",
+      "description": "",
+      "file": "src/css/kit-components/card.css",
+      "kind": "base",
+      "name": "--z-card-border-color",
+      "scope": ".z-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "",
+      "file": "src/css/kit-components/card.css",
+      "kind": "base",
+      "name": "--z-card-border-color-o",
+      "scope": ".z-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "1px",
+      "description": "",
+      "file": "src/css/kit-components/card.css",
+      "kind": "base",
+      "name": "--z-card-border-width",
+      "scope": ".z-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-card-f)",
+      "description": "",
+      "file": "src/css/kit-components/card.css",
+      "kind": "base",
+      "name": "--z-card-color",
+      "scope": ".z-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/card.css",
+      "kind": "base",
+      "name": "--z-card-color-o",
+      "scope": ".z-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding-block-start"
+      ],
+      "default": "0",
+      "description": "",
+      "file": "src/css/kit-components/card.css",
+      "kind": "base",
+      "name": "--z-card-header-footer-padding",
+      "scope": ".z-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "1rem",
+      "description": "",
+      "file": "src/css/kit-components/card.css",
+      "kind": "base",
+      "name": "--z-card-padding",
+      "scope": ".z-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "var(--z-global-radius)",
+      "description": "",
+      "file": "src/css/kit-components/card.css",
+      "kind": "base",
+      "name": "--z-card-radius",
+      "scope": ".z-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "var(--z-global-shadow)",
+      "description": "",
+      "file": "src/css/kit-components/card.css",
+      "kind": "base",
+      "name": "--z-card-shadow",
+      "scope": ".z-card",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "font-size"
+      ],
+      "default": "1.125rem",
+      "description": "",
+      "file": "src/css/kit-components/card.css",
+      "kind": "base",
+      "name": "--z-card-title-font-size",
+      "scope": ".z-card-title",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "line-height"
+      ],
+      "default": "1",
+      "description": "",
+      "file": "src/css/kit-components/card.css",
+      "kind": "base",
+      "name": "--z-card-title-height",
+      "scope": ".z-card-title",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "letter-spacing"
+      ],
+      "default": "-0.025em",
+      "description": "",
+      "file": "src/css/kit-components/card.css",
+      "kind": "base",
+      "name": "--z-card-title-tracking",
+      "scope": ".z-card-title",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "font-weight"
+      ],
+      "default": "600",
+      "description": "",
+      "file": "src/css/kit-components/card.css",
+      "kind": "base",
+      "name": "--z-card-title-weight",
+      "scope": ".z-card-title",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "card",
+  "inherits": [],
+  "kind": "css",
+  "methods": [],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/card.css"
+    ],
+    "cssSelectors": [
+      ".z-card",
+      ".z-card-*"
+    ],
+    "ts": null
+  },
+  "tag": null
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schema/shared-override.v1.json",
+  "base": "Controller",
+  "descriptions": {
+    "dataHooks": {
+      "data-fn": "Marks a deferred `<template>` child whose content is mounted into the container on demand."
+    },
+    "events": {
+      "mount": "Fires when deferred template content is mounted into the container."
+    }
+  }
+}

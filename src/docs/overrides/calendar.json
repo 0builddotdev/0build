@@ -1,0 +1,248 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "calendar",
+  "title": "Calendar",
+  "category": "inputs",
+  "summary": "Accessible date grid with keyboard navigation, a month/year jumper, marked and disabled dates, and i18n/icon overrides.",
+  "descriptions": {
+    "attributes": {
+      "value": "Initially selected date (YYYY-MM-DD); also sets the month shown on initialization."
+    },
+    "parts": {
+      "host-inner": "Outer calendar wrapper; the default `cls` and `stl` target.",
+      "header": "Month navigation bar above the grid.",
+      "previous-button": "Button that steps to the previous month.",
+      "next-button": "Button that steps to the next month.",
+      "title": "Month and year label, or the jumper when `jumpable` is set.",
+      "jumper": "Month and year stepper container shown when `jumpable` is set.",
+      "jumper-month": "Month group: stepper buttons around the month select.",
+      "jumper-year": "Year group: stepper buttons around the year input.",
+      "jumper-button": "Stepper button shared by the month and year groups.",
+      "month-select": "Dropdown of month names.",
+      "year-input": "Four-digit year input.",
+      "grid": "Table laying out the weekday header and week rows.",
+      "weekdays": "Header row of weekday names.",
+      "weekday": "Single weekday header cell.",
+      "week": "Row of seven day cells.",
+      "day": "Day cell wrapper; carries selected, today, marked, and outside-month state classes.",
+      "day-button": "Focusable button inside each day cell.",
+      "day-selected": "Class on the selected day cell.",
+      "day-today": "Class on today's day cell.",
+      "day-marked": "Class on cells whose date is listed in `marked-dates`.",
+      "day-outside-month": "Class on cells belonging to the previous or next month.",
+      "button-selected": "Class on the selected day's button.",
+      "button-today": "Class on today's button.",
+      "button-marked": "Class on the buttons of marked dates.",
+      "button-outside-month": "Class on the buttons of outside-month days."
+    },
+    "i18n": {
+      "prev-month": "Accessible label of the previous-month button in the header and jumper.",
+      "next-month": "Accessible label of the next-month button in the header and jumper.",
+      "prev-year": "Accessible label of the jumper's previous-year button.",
+      "next-year": "Accessible label of the jumper's next-year button.",
+      "select-month": "Accessible label of the month dropdown.",
+      "select-year": "Accessible label of the year input."
+    },
+    "icons": {
+      "chevron-left": "Icon on the previous-month and jumper stepper buttons.",
+      "chevron-right": "Icon on the next-month and jumper stepper buttons."
+    },
+    "dataHooks": {
+      "data-iso": "Full ISO timestamp bound to each day button; used for keyboard navigation and selection."
+    },
+    "children": {
+      "config": "JSON configuration script parsed by the base class (i18n, cls, stl, floating).",
+      "config@data-fn": "Marks the script as configuration (value: `config`).",
+      "config@data-reactive": "Re-parses the configuration when the script mutates.",
+      "data-source": "Hidden select parsed into grouped option data by the base class.",
+      "data-source@data-fn": "Marks the select as the data source (value: `data-source`).",
+      "data-source@data-reactive": "Re-parses the options when the select mutates.",
+      "data-source>optgroup": "Groups options under a label.",
+      "data-source>optgroup@label": "Group header text; also the default group key.",
+      "data-source>optgroup@disabled": "Disables every option in the group.",
+      "data-source>optgroup@data-key": "Overrides the group key used in the parsed data.",
+      "data-source>optgroup>option": "One option entry within the group.",
+      "data-source>optgroup>option@value": "Value carried by this option in the parsed data.",
+      "data-source>optgroup>option@disabled": "Makes the option non-selectable.",
+      "data-source>optgroup>option@selected": "Marks the option as initially selected.",
+      "data-source>optgroup>option@data-keywords": "Extra search terms, comma-separated; merged with the group's keywords.",
+      "data-source>option": "One ungrouped option entry.",
+      "data-source>option@value": "Value carried by this option in the parsed data.",
+      "data-source>option@disabled": "Makes the option non-selectable.",
+      "data-source>option@selected": "Marks the option as initially selected.",
+      "data-source>option@data-keywords": "Extra search terms, comma-separated.",
+      "icons": "Instance-level icon repository.",
+      "icons@data-fn": "Marks the template as an icon source (value: `icons`).",
+      "icons@data-reactive": "Re-parses the icons when the template mutates.",
+      "icons>*": "One icon element.",
+      "icons>*@data-key": "Icon key referenced by `$icons`.",
+      "template": "Deferred content template mounted by the base class.",
+      "template@data-fn": "Marks the template for deferred mounting (value: `template`).",
+      "template@data-reactive": "Re-parses the template when it mutates."
+    },
+    "aria": {
+      "host-inner": "Calendar root with `role=\"application\"` and a static aria-label.",
+      "day": "Day cell (gridcell) whose `aria-selected` reflects selection.",
+      "day-button": "Day button with a full-date aria-label, `aria-pressed` for selection, and `aria-disabled` for unavailable dates.",
+      "header": "Month navigation bar.",
+      "title": "Month and year title container.",
+      "jumper": "Jumper container.",
+      "jumper-month": "Month stepper group.",
+      "jumper-year": "Year stepper group.",
+      "jumper-button": "Stepper button labelled by the prev/next month or year i18n text.",
+      "month-select": "Month dropdown labelled by `select-month`.",
+      "year-input": "Year input labelled by `select-year`.",
+      "previous-button": "Previous-month button labelled by `prev-month`.",
+      "next-button": "Next-month button labelled by `next-month`.",
+      "week": "Week row (`role=\"row\"`).",
+      "weekday": "Weekday header cell (`role=\"columnheader\"`)."
+    },
+    "cssClasses": {
+      ".z-cal": "Root calendar class.",
+      ".z-active": "State class on the selected day cell.",
+      ".z-cal-divider": "Modifier that switches the grid to a divided, row-separated layout.",
+      ".z-cal-header": "Header bar layout (flex row).",
+      ".z-cal-header-l": "Left header group that keeps its natural width.",
+      ".z-cal-header-r": "Right header group that keeps its natural width.",
+      ".z-cal-jumper": "Jumper layout container.",
+      ".z-cal-jumper-month": "Month group layout.",
+      ".z-cal-jumper-year": "Year group layout.",
+      ".z-cal-marked": "State class on marked day cells; renders the indicator dot.",
+      ".z-cal-oom": "State class on outside-month day cells (muted).",
+      ".z-cal-title": "Month and year title styling."
+    },
+    "cssVars": {
+      "--z-cal-cell-active-bg": "Background color of the selected day button.",
+      "--z-cal-cell-active-bg-o": "Opacity applied to the selected day background.",
+      "--z-cal-cell-active-color": "Text color of the selected day.",
+      "--z-cal-cell-active-color-o": "Opacity applied to the selected day text color.",
+      "--z-cal-cell-body-font-size": "Font size of the day numbers.",
+      "--z-cal-cell-header-color": "Text color of the weekday headers.",
+      "--z-cal-cell-header-color-o": "Opacity applied to the weekday header text color.",
+      "--z-cal-cell-header-font-size": "Font size of the weekday headers.",
+      "--z-cal-cell-hover-bg": "Background color of day buttons on hover.",
+      "--z-cal-cell-hover-bg-o": "Opacity applied to the hover background color.",
+      "--z-cal-cell-hover-color": "Text color of day buttons on hover.",
+      "--z-cal-cell-hover-color-o": "Opacity applied to the hover text color.",
+      "--z-cal-cell-oom-color": "Text color of outside-month days.",
+      "--z-cal-cell-oom-color-o": "Opacity applied to the outside-month day text color.",
+      "--z-cal-cell-padding": "Padding inside day cells.",
+      "--z-cal-cell-radius": "Corner radius of day cells.",
+      "--z-cal-cell-size": "Width and height of each day cell; also constrains the calendar's max width.",
+      "--z-cal-divider-cell-margin-bottom": "Bottom margin of cells in the divider variant.",
+      "--z-cal-divider-table-body-row-gap": "Row gap of the divider variant's body.",
+      "--z-cal-divider-table-row-border-color": "Row border color in the divider variant.",
+      "--z-cal-divider-table-row-border-color-o": "Opacity applied to divider row borders.",
+      "--z-cal-divider-table-row-border-width": "Bottom border width of divider rows.",
+      "--z-cal-header-column-gap": "Gap between header items.",
+      "--z-cal-hover-duration": "Duration of the day-button hover transition.",
+      "--z-cal-jumper-column-gap": "Gap between jumper groups.",
+      "--z-cal-jumper-input-width": "Width token for the jumper's year input; declared in the jumper scope but not consumed by any current rule.",
+      "--z-cal-marked-bg": "Background tint of marked cells.",
+      "--z-cal-marked-bg-o": "Opacity applied to the marked-cell tint.",
+      "--z-cal-marked-border-color": "Border color of marked cells.",
+      "--z-cal-marked-border-color-o": "Opacity applied to the marked-cell border color.",
+      "--z-cal-marked-dot-color": "Color of the marked-date indicator dot.",
+      "--z-cal-marked-dot-color-o": "Opacity applied to the indicator dot color.",
+      "--z-cal-marked-dot-offset": "Position offset of the marked-date indicator dot.",
+      "--z-cal-marked-dot-size": "Width and height of the indicator dot.",
+      "--z-cal-table-body-row-gap": "Gap between week rows.",
+      "--z-cal-table-cell-gap": "Gap between cells within a row.",
+      "--z-cal-table-row-gap": "Gap between the table's header and body sections.",
+      "--z-cal-title-font-weight": "Font weight of the month and year title."
+    }
+  },
+  "roleOverrides": {
+    "cssClasses": {
+      ".z-cal-divider": "modifier",
+      ".z-cal-header": "element",
+      ".z-cal-jumper": "element",
+      ".z-cal-jumper-month": "element",
+      ".z-cal-jumper-year": "element",
+      ".z-cal-title": "element"
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-cal-cell-active-bg": "<color>",
+      "--z-cal-cell-active-bg-o": "<percentage>",
+      "--z-cal-cell-active-color": "<color>",
+      "--z-cal-cell-active-color-o": "<percentage>",
+      "--z-cal-cell-body-font-size": "<length>",
+      "--z-cal-cell-header-color": "<color>",
+      "--z-cal-cell-header-color-o": "<percentage>",
+      "--z-cal-cell-header-font-size": "<length>",
+      "--z-cal-cell-hover-bg": "<color>",
+      "--z-cal-cell-hover-bg-o": "<percentage>",
+      "--z-cal-cell-hover-color": "<color>",
+      "--z-cal-cell-hover-color-o": "<percentage>",
+      "--z-cal-cell-oom-color": "<color>",
+      "--z-cal-cell-oom-color-o": "<percentage>",
+      "--z-cal-cell-padding": "<length>",
+      "--z-cal-cell-radius": "<length>",
+      "--z-cal-cell-size": "<length>",
+      "--z-cal-divider-cell-margin-bottom": "<length>",
+      "--z-cal-divider-table-body-row-gap": "<length>",
+      "--z-cal-divider-table-row-border-color": "<color>",
+      "--z-cal-divider-table-row-border-color-o": "<percentage>",
+      "--z-cal-divider-table-row-border-width": "<length>",
+      "--z-cal-header-column-gap": "<length>",
+      "--z-cal-hover-duration": "<time>",
+      "--z-cal-jumper-column-gap": "<length>",
+      "--z-cal-jumper-input-width": "<length>",
+      "--z-cal-marked-bg": "<color>",
+      "--z-cal-marked-bg-o": "<percentage>",
+      "--z-cal-marked-border-color": "<color>",
+      "--z-cal-marked-border-color-o": "<percentage>",
+      "--z-cal-marked-dot-color": "<color>",
+      "--z-cal-marked-dot-color-o": "<percentage>",
+      "--z-cal-marked-dot-offset": "<length>",
+      "--z-cal-marked-dot-size": "<length>",
+      "--z-cal-table-body-row-gap": "<length>",
+      "--z-cal-table-cell-gap": "<length>",
+      "--z-cal-table-row-gap": "<length>",
+      "--z-cal-title-font-weight": "<number>"
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["ArrowLeft", "ArrowRight"],
+      "action": "Move focus to the previous / next enabled day.",
+      "when": "Focus is on a day button"
+    },
+    {
+      "keys": ["ArrowUp", "ArrowDown"],
+      "action": "Move focus to the same weekday in the previous / next week, skipping disabled days.",
+      "when": "Focus is on a day button"
+    },
+    {
+      "keys": ["Home", "End"],
+      "action": "Move focus to the first / last enabled day of the week.",
+      "when": "Focus is on a day button"
+    },
+    {
+      "keys": ["PageUp", "PageDown"],
+      "action": "Step to the previous / next month.",
+      "when": "Focus is on a day button"
+    },
+    {
+      "keys": ["Ctrl+PageUp", "Ctrl+PageDown", "Meta+PageUp", "Meta+PageDown"],
+      "action": "Step to the previous / next year.",
+      "when": "Focus is on a day button"
+    },
+    {
+      "keys": ["Enter", " "],
+      "action": "Select the focused day.",
+      "when": "Focus is on a day button"
+    }
+  ],
+  "accessibilityNotes": [
+    "Roving tabindex: only the selected day (or today when nothing is selected) is tabbable; arrow keys move focus within the grid.",
+    "The grid combines `role=\"application\"` on the root with grid, row, columnheader, and gridcell semantics."
+  ],
+  "notes": [
+    "Dates are parsed and emitted in UTC (YYYY-MM-DD) to prevent timezone off-by-one shifts.",
+    "Selecting an outside-month day steps the view to that month."
+  ],
+  "related": []
+}

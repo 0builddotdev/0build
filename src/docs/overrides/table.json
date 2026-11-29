@@ -1,0 +1,94 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "table",
+  "title": "Table",
+  "category": "data",
+  "summary": "Table styling with divider, striped, hover, and size variants plus a responsive label layout.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-table": "Full-width collapsed table with padded cells.",
+      ".z-table-divider": "Top border on every row except the first.",
+      ".z-table-expand": "Cell utility: minimum width so the column claims free space.",
+      ".z-table-hover": "Tinted background on row hover with a short transition.",
+      ".z-table-justify": "Removes outer cell padding so the table aligns with surrounding content.",
+      ".z-table-large": "Larger cell padding.",
+      ".z-table-link": "Cell utility: moves padding onto a block-level link filling the cell.",
+      ".z-table-middle": "Vertically centers cell content.",
+      ".z-table-responsive": "Below 48rem, rows stack into blocks and `td[data-label]` cells show their label inline.",
+      ".z-table-responsive-compact": "Narrower label column and tighter row padding in the responsive layout.",
+      ".z-table-responsive-stack": "Responsive variant that places each label above its value instead of beside it.",
+      ".z-table-shrink": "Cell utility: collapses the column to its content width.",
+      ".z-table-small": "Smaller cell padding.",
+      ".z-table-striped": "Tinted background and borders on odd rows."
+    },
+    "cssVars": {
+      "--z-table-active-bg": "Background of rows marked with `z-active`.",
+      "--z-table-active-bg-o": "Opacity applied to the active row background.",
+      "--z-table-caption-color": "Caption text color.",
+      "--z-table-caption-color-o": "Opacity applied to the caption color.",
+      "--z-table-caption-font-size": "Caption font size.",
+      "--z-table-cell-padding": "Padding of header and body cells.",
+      "--z-table-expand-min-width": "Minimum width of `z-table-expand` cells.",
+      "--z-table-footer-font-size": "Font size of the footer (`tfoot`).",
+      "--z-table-header-color": "Header text color.",
+      "--z-table-header-color-o": "Opacity applied to the header text color.",
+      "--z-table-header-font-size": "Header font size.",
+      "--z-table-header-font-weight": "Header font weight.",
+      "--z-table-hover-bg": "Row background on hover.",
+      "--z-table-hover-bg-o": "Opacity applied to the hover background.",
+      "--z-table-hover-transition": "Transition applied to the hover background.",
+      "--z-table-responsive-label-color": "Label text color in the responsive layout.",
+      "--z-table-responsive-label-color-o": "Opacity applied to the responsive label color.",
+      "--z-table-responsive-label-size": "Label font size in the responsive layout.",
+      "--z-table-responsive-label-weight": "Label font weight in the responsive layout.",
+      "--z-table-responsive-label-width": "Width of the label column in the responsive layout.",
+      "--z-table-responsive-padding-y": "Vertical cell padding in the responsive layout.",
+      "--z-table-responsive-stack-gap": "Gap between label and value in the stacked responsive variant.",
+      "--z-table-striped-bg": "Background of odd striped rows.",
+      "--z-table-striped-bg-o": "Opacity applied to the striped background."
+    }
+  },
+  "roleOverrides": {
+    "cssClasses": {
+      ".z-table-divider": "modifier",
+      ".z-table-expand": "utility",
+      ".z-table-hover": "modifier",
+      ".z-table-link": "utility",
+      ".z-table-middle": "modifier",
+      ".z-table-shrink": "utility",
+      ".z-table-striped": "modifier"
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-table-active-bg": "<color>",
+      "--z-table-active-bg-o": "<percentage>",
+      "--z-table-caption-color": "<color>",
+      "--z-table-caption-color-o": "<percentage>",
+      "--z-table-caption-font-size": "<length>",
+      "--z-table-cell-padding": "<length>",
+      "--z-table-expand-min-width": "<length>",
+      "--z-table-footer-font-size": "<length>",
+      "--z-table-header-color": "<color>",
+      "--z-table-header-color-o": "<percentage>",
+      "--z-table-header-font-size": "<length>",
+      "--z-table-header-font-weight": "<number>",
+      "--z-table-hover-bg": "<color>",
+      "--z-table-hover-bg-o": "<percentage>",
+      "--z-table-responsive-label-color": "<color>",
+      "--z-table-responsive-label-color-o": "<percentage>",
+      "--z-table-responsive-label-size": "<length>",
+      "--z-table-responsive-label-weight": "<number>",
+      "--z-table-responsive-label-width": "<percentage>",
+      "--z-table-responsive-padding-y": "<length>",
+      "--z-table-responsive-stack-gap": "<length>",
+      "--z-table-striped-bg": "<color>",
+      "--z-table-striped-bg-o": "<percentage>"
+    }
+  },
+  "notes": [
+    "In the responsive layout, give each body cell a `data-label` attribute with its column header text; it renders via `::before`.",
+    "Mark a selected row with `z-active` for the info-tinted highlight."
+  ],
+  "related": []
+}

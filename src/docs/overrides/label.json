@@ -1,0 +1,44 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "label",
+  "title": "Label",
+  "category": "general",
+  "summary": "Compact solid-filled pill label with seven color schemes.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-label": "Inline solid-filled pill for short labels.",
+      ".z-label-danger": "Danger color scheme with white text.",
+      ".z-label-destructive": "Destructive color scheme from the destructive palette tokens.",
+      ".z-label-info": "Info color scheme with white text.",
+      ".z-label-primary": "Primary color scheme.",
+      ".z-label-secondary": "Secondary color scheme.",
+      ".z-label-success": "Success color scheme with white text.",
+      ".z-label-warning": "Warning color scheme with white text."
+    },
+    "cssVars": {
+      "--z-label-bg": "Background color of the label.",
+      "--z-label-bg-o": "Opacity applied to the background color.",
+      "--z-label-border": "Border color.",
+      "--z-label-border-o": "Opacity applied to the border color.",
+      "--z-label-color": "Text color.",
+      "--z-label-color-o": "Opacity applied to the text color.",
+      "--z-label-shadow": "Box shadow; falls back to the global shadow."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-label-bg": "<color>",
+      "--z-label-bg-o": "<percentage>",
+      "--z-label-border": "<color>",
+      "--z-label-border-o": "<percentage>",
+      "--z-label-color": "<color>",
+      "--z-label-color-o": "<percentage>",
+      "--z-label-shadow": "<shadow>"
+    }
+  },
+  "notes": [
+    "Labels are solid-filled; badges use faint tints for their semantic schemes.",
+    "Hovering fades the label to 80% opacity with a short background transition."
+  ],
+  "related": []
+}

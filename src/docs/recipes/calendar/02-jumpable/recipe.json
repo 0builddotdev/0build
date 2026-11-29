@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-jumpable",
+  "component": "calendar",
+  "title": "Jumpable Month & Year",
+  "description": "Direct month select and four-digit year input instead of arrow-only stepping.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `jumpable` to replace the arrow buttons with a month dropdown and a year input, each with its own steppers. `starts-with` sets the first weekday (0 = Sunday, 1 = Monday)."
+    },
+    { "type": "code", "file": "code.html" },
+    {
+      "type": "note",
+      "variant": "tip",
+      "md": "Combine with `lang` to localize month and weekday names, and `weekday-format` to choose long, short, or narrow labels."
+    }
+  ]
+}

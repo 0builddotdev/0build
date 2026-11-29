@@ -1,5 +1,6 @@
+import { type Rule } from '$registry/runtime/rules';
+
 import { type ZRuntimeCore, type ZRuntimePlugin } from '../main';
-import { type Rule } from '../registry/rules';
 
 export const customRulesPlugin: ZRuntimePlugin = {
   name: 'custom-rules',

@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-multiple",
+  "component": "accordion",
+  "title": "Multiple & Non-Collapsible",
+  "description": "Allow several open panels, or guarantee that one panel always stays open.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "`multiple` lets several panels stay open at once. Combine it with `no-collapsible` to guarantee that at least one panel is always open — the last open panel refuses to close."
+    },
+    { "type": "code", "file": "code.html" },
+    {
+      "type": "note",
+      "variant": "note",
+      "md": "With `no-collapsible` and nothing open, the first enabled panel opens automatically."
+    }
+  ]
+}

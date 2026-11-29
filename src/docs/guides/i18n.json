@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/guide.v1.json",
+  "id": "i18n",
+  "title": "Translating Components",
+  "order": 2,
+  "summary": "Override built-in strings per instance or globally with the i18n attribute and the z-i18n script.",
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Every component with text ships built-in English defaults. Override them per instance with `i18n=\"key: text; key: text\"`, using the keys listed on the component page."
+    },
+    { "type": "code", "file": "i18n/01-instance.html" },
+    {
+      "type": "text",
+      "md": "For site-wide translations, declare a global JSON script once. Keys can be flat or grouped under a component name."
+    },
+    { "type": "snippet", "file": "i18n/snippet-global.html" },
+    {
+      "type": "note",
+      "variant": "note",
+      "md": "Resolution order: instance `i18n` attribute, then the global `z-i18n` script, then the built-in defaults."
+    }
+  ]
+}

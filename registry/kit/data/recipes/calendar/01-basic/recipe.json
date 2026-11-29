@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-basic",
+  "component": "calendar",
+  "title": "Basic Calendar",
+  "description": "A date grid with an initial selection and form integration.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Set `value` to an ISO date (YYYY-MM-DD) to select a day and show its month. With `name`, the calendar renders a hidden input so the selected date submits with the form."
+    },
+    { "type": "code", "file": "code.html" },
+    {
+      "type": "note",
+      "variant": "note",
+      "md": "Dates are parsed and emitted in UTC to prevent timezone off-by-one shifts. The selected date is available as `value` and in the `z-calendar:change` event."
+    }
+  ]
+}

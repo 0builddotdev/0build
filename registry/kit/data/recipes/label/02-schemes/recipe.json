@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-schemes",
+  "component": "label",
+  "title": "Semantic Schemes",
+  "description": "Solid semantic labels, including the destructive palette.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Semantic schemes fill the label with the scheme color and switch text to white: `z-label-danger`, `z-label-warning`, `z-label-info`, `z-label-success`. `z-label-destructive` draws from the separate destructive palette tokens."
+    },
+    { "type": "code", "file": "code.html" },
+    {
+      "type": "note",
+      "variant": "note",
+      "md": "For faint-tinted pills use the badge component instead."
+    }
+  ]
+}

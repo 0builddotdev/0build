@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-basic",
+  "component": "progress",
+  "title": "Determinate & Indeterminate",
+  "description": "Styled native progress bars.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `z-progress` to a native `<progress>` element. Set `value` and `max` for determinate progress; omit `value` for an indeterminate bar. The value bar animates when the value changes."
+    },
+    { "type": "code", "file": "code.html" },
+    {
+      "type": "note",
+      "variant": "tip",
+      "md": "Recolor with `--z-progress-track-color` and `--z-progress-value-color`; resize with `--z-progress-height`."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-basic",
+  "component": "command",
+  "title": "Basic Palette & Events",
+  "description": "A command palette fed by a hidden select, opened by a trigger, with select-event handling.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Place a hidden `<select data-fn=\"data-source\">` inside `z-cmd`; its optgroups become groups and its options become commands. `data-toggle=\"#id\"` on any element opens and closes the palette."
+    },
+    { "type": "code", "file": "code.html" },
+    {
+      "type": "text",
+      "md": "Listen for `z-cmd:select` to react to a choice. The event is cancelable: `preventDefault()` keeps the palette open."
+    },
+    { "type": "snippet", "file": "snippet-events.js" },
+    {
+      "type": "note",
+      "variant": "note",
+      "md": "The palette renders nothing until first opened. The demo output and its listener below are marked `data-docs-only`: they appear in the preview but are stripped from Copy, Markdown, and Playground output."
+    }
+  ]
+}

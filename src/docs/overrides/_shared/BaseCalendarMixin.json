@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schema/shared-override.v1.json",
+  "base": "BaseCalendarMixin",
+  "descriptions": {
+    "attributes": {
+      "today": "Selects today's date on initialization when no `value` is given.",
+      "jumpable": "Replaces the prev/next month buttons with a month select and a four-digit year input, each with its own stepper buttons.",
+      "starts-with": "First day of the week, from 0 (Sunday) to 6 (Saturday).",
+      "disabled-dates": "Comma-separated ISO dates (YYYY-MM-DD) that cannot be selected.",
+      "marked-dates": "Comma-separated ISO dates (YYYY-MM-DD) rendered with an indicator dot.",
+      "view-date": "ISO date (YYYY-MM-DD) whose month is displayed; defaults to today in UTC.",
+      "min": "Earliest selectable date (ISO, inclusive).",
+      "max": "Latest selectable date (ISO, inclusive).",
+      "weekday-format": "Length of the weekday names in the header: `long`, `short`, or `narrow`.",
+      "lang": "BCP-47 locale for month names, weekday names, and day labels."
+    }
+  }
+}

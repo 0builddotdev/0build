@@ -1,0 +1,209 @@
+# Accordion (`<z-accordion>`)
+
+> Collapsible content panels with single or multiple open items, animated height transitions, and keyboard navigation.
+
+- **Kind:** controller
+- **Category:** layout
+- **Inherits:** `Controller`, `Base`
+
+## Examples
+
+### Basic Accordion
+
+Give the host the `z-accordion` class, then pair each `.z-accordion-title` trigger with a `.z-accordion-content` panel inside a list item. Add `z-open` to the item that starts open.
+
+```html
+<z-accordion class="z-accordion">
+  <li class="z-open">
+    <button type="button" class="z-accordion-title">What is 0build?</button>
+    <div class="z-accordion-content">
+      A dependency-free component kit: controllers, hybrid web components, and a CSS layer.
+    </div>
+  </li>
+  <li>
+    <button type="button" class="z-accordion-title">How do I install it?</button>
+    <div class="z-accordion-content">
+      Load the core bundle, then the packs you need. No build step is required.
+    </div>
+  </li>
+  <li>
+    <button type="button" class="z-accordion-title">Does it need a framework?</button>
+    <div class="z-accordion-content">
+      No. Components are plain custom elements and work in any stack.
+    </div>
+  </li>
+</z-accordion>
+```
+
+> **Tip:** Only one panel stays open at a time; set `multiple` to allow several.
+
+### Multiple & Non-Collapsible
+
+`multiple` lets several panels stay open at once. Combine it with `no-collapsible` to guarantee that at least one panel is always open — the last open panel refuses to close.
+
+```html
+<z-accordion class="z-accordion" multiple no-collapsible>
+  <li class="z-open">
+    <button type="button" class="z-accordion-title">Shipping</button>
+    <div class="z-accordion-content">Orders ship within two business days.</div>
+  </li>
+  <li class="z-open">
+    <button type="button" class="z-accordion-title">Returns</button>
+    <div class="z-accordion-content">Unopened items can be returned within 30 days.</div>
+  </li>
+  <li>
+    <button type="button" class="z-accordion-title">Warranty</button>
+    <div class="z-accordion-content">Every product carries a two-year warranty.</div>
+  </li>
+</z-accordion>
+```
+
+> **Note:** With `no-collapsible` and nothing open, the first enabled panel opens automatically.
+
+### Navigation Sidebar
+
+On a `z-nav` container the accordion detects items with sublists: the direct link or button becomes the trigger and the nested `ul` (or `.z-nav-sub`) becomes the panel. Mark parent items with `z-parent`.
+
+```html
+<z-accordion class="z-nav z-dropdown-nav" aria-label="Documentation sidebar">
+  <li class="z-parent z-open">
+    <a href="#components">Components</a>
+    <ul class="z-nav-sub">
+      <li><a href="#accordion">Accordion</a></li>
+      <li><a href="#button">Button</a></li>
+      <li><a href="#calendar">Calendar</a></li>
+    </ul>
+  </li>
+  <li class="z-parent">
+    <a href="#guides">Guides</a>
+    <ul class="z-nav-sub">
+      <li><a href="#styling">Styling</a></li>
+      <li><a href="#i18n">i18n</a></li>
+    </ul>
+  </li>
+  <li><a href="#changelog">Changelog</a></li>
+</z-accordion>
+```
+
+> **Tip:** This recipe renders in a resizable iframe so you can drag the viewport and watch the sidebar adapt.
+
+### Remote Controls
+
+Any element inside the component with `data-accordion-item` becomes a control. The value is a command (`open-all`, `close-all`, `next`, `previous`) or a target index, `data-value`, or id to toggle.
+
+```html
+<z-accordion class="z-accordion" multiple>
+  <div class="z-button-group" data-accordion-ignore>
+    <button type="button" class="z-button z-button-small z-button-secondary" data-accordion-item="open-all">Open all</button>
+    <button type="button" class="z-button z-button-small z-button-secondary" data-accordion-item="close-all">Close all</button>
+    <button type="button" class="z-button z-button-small z-button-secondary" data-accordion-item="next">Next</button>
+    <button type="button" class="z-button z-button-small z-button-secondary" data-accordion-item="previous">Previous</button>
+    <button type="button" class="z-button z-button-small z-button-secondary" data-accordion-item="billing">Toggle billing</button>
+  </div>
+  <li>
+    <button type="button" class="z-accordion-title">Profile</button>
+    <div class="z-accordion-content">Name, avatar, and contact details.</div>
+  </li>
+  <li data-value="billing">
+    <button type="button" class="z-accordion-title">Billing</button>
+    <div class="z-accordion-content">Plan, payment method, and invoices.</div>
+  </li>
+  <li>
+    <button type="button" class="z-accordion-title">Security</button>
+    <div class="z-accordion-content">Password and two-factor authentication.</div>
+  </li>
+</z-accordion>
+```
+
+> **Warning:** Controls must live inside the component — clicks are handled on the host. Mark control wrappers with `data-accordion-ignore` so they are not detected as items.
+
+## Attributes
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `multiple` | `boolean` | `false` | — | Allows several panels to stay open at once; otherwise opening one closes the others. |
+| `no-collapsible` | `boolean` | `false` | — | Keeps at least one panel open: the last open panel cannot be closed, and the first enabled panel opens automatically. |
+| `active` | `string` | — | — | Open panels as a comma- or space-separated list of indices, values, or ids; `-1` closes all. Kept in sync with the open state. |
+| `duration` | `number` | `150` | — | Panel transition duration in milliseconds; `0` disables animation. |
+| `no-animation` | `boolean` | `false` | — | Skips panel transitions entirely, showing and hiding content instantly. |
+| `targets` | `string` | `''` | — | CSS selector for item elements within the container, replacing the default item detection. |
+| `trigger` | `string` | `''` | — | CSS selector for the clickable trigger within each item, replacing `.z-accordion-title` detection. |
+| `content` | `string` | `''` | — | CSS selector for the collapsible panel within each item, replacing `.z-accordion-content` detection. |
+
+### Inherited from `Base`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `cls` | `string` | `''` | `Base` | Adds classes to named parts as `key: classes` pairs; a plain string targets the default part. |
+| `stl` | `string` | `''` | `Base` | Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part. |
+
+## Styling Parts (`cls` / `stl`)
+
+Default `cls` target: `open`. Default `stl` target: `host-inner`.
+
+| Key | Default class | cls | stl | Description |
+| --- | --- | --- | --- | --- |
+| `open` | `z-open` | ✓ | — | Class applied to open items; the default `cls` target for this component. |
+
+## Reference inventories
+
+- [CSS Variables (6)](https://0build.dev/docs/components/accordion/css-vars.md)
+- [CSS Classes (5)](https://0build.dev/docs/components/accordion/css-classes.md)
+
+## Events
+
+| Event | Cancelable | Detail | Description |
+| --- | --- | --- | --- |
+| `z-accordion:before-hide` | ✓ | `{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }` | Fires before a panel closes; `preventDefault()` cancels the change. |
+| `z-accordion:before-show` | ✓ | `{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }` | Fires before a panel opens; `preventDefault()` cancels the change. |
+| `z-accordion:change` | — | `{ activeIndices: number[]; index: number; open: boolean; item: HTMLElement \| null; trigger: HTMLElement \| null; content: HTMLElement \| null; value: string \| null }` | Fires after any open-state change; detail carries the active indices and the primarily affected item. |
+| `z-accordion:hidden` | — | `{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }` | Fires after a panel's close transition completes. |
+| `z-accordion:hide` | — | `{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }` | Fires when a panel starts closing. |
+| `z-accordion:mount` | — | `Record<string, unknown>` | Fires when deferred template content is mounted into the container. |
+| `z-accordion:show` | — | `{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }` | Fires when a panel starts opening. |
+| `z-accordion:shown` | — | `{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }` | Fires after a panel's open transition completes. |
+
+## Methods
+
+| Method | Params | Returns | Description |
+| --- | --- | --- | --- |
+| `activeIndices()` | — | `number[]` | Returns the indices of open panels, sorted ascending. |
+| `close()` | `target: number \| string`, `animate?: boolean = true` | `Promise<boolean>` | Closes the given panel; refuses to close the last one when `no-collapsible` is set. |
+| `closeAll()` | `animate?: boolean = true` | `Promise<boolean>` | Closes all panels, keeping one open when `no-collapsible` is set. |
+| `open()` | `target: number \| string`, `animate?: boolean = true` | `Promise<boolean>` | Opens the panel at the given index, value, or id; resolves `true` when open. |
+| `openAll()` | `animate?: boolean = true` | `Promise<boolean>` | Opens every enabled panel; with `multiple` off, opens only the first enabled one. |
+| `refresh()` | — | `void` | Re-scans the DOM and rebinds listeners after items change. |
+| `toggle()` | `target: number \| string`, `animate?: boolean = true` | `Promise<boolean>` | Opens the given panel if closed, otherwise closes it. |
+
+## Data Hooks
+
+| Attribute | Values | Applies to | Role | Description |
+| --- | --- | --- | --- | --- |
+| `data-accordion-ignore` | — | `descendant` | `config` | Excludes the element from item detection. |
+| `data-accordion-item` | `close-all`, `next`, `open-all`, `previous` | `descendant` | `trigger` | Turns the element into an accordion control: `open-all`, `close-all`, `next`, `previous`, or a target index, value, or id to toggle. |
+| `data-fn` | `template` | `descendant` | `config` | Marks a deferred `<template>` child whose content is mounted into the container on demand. |
+| `data-part` | `list` | `descendant` | `marker` | Marks the list container (`list`) when the host itself is not the accordion list. |
+| `data-value` | — | `descendant` | `read-only` | Identifies the item for `active` and toggle targets; falls back to the item id or index. |
+
+## Keyboard
+
+| Keys | Action | When |
+| --- | --- | --- |
+| `ArrowDown` / `ArrowUp` | Move focus to the next / previous enabled trigger, wrapping at the ends. | Focus is on a trigger |
+| `Home` / `End` | Move focus to the first / last enabled trigger. | Focus is on a trigger |
+| ` ` | Toggle the focused panel when the trigger is not a native button. | Focus is on a non-button trigger |
+| `Enter` | Toggle the focused panel when the trigger is neither a button nor a link. | Focus is on a non-button, non-link trigger |
+
+## Notes
+
+- Items are detected from direct children with a `.z-accordion-title` trigger and a `.z-accordion-content` panel; nav lists (`.z-nav`) use links and sublists instead.
+- Panel animation is skipped when the user prefers reduced motion.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)

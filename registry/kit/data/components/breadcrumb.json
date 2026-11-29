@@ -1,0 +1,102 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [],
+  "category": "navigation",
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-breadcrumb",
+      "class": ".z-breadcrumb",
+      "description": "Navigation trail; wrap each crumb in a list item.",
+      "role": "root"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "opacity"
+      ],
+      "default": "0.5",
+      "description": "Opacity of crumbs inside a `z-disabled` item.",
+      "file": "src/css/kit-components/breadcrumb.css",
+      "kind": "hook",
+      "name": "--z-breadcrumb-disabled-opacity",
+      "scope": ".z-breadcrumb > .z-disabled > *",
+      "syntax": "<number>"
+    },
+    {
+      "affects": [
+        "content"
+      ],
+      "default": "'/'",
+      "description": "Divider character inserted before every crumb except the first.",
+      "file": "src/css/kit-components/breadcrumb.css",
+      "kind": "hook",
+      "name": "--z-breadcrumb-divider",
+      "scope": ".z-breadcrumb > :nth-child(n + 2):not(.z-first-column)::before",
+      "syntax": "<string>"
+    },
+    {
+      "affects": [
+        "margin-inline"
+      ],
+      "default": "0.75rem",
+      "description": "Space after the divider character.",
+      "file": "src/css/kit-components/breadcrumb.css",
+      "kind": "hook",
+      "name": "--z-breadcrumb-divider-margin-end",
+      "scope": ".z-breadcrumb > :nth-child(n + 2):not(.z-first-column)::before",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "margin-inline"
+      ],
+      "default": "0.5rem",
+      "description": "Space before the divider character.",
+      "file": "src/css/kit-components/breadcrumb.css",
+      "kind": "hook",
+      "name": "--z-breadcrumb-divider-margin-start",
+      "scope": ".z-breadcrumb > :nth-child(n + 2):not(.z-first-column)::before",
+      "syntax": "<length>"
+    }
+  ],
+  "dataHooks": [],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "breadcrumb",
+  "inherits": [],
+  "keyboard": [],
+  "kind": "css",
+  "methods": [],
+  "notes": [
+    "Structure: `.z-breadcrumb > li > a` or `span`; the last crumb is emphasized automatically.",
+    "Render the current page as a `span` or an anchor without `href`.",
+    "Add `z-disabled` to a crumb's `li` to mute it and block pointer events."
+  ],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "related": [],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/breadcrumb.css"
+    ],
+    "cssSelectors": [
+      ".z-breadcrumb",
+      ".z-breadcrumb-*"
+    ],
+    "ts": null
+  },
+  "summary": "Hierarchical navigation trail with automatic dividers and an emphasized current page.",
+  "tag": null,
+  "title": "Breadcrumb"
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema/shared-override.v1.json",
+  "base": "Hwc",
+  "descriptions": {
+    "attributes": {
+      "i18n": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+      "floating": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+      "force-prevent-rerender": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM."
+    },
+    "dataHooks": {
+      "data-host-inner": "Marks the rendered inner wrapper so `force-prevent-rerender` can adopt server-rendered DOM without re-rendering.",
+      "data-reactive": "Opts the marked child (config script, data source, icons, or template) into live re-parsing when its DOM mutates."
+    }
+  }
+}

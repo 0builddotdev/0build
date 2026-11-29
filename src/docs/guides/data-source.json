@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/guide.v1.json",
+  "id": "data-source",
+  "title": "The data-source Convention",
+  "order": 4,
+  "summary": "Components read options from a hidden select: groups, values, and data-* configuration.",
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Data-driven components read a hidden `<select data-fn=\"data-source\">` placed inside them. Optgroups become groups, options become items, and `data-*` attributes on options carry extra configuration."
+    },
+    { "type": "code", "file": "data-source/01-select.html" },
+    {
+      "type": "table",
+      "columns": ["Option attribute", "Meaning"],
+      "rows": [
+        ["`value`", "Identifier emitted in select events."],
+        ["`disabled`", "Non-selectable; skipped by keyboard navigation."],
+        ["`selected`", "Initially selected."],
+        ["`data-keywords`", "Extra comma-separated search terms."],
+        ["`data-description`", "Secondary line under the label; also searched."],
+        ["`data-icon`", "Icon key resolved through the icon repositories."],
+        ["`data-kbd`", "Keycap hint: `+` joins keys, spaces separate them."],
+        ["`data-shortcut`", "Alternative keycap hint when `data-kbd` is absent."]
+      ]
+    },
+    {
+      "type": "note",
+      "variant": "tip",
+      "md": "Add `data-reactive` to the select to re-parse it automatically when its DOM changes."
+    }
+  ]
+}

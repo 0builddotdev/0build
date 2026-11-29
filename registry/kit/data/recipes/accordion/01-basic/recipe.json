@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-basic",
+  "component": "accordion",
+  "title": "Basic Accordion",
+  "description": "A single-open accordion built from a list, triggers, and panels.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Give the host the `z-accordion` class, then pair each `.z-accordion-title` trigger with a `.z-accordion-content` panel inside a list item. Add `z-open` to the item that starts open."
+    },
+    { "type": "code", "file": "code.html" },
+    {
+      "type": "note",
+      "variant": "tip",
+      "md": "Only one panel stays open at a time; set `multiple` to allow several."
+    }
+  ]
+}

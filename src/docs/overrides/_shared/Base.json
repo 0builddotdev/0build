@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schema/shared-override.v1.json",
+  "base": "Base",
+  "descriptions": {
+    "attributes": {
+      "cls": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+      "stl": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part."
+    }
+  }
+}

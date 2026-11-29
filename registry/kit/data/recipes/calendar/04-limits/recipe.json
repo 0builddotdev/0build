@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-limits",
+  "component": "calendar",
+  "title": "Ranges & Disabled Dates",
+  "description": "Constrain selection with min/max and disable individual dates.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "`min` and `max` bound the selectable range (both inclusive). `disabled-dates` disables individual ISO dates inside the range; disabled days are skipped by keyboard navigation."
+    },
+    { "type": "code", "file": "code.html" }
+  ]
+}

@@ -1,0 +1,22 @@
+<button type="button" class="z-button z-button-secondary" data-toggle="#cmd-icons">Open palette</button>
+
+<z-cmd id="cmd-icons" icon="compass">
+  <select data-fn="data-source" hidden>
+    <optgroup label="Places">
+      <option value="home" data-icon="home">Home</option>
+      <option value="docs" data-icon="book">Documentation</option>
+    </optgroup>
+  </select>
+  <template data-fn="icons">
+    <svg data-key="compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="m15 9-2 5-4 1 2-5z"></path>
+    </svg>
+    <svg data-key="home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path>
+    </svg>
+    <svg data-key="book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path>
+    </svg>
+  </template>
+</z-cmd>

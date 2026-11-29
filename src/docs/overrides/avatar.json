@@ -1,0 +1,71 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "avatar",
+  "title": "Avatar",
+  "category": "general",
+  "summary": "Image or initials avatar with rounded and bordered variants and a positionable status dot.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-avatar": "Square avatar container for an image or initials.",
+      ".z-avatar-bordered": "Adds a border ring with inner padding around the avatar.",
+      ".z-avatar-dot": "Status dot at the bottom-right corner (the default position).",
+      ".z-avatar-dot-bottom": "Status dot centered on the bottom edge.",
+      ".z-avatar-dot-bottom-left": "Status dot at the bottom-left corner.",
+      ".z-avatar-dot-bottom-right": "Status dot at the bottom-right corner.",
+      ".z-avatar-dot-danger": "Danger-colored status dot.",
+      ".z-avatar-dot-info": "Info-colored status dot.",
+      ".z-avatar-dot-left": "Status dot centered on the left edge.",
+      ".z-avatar-dot-muted": "Muted-colored status dot.",
+      ".z-avatar-dot-right": "Status dot centered on the right edge.",
+      ".z-avatar-dot-success": "Success-colored status dot.",
+      ".z-avatar-dot-top": "Status dot centered on the top edge.",
+      ".z-avatar-dot-top-left": "Status dot at the top-left corner.",
+      ".z-avatar-dot-top-right": "Status dot at the top-right corner.",
+      ".z-avatar-dot-warning": "Warning-colored status dot.",
+      ".z-avatar-rounded": "Fully circular avatar and content.",
+      ".z-avatar-text": "Initials or text content filling the avatar."
+    },
+    "cssVars": {
+      "--z-avatar-bg": "Background behind the image or initials.",
+      "--z-avatar-border": "Border color of the bordered variant.",
+      "--z-avatar-border-o": "Opacity applied to the bordered variant's border color.",
+      "--z-avatar-dot-bg": "Background color of the status dot; the color variants set it per scheme.",
+      "--z-avatar-dot-border": "Ring color around the status dot.",
+      "--z-avatar-dot-size": "Width and height of the status dot.",
+      "--z-avatar-radius": "Corner radius of the avatar container.",
+      "--z-avatar-size": "Width and height of the avatar."
+    }
+  },
+  "roleOverrides": {
+    "cssClasses": {
+      ".z-avatar-bordered": "modifier",
+      ".z-avatar-dot": "modifier",
+      ".z-avatar-dot-bottom": "modifier",
+      ".z-avatar-dot-bottom-left": "modifier",
+      ".z-avatar-dot-bottom-right": "modifier",
+      ".z-avatar-dot-left": "modifier",
+      ".z-avatar-dot-right": "modifier",
+      ".z-avatar-dot-top": "modifier",
+      ".z-avatar-dot-top-left": "modifier",
+      ".z-avatar-dot-top-right": "modifier",
+      ".z-avatar-rounded": "modifier"
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-avatar-bg": "<color>",
+      "--z-avatar-border": "<color>",
+      "--z-avatar-border-o": "<percentage>",
+      "--z-avatar-dot-bg": "<color>",
+      "--z-avatar-dot-border": "<color>",
+      "--z-avatar-dot-size": "<length>",
+      "--z-avatar-radius": "<length>",
+      "--z-avatar-size": "<length>"
+    }
+  },
+  "notes": [
+    "The status dot is a `::after` pseudo-element: combine one position class with one color class on the container.",
+    "Images fill the container with `object-fit: cover`."
+  ],
+  "related": []
+}

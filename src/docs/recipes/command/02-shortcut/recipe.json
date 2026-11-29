@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-shortcut",
+  "component": "command",
+  "title": "Global Shortcut",
+  "description": "Toggle the palette from anywhere with a keyboard shortcut.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "`shortcut` registers a global key combination. Modifiers are `mod`, `ctrl`, `meta`, `alt`, and `shift`, joined with `+`; the last token is the key. `mod` maps to ⌘ on macOS/iOS and Ctrl elsewhere."
+    },
+    { "type": "code", "file": "code.html" },
+    {
+      "type": "note",
+      "variant": "warning",
+      "md": "Unmodified shortcuts (like `/`) are ignored while focus is in an input, textarea, select, or contenteditable element."
+    }
+  ]
+}

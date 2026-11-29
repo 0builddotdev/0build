@@ -1,0 +1,254 @@
+{
+  "tags": [
+    {
+      "attributes": [
+        {
+          "description": "Allows several panels to stay open at once; otherwise opening one closes the others.",
+          "name": "multiple"
+        },
+        {
+          "description": "Keeps at least one panel open: the last open panel cannot be closed, and the first enabled panel opens automatically.",
+          "name": "no-collapsible"
+        },
+        {
+          "description": "Open panels as a comma- or space-separated list of indices, values, or ids; `-1` closes all. Kept in sync with the open state.",
+          "name": "active"
+        },
+        {
+          "description": "Panel transition duration in milliseconds; `0` disables animation.",
+          "name": "duration"
+        },
+        {
+          "description": "Skips panel transitions entirely, showing and hiding content instantly.",
+          "name": "no-animation"
+        },
+        {
+          "description": "CSS selector for item elements within the container, replacing the default item detection.",
+          "name": "targets"
+        },
+        {
+          "description": "CSS selector for the clickable trigger within each item, replacing `.z-accordion-title` detection.",
+          "name": "trigger"
+        },
+        {
+          "description": "CSS selector for the collapsible panel within each item, replacing `.z-accordion-content` detection.",
+          "name": "content"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Collapsible content panels with single or multiple open items, animated height transitions, and keyboard navigation.",
+      "name": "z-accordion"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Selects today's date on initialization when no `value` is given.",
+          "name": "today"
+        },
+        {
+          "description": "Replaces the prev/next month buttons with a month select and a four-digit year input, each with its own stepper buttons.",
+          "name": "jumpable"
+        },
+        {
+          "description": "First day of the week, from 0 (Sunday) to 6 (Saturday).",
+          "name": "starts-with"
+        },
+        {
+          "description": "Comma-separated ISO dates (YYYY-MM-DD) that cannot be selected.",
+          "name": "disabled-dates"
+        },
+        {
+          "description": "Comma-separated ISO dates (YYYY-MM-DD) rendered with an indicator dot.",
+          "name": "marked-dates"
+        },
+        {
+          "description": "ISO date (YYYY-MM-DD) whose month is displayed; defaults to today in UTC.",
+          "name": "view-date"
+        },
+        {
+          "description": "Earliest selectable date (ISO, inclusive).",
+          "name": "min"
+        },
+        {
+          "description": "Latest selectable date (ISO, inclusive).",
+          "name": "max"
+        },
+        {
+          "description": "Length of the weekday names in the header: `long`, `short`, or `narrow`.",
+          "name": "weekday-format",
+          "values": [
+            {
+              "name": "long"
+            },
+            {
+              "name": "short"
+            },
+            {
+              "name": "narrow"
+            }
+          ]
+        },
+        {
+          "description": "BCP-47 locale for month names, weekday names, and day labels.",
+          "name": "lang"
+        },
+        {
+          "description": "Disables the control so it cannot be interacted with.",
+          "name": "disabled"
+        },
+        {
+          "description": "Associates the hidden form input with a form by id, even when the component sits outside that form.",
+          "name": "form"
+        },
+        {
+          "description": "Field name for the hidden form input; array values submit as `name[]`.",
+          "name": "name"
+        },
+        {
+          "description": "Placeholder text for the control's empty state.",
+          "name": "placeholder"
+        },
+        {
+          "description": "Marks the control as required.",
+          "name": "required"
+        },
+        {
+          "description": "Initially selected date (YYYY-MM-DD); also sets the month shown on initialization.",
+          "name": "value"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Accessible date grid with keyboard navigation, a month/year jumper, marked and disabled dates, and i18n/icon overrides.",
+      "name": "z-calendar"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Overrides the search field placeholder from `i18n`.",
+          "name": "placeholder"
+        },
+        {
+          "description": "Global keyboard shortcut that toggles the palette, e.g. `mod+k` or `/`.",
+          "name": "shortcut"
+        },
+        {
+          "description": "Keeps the palette open after an item is selected.",
+          "name": "prevent-close"
+        },
+        {
+          "description": "Hides the keyboard-hint and close bar.",
+          "name": "no-footer"
+        },
+        {
+          "description": "Icon key that replaces the default `search` icon.",
+          "name": "icon"
+        },
+        {
+          "description": "Opens the dialog on first render and stays in sync with `show()` and `hide()`.",
+          "name": "open"
+        },
+        {
+          "description": "Vertically centers the panel within the overlay.",
+          "name": "center"
+        },
+        {
+          "description": "Adds `z-modal-container` to the overlay for a contained presentation.",
+          "name": "container"
+        },
+        {
+          "description": "Adds `z-modal-full` to the overlay for a full-screen presentation.",
+          "name": "full"
+        },
+        {
+          "description": "Keeps other open dialogs open; without it, showing this dialog hides them. Stacked overlays receive increasing z-index.",
+          "name": "stack"
+        },
+        {
+          "description": "Keeps the component in its original DOM position instead of teleporting it to `document.body`.",
+          "name": "inline"
+        },
+        {
+          "description": "Disables closing when the overlay background is clicked.",
+          "name": "no-bg-close"
+        },
+        {
+          "description": "Disables closing with the Esc key.",
+          "name": "no-esc-close"
+        },
+        {
+          "description": "Removes the rendered DOM after the close transition; the next show mounts it again.",
+          "name": "unmount"
+        },
+        {
+          "description": "ARIA role of the panel: `dialog` or `alertdialog`.",
+          "name": "dialog-role",
+          "values": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "alertdialog"
+            }
+          ]
+        },
+        {
+          "description": "Accessible name for the panel when no `aria-labelledby` is set.",
+          "name": "aria-label"
+        },
+        {
+          "description": "Id of the element that names the panel; takes precedence over `aria-label`.",
+          "name": "aria-labelledby"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Lazy-mounted modal command palette with live multi-token search, grouped actions, descriptions, and keycap hints.",
+      "name": "z-cmd"
+    }
+  ],
+  "version": 1.1
+}

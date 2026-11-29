@@ -1,0 +1,394 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [],
+  "category": "general",
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-list",
+      "class": ".z-list",
+      "description": "Base list spacing; nested lists indent and items keep their bottom margin collapsed.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-list",
+      "class": ".z-list-circle",
+      "description": "Circle markers.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-list",
+      "class": ".z-list-decimal",
+      "description": "Decimal markers.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-list",
+      "class": ".z-list-disc",
+      "description": "Disc markers.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-list",
+      "class": ".z-list-divider",
+      "description": "Separates items with a top border and extra spacing.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-list",
+      "class": ".z-list-hyphen",
+      "description": "Hyphen markers.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-list",
+      "class": ".z-list-muted",
+      "description": "Muted-color markers.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-list",
+      "class": ".z-list-primary",
+      "description": "Primary-color markers.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-list",
+      "class": ".z-list-secondary",
+      "description": "Secondary-color markers.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-list",
+      "class": ".z-list-square",
+      "description": "Square markers.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-list",
+      "class": ".z-list-striped",
+      "description": "Padded items with a tinted background and borders on odd rows.",
+      "role": "modifier"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border)",
+      "description": "Border color between divider-list items.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-divider-border-color",
+      "scope": ".z-list-divider > :nth-child(n + 2)",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "Opacity applied to the divider-list border color.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-divider-border-color-o",
+      "scope": ".z-list-divider > :nth-child(n + 2)",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "border-top-width"
+      ],
+      "default": "1px",
+      "description": "Border width between divider-list items.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-divider-border-width",
+      "scope": ".z-list-divider > :nth-child(n + 2)",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "margin-block-start"
+      ],
+      "default": "0.5rem",
+      "description": "Top margin of divider-list items after the first.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-divider-item-margin-top",
+      "scope": ".z-list-divider > :nth-child(n + 2)",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "padding-block-start"
+      ],
+      "default": "0.5rem",
+      "description": "Top padding of divider-list items after the first.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-divider-item-padding-top",
+      "scope": ".z-list-divider > :nth-child(n + 2)",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "padding-inline-start"
+      ],
+      "default": "32px",
+      "description": "Inline padding for lists with markers.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-indent",
+      "scope": ".z-list-disc, .z-list-circle, .z-list-square, .z-list-decimal, .z-list-hyphen",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "margin-block-start"
+      ],
+      "default": "0.5rem",
+      "description": "Top margin between list items and before nested lists.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-item-margin-top",
+      "scope": ".z-list > :nth-child(n + 2), .z-list > * > ul",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-muted-f)",
+      "description": "Marker color of the muted variant.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-marker-muted-color",
+      "scope": ".z-list-muted > ::marker",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "Opacity applied to the muted marker color.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-marker-muted-color-o",
+      "scope": ".z-list-muted > ::marker",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-primary)",
+      "description": "Marker color of the primary variant.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-marker-primary-color",
+      "scope": ".z-list-primary > ::marker",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "Opacity applied to the primary marker color.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-marker-primary-color-o",
+      "scope": ".z-list-primary > ::marker",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-secondary-f)",
+      "description": "Marker color of the secondary variant.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-marker-secondary-color",
+      "scope": ".z-list-secondary > ::marker",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "Opacity applied to the secondary marker color.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-marker-secondary-color-o",
+      "scope": ".z-list-secondary > ::marker",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-muted)",
+      "description": "Background of odd striped rows.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-striped-background-color",
+      "scope": ".z-list-striped > :nth-of-type(odd)",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-muted-o)",
+      "description": "Opacity applied to the striped background.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-striped-background-color-o",
+      "scope": ".z-list-striped > :nth-of-type(odd)",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border)",
+      "description": "Border color of odd striped rows.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-striped-border-color",
+      "scope": ".z-list-striped > *:nth-of-type(odd)",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "Opacity applied to the striped border color.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-striped-border-color-o",
+      "scope": ".z-list-striped > *:nth-of-type(odd)",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "border-bottom-width",
+        "border-top-width"
+      ],
+      "default": "1px",
+      "description": "Top and bottom border width of odd striped rows.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-striped-border-width",
+      "scope": ".z-list-striped > *:nth-of-type(odd)",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "0.5rem",
+      "description": "Padding of striped items.",
+      "file": "src/css/kit-components/list.css",
+      "kind": "base",
+      "name": "--z-list-striped-item-padding",
+      "scope": ".z-list-striped > *",
+      "syntax": "<length>"
+    }
+  ],
+  "dataHooks": [],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "list",
+  "inherits": [],
+  "keyboard": [],
+  "kind": "css",
+  "methods": [],
+  "notes": [
+    "Marker color variants style the `::marker` pseudo-element; combine them with a style type such as `z-list-disc`."
+  ],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Add `z-list` to a `ul` or `ol`. Items get consistent top margins, nested lists indent, and the last child of each item loses its bottom margin.",
+          "type": "text"
+        },
+        {
+          "code": "<ul class=\"z-list\">\n  <li>First item</li>\n  <li>\n    Second item\n    <ul>\n      <li>Nested item</li>\n      <li>Another nested item</li>\n    </ul>\n  </li>\n  <li>Third item</li>\n</ul>",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Base list spacing with nested lists.",
+      "id": "01-basic",
+      "order": 1,
+      "title": "Spacing & Nesting"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Pick a marker style (`z-list-disc`, `-circle`, `-square`, `-decimal`, `-hyphen`) and optionally a marker color (`z-list-muted`, `-primary`, `-secondary`). Colors style the `::marker` pseudo-element.",
+          "type": "text"
+        },
+        {
+          "code": "<ul class=\"z-list z-list-disc z-list-primary\">\n  <li>Primary disc marker</li>\n  <li>Another item</li>\n</ul>\n<ul class=\"z-list z-list-square z-list-muted\">\n  <li>Muted square marker</li>\n  <li>Another item</li>\n</ul>\n<ol class=\"z-list z-list-decimal z-list-secondary\">\n  <li>Secondary decimal marker</li>\n  <li>Another item</li>\n</ol>\n<ul class=\"z-list z-list-hyphen\">\n  <li>Hyphen marker</li>\n  <li>Another item</li>\n</ul>",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Disc, circle, square, decimal, and hyphen markers with color variants.",
+      "id": "02-markers",
+      "order": 2,
+      "title": "Marker Styles & Colors"
+    },
+    {
+      "blocks": [
+        {
+          "md": "`z-list-divider` adds a top border and spacing between items; `z-list-striped` pads items and tints odd rows. Both are tunable through their `--z-list-divider-*` and `--z-list-striped-*` variables.",
+          "type": "text"
+        },
+        {
+          "code": "<ul class=\"z-list z-list-divider\">\n  <li>Separated item one</li>\n  <li>Separated item two</li>\n  <li>Separated item three</li>\n</ul>\n<ul class=\"z-list z-list-striped\">\n  <li>Striped item one</li>\n  <li>Striped item two</li>\n  <li>Striped item three</li>\n</ul>",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Separated or zebra-striped list items.",
+      "id": "03-divider-striped",
+      "order": 3,
+      "title": "Divider & Striped"
+    }
+  ],
+  "related": [],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/list.css"
+    ],
+    "cssSelectors": [
+      ".z-list",
+      ".z-list-*"
+    ],
+    "ts": null
+  },
+  "summary": "List spacing and markers: style types, marker colors, divider and striped variants.",
+  "tag": null,
+  "title": "List"
+}

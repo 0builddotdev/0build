@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "card",
+  "title": "Card",
+  "category": "layout",
+  "summary": "Content container with header, body, and footer regions and seven color schemes.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-card": "Container surface with border, radius, and shadow.",
+      ".z-card-body": "Main content region with padding.",
+      ".z-card-danger": "Danger color scheme with white text.",
+      ".z-card-footer": "Bottom region for actions or metadata.",
+      ".z-card-header": "Top region, typically holding the title.",
+      ".z-card-info": "Info color scheme with white text.",
+      ".z-card-muted": "Muted color scheme with a faint tinted background.",
+      ".z-card-primary": "Primary color scheme.",
+      ".z-card-secondary": "Secondary color scheme with a faint tinted background.",
+      ".z-card-success": "Success color scheme with white text.",
+      ".z-card-title": "Card heading typography.",
+      ".z-card-warning": "Warning color scheme with white text."
+    },
+    "cssVars": {
+      "--z-card-adjacent-padding": "Top padding of a body that follows a header, or a footer that follows a body.",
+      "--z-card-bg": "Surface background color.",
+      "--z-card-bg-o": "Opacity applied to the surface background color.",
+      "--z-card-border-color": "Border color.",
+      "--z-card-border-color-o": "Opacity applied to the border color.",
+      "--z-card-border-width": "Border width.",
+      "--z-card-color": "Text color.",
+      "--z-card-color-o": "Opacity applied to the text color.",
+      "--z-card-header-footer-padding": "Top padding of a footer that follows a header.",
+      "--z-card-padding": "Padding of the header, body, and footer regions.",
+      "--z-card-radius": "Corner radius.",
+      "--z-card-shadow": "Box shadow.",
+      "--z-card-title-font-size": "Font size of the card title.",
+      "--z-card-title-height": "Line height of the card title.",
+      "--z-card-title-tracking": "Letter spacing of the card title.",
+      "--z-card-title-weight": "Font weight of the card title."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-card-adjacent-padding": "<length>",
+      "--z-card-bg": "<color>",
+      "--z-card-bg-o": "<percentage>",
+      "--z-card-border-color": "<color>",
+      "--z-card-border-color-o": "<percentage>",
+      "--z-card-border-width": "<length>",
+      "--z-card-color": "<color>",
+      "--z-card-color-o": "<percentage>",
+      "--z-card-header-footer-padding": "<length>",
+      "--z-card-padding": "<length>",
+      "--z-card-radius": "<length>",
+      "--z-card-shadow": "<shadow>",
+      "--z-card-title-font-size": "<length>",
+      "--z-card-title-height": "<number>",
+      "--z-card-title-tracking": "<length>",
+      "--z-card-title-weight": "<number>"
+    }
+  },
+  "notes": [
+    "The last child of each region loses its bottom margin so regions sit flush."
+  ],
+  "related": []
+}

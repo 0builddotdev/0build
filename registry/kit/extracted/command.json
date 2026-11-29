@@ -1,0 +1,1625 @@
+{
+  "accessibility": {
+    "aria": [
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${this.getI18nText('dialog-label', this.defaultI18n)}"
+          },
+          {
+            "name": "aria-modal",
+            "value": "true"
+          },
+          {
+            "name": "role",
+            "value": "dialog"
+          }
+        ],
+        "description": "",
+        "part": "dialog"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "divider"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-live",
+            "value": "polite"
+          },
+          {
+            "name": "role",
+            "value": "status"
+          }
+        ],
+        "description": "",
+        "part": "empty"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "footer"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${closeLabel}"
+          }
+        ],
+        "description": "",
+        "part": "footer-close"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "footer-group"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "footer-item"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-disabled",
+            "value": "${item.disabled ? 'true' : 'false'}"
+          },
+          {
+            "name": "aria-selected",
+            "value": "${isFocused ? 'true' : 'false'}"
+          },
+          {
+            "name": "role",
+            "value": "option"
+          }
+        ],
+        "description": "",
+        "part": "item"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "item-content"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "presentation"
+          }
+        ],
+        "description": "",
+        "part": "item-header"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "item-icon"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${item.text}"
+          }
+        ],
+        "description": "",
+        "part": "item-link"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "item-shortcut"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "item-subtitle"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "item-text"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "item-wrapper"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-activedescendant",
+            "value": "${activeDescendant ?? ''}"
+          },
+          {
+            "name": "aria-label",
+            "value": "${this.getI18nText('list-label', this.defaultI18n)}"
+          },
+          {
+            "name": "role",
+            "value": "listbox"
+          }
+        ],
+        "description": "",
+        "part": "list"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "overlay"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "panel"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "search"
+          }
+        ],
+        "description": "",
+        "part": "search"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "search-icon"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-autocomplete",
+            "value": "list"
+          },
+          {
+            "name": "aria-controls",
+            "value": "${this.listboxId}"
+          },
+          {
+            "name": "aria-expanded",
+            "value": "${this.$open ? 'true' : 'false'}"
+          },
+          {
+            "name": "aria-label",
+            "value": "${searchPlaceholder}"
+          },
+          {
+            "name": "role",
+            "value": "combobox"
+          }
+        ],
+        "description": "",
+        "part": "search-input"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "separator"
+          }
+        ],
+        "description": "",
+        "part": "separator"
+      }
+    ],
+    "notes": []
+  },
+  "attributes": [
+    {
+      "default": "''",
+      "description": "",
+      "from": null,
+      "name": "placeholder",
+      "property": "placeholder",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": null,
+      "name": "shortcut",
+      "property": "shortcut",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "prevent-close",
+      "property": "prevent-close",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "no-footer",
+      "property": "no-footer",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": null,
+      "name": "icon",
+      "property": "icon",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "open",
+      "property": "open",
+      "reflect": true,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "center",
+      "property": "center",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "container",
+      "property": "container",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "full",
+      "property": "full",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "stack",
+      "property": "stack",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "inline",
+      "property": "inline",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "no-bg-close",
+      "property": "no-bg-close",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "no-esc-close",
+      "property": "no-esc-close",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "unmount",
+      "property": "unmount",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "'dialog'",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "dialog-role",
+      "property": "dialogRole",
+      "reflect": false,
+      "tokens": null,
+      "type": "'dialog' | 'alertdialog'",
+      "values": [
+        "dialog",
+        "alertdialog"
+      ]
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "aria-label",
+      "property": "ariaLabelText",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "DialogMixin",
+      "name": "aria-labelledby",
+      "property": "ariaLabelledbyText",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "i18n",
+      "property": "i18n",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "floating",
+      "property": "floating",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "Hwc",
+      "name": "force-prevent-rerender",
+      "property": "force-prevent-rerender",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "children": [
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "config"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "script",
+      "id": "config",
+      "required": false,
+      "selector": "script[data-fn=\"config\"][type=\"application/json\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "data-source"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-key",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "children": [
+            {
+              "attributes": [
+                {
+                  "description": "",
+                  "name": "value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "disabled",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "selected",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "data-keywords",
+                  "required": false,
+                  "type": "comma-separated string"
+                },
+                {
+                  "description": "",
+                  "name": "data-description",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-icon",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-kbd",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-shortcut",
+                  "required": false,
+                  "type": "string"
+                }
+              ],
+              "description": "",
+              "element": "option",
+              "repeatable": true
+            }
+          ],
+          "description": "",
+          "element": "optgroup",
+          "repeatable": true
+        },
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "selected",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            },
+            {
+              "description": "",
+              "name": "data-description",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-icon",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-kbd",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-shortcut",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "description": "",
+          "element": "option",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "select",
+      "id": "data-source",
+      "required": false,
+      "selector": "select[data-fn=\"data-source\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "icons"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "data-key",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "description": "",
+          "element": "*",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "icons",
+      "required": false,
+      "selector": "template[data-fn=\"icons\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "template"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "template",
+      "required": false,
+      "selector": "template[data-fn=\"template\"]"
+    }
+  ],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-cmd",
+      "class": ".z-active",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": "z-cmd",
+      "class": ".z-cmd",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-cmd",
+      "class": ".z-cmd-empty",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cmd",
+      "class": ".z-cmd-footer",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cmd",
+      "class": ".z-cmd-footer-close",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-cmd",
+      "class": ".z-cmd-footer-group",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cmd",
+      "class": ".z-cmd-footer-item",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cmd",
+      "class": ".z-cmd-item-content",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cmd",
+      "class": ".z-cmd-item-shortcut",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cmd",
+      "class": ".z-cmd-item-subtitle",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cmd",
+      "class": ".z-cmd-list",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-cmd",
+      "class": ".z-cmd-panel",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cmd",
+      "class": ".z-custom-select-item-icon",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cmd",
+      "class": ".z-hr",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cmd",
+      "class": ".z-kbd",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cmd",
+      "class": ".z-nav-divider",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cmd",
+      "class": ".z-nav-header",
+      "description": "",
+      "role": "state"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "color-mix(in srgb, var(--z-muted) calc(var(--z-muted-o) * 0.75), var(--z-bg))",
+      "description": "",
+      "file": "src/css/kit-components/cmd.css",
+      "kind": "base",
+      "name": "--z-cmd-bg",
+      "scope": ".z-cmd",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-block-end",
+        "box-shadow"
+      ],
+      "default": "var(--z-border)",
+      "description": "",
+      "file": "src/css/kit-components/cmd.css",
+      "kind": "base",
+      "name": "--z-cmd-border-color",
+      "scope": ".z-cmd",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-block-end",
+        "box-shadow"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "",
+      "file": "src/css/kit-components/cmd.css",
+      "kind": "base",
+      "name": "--z-cmd-border-color-o",
+      "scope": ".z-cmd",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "2.5rem 1rem",
+      "description": "",
+      "file": "src/css/kit-components/cmd.css",
+      "kind": "base",
+      "name": "--z-cmd-empty-padding",
+      "scope": ".z-cmd",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "max-height"
+      ],
+      "default": "18rem",
+      "description": "",
+      "file": "src/css/kit-components/cmd.css",
+      "kind": "base",
+      "name": "--z-cmd-list-max-height",
+      "scope": ".z-cmd",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "margin-block-start"
+      ],
+      "default": "10vh",
+      "description": "",
+      "file": "src/css/kit-components/cmd.css",
+      "kind": "base",
+      "name": "--z-cmd-offset-top",
+      "scope": ".z-cmd",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-drop)",
+      "description": "",
+      "file": "src/css/kit-components/cmd.css",
+      "kind": "base",
+      "name": "--z-cmd-panel-bg",
+      "scope": ".z-cmd",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-drop-f)",
+      "description": "",
+      "file": "src/css/kit-components/cmd.css",
+      "kind": "base",
+      "name": "--z-cmd-panel-color",
+      "scope": ".z-cmd",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-end-end-radius",
+        "border-end-start-radius"
+      ],
+      "default": "0.75rem",
+      "description": "",
+      "file": "src/css/kit-components/cmd.css",
+      "kind": "base",
+      "name": "--z-cmd-panel-radius",
+      "scope": ".z-cmd",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "0.875rem",
+      "description": "",
+      "file": "src/css/kit-components/cmd.css",
+      "kind": "base",
+      "name": "--z-cmd-radius",
+      "scope": ".z-cmd",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+      "description": "",
+      "file": "src/css/kit-components/cmd.css",
+      "kind": "base",
+      "name": "--z-cmd-shadow",
+      "scope": ".z-cmd",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "34rem",
+      "description": "",
+      "file": "src/css/kit-components/cmd.css",
+      "kind": "base",
+      "name": "--z-cmd-width",
+      "scope": ".z-cmd",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "external-trigger",
+      "attribute": "data-close",
+      "description": "",
+      "role": "trigger",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-host-inner",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-index",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-key",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "external-trigger",
+      "attribute": "data-open",
+      "description": "",
+      "from": "DialogMixin",
+      "role": "trigger",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-part",
+      "description": "",
+      "role": "marker",
+      "values": [
+        "dialog",
+        "list",
+        "overlay",
+        "search-input"
+      ]
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-reactive",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "external-trigger",
+      "attribute": "data-toggle",
+      "description": "",
+      "from": "DialogMixin",
+      "role": "trigger",
+      "values": []
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-cmd:before-hide"
+    },
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-cmd:before-show"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-cmd:destroy"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-cmd:hidden"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-cmd:hide"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-cmd:mount"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": {
+        "fields": [
+          {
+            "name": "value",
+            "type": "string"
+          }
+        ],
+        "type": "{ value: string }"
+      },
+      "from": "BaseSelectMixin",
+      "name": "z-cmd:search"
+    },
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "description": "",
+      "detail": {
+        "fields": [
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "text",
+            "type": "string"
+          },
+          {
+            "name": "group",
+            "type": "string"
+          },
+          {
+            "name": "item",
+            "type": "OptionItem"
+          },
+          {
+            "name": "originalEvent",
+            "type": "MouseEvent | KeyboardEvent | undefined"
+          }
+        ],
+        "type": "{ value: string; text: string; group: string; item: OptionItem; originalEvent: MouseEvent | KeyboardEvent | undefined }"
+      },
+      "name": "z-cmd:select"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-cmd:show"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": null,
+      "from": "DialogMixin",
+      "name": "z-cmd:shown"
+    }
+  ],
+  "i18n": [
+    {
+      "default": "Esc",
+      "description": "",
+      "key": "close-hint",
+      "placeholders": [],
+      "usedIn": [
+        "footer-close"
+      ]
+    },
+    {
+      "default": "Close",
+      "description": "",
+      "key": "close-label",
+      "placeholders": [],
+      "usedIn": [
+        "footer-close"
+      ]
+    },
+    {
+      "default": "Command menu",
+      "description": "",
+      "key": "dialog-label",
+      "placeholders": [],
+      "usedIn": [
+        "dialog"
+      ]
+    },
+    {
+      "default": "No results found.",
+      "description": "",
+      "key": "empty-message",
+      "placeholders": [],
+      "usedIn": [
+        "empty"
+      ]
+    },
+    {
+      "default": "Commands",
+      "description": "",
+      "key": "list-label",
+      "placeholders": [],
+      "usedIn": [
+        "list"
+      ]
+    },
+    {
+      "default": "Navigate",
+      "description": "",
+      "key": "navigate-label",
+      "placeholders": [],
+      "usedIn": [
+        "footer-item"
+      ]
+    },
+    {
+      "default": "Search for apps and commands...",
+      "description": "",
+      "key": "search-placeholder",
+      "placeholders": [],
+      "usedIn": [
+        "search-input"
+      ]
+    },
+    {
+      "default": "Open",
+      "description": "",
+      "key": "select-label",
+      "placeholders": [],
+      "usedIn": [
+        "footer-item"
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "",
+      "key": "arrow-down",
+      "usedIn": [
+        "footer-item"
+      ]
+    },
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "",
+      "key": "arrow-up",
+      "usedIn": [
+        "footer-item"
+      ]
+    },
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "",
+      "key": "corner-down-left",
+      "usedIn": [
+        "footer-item"
+      ]
+    },
+    {
+      "builtin": true,
+      "configuredBy": "icon",
+      "description": "",
+      "key": "search",
+      "usedIn": [
+        "search-icon"
+      ]
+    }
+  ],
+  "id": "command",
+  "inherits": [
+    "BaseSelectMixin",
+    "DialogMixin",
+    "Hwc",
+    "Base"
+  ],
+  "kind": "hwc",
+  "methods": [
+    {
+      "description": "",
+      "from": "DialogMixin",
+      "name": "destroy",
+      "params": [
+        {
+          "default": "false",
+          "name": "removeHost",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<void>",
+      "static": false
+    },
+    {
+      "description": "",
+      "from": "DialogMixin",
+      "name": "hide",
+      "params": [],
+      "returns": "Promise<void>",
+      "static": false
+    },
+    {
+      "description": "",
+      "from": "DialogMixin",
+      "name": "show",
+      "params": [
+        {
+          "default": null,
+          "name": "trigger",
+          "optional": true,
+          "type": "HTMLElement | null"
+        }
+      ],
+      "returns": "Promise<void>",
+      "static": false
+    },
+    {
+      "description": "",
+      "from": "DialogMixin",
+      "name": "toggle",
+      "params": [
+        {
+          "default": null,
+          "name": "trigger",
+          "optional": true,
+          "type": "HTMLElement | null"
+        }
+      ],
+      "returns": "Promise<void>",
+      "static": false
+    }
+  ],
+  "parts": {
+    "defaultClsTarget": "dialog",
+    "defaultStlTarget": "dialog",
+    "items": [
+      {
+        "defaultCls": "z-modal-dialog z-cmd",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "dialog",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-hr",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "divider",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cmd-empty",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "empty",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cmd-footer",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "footer",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cmd-footer-item z-cmd-footer-close",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "footer-close",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cmd-footer-group",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "footer-group",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cmd-footer-item",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "footer-item",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-kbd",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "footer-kbd",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "item",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-active",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "item-active",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-cmd-item-content",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "item-content",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-disabled",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "item-disabled",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-nav-header",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "item-header",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-custom-select-item-icon",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "item-icon",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "item-link",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cmd-item-shortcut",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "item-shortcut",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cmd-item-subtitle",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "item-subtitle",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "item-text",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-custom-select-item-wrapper",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "item-wrapper",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "kbd",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-nav z-dropdown-nav z-overflow-auto z-cmd-list",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "list",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-modal",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "overlay",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cmd-panel",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "panel",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-custom-select-search",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "search",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "search-icon",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "render"
+        ],
+        "key": "search-input",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-nav-divider",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "separator",
+        "supportsCls": true,
+        "supportsStl": true
+      }
+    ]
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/cmd.css"
+    ],
+    "cssSelectors": [
+      ".z-cmd",
+      ".z-cmd-*"
+    ],
+    "ts": "src/js/hwc/components/cmd.ts"
+  },
+  "tag": "z-cmd"
+}

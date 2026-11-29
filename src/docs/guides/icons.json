@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/guide.v1.json",
+  "id": "icons",
+  "title": "Icon Resolution",
+  "order": 3,
+  "summary": "How $icons resolves keys through page-level and instance-level repositories before built-ins.",
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Components render icons by key. Provide your own SVGs in a `<template data-fn=\"icons\">` inside the component, keyed with `data-key`. Options reference them with `data-icon`."
+    },
+    { "type": "code", "file": "icons/01-instance.html" },
+    {
+      "type": "text",
+      "md": "A page-level repository serves every component on the page:"
+    },
+    { "type": "snippet", "file": "icons/snippet-page.html" },
+    {
+      "type": "note",
+      "variant": "note",
+      "md": "Resolution order: page-level `<template id=\"z-icons\">`, then the instance `<template data-fn=\"icons\">`, then the component's built-in icons."
+    }
+  ]
+}

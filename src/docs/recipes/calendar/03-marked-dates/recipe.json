@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-marked-dates",
+  "component": "calendar",
+  "title": "Marked Dates",
+  "description": "Highlight dates with an indicator dot.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "`marked-dates` takes a comma-separated list of ISO dates. Each marked cell gets the `z-cal-marked` class and an indicator dot, styled by the `--z-cal-marked-*` variables."
+    },
+    { "type": "code", "file": "code.html" },
+    {
+      "type": "note",
+      "variant": "tip",
+      "md": "Use `view-date` to show a specific month without selecting a day."
+    }
+  ]
+}

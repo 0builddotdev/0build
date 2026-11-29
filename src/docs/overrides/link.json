@@ -1,0 +1,41 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "link",
+  "title": "Link",
+  "category": "general",
+  "summary": "Link styles: underlined, muted, hover-only underline, reset, and parent toggle.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-link": "Underlined link with medium font weight.",
+      ".z-link-muted": "Muted-color underlined link; also styles links inside a muted container.",
+      ".z-link-reset": "Removes underline and restores normal font weight.",
+      ".z-link-text": "Plain text link that underlines on hover.",
+      ".z-link-toggle": "Underline-free parent; hovering it underlines `.z-link-text` children and styles `.z-link-muted` children."
+    },
+    "cssVars": {
+      "--z-link-font-weight": "Font weight of underlined links.",
+      "--z-link-muted-color": "Text color of muted links.",
+      "--z-link-muted-color-o": "Opacity applied to the muted link color.",
+      "--z-link-muted-font-weight": "Font weight of muted links.",
+      "--z-link-underline-offset": "Distance between the text and its underline."
+    }
+  },
+  "roleOverrides": {
+    "cssClasses": {
+      ".z-link-muted": "modifier",
+      ".z-link-reset": "modifier",
+      ".z-link-text": "modifier",
+      ".z-link-toggle": "modifier"
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-link-font-weight": "<number>",
+      "--z-link-muted-color": "<color>",
+      "--z-link-muted-color-o": "<percentage>",
+      "--z-link-muted-font-weight": "<number>",
+      "--z-link-underline-offset": "<length>"
+    }
+  },
+  "related": []
+}

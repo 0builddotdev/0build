@@ -9,7 +9,7 @@ This document outlines the plugin interface, the exact execution lifecycle, and 
 All plugins must implement the `ZRuntimePlugin` interface:
 
 ```typescript
-import { type Rule } from './registry/rules';
+import { type Rule } from '$registry/runtime/rules';
 
 export interface ZRuntimePlugin {
   name: string; // Unique identifier for the plugin
@@ -106,7 +106,7 @@ If you want an AI to create a new plugin, provide it with this markdown file and
 Here is a barebones template for a new plugin:
 
 ```typescript
-import { type Rule } from '../registry/rules';
+import { type Rule } from '$registry/runtime/rules';
 import { type ParsedClass } from '../parsers';
 import { type ZRuntimePlugin, type Rule } from '../types';
 // Import any shared parsers needed:

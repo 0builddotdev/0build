@@ -1,0 +1,160 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [],
+  "category": "general",
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-badge",
+      "class": ".z-badge",
+      "description": "Inline pill for counts and short statuses.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-badge",
+      "class": ".z-badge-danger",
+      "description": "Danger color scheme with a faint tinted background.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-badge",
+      "class": ".z-badge-info",
+      "description": "Info color scheme with a faint tinted background.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-badge",
+      "class": ".z-badge-success",
+      "description": "Success color scheme with a faint tinted background.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-badge",
+      "class": ".z-badge-warning",
+      "description": "Warning color scheme with a faint tinted background.",
+      "role": "modifier"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-bg)",
+      "description": "Background color of the badge.",
+      "file": "src/css/kit-components/badge.css",
+      "kind": "base",
+      "name": "--z-badge-bg",
+      "scope": ".z-badge",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "100%",
+      "description": "Opacity applied to the background color.",
+      "file": "src/css/kit-components/badge.css",
+      "kind": "base",
+      "name": "--z-badge-bg-o",
+      "scope": ".z-badge",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border)",
+      "description": "Border color.",
+      "file": "src/css/kit-components/badge.css",
+      "kind": "base",
+      "name": "--z-badge-border",
+      "scope": ".z-badge",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "Opacity applied to the border color.",
+      "file": "src/css/kit-components/badge.css",
+      "kind": "base",
+      "name": "--z-badge-border-o",
+      "scope": ".z-badge",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-bg-f)",
+      "description": "Text color.",
+      "file": "src/css/kit-components/badge.css",
+      "kind": "base",
+      "name": "--z-badge-color",
+      "scope": ".z-badge",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "Opacity applied to the text color.",
+      "file": "src/css/kit-components/badge.css",
+      "kind": "base",
+      "name": "--z-badge-color-o",
+      "scope": ".z-badge",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "var(--z-global-shadow)",
+      "description": "Box shadow; falls back to the global shadow.",
+      "file": "src/css/kit-components/badge.css",
+      "kind": "hook",
+      "name": "--z-badge-shadow",
+      "scope": ".z-badge",
+      "syntax": "<shadow>"
+    }
+  ],
+  "dataHooks": [],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "badge",
+  "inherits": [],
+  "keyboard": [],
+  "kind": "css",
+  "methods": [],
+  "notes": [
+    "Hovering fades the badge to 80% opacity with a short background transition."
+  ],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "related": [],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/badge.css"
+    ],
+    "cssSelectors": [
+      ".z-badge",
+      ".z-badge-*"
+    ],
+    "ts": null
+  },
+  "summary": "Small pill for counts and short statuses with four semantic color schemes.",
+  "tag": null,
+  "title": "Badge"
+}

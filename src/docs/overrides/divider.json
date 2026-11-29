@@ -1,0 +1,47 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "divider",
+  "title": "Divider",
+  "category": "layout",
+  "summary": "Horizontal rules and small or vertical dividers for separating content.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-divider-small": "Short centered horizontal rule, 100px wide by default.",
+      ".z-divider-vertical": "Vertical rule, 100px tall by default, centered horizontally.",
+      ".z-hr": "Full-width horizontal rule for `hr` elements."
+    },
+    "cssVars": {
+      "--z-divider-small-border-color": "Line color of the small divider.",
+      "--z-divider-small-border-color-o": "Opacity applied to the small divider's line color.",
+      "--z-divider-small-width": "Width of the small divider's line.",
+      "--z-divider-vertical-border-color": "Line color of the vertical divider.",
+      "--z-divider-vertical-border-color-o": "Opacity applied to the vertical divider's line color.",
+      "--z-divider-vertical-height": "Height of the vertical divider.",
+      "--z-hr-color": "Line color of a horizontal rule (`hr.z-hr`).",
+      "--z-hr-color-o": "Opacity applied to the horizontal rule's line color."
+    }
+  },
+  "roleOverrides": {
+    "cssClasses": {
+      ".z-divider-small": "modifier",
+      ".z-divider-vertical": "modifier"
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-divider-small-border-color": "<color>",
+      "--z-divider-small-border-color-o": "<percentage>",
+      "--z-divider-small-width": "<length>",
+      "--z-divider-vertical-border-color": "<color>",
+      "--z-divider-vertical-border-color-o": "<percentage>",
+      "--z-divider-vertical-height": "<length>",
+      "--z-hr-color": "<color>",
+      "--z-hr-color-o": "<percentage>"
+    }
+  },
+  "notes": [
+    "Use `hr.z-hr` for a full-width horizontal rule; any element with a `z-divider-*` class gets the 1px border reset.",
+    "The small divider draws its line with an `::after` pseudo-element."
+  ],
+  "related": []
+}

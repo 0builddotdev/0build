@@ -1,0 +1,20 @@
+<button type="button" class="z-button z-button-primary" data-toggle="#cmd-basic">Open palette</button>
+<span id="cmd-basic-output" data-docs-only></span>
+
+<z-cmd id="cmd-basic">
+  <select data-fn="data-source" hidden>
+    <optgroup label="Actions">
+      <option value="new-file">New file</option>
+      <option value="save">Save</option>
+    </optgroup>
+    <optgroup label="Navigation">
+      <option value="home">Go home</option>
+    </optgroup>
+  </select>
+</z-cmd>
+
+<script data-docs-only>
+  document.querySelector('#cmd-basic').addEventListener('z-cmd:select', (event) => {
+    document.querySelector('#cmd-basic-output').textContent = 'Selected: ' + event.detail.value;
+  });
+</script>

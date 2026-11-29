@@ -1,0 +1,84 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "list",
+  "title": "List",
+  "category": "general",
+  "summary": "List spacing and markers: style types, marker colors, divider and striped variants.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-list": "Base list spacing; nested lists indent and items keep their bottom margin collapsed.",
+      ".z-list-circle": "Circle markers.",
+      ".z-list-decimal": "Decimal markers.",
+      ".z-list-disc": "Disc markers.",
+      ".z-list-divider": "Separates items with a top border and extra spacing.",
+      ".z-list-hyphen": "Hyphen markers.",
+      ".z-list-muted": "Muted-color markers.",
+      ".z-list-primary": "Primary-color markers.",
+      ".z-list-secondary": "Secondary-color markers.",
+      ".z-list-square": "Square markers.",
+      ".z-list-striped": "Padded items with a tinted background and borders on odd rows."
+    },
+    "cssVars": {
+      "--z-list-divider-border-color": "Border color between divider-list items.",
+      "--z-list-divider-border-color-o": "Opacity applied to the divider-list border color.",
+      "--z-list-divider-border-width": "Border width between divider-list items.",
+      "--z-list-divider-item-margin-top": "Top margin of divider-list items after the first.",
+      "--z-list-divider-item-padding-top": "Top padding of divider-list items after the first.",
+      "--z-list-indent": "Inline padding for lists with markers.",
+      "--z-list-item-margin-top": "Top margin between list items and before nested lists.",
+      "--z-list-marker-muted-color": "Marker color of the muted variant.",
+      "--z-list-marker-muted-color-o": "Opacity applied to the muted marker color.",
+      "--z-list-marker-primary-color": "Marker color of the primary variant.",
+      "--z-list-marker-primary-color-o": "Opacity applied to the primary marker color.",
+      "--z-list-marker-secondary-color": "Marker color of the secondary variant.",
+      "--z-list-marker-secondary-color-o": "Opacity applied to the secondary marker color.",
+      "--z-list-striped-background-color": "Background of odd striped rows.",
+      "--z-list-striped-background-color-o": "Opacity applied to the striped background.",
+      "--z-list-striped-border-color": "Border color of odd striped rows.",
+      "--z-list-striped-border-color-o": "Opacity applied to the striped border color.",
+      "--z-list-striped-border-width": "Top and bottom border width of odd striped rows.",
+      "--z-list-striped-item-padding": "Padding of striped items."
+    }
+  },
+  "roleOverrides": {
+    "cssClasses": {
+      ".z-list-circle": "modifier",
+      ".z-list-decimal": "modifier",
+      ".z-list-disc": "modifier",
+      ".z-list-divider": "modifier",
+      ".z-list-hyphen": "modifier",
+      ".z-list-muted": "modifier",
+      ".z-list-primary": "modifier",
+      ".z-list-secondary": "modifier",
+      ".z-list-square": "modifier",
+      ".z-list-striped": "modifier"
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-list-divider-border-color": "<color>",
+      "--z-list-divider-border-color-o": "<percentage>",
+      "--z-list-divider-border-width": "<length>",
+      "--z-list-divider-item-margin-top": "<length>",
+      "--z-list-divider-item-padding-top": "<length>",
+      "--z-list-indent": "<length>",
+      "--z-list-item-margin-top": "<length>",
+      "--z-list-marker-muted-color": "<color>",
+      "--z-list-marker-muted-color-o": "<percentage>",
+      "--z-list-marker-primary-color": "<color>",
+      "--z-list-marker-primary-color-o": "<percentage>",
+      "--z-list-marker-secondary-color": "<color>",
+      "--z-list-marker-secondary-color-o": "<percentage>",
+      "--z-list-striped-background-color": "<color>",
+      "--z-list-striped-background-color-o": "<percentage>",
+      "--z-list-striped-border-color": "<color>",
+      "--z-list-striped-border-color-o": "<percentage>",
+      "--z-list-striped-border-width": "<length>",
+      "--z-list-striped-item-padding": "<length>"
+    }
+  },
+  "notes": [
+    "Marker color variants style the `::marker` pseudo-element; combine them with a style type such as `z-list-disc`."
+  ],
+  "related": []
+}

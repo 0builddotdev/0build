@@ -1,0 +1,2243 @@
+# Accordion (`<z-accordion>`)
+
+> Collapsible content panels with single or multiple open items, animated height transitions, and keyboard navigation.
+
+- **Kind:** controller
+- **Category:** layout
+- **Inherits:** `Controller`, `Base`
+
+## Examples
+
+### Basic Accordion
+
+Give the host the `z-accordion` class, then pair each `.z-accordion-title` trigger with a `.z-accordion-content` panel inside a list item. Add `z-open` to the item that starts open.
+
+```html
+<z-accordion class="z-accordion">
+  <li class="z-open">
+    <button type="button" class="z-accordion-title">What is 0build?</button>
+    <div class="z-accordion-content">
+      A dependency-free component kit: controllers, hybrid web components, and a CSS layer.
+    </div>
+  </li>
+  <li>
+    <button type="button" class="z-accordion-title">How do I install it?</button>
+    <div class="z-accordion-content">
+      Load the core bundle, then the packs you need. No build step is required.
+    </div>
+  </li>
+  <li>
+    <button type="button" class="z-accordion-title">Does it need a framework?</button>
+    <div class="z-accordion-content">
+      No. Components are plain custom elements and work in any stack.
+    </div>
+  </li>
+</z-accordion>
+```
+
+> **Tip:** Only one panel stays open at a time; set `multiple` to allow several.
+
+### Multiple & Non-Collapsible
+
+`multiple` lets several panels stay open at once. Combine it with `no-collapsible` to guarantee that at least one panel is always open — the last open panel refuses to close.
+
+```html
+<z-accordion class="z-accordion" multiple no-collapsible>
+  <li class="z-open">
+    <button type="button" class="z-accordion-title">Shipping</button>
+    <div class="z-accordion-content">Orders ship within two business days.</div>
+  </li>
+  <li class="z-open">
+    <button type="button" class="z-accordion-title">Returns</button>
+    <div class="z-accordion-content">Unopened items can be returned within 30 days.</div>
+  </li>
+  <li>
+    <button type="button" class="z-accordion-title">Warranty</button>
+    <div class="z-accordion-content">Every product carries a two-year warranty.</div>
+  </li>
+</z-accordion>
+```
+
+> **Note:** With `no-collapsible` and nothing open, the first enabled panel opens automatically.
+
+### Navigation Sidebar
+
+On a `z-nav` container the accordion detects items with sublists: the direct link or button becomes the trigger and the nested `ul` (or `.z-nav-sub`) becomes the panel. Mark parent items with `z-parent`.
+
+```html
+<z-accordion class="z-nav z-dropdown-nav" aria-label="Documentation sidebar">
+  <li class="z-parent z-open">
+    <a href="#components">Components</a>
+    <ul class="z-nav-sub">
+      <li><a href="#accordion">Accordion</a></li>
+      <li><a href="#button">Button</a></li>
+      <li><a href="#calendar">Calendar</a></li>
+    </ul>
+  </li>
+  <li class="z-parent">
+    <a href="#guides">Guides</a>
+    <ul class="z-nav-sub">
+      <li><a href="#styling">Styling</a></li>
+      <li><a href="#i18n">i18n</a></li>
+    </ul>
+  </li>
+  <li><a href="#changelog">Changelog</a></li>
+</z-accordion>
+```
+
+> **Tip:** This recipe renders in a resizable iframe so you can drag the viewport and watch the sidebar adapt.
+
+### Remote Controls
+
+Any element inside the component with `data-accordion-item` becomes a control. The value is a command (`open-all`, `close-all`, `next`, `previous`) or a target index, `data-value`, or id to toggle.
+
+```html
+<z-accordion class="z-accordion" multiple>
+  <div class="z-button-group" data-accordion-ignore>
+    <button type="button" class="z-button z-button-small z-button-secondary" data-accordion-item="open-all">Open all</button>
+    <button type="button" class="z-button z-button-small z-button-secondary" data-accordion-item="close-all">Close all</button>
+    <button type="button" class="z-button z-button-small z-button-secondary" data-accordion-item="next">Next</button>
+    <button type="button" class="z-button z-button-small z-button-secondary" data-accordion-item="previous">Previous</button>
+    <button type="button" class="z-button z-button-small z-button-secondary" data-accordion-item="billing">Toggle billing</button>
+  </div>
+  <li>
+    <button type="button" class="z-accordion-title">Profile</button>
+    <div class="z-accordion-content">Name, avatar, and contact details.</div>
+  </li>
+  <li data-value="billing">
+    <button type="button" class="z-accordion-title">Billing</button>
+    <div class="z-accordion-content">Plan, payment method, and invoices.</div>
+  </li>
+  <li>
+    <button type="button" class="z-accordion-title">Security</button>
+    <div class="z-accordion-content">Password and two-factor authentication.</div>
+  </li>
+</z-accordion>
+```
+
+> **Warning:** Controls must live inside the component — clicks are handled on the host. Mark control wrappers with `data-accordion-ignore` so they are not detected as items.
+
+## Attributes
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `multiple` | `boolean` | `false` | — | Allows several panels to stay open at once; otherwise opening one closes the others. |
+| `no-collapsible` | `boolean` | `false` | — | Keeps at least one panel open: the last open panel cannot be closed, and the first enabled panel opens automatically. |
+| `active` | `string` | — | — | Open panels as a comma- or space-separated list of indices, values, or ids; `-1` closes all. Kept in sync with the open state. |
+| `duration` | `number` | `150` | — | Panel transition duration in milliseconds; `0` disables animation. |
+| `no-animation` | `boolean` | `false` | — | Skips panel transitions entirely, showing and hiding content instantly. |
+| `targets` | `string` | `''` | — | CSS selector for item elements within the container, replacing the default item detection. |
+| `trigger` | `string` | `''` | — | CSS selector for the clickable trigger within each item, replacing `.z-accordion-title` detection. |
+| `content` | `string` | `''` | — | CSS selector for the collapsible panel within each item, replacing `.z-accordion-content` detection. |
+
+### Inherited from `Base`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `cls` | `string` | `''` | `Base` | Adds classes to named parts as `key: classes` pairs; a plain string targets the default part. |
+| `stl` | `string` | `''` | `Base` | Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part. |
+
+## Styling Parts (`cls` / `stl`)
+
+Default `cls` target: `open`. Default `stl` target: `host-inner`.
+
+| Key | Default class | cls | stl | Description |
+| --- | --- | --- | --- | --- |
+| `open` | `z-open` | ✓ | — | Class applied to open items; the default `cls` target for this component. |
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-accordion-border` | `var(--z-border)` | `.z-accordion` | `border-color` | Border color of the accordion items. |
+| `--z-accordion-border-o` | `var(--z-border-o)` | `.z-accordion` | `border-color` | Opacity applied to the item border color. |
+| `--z-accordion-border-style` | `solid` | `.z-accordion > li, .z-accordion > div` | `border-style` | Border style of each item. |
+| `--z-accordion-border-w` | `0 0 1px 0` | `.z-accordion > li, .z-accordion > div` | `border-width` | Border widths per side of each item; the default draws only a bottom hairline. |
+| `--z-accordion-transition` | `150ms cubic-bezier(0.16, 1, 0.3, 1)` | `.z-accordion` | `transition` | Transition timing used for the accordion's animated state changes. |
+| `--z-disabled-opacity` | `0.5` | `.z-accordion > .z-disabled > .z-accordion-title, .z-accordion-title.z-disabled, .z-accordion-title:disabled` | `opacity` | Opacity of disabled triggers. |
+
+## Events
+
+| Event | Cancelable | Detail | Description |
+| --- | --- | --- | --- |
+| `z-accordion:before-hide` | ✓ | `{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }` | Fires before a panel closes; `preventDefault()` cancels the change. |
+| `z-accordion:before-show` | ✓ | `{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }` | Fires before a panel opens; `preventDefault()` cancels the change. |
+| `z-accordion:change` | — | `{ activeIndices: number[]; index: number; open: boolean; item: HTMLElement \| null; trigger: HTMLElement \| null; content: HTMLElement \| null; value: string \| null }` | Fires after any open-state change; detail carries the active indices and the primarily affected item. |
+| `z-accordion:hidden` | — | `{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }` | Fires after a panel's close transition completes. |
+| `z-accordion:hide` | — | `{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }` | Fires when a panel starts closing. |
+| `z-accordion:mount` | — | `Record<string, unknown>` | Fires when deferred template content is mounted into the container. |
+| `z-accordion:show` | — | `{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }` | Fires when a panel starts opening. |
+| `z-accordion:shown` | — | `{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }` | Fires after a panel's open transition completes. |
+
+## Methods
+
+| Method | Params | Returns | Description |
+| --- | --- | --- | --- |
+| `activeIndices()` | — | `number[]` | Returns the indices of open panels, sorted ascending. |
+| `close()` | `target: number \| string`, `animate?: boolean = true` | `Promise<boolean>` | Closes the given panel; refuses to close the last one when `no-collapsible` is set. |
+| `closeAll()` | `animate?: boolean = true` | `Promise<boolean>` | Closes all panels, keeping one open when `no-collapsible` is set. |
+| `open()` | `target: number \| string`, `animate?: boolean = true` | `Promise<boolean>` | Opens the panel at the given index, value, or id; resolves `true` when open. |
+| `openAll()` | `animate?: boolean = true` | `Promise<boolean>` | Opens every enabled panel; with `multiple` off, opens only the first enabled one. |
+| `refresh()` | — | `void` | Re-scans the DOM and rebinds listeners after items change. |
+| `toggle()` | `target: number \| string`, `animate?: boolean = true` | `Promise<boolean>` | Opens the given panel if closed, otherwise closes it. |
+
+## Data Hooks
+
+| Attribute | Values | Applies to | Role | Description |
+| --- | --- | --- | --- | --- |
+| `data-accordion-ignore` | — | `descendant` | `config` | Excludes the element from item detection. |
+| `data-accordion-item` | `close-all`, `next`, `open-all`, `previous` | `descendant` | `trigger` | Turns the element into an accordion control: `open-all`, `close-all`, `next`, `previous`, or a target index, value, or id to toggle. |
+| `data-fn` | `template` | `descendant` | `config` | Marks a deferred `<template>` child whose content is mounted into the container on demand. |
+| `data-part` | `list` | `descendant` | `marker` | Marks the list container (`list`) when the host itself is not the accordion list. |
+| `data-value` | — | `descendant` | `read-only` | Identifies the item for `active` and toggle targets; falls back to the item id or index. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-accordion` | `root` | `z-accordion` | Root list container. |
+| `.z-accordion-content` | `element` | `.z-accordion` | Collapsible panel associated with a trigger. |
+| `.z-accordion-icon` | `element` | `.z-accordion` | Indicator icon in the trigger, styled to reflect the open state. |
+| `.z-accordion-title` | `element` | `.z-accordion` | Clickable trigger that toggles its panel. |
+| `.z-open` | `state` | `.z-accordion` | State class on open items. |
+
+## Keyboard
+
+| Keys | Action | When |
+| --- | --- | --- |
+| `ArrowDown` / `ArrowUp` | Move focus to the next / previous enabled trigger, wrapping at the ends. | Focus is on a trigger |
+| `Home` / `End` | Move focus to the first / last enabled trigger. | Focus is on a trigger |
+| ` ` | Toggle the focused panel when the trigger is not a native button. | Focus is on a non-button trigger |
+| `Enter` | Toggle the focused panel when the trigger is neither a button nor a link. | Focus is on a non-button, non-link trigger |
+
+## Accessibility
+
+> Triggers receive `aria-expanded` and `aria-controls`; panels receive `role="region"` and `aria-labelledby` unless they are lists or already carry a role.
+
+> With `no-collapsible`, the last open trigger is marked `aria-disabled` because it cannot be closed.
+
+## Notes
+
+- Items are detected from direct children with a `.z-accordion-title` trigger and a `.z-accordion-content` panel; nav lists (`.z-nav`) use links and sublists instead.
+- Panel animation is skipped when the user prefers reduced motion.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+---
+
+# Button (`.z-button`)
+
+> Styled button classes with color schemes, outline/ghost/text variants, four sizes, and icon-only and grouped layouts.
+
+- **Kind:** css
+- **Category:** general
+
+## Examples
+
+### Color Schemes
+
+Add `z-button` to any button or link, then pick a scheme: `z-button-default`, `z-button-primary`, `z-button-secondary`, `z-button-success`, `z-button-danger`, `z-button-warning`, or `z-button-info`.
+
+```html
+<button type="button" class="z-button z-button-default">Default</button>
+<button type="button" class="z-button z-button-primary">Primary</button>
+<button type="button" class="z-button z-button-secondary">Secondary</button>
+<button type="button" class="z-button z-button-success">Success</button>
+<button type="button" class="z-button z-button-danger">Danger</button>
+<button type="button" class="z-button z-button-warning">Warning</button>
+<button type="button" class="z-button z-button-info">Info</button>
+```
+
+> **Note:** Buttons are plain elements styled by class — there is no custom element or JavaScript API.
+
+### Outline, Ghost & Text
+
+`z-button-outline` keeps the border and text but drops the background; it combines with any color scheme. `z-button-ghost` removes background, border, and shadow until hover. `z-button-text` renders an inline text button with an animated underline.
+
+```html
+<button type="button" class="z-button z-button-outline z-button-primary">Outline primary</button>
+<button type="button" class="z-button z-button-outline z-button-secondary">Outline secondary</button>
+<button type="button" class="z-button z-button-outline z-button-danger">Outline danger</button>
+<button type="button" class="z-button z-button-ghost">Ghost</button>
+<button type="button" class="z-button z-button-text">Text button</button>
+```
+
+### Sizes & Icon Buttons
+
+Size modifiers scale height and padding: `z-button-xsmall`, `z-button-small`, `z-button-medium`, `z-button-large`. Add `z-button-icon` for a square icon-only button, and always give it an `aria-label`.
+
+```html
+<button type="button" class="z-button z-button-primary z-button-xsmall">XSmall</button>
+<button type="button" class="z-button z-button-primary z-button-small">Small</button>
+<button type="button" class="z-button z-button-primary z-button-medium">Medium</button>
+<button type="button" class="z-button z-button-primary z-button-large">Large</button>
+<button type="button" class="z-button z-button-secondary z-button-icon z-button-small" aria-label="Search">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="7"></circle>
+    <path d="m20 20-3.5-3.5"></path>
+  </svg>
+</button>
+```
+
+> **Tip:** The xsmall and small sizes also switch to the small global font size.
+
+### Button Group
+
+Wrap buttons in `z-button-group` to merge them into one segmented control: shared radius and shadow, collapsed borders between segments. Mark the active segment with `z-active`.
+
+```html
+<div class="z-button-group">
+  <button type="button" class="z-button z-button-secondary">Day</button>
+  <button type="button" class="z-button z-button-secondary z-active">Week</button>
+  <button type="button" class="z-button z-button-secondary">Month</button>
+</div>
+```
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-button-bg` | `var(--z-bg)` | `.z-button` | `background-color` | Background color of the button. |
+| `--z-button-bg-o` | `100%` | `.z-button` | `background-color` | Opacity applied to the background color. |
+| `--z-button-border` | `var(--z-border)` | `.z-button` | `border-color` | Border color. |
+| `--z-button-border-o` | `var(--z-border-o)` | `.z-button` | `border-color` | Opacity applied to the border color. |
+| `--z-button-color` | `var(--z-bg-f)` | `.z-button` | `color` | Text and icon color. |
+| `--z-button-disabled-o` | `50%` | `.z-button` | `opacity` | Opacity of disabled buttons. |
+| `--z-button-font-size` | `var(--z-global-font-size)` | `.z-button` | `font-size` | Label font size. |
+| `--z-button-font-weight` | `500` | `.z-button` | `font-weight` | Label font weight. |
+| `--z-button-height` | `calc(var(--z-global-font-size) * var(--z-interactive-height-multiplier))` | `.z-button` | `height` | Button height, derived from the font size and the interactive height multiplier. |
+| `--z-button-hover-bg` | `var(--z-accent)` | `.z-button` | `background-color` | Background color on hover. |
+| `--z-button-hover-bg-o` | `4%` | `.z-button` | `background-color` | Opacity applied to the hover background color. |
+| `--z-button-hover-color` | `var(--z-accent-f)` | `.z-button` | `color` | Text and icon color on hover. |
+| `--z-button-icon-size` | `1rem` | `.z-button` | `height`, `width` | Width and height of icons inside the button. |
+| `--z-button-line-height` | `var(--z-global-line-height)` | `.z-button` | `line-height` | Label line height. |
+| `--z-button-padding` | `var(--z-button-padding-block) var(--z-button-padding-inline)` | `.z-button` | `padding` | Shorthand padding assembled from the block and inline padding variables. |
+| `--z-button-padding-block` | `calc( var(--z-global-font-size) * var(--z-interactive-padding-block-multiplier) )` | `.z-button` | — | Vertical padding; feeds `--z-button-padding`. |
+| `--z-button-padding-inline` | `calc( var(--z-global-font-size) * var(--z-interactive-padding-inline-multiplier) )` | `.z-button` | — | Horizontal padding; feeds `--z-button-padding`. |
+| `--z-button-radius` | `var(--z-global-radius)` | `.z-button` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` | Corner radius. |
+| `--z-button-shadow` | `var(--z-global-shadow-small)` | `.z-button` | `box-shadow` | Box shadow. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-button` | `root` | `.z-button` | Base class for styled buttons and button-like links. |
+| `.z-button-danger` | `modifier` | `.z-button` | Danger color scheme with white text. |
+| `.z-button-default` | `modifier` | `.z-button` | Neutral surface color scheme. |
+| `.z-button-ghost` | `modifier` | `.z-button` | Transparent background and border with no shadow; an accent tint appears on hover. |
+| `.z-button-group` | `element` | `.z-button` | Joins adjacent buttons into one segmented unit with shared radius and shadow. |
+| `.z-button-icon` | `element` | `.z-button` | Square icon-only button with no padding. |
+| `.z-button-info` | `modifier` | `.z-button` | Info color scheme with white text. |
+| `.z-button-large` | `modifier` | `.z-button` | Large size: taller height and wider padding. |
+| `.z-button-medium` | `modifier` | `.z-button` | Medium size. |
+| `.z-button-outline` | `modifier` | `.z-button` | Transparent background with colored border and text; combines with the color schemes. |
+| `.z-button-primary` | `modifier` | `.z-button` | Primary color scheme. |
+| `.z-button-secondary` | `modifier` | `.z-button` | Subtle secondary color scheme with a faint tinted background. |
+| `.z-button-small` | `modifier` | `.z-button` | Small size with reduced font and padding. |
+| `.z-button-success` | `modifier` | `.z-button` | Success color scheme with white text. |
+| `.z-button-text` | `modifier` | `.z-button` | Inline text button with an animated underline and no background, border, or padding. |
+| `.z-button-warning` | `modifier` | `.z-button` | Warning color scheme with white text. |
+| `.z-button-xsmall` | `modifier` | `.z-button` | Extra-small size with reduced font and padding. |
+
+## Notes
+
+- Buttons are plain elements styled by class; there is no custom element or JavaScript API.
+- Size classes adjust the interactive height and padding multipliers; xsmall and small also switch to the small global font size.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+---
+
+# Calendar (`<z-calendar>`)
+
+> Accessible date grid with keyboard navigation, a month/year jumper, marked and disabled dates, and i18n/icon overrides.
+
+- **Kind:** hwc
+- **Category:** inputs
+- **Inherits:** `BaseCalendarMixin`, `InputMixin`, `Hwc`, `Base`
+
+## Examples
+
+### Basic Calendar
+
+Set `value` to an ISO date (YYYY-MM-DD) to select a day and show its month. With `name`, the calendar renders a hidden input so the selected date submits with the form.
+
+```html
+<z-calendar name="appointment" value="2026-11-29"></z-calendar>
+```
+
+> **Note:** Dates are parsed and emitted in UTC to prevent timezone off-by-one shifts. The selected date is available as `value` and in the `z-calendar:change` event.
+
+### Jumpable Month & Year
+
+Add `jumpable` to replace the arrow buttons with a month dropdown and a year input, each with its own steppers. `starts-with` sets the first weekday (0 = Sunday, 1 = Monday).
+
+```html
+<z-calendar jumpable starts-with="1" lang="de" value="2026-11-29"></z-calendar>
+```
+
+> **Tip:** Combine with `lang` to localize month and weekday names, and `weekday-format` to choose long, short, or narrow labels.
+
+### Marked Dates
+
+`marked-dates` takes a comma-separated list of ISO dates. Each marked cell gets the `z-cal-marked` class and an indicator dot, styled by the `--z-cal-marked-*` variables.
+
+```html
+<z-calendar
+  view-date="2026-11-01"
+  marked-dates="2026-11-05,2026-11-12,2026-11-23"
+></z-calendar>
+```
+
+> **Tip:** Use `view-date` to show a specific month without selecting a day.
+
+### Ranges & Disabled Dates
+
+`min` and `max` bound the selectable range (both inclusive). `disabled-dates` disables individual ISO dates inside the range; disabled days are skipped by keyboard navigation.
+
+```html
+<z-calendar
+  view-date="2026-11-01"
+  min="2026-11-10"
+  max="2026-11-20"
+  disabled-dates="2026-11-14,2026-11-15"
+></z-calendar>
+```
+
+## Attributes
+
+### Inherited from `BaseCalendarMixin`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `today` | `boolean` | `false` | `BaseCalendarMixin` | Selects today's date on initialization when no `value` is given. |
+| `jumpable` | `boolean` | `false` | `BaseCalendarMixin` | Replaces the prev/next month buttons with a month select and a four-digit year input, each with its own stepper buttons. |
+| `starts-with` | `number` | `0` | `BaseCalendarMixin` | First day of the week, from 0 (Sunday) to 6 (Saturday). |
+| `disabled-dates` | `string` | `''` | `BaseCalendarMixin` | Comma-separated ISO dates (YYYY-MM-DD) that cannot be selected. |
+| `marked-dates` | `string` | `''` | `BaseCalendarMixin` | Comma-separated ISO dates (YYYY-MM-DD) rendered with an indicator dot. |
+| `view-date` | `string` | `new Date().toISOString().split('T')[0]` | `BaseCalendarMixin` | ISO date (YYYY-MM-DD) whose month is displayed; defaults to today in UTC. |
+| `min` | `string` | `''` | `BaseCalendarMixin` | Earliest selectable date (ISO, inclusive). |
+| `max` | `string` | `''` | `BaseCalendarMixin` | Latest selectable date (ISO, inclusive). |
+| `weekday-format` | `'long' \| 'short' \| 'narrow'` | `'short'` | `BaseCalendarMixin` | Length of the weekday names in the header: `long`, `short`, or `narrow`. |
+| `lang` | `string` | `'en-us'` | `BaseCalendarMixin` | BCP-47 locale for month names, weekday names, and day labels. |
+
+### Inherited from `InputMixin`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `disabled` | `boolean` | `false` | `InputMixin` | Disables the control so it cannot be interacted with. |
+| `form` | `string` | `''` | `InputMixin` | Associates the hidden form input with a form by id, even when the component sits outside that form. |
+| `name` | `string` | `''` | `InputMixin` | Field name for the hidden form input; array values submit as `name[]`. |
+| `placeholder` | `string` | `''` | `InputMixin` | Placeholder text for the control's empty state. |
+| `required` | `boolean` | `false` | `InputMixin` | Marks the control as required. |
+| `value` | `string` | `''` | `InputMixin` | Initially selected date (YYYY-MM-DD); also sets the month shown on initialization. |
+
+### Inherited from `Hwc`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `i18n` | `string` | `''` | `Hwc` | Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults. |
+| `floating` | `string` | `''` | `Hwc` | Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs. |
+| `force-prevent-rerender` | `boolean` | `false` | `Hwc` | Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM. |
+
+### Inherited from `Base`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `cls` | `string` | `''` | `Base` | Adds classes to named parts as `key: classes` pairs; a plain string targets the default part. |
+| `stl` | `string` | `''` | `Base` | Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part. |
+
+## Styling Parts (`cls` / `stl`)
+
+Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
+
+| Key | Default class | cls | stl | Description |
+| --- | --- | --- | --- | --- |
+| `button-marked` | `z-nothing` | ✓ | — | Class on the buttons of marked dates. |
+| `button-outside-month` | `z-nothing` | ✓ | — | Class on the buttons of outside-month days. |
+| `button-selected` | `z-nothing` | ✓ | — | Class on the selected day's button. |
+| `button-today` | `z-nothing` | ✓ | — | Class on today's button. |
+| `day` | — | ✓ | ✓ | Day cell wrapper; carries selected, today, marked, and outside-month state classes. |
+| `day-button` | — | ✓ | ✓ | Focusable button inside each day cell. |
+| `day-marked` | `z-cal-marked` | ✓ | — | Class on cells whose date is listed in `marked-dates`. |
+| `day-outside-month` | `z-cal-oom` | ✓ | — | Class on cells belonging to the previous or next month. |
+| `day-selected` | `z-active` | ✓ | — | Class on the selected day cell. |
+| `day-today` | `z-nothing` | ✓ | — | Class on today's day cell. |
+| `grid` | — | ✓ | ✓ | Table laying out the weekday header and week rows. |
+| `header` | `z-cal-header` | ✓ | ✓ | Month navigation bar above the grid. |
+| `host-inner` | `z-cal` | ✓ | ✓ | Outer calendar wrapper; the default `cls` and `stl` target. |
+| `jumper` | `z-cal-jumper` | ✓ | ✓ | Month and year stepper container shown when `jumpable` is set. |
+| `jumper-button` | `z-button z-button-secondary z-button-icon z-button-small` | ✓ | ✓ | Stepper button shared by the month and year groups. |
+| `jumper-month` | `z-cal-jumper-month` | ✓ | ✓ | Month group: stepper buttons around the month select. |
+| `jumper-year` | `z-cal-jumper-year` | ✓ | ✓ | Year group: stepper buttons around the year input. |
+| `month-select` | `z-select z-form-small` | ✓ | ✓ | Dropdown of month names. |
+| `next-button` | `z-button z-button-secondary z-button-icon z-button-small` | ✓ | ✓ | Button that steps to the next month. |
+| `previous-button` | `z-button z-button-secondary z-button-icon z-button-small` | ✓ | ✓ | Button that steps to the previous month. |
+| `title` | `z-cal-title` | ✓ | ✓ | Month and year label, or the jumper when `jumpable` is set. |
+| `week` | — | ✓ | ✓ | Row of seven day cells. |
+| `weekday` | — | ✓ | ✓ | Single weekday header cell. |
+| `weekdays` | — | ✓ | ✓ | Header row of weekday names. |
+| `year-input` | `z-input z-form-small` | ✓ | ✓ | Four-digit year input. |
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-cal-cell-active-bg` | `var(--z-primary)` | `.z-cal table tbody tr td.z-active button` | `background-color` | Background color of the selected day button. |
+| `--z-cal-cell-active-bg-o` | `100%` | `.z-cal table tbody tr td.z-active button` | `background-color` | Opacity applied to the selected day background. |
+| `--z-cal-cell-active-color` | `var(--z-primary-f)` | `.z-cal table tbody tr td.z-active button` | `color` | Text color of the selected day. |
+| `--z-cal-cell-active-color-o` | `100%` | `.z-cal table tbody tr td.z-active button` | `color` | Opacity applied to the selected day text color. |
+| `--z-cal-cell-body-font-size` | `1rem` | `.z-cal table tbody tr td` | `font-size` | Font size of the day numbers. |
+| `--z-cal-cell-header-color` | `var(--z-muted-f)` | `.z-cal table thead th` | `color` | Text color of the weekday headers. |
+| `--z-cal-cell-header-color-o` | `100%` | `.z-cal table thead th` | `color` | Opacity applied to the weekday header text color. |
+| `--z-cal-cell-header-font-size` | `0.875rem` | `.z-cal table thead th` | `font-size` | Font size of the weekday headers. |
+| `--z-cal-cell-hover-bg` | `var(--z-accent)` | `.z-cal table tbody tr td button:hover` | `background-color` | Background color of day buttons on hover. |
+| `--z-cal-cell-hover-bg-o` | `var(--z-accent-o)` | `.z-cal table tbody tr td button:hover` | `background-color` | Opacity applied to the hover background color. |
+| `--z-cal-cell-hover-color` | `var(--z-accent-f)` | `.z-cal table tbody tr td button:hover` | `color` | Text color of day buttons on hover. |
+| `--z-cal-cell-hover-color-o` | `100%` | `.z-cal table tbody tr td button:hover` | `color` | Opacity applied to the hover text color. |
+| `--z-cal-cell-oom-color` | `var(--z-muted-f)` | `.z-cal table tbody tr td.z-cal-oom button` | `color` | Text color of outside-month days. |
+| `--z-cal-cell-oom-color-o` | `100%` | `.z-cal table tbody tr td.z-cal-oom button` | `color` | Opacity applied to the outside-month day text color. |
+| `--z-cal-cell-padding` | `0` | `.z-cal table tbody tr td` | `padding` | Padding inside day cells. |
+| `--z-cal-cell-radius` | `var(--z-global-radius)` | `.z-cal table tbody tr td` | `border-radius` | Corner radius of day cells. |
+| `--z-cal-cell-size` | `2.5rem` | `.z-cal` | `height`, `max-width`, `width` | Width and height of each day cell; also constrains the calendar's max width. |
+| `--z-cal-divider-cell-margin-bottom` | `0.25rem` | `.z-cal-divider table tbody tr td` | `margin-block-end` | Bottom margin of cells in the divider variant. |
+| `--z-cal-divider-table-body-row-gap` | `0.25rem` | `.z-cal-divider table tbody` | `gap` | Row gap of the divider variant's body. |
+| `--z-cal-divider-table-row-border-color` | `var(--z-border)` | `.z-cal-divider table tbody tr` | `border-color` | Row border color in the divider variant. |
+| `--z-cal-divider-table-row-border-color-o` | `var(--z-border-o)` | `.z-cal-divider table tbody tr` | `border-color` | Opacity applied to divider row borders. |
+| `--z-cal-divider-table-row-border-width` | `1px` | `.z-cal-divider table tbody tr` | `border-bottom-width` | Bottom border width of divider rows. |
+| `--z-cal-header-column-gap` | `0.5rem` | `.z-cal-header` | `column-gap` | Gap between header items. |
+| `--z-cal-hover-duration` | `150ms` | `.z-cal table tbody tr td button:hover` | `transition-duration` | Duration of the day-button hover transition. |
+| `--z-cal-jumper-column-gap` | `0.5rem` | `.z-cal-jumper` | `column-gap` | Gap between jumper groups. |
+| `--z-cal-jumper-input-width` | `3rem` | `.z-cal-jumper` | — | Width token for the jumper's year input; declared in the jumper scope but not consumed by any current rule. |
+| `--z-cal-marked-bg` | `var(--z-info)` | `.z-cal-marked` | `background-color` | Background tint of marked cells. |
+| `--z-cal-marked-bg-o` | `4%` | `.z-cal-marked` | `background-color` | Opacity applied to the marked-cell tint. |
+| `--z-cal-marked-border-color` | `var(--z-info)` | `.z-cal-marked` | `border` | Border color of marked cells. |
+| `--z-cal-marked-border-color-o` | `32%` | `.z-cal-marked` | `border` | Opacity applied to the marked-cell border color. |
+| `--z-cal-marked-dot-color` | `var(--z-info)` | `.z-cal-marked` | `background-color` | Color of the marked-date indicator dot. |
+| `--z-cal-marked-dot-color-o` | `100%` | `.z-cal-marked` | `background-color` | Opacity applied to the indicator dot color. |
+| `--z-cal-marked-dot-offset` | `0.75rem` | `.z-cal-marked::after` | `transform` | Position offset of the marked-date indicator dot. |
+| `--z-cal-marked-dot-size` | `0.25rem` | `.z-cal-marked` | `height`, `width` | Width and height of the indicator dot. |
+| `--z-cal-table-body-row-gap` | `0.5rem` | `.z-cal table tbody` | `gap` | Gap between week rows. |
+| `--z-cal-table-cell-gap` | `0.125rem` | `.z-cal table tbody tr, .z-cal table thead tr` | `gap` | Gap between cells within a row. |
+| `--z-cal-table-row-gap` | `0.5rem` | `.z-cal table` | `gap` | Gap between the table's header and body sections. |
+| `--z-cal-title-font-weight` | `500` | `.z-cal-title` | `font-weight` | Font weight of the month and year title. |
+
+## i18n Keys
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `next-month` | `Next month` | Accessible label of the next-month button in the header and jumper. |
+| `next-year` | `Next year` | Accessible label of the jumper's next-year button. |
+| `prev-month` | `Previous month` | Accessible label of the previous-month button in the header and jumper. |
+| `prev-year` | `Previous year` | Accessible label of the jumper's previous-year button. |
+| `select-month` | `Select month` | Accessible label of the month dropdown. |
+| `select-year` | `Select year` | Accessible label of the year input. |
+
+## Icon Keys
+
+| Key | Used in | Description |
+| --- | --- | --- |
+| `chevron-left` | `jumper-button`, `previous-button` | Icon on the previous-month and jumper stepper buttons. |
+| `chevron-right` | `jumper-button`, `next-button` | Icon on the next-month and jumper stepper buttons. |
+
+## Events
+
+| Event | Cancelable | Detail | Description |
+| --- | --- | --- | --- |
+| `z-calendar:change` | — | `{ value: string \| string[] }` | Fires when the committed value changes; `detail.value` carries the new value as a string or string array. |
+
+## Data Hooks
+
+| Attribute | Values | Applies to | Role | Description |
+| --- | --- | --- | --- | --- |
+| `data-host-inner` | — | `descendant` | `config` | Marks the rendered inner wrapper so `force-prevent-rerender` can adopt server-rendered DOM without re-rendering. |
+| `data-iso` | — | `descendant` | `marker` | Full ISO timestamp bound to each day button; used for keyboard navigation and selection. |
+| `data-reactive` | — | `descendant` | `config` | Opts the marked child (config script, data source, icons, or template) into live re-parsing when its DOM mutates. |
+
+## Child Content
+
+- `<script data-fn="config">` — JSON configuration script parsed by the base class (i18n, cls, stl, floating).
+
+  | Attribute | Required | Type | Description |
+  | --- | --- | --- | --- |
+  | `data-fn` | ✓ | `config` | Marks the script as configuration (value: `config`). |
+  | `data-reactive` | — | `boolean` | Re-parses the configuration when the script mutates. |
+
+- `<select data-fn="data-source">` — Hidden select parsed into grouped option data by the base class.
+
+  | Attribute | Required | Type | Description |
+  | --- | --- | --- | --- |
+  | `data-fn` | ✓ | `data-source` | Marks the select as the data source (value: `data-source`). |
+  | `data-reactive` | — | `boolean` | Re-parses the options when the select mutates. |
+
+  - `<optgroup>` — Groups options under a label.
+
+    | Attribute | Required | Type | Description |
+    | --- | --- | --- | --- |
+    | `label` | ✓ | `string` | Group header text; also the default group key. |
+    | `disabled` | — | `boolean` | Disables every option in the group. |
+    | `data-key` | — | `string` | Overrides the group key used in the parsed data. |
+
+    - `<option>` — One option entry within the group.
+
+      | Attribute | Required | Type | Description |
+      | --- | --- | --- | --- |
+      | `value` | — | `string` | Value carried by this option in the parsed data. |
+      | `disabled` | — | `boolean` | Makes the option non-selectable. |
+      | `selected` | — | `boolean` | Marks the option as initially selected. |
+      | `data-keywords` | — | `comma-separated string` | Extra search terms, comma-separated; merged with the group's keywords. |
+
+  - `<option>` — One ungrouped option entry.
+
+    | Attribute | Required | Type | Description |
+    | --- | --- | --- | --- |
+    | `value` | — | `string` | Value carried by this option in the parsed data. |
+    | `disabled` | — | `boolean` | Makes the option non-selectable. |
+    | `selected` | — | `boolean` | Marks the option as initially selected. |
+    | `data-keywords` | — | `comma-separated string` | Extra search terms, comma-separated. |
+
+- `<template data-fn="icons">` — Instance-level icon repository.
+
+  | Attribute | Required | Type | Description |
+  | --- | --- | --- | --- |
+  | `data-fn` | ✓ | `icons` | Marks the template as an icon source (value: `icons`). |
+  | `data-reactive` | — | `boolean` | Re-parses the icons when the template mutates. |
+
+  - `<*>` — One icon element.
+
+    | Attribute | Required | Type | Description |
+    | --- | --- | --- | --- |
+    | `data-key` | ✓ | `string` | Icon key referenced by `$icons`. |
+
+- `<template data-fn="template">` — Deferred content template mounted by the base class.
+
+  | Attribute | Required | Type | Description |
+  | --- | --- | --- | --- |
+  | `data-fn` | ✓ | `template` | Marks the template for deferred mounting (value: `template`). |
+  | `data-reactive` | — | `boolean` | Re-parses the template when it mutates. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-active` | `state` | `.z-cal` | State class on the selected day cell. |
+| `.z-cal` | `root` | `z-calendar` | Root calendar class. |
+| `.z-cal-divider` | `modifier` | `.z-cal` | Modifier that switches the grid to a divided, row-separated layout. |
+| `.z-cal-header` | `element` | `.z-cal` | Header bar layout (flex row). |
+| `.z-cal-header-l` | `element` | `.z-cal` | Left header group that keeps its natural width. |
+| `.z-cal-header-r` | `element` | `.z-cal` | Right header group that keeps its natural width. |
+| `.z-cal-jumper` | `element` | `.z-cal` | Jumper layout container. |
+| `.z-cal-jumper-month` | `element` | `.z-cal` | Month group layout. |
+| `.z-cal-jumper-year` | `element` | `.z-cal` | Year group layout. |
+| `.z-cal-marked` | `state` | `.z-cal` | State class on marked day cells; renders the indicator dot. |
+| `.z-cal-oom` | `state` | `.z-cal` | State class on outside-month day cells (muted). |
+| `.z-cal-title` | `element` | `.z-cal` | Month and year title styling. |
+
+## Keyboard
+
+| Keys | Action | When |
+| --- | --- | --- |
+| `ArrowLeft` / `ArrowRight` | Move focus to the previous / next enabled day. | Focus is on a day button |
+| `ArrowUp` / `ArrowDown` | Move focus to the same weekday in the previous / next week, skipping disabled days. | Focus is on a day button |
+| `Home` / `End` | Move focus to the first / last enabled day of the week. | Focus is on a day button |
+| `PageUp` / `PageDown` | Step to the previous / next month. | Focus is on a day button |
+| `Ctrl+PageUp` / `Ctrl+PageDown` / `Meta+PageUp` / `Meta+PageDown` | Step to the previous / next year. | Focus is on a day button |
+| `Enter` / ` ` | Select the focused day. | Focus is on a day button |
+
+## Accessibility
+
+| Part | Attributes | Description |
+| --- | --- | --- |
+| `day` | `aria-selected="dynamic"`, `role="gridcell"` | Day cell (gridcell) whose `aria-selected` reflects selection. |
+| `day-button` | `aria-disabled="dynamic"`, `aria-label="dynamic"`, `aria-pressed="dynamic"` | Day button with a full-date aria-label, `aria-pressed` for selection, and `aria-disabled` for unavailable dates. |
+| `header` | — | Month navigation bar. |
+| `host-inner` | `aria-label="Calendar"`, `role="application"` | Calendar root with `role="application"` and a static aria-label. |
+| `jumper` | — | Jumper container. |
+| `jumper-button` | `aria-label="dynamic"` | Stepper button labelled by the prev/next month or year i18n text. |
+| `jumper-month` | — | Month stepper group. |
+| `jumper-year` | — | Year stepper group. |
+| `month-select` | `aria-label="dynamic"` | Month dropdown labelled by `select-month`. |
+| `next-button` | `aria-label="dynamic"` | Next-month button labelled by `next-month`. |
+| `previous-button` | `aria-label="dynamic"` | Previous-month button labelled by `prev-month`. |
+| `title` | — | Month and year title container. |
+| `week` | `role="row"` | Week row (`role="row"`). |
+| `weekday` | `role="columnheader"` | Weekday header cell (`role="columnheader"`). |
+| `year-input` | `aria-label="dynamic"` | Year input labelled by `select-year`. |
+
+> Roving tabindex: only the selected day (or today when nothing is selected) is tabbable; arrow keys move focus within the grid.
+
+> The grid combines `role="application"` on the root with grid, row, columnheader, and gridcell semantics.
+
+## Notes
+
+- Dates are parsed and emitted in UTC (YYYY-MM-DD) to prevent timezone off-by-one shifts.
+- Selecting an outside-month day steps the view to that month.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+---
+
+# Command (`<z-cmd>`)
+
+> Lazy-mounted modal command palette with live multi-token search, grouped actions, descriptions, and keycap hints.
+
+- **Kind:** hwc
+- **Category:** overlays
+- **Inherits:** `BaseSelectMixin`, `DialogMixin`, `Hwc`, `Base`
+
+## Examples
+
+### Basic Palette & Events
+
+Place a hidden `<select data-fn="data-source">` inside `z-cmd`; its optgroups become groups and its options become commands. `data-toggle="#id"` on any element opens and closes the palette.
+
+```html
+<button type="button" class="z-button z-button-primary" data-toggle="#cmd-basic">Open palette</button>
+
+<z-cmd id="cmd-basic">
+  <select data-fn="data-source" hidden>
+    <optgroup label="Actions">
+      <option value="new-file">New file</option>
+      <option value="save">Save</option>
+    </optgroup>
+    <optgroup label="Navigation">
+      <option value="home">Go home</option>
+    </optgroup>
+  </select>
+</z-cmd>
+```
+
+Listen for `z-cmd:select` to react to a choice. The event is cancelable: `preventDefault()` keeps the palette open.
+
+```js
+const palette = document.querySelector('#cmd-basic');
+
+palette.addEventListener('z-cmd:select', (event) => {
+  const { value, text, group } = event.detail;
+  console.log(`Selected ${value} ("${text}") from ${group}`);
+
+  // Keep the palette open after selection:
+  // event.preventDefault();
+});
+
+palette.addEventListener('z-cmd:search', (event) => {
+  console.log('Search term:', event.detail.value);
+});
+```
+
+> **Note:** The palette renders nothing until first opened. The demo output and its listener below are marked `data-docs-only`: they appear in the preview but are stripped from Copy, Markdown, and Playground output.
+
+### Global Shortcut
+
+`shortcut` registers a global key combination. Modifiers are `mod`, `ctrl`, `meta`, `alt`, and `shift`, joined with `+`; the last token is the key. `mod` maps to ⌘ on macOS/iOS and Ctrl elsewhere.
+
+```html
+<p>Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (or <kbd>⌘</kbd>+<kbd>K</kbd> on macOS) to toggle the palette.</p>
+
+<z-cmd id="cmd-shortcut" shortcut="mod+k">
+  <select data-fn="data-source" hidden>
+    <optgroup label="Actions">
+      <option value="search">Search</option>
+      <option value="settings">Settings</option>
+    </optgroup>
+  </select>
+</z-cmd>
+```
+
+> **Warning:** Unmodified shortcuts (like `/`) are ignored while focus is in an input, textarea, select, or contenteditable element.
+
+### Custom Icons
+
+Provide icons in a `<template data-fn="icons">` with `data-key` on each SVG. `data-icon` on an option picks its icon; the `icon` attribute replaces the search field icon.
+
+```html
+<button type="button" class="z-button z-button-secondary" data-toggle="#cmd-icons">Open palette</button>
+
+<z-cmd id="cmd-icons" icon="compass">
+  <select data-fn="data-source" hidden>
+    <optgroup label="Places">
+      <option value="home" data-icon="home">Home</option>
+      <option value="docs" data-icon="book">Documentation</option>
+    </optgroup>
+  </select>
+  <template data-fn="icons">
+    <svg data-key="compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="m15 9-2 5-4 1 2-5z"></path>
+    </svg>
+    <svg data-key="home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path>
+    </svg>
+    <svg data-key="book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path>
+    </svg>
+  </template>
+</z-cmd>
+```
+
+> **Tip:** Resolution order: a page-level `<template id="z-icons">`, then the instance template, then built-ins. See the icons guide.
+
+### Compact & Close Behavior
+
+`no-footer` removes the hint bar, `prevent-close` keeps the palette open after a selection, and `unmount` removes the rendered DOM after closing so the next open starts fresh. `data-open` opens without toggling.
+
+```html
+<button type="button" class="z-button z-button-secondary" data-open="#cmd-compact">Open</button>
+
+<z-cmd id="cmd-compact" prevent-close no-footer unmount>
+  <select data-fn="data-source" hidden>
+    <optgroup label="Actions">
+      <option value="refresh">Refresh</option>
+      <option value="export">Export</option>
+    </optgroup>
+  </select>
+</z-cmd>
+```
+
+> **Note:** Without `prevent-close`, calling `preventDefault()` on `z-cmd:select` also keeps the palette open.
+
+### Translating the Palette
+
+The `i18n` attribute takes `key: text` pairs separated by `;`. Every palette string is overridable: dialog label, search placeholder, list label, empty message, and the footer hints.
+
+```html
+<button type="button" class="z-button z-button-secondary" data-toggle="#cmd-i18n">Palette öffnen</button>
+
+<z-cmd
+  id="cmd-i18n"
+  i18n="dialog-label: Befehle; search-placeholder: Apps und Befehle suchen…; list-label: Befehle; empty-message: Keine Treffer.; navigate-label: Navigieren; select-label: Öffnen; close-label: Schließen; close-hint: Esc"
+>
+  <select data-fn="data-source" hidden>
+    <optgroup label="Aktionen">
+      <option value="new">Neu</option>
+      <option value="save">Speichern</option>
+    </optgroup>
+  </select>
+</z-cmd>
+```
+
+> **Tip:** For site-wide translations use a global `<script id="z-i18n" type="application/json">` instead — see the i18n guide.
+
+## Attributes
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `placeholder` | `string` | `''` | — | Overrides the search field placeholder from `i18n`. |
+| `shortcut` | `string` | `''` | — | Global keyboard shortcut that toggles the palette, e.g. `mod+k` or `/`. |
+| `prevent-close` | `boolean` | `false` | — | Keeps the palette open after an item is selected. |
+| `no-footer` | `boolean` | `false` | — | Hides the keyboard-hint and close bar. |
+| `icon` | `string` | `''` | — | Icon key that replaces the default `search` icon. |
+
+**`shortcut` tokens:**
+
+| Token | Aliases | Meaning |
+| --- | --- | --- |
+| `mod` | — | ⌘ on macOS/iOS, Ctrl on Windows/Linux. |
+| `ctrl` | `control` | Ctrl modifier. |
+| `meta` | `cmd`, `command` | ⌘ / Windows key modifier. |
+| `alt` | `option` | Alt / Option modifier. |
+| `shift` | — | Shift modifier. |
+
+### Inherited from `DialogMixin`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `open` | `boolean` | `false` | `DialogMixin` | Opens the dialog on first render and stays in sync with `show()` and `hide()`. |
+| `center` | `boolean` | `false` | `DialogMixin` | Vertically centers the panel within the overlay. |
+| `container` | `boolean` | `false` | `DialogMixin` | Adds `z-modal-container` to the overlay for a contained presentation. |
+| `full` | `boolean` | `false` | `DialogMixin` | Adds `z-modal-full` to the overlay for a full-screen presentation. |
+| `stack` | `boolean` | `false` | `DialogMixin` | Keeps other open dialogs open; without it, showing this dialog hides them. Stacked overlays receive increasing z-index. |
+| `inline` | `boolean` | `false` | `DialogMixin` | Keeps the component in its original DOM position instead of teleporting it to `document.body`. |
+| `no-bg-close` | `boolean` | `false` | `DialogMixin` | Disables closing when the overlay background is clicked. |
+| `no-esc-close` | `boolean` | `false` | `DialogMixin` | Disables closing with the Esc key. |
+| `unmount` | `boolean` | `false` | `DialogMixin` | Removes the rendered DOM after the close transition; the next show mounts it again. |
+| `dialog-role` | `'dialog' \| 'alertdialog'` | `'dialog'` | `DialogMixin` | ARIA role of the panel: `dialog` or `alertdialog`. |
+| `aria-label` | `string` | `''` | `DialogMixin` | Accessible name for the panel when no `aria-labelledby` is set. |
+| `aria-labelledby` | `string` | `''` | `DialogMixin` | Id of the element that names the panel; takes precedence over `aria-label`. |
+
+### Inherited from `Hwc`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `i18n` | `string` | `''` | `Hwc` | Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults. |
+| `floating` | `string` | `''` | `Hwc` | Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs. |
+| `force-prevent-rerender` | `boolean` | `false` | `Hwc` | Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM. |
+
+### Inherited from `Base`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `cls` | `string` | `''` | `Base` | Adds classes to named parts as `key: classes` pairs; a plain string targets the default part. |
+| `stl` | `string` | `''` | `Base` | Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part. |
+
+## Styling Parts (`cls` / `stl`)
+
+Default `cls` target: `dialog`. Default `stl` target: `dialog`.
+
+| Key | Default class | cls | stl | Description |
+| --- | --- | --- | --- | --- |
+| `dialog` | `z-modal-dialog z-cmd` | ✓ | ✓ | Dialog container; the default `cls` and `stl` target. |
+| `divider` | `z-hr` | ✓ | ✓ | Horizontal rule between the search field and the results. |
+| `empty` | `z-cmd-empty` | ✓ | ✓ | Empty-state message shown when no command matches. |
+| `footer` | `z-cmd-footer` | ✓ | ✓ | Bottom hint bar. |
+| `footer-close` | `z-cmd-footer-item z-cmd-footer-close` | ✓ | ✓ | Close button with the Esc hint. |
+| `footer-group` | `z-cmd-footer-group` | ✓ | ✓ | Group of navigation hints. |
+| `footer-item` | `z-cmd-footer-item` | ✓ | ✓ | Single hint: icon keycaps plus a label. |
+| `footer-kbd` | `z-kbd` | ✓ | ✓ | Keycap inside a footer hint. |
+| `item` | — | ✓ | ✓ | One command row (`role="option"`). |
+| `item-active` | `z-active` | ✓ | — | Class on the focused command. |
+| `item-content` | `z-cmd-item-content` | ✓ | ✓ | Text column: label and optional description. |
+| `item-disabled` | `z-disabled` | ✓ | — | Class on disabled commands. |
+| `item-header` | `z-nav-header` | ✓ | ✓ | Group header row. |
+| `item-icon` | `z-custom-select-item-icon` | ✓ | ✓ | Wrapper for the command's icon. |
+| `item-link` | — | ✓ | ✓ | Clickable link covering the command row. |
+| `item-shortcut` | `z-cmd-item-shortcut` | ✓ | ✓ | Keycap hint container on the right. |
+| `item-subtitle` | `z-cmd-item-subtitle` | ✓ | ✓ | Secondary description line. |
+| `item-text` | — | ✓ | ✓ | Command label. |
+| `item-wrapper` | `z-custom-select-item-wrapper` | ✓ | ✓ | Layout wrapper for the icon and text column. |
+| `kbd` | — | ✓ | ✓ | Individual keycap. |
+| `list` | `z-nav z-dropdown-nav z-overflow-auto z-cmd-list` | ✓ | ✓ | Scrollable results listbox. |
+| `overlay` | `z-modal` | ✓ | ✓ | Modal overlay behind the palette. |
+| `panel` | `z-cmd-panel` | ✓ | ✓ | Panel holding the search field and results list. |
+| `search` | `z-custom-select-search` | ✓ | ✓ | Search field wrapper (`role="search"`). |
+| `search-icon` | — | ✓ | ✓ | Wrapper for the search icon. |
+| `search-input` | — | ✓ | ✓ | Combobox input that drives filtering. |
+| `separator` | `z-nav-divider` | ✓ | ✓ | Divider inserted between groups. |
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-cmd-bg` | `color-mix(in srgb, var(--z-muted) calc(var(--z-muted-o) * 0.75), var(--z-bg))` | `.z-cmd` | `background-color` | Background of the palette surface. |
+| `--z-cmd-border-color` | `var(--z-border)` | `.z-cmd` | `border-block-end`, `box-shadow` | Border and shadow color of the search divider. |
+| `--z-cmd-border-color-o` | `var(--z-border-o)` | `.z-cmd` | `border-block-end`, `box-shadow` | Opacity applied to the divider border color. |
+| `--z-cmd-empty-padding` | `2.5rem 1rem` | `.z-cmd` | `padding` | Padding of the empty-state message. |
+| `--z-cmd-list-max-height` | `18rem` | `.z-cmd` | `max-height` | Maximum height of the results list before it scrolls. |
+| `--z-cmd-offset-top` | `10vh` | `.z-cmd` | `margin-block-start` | Top offset of the palette from the viewport edge. |
+| `--z-cmd-panel-bg` | `var(--z-drop)` | `.z-cmd` | `background-color` | Background of the panel. |
+| `--z-cmd-panel-color` | `var(--z-drop-f)` | `.z-cmd` | `color` | Text color of the panel. |
+| `--z-cmd-panel-radius` | `0.75rem` | `.z-cmd` | `border-end-end-radius`, `border-end-start-radius` | Bottom corner radius of the panel. |
+| `--z-cmd-radius` | `0.875rem` | `.z-cmd` | `border-radius` | Corner radius of the dialog. |
+| `--z-cmd-shadow` | `0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)` | `.z-cmd` | `box-shadow` | Drop shadow of the dialog. |
+| `--z-cmd-width` | `34rem` | `.z-cmd` | — | Width of the palette dialog; feeds `--z-modal-dialog-width`. |
+
+## i18n Keys
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `close-hint` | `Esc` | Keycap text on the close button. |
+| `close-label` | `Close` | Label and aria-label of the close button. |
+| `dialog-label` | `Command menu` | Accessible name of the dialog. |
+| `empty-message` | `No results found.` | Text shown when no command matches the search. |
+| `list-label` | `Commands` | Accessible name of the results listbox. |
+| `navigate-label` | `Navigate` | Footer label for the arrow-key hint. |
+| `search-placeholder` | `Search for apps and commands...` | Placeholder and aria-label of the search input. |
+| `select-label` | `Open` | Footer label for the Enter hint. |
+
+## Icon Keys
+
+| Key | Used in | Description |
+| --- | --- | --- |
+| `arrow-down` | `footer-item` | Down-arrow keycap in the navigate hint. |
+| `arrow-up` | `footer-item` | Up-arrow keycap in the navigate hint. |
+| `corner-down-left` | `footer-item` | Enter keycap in the select hint. |
+| `search` | `search-icon` | Icon in the search field; replace it via the `icon` attribute. |
+
+## Events
+
+| Event | Cancelable | Detail | Description |
+| --- | --- | --- | --- |
+| `z-cmd:before-hide` | ✓ | — | Fires before closing; call `preventDefault()` to abort. |
+| `z-cmd:before-show` | ✓ | — | Fires before opening; call `preventDefault()` to abort. |
+| `z-cmd:destroy` | — | — | Fires when the mounted DOM is removed, via `unmount` or `destroy()`. |
+| `z-cmd:hidden` | — | — | Fires after the close transition completes and focus is restored to the opener. |
+| `z-cmd:hide` | — | — | Fires when the dialog starts closing. |
+| `z-cmd:mount` | — | — | Fires once when the dialog DOM is first mounted. |
+| `z-cmd:search` | — | `{ value: string }` | Fires when the search term changes; `detail.value` carries the current term. |
+| `z-cmd:select` | ✓ | `{ value: string; text: string; group: string; item: OptionItem; originalEvent: MouseEvent \| KeyboardEvent \| undefined }` | Fires when a command is chosen; detail carries value, text, group, the option item, and the originating event. `preventDefault()` keeps the palette open. |
+| `z-cmd:show` | — | — | Fires when the dialog starts opening, before the transition completes. |
+| `z-cmd:shown` | — | — | Fires after the open transition completes. |
+
+## Methods
+
+| Method | Params | Returns | Description |
+| --- | --- | --- | --- |
+| `destroy()` | `removeHost?: boolean = false` | `Promise<void>` | Closes and unmounts the dialog DOM; optionally removes the host element as well. |
+| `hide()` | — | `Promise<void>` | Closes the dialog and restores focus to the opener. |
+| `show()` | `trigger?: HTMLElement \| null` | `Promise<void>` | Opens the dialog; the trigger element receives focus back on close. |
+| `toggle()` | `trigger?: HTMLElement \| null` | `Promise<void>` | Opens the dialog if closed, otherwise closes it. |
+
+## Data Hooks
+
+| Attribute | Values | Applies to | Role | Description |
+| --- | --- | --- | --- | --- |
+| `data-close` | — | `external-trigger` | `trigger` | Closes the dialog matched by the selector, or the nearest enclosing dialog when no value is given. |
+| `data-host-inner` | — | `descendant` | `config` | Marks the rendered inner wrapper so `force-prevent-rerender` can adopt server-rendered DOM without re-rendering. |
+| `data-index` | — | `descendant` | `marker` | Index of the command within its group; used to resolve Enter selection. |
+| `data-key` | — | `descendant` | `marker` | Group key of the command; used with `data-index` to resolve selection. |
+| `data-open` | — | `external-trigger` | `trigger` | Clicking the element opens the dialog matched by the selector without toggling. |
+| `data-part` | `dialog`, `list`, `overlay`, `search-input` | `descendant` | `marker` | Marks structural parts (overlay, dialog, list, search-input) for the component's DOM references. |
+| `data-reactive` | — | `descendant` | `config` | Opts the marked child (config script, data source, icons, or template) into live re-parsing when its DOM mutates. |
+| `data-toggle` | — | `external-trigger` | `trigger` | Clicking the element toggles the dialog matched by the selector (usually `#id`). |
+
+## Child Content
+
+- `<script data-fn="config">` — JSON configuration script parsed by the base class (i18n, cls, stl, floating).
+
+  | Attribute | Required | Type | Description |
+  | --- | --- | --- | --- |
+  | `data-fn` | ✓ | `config` | Marks the script as configuration (value: `config`). |
+  | `data-reactive` | — | `boolean` | Re-parses the configuration when the script mutates. |
+
+- `<select data-fn="data-source">` — Hidden select holding the commands; nothing renders until the palette opens.
+
+  | Attribute | Required | Type | Description |
+  | --- | --- | --- | --- |
+  | `data-fn` | ✓ | `data-source` | Marks the select as the data source (value: `data-source`). |
+  | `data-reactive` | — | `boolean` | Re-parses the commands when the select mutates. |
+
+  - `<optgroup>` — Groups commands under a header and inserts a separator before later groups.
+
+    | Attribute | Required | Type | Description |
+    | --- | --- | --- | --- |
+    | `label` | ✓ | `string` | Group header text; also the default group key. |
+    | `disabled` | — | `boolean` | Makes the group non-selectable and skipped by keyboard navigation. |
+    | `data-key` | — | `string` | Overrides the group key used in the parsed data. |
+
+    - `<option>` — One command within the group.
+
+      | Attribute | Required | Type | Description |
+      | --- | --- | --- | --- |
+      | `value` | — | `string` | Command identifier emitted in `event.detail.value`. |
+      | `disabled` | — | `boolean` | Makes the command non-selectable and skipped by keyboard navigation. |
+      | `selected` | — | `boolean` | Marks the command as initially selected. |
+      | `data-keywords` | — | `comma-separated string` | Extra search terms, comma-separated; merged with the group's keywords. |
+      | `data-description` | — | `string` | Secondary line shown under the label; also searched. |
+      | `data-icon` | — | `string` | Icon key resolved through `$icons` for this command. |
+      | `data-kbd` | — | `string` | Keycap hint: `+` joins keys (⌘+K), spaces separate them (G S). |
+      | `data-shortcut` | — | `string` | Alternative keycap hint, used when `data-kbd` is absent. |
+
+  - `<option>` — One ungrouped command.
+
+    | Attribute | Required | Type | Description |
+    | --- | --- | --- | --- |
+    | `value` | — | `string` | Command identifier emitted in `event.detail.value`. |
+    | `disabled` | — | `boolean` | Makes the command non-selectable and skipped by keyboard navigation. |
+    | `selected` | — | `boolean` | Marks the command as initially selected. |
+    | `data-keywords` | — | `comma-separated string` | Extra search terms, comma-separated. |
+    | `data-description` | — | `string` | Secondary line shown under the label; also searched. |
+    | `data-icon` | — | `string` | Icon key resolved through `$icons` for this command. |
+    | `data-kbd` | — | `string` | Keycap hint: `+` joins keys (⌘+K), spaces separate them (G S). |
+    | `data-shortcut` | — | `string` | Alternative keycap hint, used when `data-kbd` is absent. |
+
+- `<template data-fn="icons">` — Instance-level icon repository.
+
+  | Attribute | Required | Type | Description |
+  | --- | --- | --- | --- |
+  | `data-fn` | ✓ | `icons` | Marks the template as an icon source (value: `icons`). |
+  | `data-reactive` | — | `boolean` | Re-parses the icons when the template mutates. |
+
+  - `<*>` — One icon element.
+
+    | Attribute | Required | Type | Description |
+    | --- | --- | --- | --- |
+    | `data-key` | ✓ | `string` | Icon key referenced by `data-icon` or the `icon` attribute. |
+
+- `<template data-fn="template">` — Deferred content template mounted by the base class.
+
+  | Attribute | Required | Type | Description |
+  | --- | --- | --- | --- |
+  | `data-fn` | ✓ | `template` | Marks the template for deferred mounting (value: `template`). |
+  | `data-reactive` | — | `boolean` | Re-parses the template when it mutates. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-active` | `state` | `.z-cmd` | State class on the focused command. |
+| `.z-cmd` | `root` | `z-cmd` | Root palette class on the dialog. |
+| `.z-cmd-empty` | `element` | `.z-cmd` | Empty-state message styling. |
+| `.z-cmd-footer` | `element` | `.z-cmd` | Footer bar layout. |
+| `.z-cmd-footer-close` | `element` | `.z-cmd` | Close button styling. |
+| `.z-cmd-footer-group` | `element` | `.z-cmd` | Hint group layout. |
+| `.z-cmd-footer-item` | `element` | `.z-cmd` | Single hint layout. |
+| `.z-cmd-item-content` | `element` | `.z-cmd` | Text column layout. |
+| `.z-cmd-item-shortcut` | `element` | `.z-cmd` | Keycap hint layout. |
+| `.z-cmd-item-subtitle` | `element` | `.z-cmd` | Description line styling. |
+| `.z-cmd-list` | `element` | `.z-cmd` | Results list sizing and scrolling. |
+| `.z-cmd-panel` | `element` | `.z-cmd` | Panel surface styling. |
+| `.z-custom-select-item-icon` | `element` | `.z-cmd` | Command icon sizing. |
+| `.z-hr` | `element` | `.z-cmd` | Divider rule styling. |
+| `.z-kbd` | `element` | `.z-cmd` | Keycap styling. |
+| `.z-nav-divider` | `element` | `.z-cmd` | Group separator styling. |
+| `.z-nav-header` | `element` | `.z-cmd` | Group header styling. |
+
+## Keyboard
+
+| Keys | Action | When |
+| --- | --- | --- |
+| `ArrowDown` / `ArrowUp` | Move to the next / previous enabled command, wrapping at the ends. | The palette is open |
+| `Home` / `End` | Jump to the first / last enabled command. | The palette is open |
+| `Enter` | Select the focused command (`z-cmd:select`). | The palette is open |
+| `Escape` | Close the palette and restore focus to the opener. | The palette is open |
+
+## Accessibility
+
+| Part | Attributes | Description |
+| --- | --- | --- |
+| `dialog` | `aria-label="${this.getI18nText('dialog-label', this.defaultI18n)}"`, `aria-modal="true"`, `role="dialog"` | Modal dialog container (`aria-modal`), labelled by `dialog-label`. |
+| `divider` | — | Separator between the search field and the results. |
+| `empty` | `aria-live="polite"`, `role="status"` | Status region announcing the empty message (`aria-live="polite"`). |
+| `footer` | — | Hint bar container. |
+| `footer-close` | `aria-label="${closeLabel}"` | Close button labelled by `close-label`. |
+| `footer-group` | — | Navigation hint group. |
+| `footer-item` | — | Single navigation hint. |
+| `item` | `aria-disabled="${item.disabled ? 'true' : 'false'}"`, `aria-selected="${isFocused ? 'true' : 'false'}"`, `role="option"` | Command option; `aria-selected` tracks focus and `aria-disabled` marks unavailable commands. |
+| `item-content` | — | Text column wrapper. |
+| `item-header` | `role="presentation"` | Group header (`role="presentation"`). |
+| `item-icon` | — | Command icon wrapper. |
+| `item-link` | `aria-label="${item.text}"` | Link labelled by the command text. |
+| `item-shortcut` | — | Keycap hint wrapper. |
+| `item-subtitle` | — | Description text. |
+| `item-text` | — | Command label text. |
+| `item-wrapper` | — | Layout wrapper for icon and text. |
+| `list` | `aria-activedescendant="${activeDescendant ?? ''}"`, `aria-label="${this.getI18nText('list-label', this.defaultI18n)}"`, `role="listbox"` | Listbox of commands; the active option is announced via `aria-activedescendant`. |
+| `overlay` | — | Overlay wrapper. |
+| `panel` | — | Panel wrapper. |
+| `search` | `role="search"` | Search landmark (`role="search"`). |
+| `search-icon` | — | Search icon wrapper. |
+| `search-input` | `aria-autocomplete="list"`, `aria-controls="${this.listboxId}"`, `aria-expanded="${this.$open ? 'true' : 'false'}"`, `aria-label="${searchPlaceholder}"`, `role="combobox"` | Combobox controlling the listbox; `aria-expanded` tracks the open state. |
+| `separator` | `role="separator"` | Group separator (`role="separator"`). |
+
+> Disabled commands receive `aria-disabled="true"` and are skipped by arrow-key navigation.
+
+> Focus moves to the search input on open; the listbox tracks the active option with `aria-activedescendant`.
+
+## Notes
+
+- The palette renders nothing until first opened (lazy mount); `unmount` removes the DOM after close.
+- Unmodified shortcuts are ignored while focus is in an input, textarea, select, or contenteditable element.
+- Search matches every whitespace-separated token against the label, value, group title, description, and keywords.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+---
+
+# Avatar (`.z-avatar`)
+
+> Image or initials avatar with rounded and bordered variants and a positionable status dot.
+
+- **Kind:** css
+- **Category:** general
+
+## Examples
+
+### Image & Initials
+
+Put an `img` or a `.z-avatar-text` span inside `.z-avatar`. Add `z-avatar-rounded` for a circle and `z-avatar-bordered` for a border ring with inner padding.
+
+```html
+<span class="z-avatar">
+  <img
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%236366f1'/%3E%3Ccircle cx='50' cy='38' r='16' fill='%23e0e7ff'/%3E%3Cellipse cx='50' cy='78' rx='26' ry='18' fill='%23e0e7ff'/%3E%3C/svg%3E"
+    alt="Ada Lovelace"
+  />
+</span>
+<span class="z-avatar z-avatar-rounded">
+  <span class="z-avatar-text">AL</span>
+</span>
+<span class="z-avatar z-avatar-rounded z-avatar-bordered">
+  <span class="z-avatar-text">GH</span>
+</span>
+```
+
+> **Note:** Images fill the container with `object-fit: cover`; size the avatar with `--z-avatar-size`.
+
+### Status Dot
+
+Combine one position class (`z-avatar-dot` defaults to bottom-right; also `-top`, `-top-right`, `-right`, `-bottom`, `-bottom-left`, `-left`, `-top-left`) with one color class (`-success`, `-danger`, `-warning`, `-info`, `-muted`).
+
+```html
+<span class="z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-success">
+  <span class="z-avatar-text">ON</span>
+</span>
+<span class="z-avatar z-avatar-rounded z-avatar-dot-top-right z-avatar-dot-danger">
+  <span class="z-avatar-text">AL</span>
+</span>
+<span class="z-avatar z-avatar-rounded z-avatar-dot-bottom-left z-avatar-dot-warning">
+  <span class="z-avatar-text">GH</span>
+</span>
+<span class="z-avatar z-avatar-rounded z-avatar-dot-left z-avatar-dot-muted">
+  <span class="z-avatar-text">AF</span>
+</span>
+```
+
+> **Tip:** Tune the dot with `--z-avatar-dot-size` and `--z-avatar-dot-border`.
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-avatar-bg` | `var(--z-bg)` | `.z-avatar` | `background-color` | Background behind the image or initials. |
+| `--z-avatar-border` | `var(--z-border)` | `.z-avatar` | `border-color` | Border color of the bordered variant. |
+| `--z-avatar-border-o` | `4%` | `.z-avatar` | `border-color` | Opacity applied to the bordered variant's border color. |
+| `--z-avatar-dot-bg` | `var(--z-danger)` | `.z-avatar-dot-danger::after` | `background-color` | Background color of the status dot; the color variants set it per scheme. |
+| `--z-avatar-dot-border` | `var(--z-bg)` | `.z-avatar-dot::after, .z-avatar-dot-top::after, .z-avatar-dot-top-right::after, .z-avatar-dot-right::after, .z-avatar-dot-bottom::after, .z-avatar-dot-bottom-right::after, .z-avatar-dot-bottom-left::after, .z-avatar-dot-left::after, .z-avatar-dot-top-left::after` | `border-color` | Ring color around the status dot. |
+| `--z-avatar-dot-size` | `0.875rem` | `.z-avatar-dot::after, .z-avatar-dot-top::after, .z-avatar-dot-top-right::after, .z-avatar-dot-right::after, .z-avatar-dot-bottom::after, .z-avatar-dot-bottom-right::after, .z-avatar-dot-bottom-left::after, .z-avatar-dot-left::after, .z-avatar-dot-top-left::after` | `height`, `width` | Width and height of the status dot. |
+| `--z-avatar-radius` | `var(--z-global-radius)` | `.z-avatar` | `border-radius` | Corner radius of the avatar container. |
+| `--z-avatar-size` | `2.5rem` | `.z-avatar` | `height`, `width` | Width and height of the avatar. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-avatar` | `root` | `.z-avatar` | Square avatar container for an image or initials. |
+| `.z-avatar-bordered` | `modifier` | `.z-avatar` | Adds a border ring with inner padding around the avatar. |
+| `.z-avatar-dot` | `modifier` | `.z-avatar` | Status dot at the bottom-right corner (the default position). |
+| `.z-avatar-dot-bottom` | `modifier` | `.z-avatar` | Status dot centered on the bottom edge. |
+| `.z-avatar-dot-bottom-left` | `modifier` | `.z-avatar` | Status dot at the bottom-left corner. |
+| `.z-avatar-dot-bottom-right` | `modifier` | `.z-avatar` | Status dot at the bottom-right corner. |
+| `.z-avatar-dot-danger` | `modifier` | `.z-avatar` | Danger-colored status dot. |
+| `.z-avatar-dot-info` | `modifier` | `.z-avatar` | Info-colored status dot. |
+| `.z-avatar-dot-left` | `modifier` | `.z-avatar` | Status dot centered on the left edge. |
+| `.z-avatar-dot-muted` | `modifier` | `.z-avatar` | Muted-colored status dot. |
+| `.z-avatar-dot-right` | `modifier` | `.z-avatar` | Status dot centered on the right edge. |
+| `.z-avatar-dot-success` | `modifier` | `.z-avatar` | Success-colored status dot. |
+| `.z-avatar-dot-top` | `modifier` | `.z-avatar` | Status dot centered on the top edge. |
+| `.z-avatar-dot-top-left` | `modifier` | `.z-avatar` | Status dot at the top-left corner. |
+| `.z-avatar-dot-top-right` | `modifier` | `.z-avatar` | Status dot at the top-right corner. |
+| `.z-avatar-dot-warning` | `modifier` | `.z-avatar` | Warning-colored status dot. |
+| `.z-avatar-rounded` | `modifier` | `.z-avatar` | Fully circular avatar and content. |
+| `.z-avatar-text` | `element` | `.z-avatar` | Initials or text content filling the avatar. |
+
+## Notes
+
+- The status dot is a `::after` pseudo-element: combine one position class with one color class on the container.
+- Images fill the container with `object-fit: cover`.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+---
+
+# Badge (`.z-badge`)
+
+> Small pill for counts and short statuses with four semantic color schemes.
+
+- **Kind:** css
+- **Category:** general
+
+## Examples
+
+### Counts & Statuses
+
+Add `z-badge` to an inline element. Badges size themselves to their content with a minimum width, so single digits stay circular.
+
+```html
+<span class="z-badge">4</span>
+<span class="z-badge">12</span>
+<span class="z-badge">99+</span>
+<span class="z-badge">New</span>
+```
+
+### Semantic Schemes
+
+Semantic schemes tint the background and border while keeping the text in the scheme color: `z-badge-danger`, `z-badge-warning`, `z-badge-info`, `z-badge-success`.
+
+```html
+<span class="z-badge z-badge-danger">Failed</span>
+<span class="z-badge z-badge-warning">Pending</span>
+<span class="z-badge z-badge-info">Beta</span>
+<span class="z-badge z-badge-success">Active</span>
+```
+
+> **Note:** For solid-filled pills use the label component instead.
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-badge-bg` | `var(--z-bg)` | `.z-badge` | `background-color` | Background color of the badge. |
+| `--z-badge-bg-o` | `100%` | `.z-badge` | `background-color` | Opacity applied to the background color. |
+| `--z-badge-border` | `var(--z-border)` | `.z-badge` | `border-color` | Border color. |
+| `--z-badge-border-o` | `var(--z-border-o)` | `.z-badge` | `border-color` | Opacity applied to the border color. |
+| `--z-badge-color` | `var(--z-bg-f)` | `.z-badge` | `color` | Text color. |
+| `--z-badge-color-o` | `100%` | `.z-badge` | `color` | Opacity applied to the text color. |
+| `--z-badge-shadow` | `var(--z-global-shadow)` | `.z-badge` | `box-shadow` | Box shadow; falls back to the global shadow. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-badge` | `root` | `.z-badge` | Inline pill for counts and short statuses. |
+| `.z-badge-danger` | `modifier` | `.z-badge` | Danger color scheme with a faint tinted background. |
+| `.z-badge-info` | `modifier` | `.z-badge` | Info color scheme with a faint tinted background. |
+| `.z-badge-success` | `modifier` | `.z-badge` | Success color scheme with a faint tinted background. |
+| `.z-badge-warning` | `modifier` | `.z-badge` | Warning color scheme with a faint tinted background. |
+
+## Notes
+
+- Hovering fades the badge to 80% opacity with a short background transition.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+---
+
+# Breadcrumb (`.z-breadcrumb`)
+
+> Hierarchical navigation trail with automatic dividers and an emphasized current page.
+
+- **Kind:** css
+- **Category:** navigation
+
+## Examples
+
+### Basic Trail
+
+Wrap each crumb in an `li` inside `.z-breadcrumb`. Dividers are inserted automatically before every crumb except the first; the last crumb is emphasized.
+
+```html
+<nav aria-label="Breadcrumb">
+  <ul class="z-breadcrumb">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#docs">Docs</a></li>
+    <li><span aria-current="page">Components</span></li>
+  </ul>
+</nav>
+```
+
+> **Tip:** Render the current page as a `span` (or an anchor without `href`) and mark it with `aria-current="page"`.
+
+### Custom Divider & Disabled Crumb
+
+Set `--z-breadcrumb-divider` to any quoted character and adjust its spacing with the margin variables. Add `z-disabled` to a crumb's `li` to mute it and block pointer events.
+
+```html
+<nav aria-label="Breadcrumb">
+  <ul
+    class="z-breadcrumb"
+    style="--z-breadcrumb-divider: '›'; --z-breadcrumb-divider-margin-start: 0.75rem"
+  >
+    <li><a href="#account">Account</a></li>
+    <li class="z-disabled"><a href="#billing">Billing</a></li>
+    <li><span aria-current="page">Invoices</span></li>
+  </ul>
+</nav>
+```
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-breadcrumb-disabled-opacity` | `0.5` | `.z-breadcrumb > .z-disabled > *` | `opacity` | Opacity of crumbs inside a `z-disabled` item. |
+| `--z-breadcrumb-divider` | `'/'` | `.z-breadcrumb > :nth-child(n + 2):not(.z-first-column)::before` | `content` | Divider character inserted before every crumb except the first. |
+| `--z-breadcrumb-divider-margin-end` | `0.75rem` | `.z-breadcrumb > :nth-child(n + 2):not(.z-first-column)::before` | `margin-inline` | Space after the divider character. |
+| `--z-breadcrumb-divider-margin-start` | `0.5rem` | `.z-breadcrumb > :nth-child(n + 2):not(.z-first-column)::before` | `margin-inline` | Space before the divider character. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-breadcrumb` | `root` | `.z-breadcrumb` | Navigation trail; wrap each crumb in a list item. |
+
+## Notes
+
+- Structure: `.z-breadcrumb > li > a` or `span`; the last crumb is emphasized automatically.
+- Render the current page as a `span` or an anchor without `href`.
+- Add `z-disabled` to a crumb's `li` to mute it and block pointer events.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+---
+
+# Card (`.z-card`)
+
+> Content container with header, body, and footer regions and seven color schemes.
+
+- **Kind:** css
+- **Category:** layout
+
+## Examples
+
+### Header, Body & Footer
+
+Compose `.z-card` from `.z-card-header`, `.z-card-body`, and `.z-card-footer`. Use `.z-card-title` for the heading. Adjacent regions collapse their shared padding automatically.
+
+```html
+<div class="z-card">
+  <div class="z-card-header">
+    <h3 class="z-card-title">Project update</h3>
+  </div>
+  <div class="z-card-body">
+    <p>The rollout reached all pilot components this week.</p>
+  </div>
+  <div class="z-card-footer">
+    <button type="button" class="z-button z-button-primary z-button-small">Read more</button>
+  </div>
+</div>
+```
+
+### Color Schemes
+
+Scheme modifiers recolor the surface, border, and text: `z-card-primary`, `z-card-secondary`, `z-card-danger`, `z-card-success`, `z-card-warning`, `z-card-info`, `z-card-muted`.
+
+```html
+<div class="z-card z-card-primary">
+  <div class="z-card-body">Primary surface</div>
+</div>
+<div class="z-card z-card-secondary">
+  <div class="z-card-body">Secondary surface</div>
+</div>
+<div class="z-card z-card-muted">
+  <div class="z-card-body">Muted surface</div>
+</div>
+```
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-card-adjacent-padding` | `0` | `.z-card` | `padding-block-start` | Top padding of a body that follows a header, or a footer that follows a body. |
+| `--z-card-bg` | `var(--z-card)` | `.z-card` | `background-color` | Surface background color. |
+| `--z-card-bg-o` | `100%` | `.z-card` | `background-color` | Opacity applied to the surface background color. |
+| `--z-card-border-color` | `var(--z-border)` | `.z-card` | `border` | Border color. |
+| `--z-card-border-color-o` | `var(--z-border-o)` | `.z-card` | `border` | Opacity applied to the border color. |
+| `--z-card-border-width` | `1px` | `.z-card` | `border` | Border width. |
+| `--z-card-color` | `var(--z-card-f)` | `.z-card` | `color` | Text color. |
+| `--z-card-color-o` | `100%` | `.z-card` | `color` | Opacity applied to the text color. |
+| `--z-card-header-footer-padding` | `0` | `.z-card` | `padding-block-start` | Top padding of a footer that follows a header. |
+| `--z-card-padding` | `1rem` | `.z-card` | `padding` | Padding of the header, body, and footer regions. |
+| `--z-card-radius` | `var(--z-global-radius)` | `.z-card` | `border-radius` | Corner radius. |
+| `--z-card-shadow` | `var(--z-global-shadow)` | `.z-card` | `box-shadow` | Box shadow. |
+| `--z-card-title-font-size` | `1.125rem` | `.z-card-title` | `font-size` | Font size of the card title. |
+| `--z-card-title-height` | `1` | `.z-card-title` | `line-height` | Line height of the card title. |
+| `--z-card-title-tracking` | `-0.025em` | `.z-card-title` | `letter-spacing` | Letter spacing of the card title. |
+| `--z-card-title-weight` | `600` | `.z-card-title` | `font-weight` | Font weight of the card title. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-card` | `root` | `.z-card` | Container surface with border, radius, and shadow. |
+| `.z-card-body` | `element` | `.z-card` | Main content region with padding. |
+| `.z-card-danger` | `modifier` | `.z-card` | Danger color scheme with white text. |
+| `.z-card-footer` | `element` | `.z-card` | Bottom region for actions or metadata. |
+| `.z-card-header` | `element` | `.z-card` | Top region, typically holding the title. |
+| `.z-card-info` | `modifier` | `.z-card` | Info color scheme with white text. |
+| `.z-card-muted` | `modifier` | `.z-card` | Muted color scheme with a faint tinted background. |
+| `.z-card-primary` | `modifier` | `.z-card` | Primary color scheme. |
+| `.z-card-secondary` | `modifier` | `.z-card` | Secondary color scheme with a faint tinted background. |
+| `.z-card-success` | `modifier` | `.z-card` | Success color scheme with white text. |
+| `.z-card-title` | `element` | `.z-card` | Card heading typography. |
+| `.z-card-warning` | `modifier` | `.z-card` | Warning color scheme with white text. |
+
+## Notes
+
+- The last child of each region loses its bottom margin so regions sit flush.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+---
+
+# Label (`.z-label`)
+
+> Compact solid-filled pill label with seven color schemes.
+
+- **Kind:** css
+- **Category:** general
+
+## Examples
+
+### Solid Labels
+
+Add `z-label` to an inline element for a solid-filled pill. `z-label-primary` and `z-label-secondary` use the brand palettes.
+
+```html
+<span class="z-label">Default</span>
+<span class="z-label z-label-primary">Primary</span>
+<span class="z-label z-label-secondary">Secondary</span>
+```
+
+### Semantic Schemes
+
+Semantic schemes fill the label with the scheme color and switch text to white: `z-label-danger`, `z-label-warning`, `z-label-info`, `z-label-success`. `z-label-destructive` draws from the separate destructive palette tokens.
+
+```html
+<span class="z-label z-label-danger">Failed</span>
+<span class="z-label z-label-warning">Pending</span>
+<span class="z-label z-label-info">Beta</span>
+<span class="z-label z-label-success">Active</span>
+<span class="z-label z-label-destructive">Delete</span>
+```
+
+> **Note:** For faint-tinted pills use the badge component instead.
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-label-bg` | `var(--z-bg)` | `.z-label` | `background-color` | Background color of the label. |
+| `--z-label-bg-o` | `100%` | `.z-label` | `background-color` | Opacity applied to the background color. |
+| `--z-label-border` | `var(--z-border)` | `.z-label` | `border-color` | Border color. |
+| `--z-label-border-o` | `var(--z-border-o)` | `.z-label` | `border-color` | Opacity applied to the border color. |
+| `--z-label-color` | `var(--z-bg-f)` | `.z-label` | `color` | Text color. |
+| `--z-label-color-o` | `100%` | `.z-label` | `color` | Opacity applied to the text color. |
+| `--z-label-shadow` | `var(--z-global-shadow)` | `.z-label` | `box-shadow` | Box shadow; falls back to the global shadow. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-label` | `root` | `.z-label` | Inline solid-filled pill for short labels. |
+| `.z-label-danger` | `modifier` | `.z-label` | Danger color scheme with white text. |
+| `.z-label-destructive` | `modifier` | `.z-label` | Destructive color scheme from the destructive palette tokens. |
+| `.z-label-info` | `modifier` | `.z-label` | Info color scheme with white text. |
+| `.z-label-primary` | `modifier` | `.z-label` | Primary color scheme. |
+| `.z-label-secondary` | `modifier` | `.z-label` | Secondary color scheme. |
+| `.z-label-success` | `modifier` | `.z-label` | Success color scheme with white text. |
+| `.z-label-warning` | `modifier` | `.z-label` | Warning color scheme with white text. |
+
+## Notes
+
+- Labels are solid-filled; badges use faint tints for their semantic schemes.
+- Hovering fades the label to 80% opacity with a short background transition.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+---
+
+# Divider (`.z-divider`)
+
+> Horizontal rules and small or vertical dividers for separating content.
+
+- **Kind:** css
+- **Category:** layout
+
+## Examples
+
+### Horizontal, Small & Vertical
+
+Use `hr.z-hr` for a full-width rule, `.z-divider-small` for a short centered line, and `.z-divider-vertical` for a vertical separator.
+
+```html
+<p>Above the rule</p>
+<hr class="z-hr" />
+<p>Below the rule</p>
+<div class="z-divider-small"></div>
+<div class="z-divider-vertical"></div>
+```
+
+### Custom Size & Color
+
+Set `--z-divider-small-width`, `--z-divider-vertical-height`, and the border-color variables inline or in a stylesheet.
+
+```html
+<div
+  class="z-divider-small"
+  style="--z-divider-small-width: 6rem; --z-divider-small-border-color: var(--z-primary)"
+></div>
+<div
+  class="z-divider-vertical"
+  style="--z-divider-vertical-height: 3rem; --z-divider-vertical-border-color: var(--z-danger)"
+></div>
+```
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-divider-small-border-color` | `var(--z-border)` | `.z-divider-small` | `border-top` | Line color of the small divider. |
+| `--z-divider-small-border-color-o` | `var(--z-border-o)` | `.z-divider-small` | `border-top` | Opacity applied to the small divider's line color. |
+| `--z-divider-small-width` | `100px` | `.z-divider-small` | `width` | Width of the small divider's line. |
+| `--z-divider-vertical-border-color` | `var(--z-border)` | `.z-divider-vertical` | `border-inline-start` | Line color of the vertical divider. |
+| `--z-divider-vertical-border-color-o` | `var(--z-border-o)` | `.z-divider-vertical` | `border-inline-start` | Opacity applied to the vertical divider's line color. |
+| `--z-divider-vertical-height` | `100px` | `.z-divider-vertical` | `height` | Height of the vertical divider. |
+| `--z-hr-color` | `var(--z-border)` | `.z-hr` | `border-color` | Line color of a horizontal rule (`hr.z-hr`). |
+| `--z-hr-color-o` | `var(--z-border-o)` | `.z-hr` | `border-color` | Opacity applied to the horizontal rule's line color. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-divider-small` | `modifier` | `.z-divider` | Short centered horizontal rule, 100px wide by default. |
+| `.z-divider-vertical` | `modifier` | `.z-divider` | Vertical rule, 100px tall by default, centered horizontally. |
+| `.z-hr` | `element` | `.z-divider` | Full-width horizontal rule for `hr` elements. |
+
+## Notes
+
+- Use `hr.z-hr` for a full-width horizontal rule; any element with a `z-divider-*` class gets the 1px border reset.
+- The small divider draws its line with an `::after` pseudo-element.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+---
+
+# Link (`.z-link`)
+
+> Link styles: underlined, muted, hover-only underline, reset, and parent toggle.
+
+- **Kind:** css
+- **Category:** general
+
+## Examples
+
+### Link Styles
+
+`z-link` underlines; `z-link-muted` softens the color; `z-link-text` underlines only on hover; `z-link-reset` strips link styling. Wrap a group in `z-link-toggle` so hovering the parent reveals the child links.
+
+```html
+<p><a href="#docs" class="z-link">Underlined link</a></p>
+<p><a href="#docs" class="z-link-muted">Muted link</a></p>
+<p><a href="#docs" class="z-link-text">Hover to underline</a></p>
+<p><a href="#docs" class="z-link-reset">Reset link</a></p>
+<p class="z-link-toggle">
+  <a href="#docs" class="z-link-text">Toggle parent</a>
+  <span> · </span>
+  <a href="#docs" class="z-link-muted">muted child</a>
+</p>
+```
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-link-font-weight` | `500` | `.z-link` | `font-weight` | Font weight of underlined links. |
+| `--z-link-muted-color` | `var(--z-muted-f)` | `a.z-link-muted, .z-link-muted a, .z-link-toggle .z-link-muted` | `color` | Text color of muted links. |
+| `--z-link-muted-color-o` | `100%` | `a.z-link-muted, .z-link-muted a, .z-link-toggle .z-link-muted` | `color` | Opacity applied to the muted link color. |
+| `--z-link-muted-font-weight` | `500` | `a.z-link-muted, .z-link-muted a, .z-link-toggle .z-link-muted` | `font-weight` | Font weight of muted links. |
+| `--z-link-underline-offset` | `4px` | `.z-link` | `text-underline-offset` | Distance between the text and its underline. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-link` | `root` | `.z-link` | Underlined link with medium font weight. |
+| `.z-link-muted` | `modifier` | `.z-link` | Muted-color underlined link; also styles links inside a muted container. |
+| `.z-link-reset` | `modifier` | `.z-link` | Removes underline and restores normal font weight. |
+| `.z-link-text` | `modifier` | `.z-link` | Plain text link that underlines on hover. |
+| `.z-link-toggle` | `modifier` | `.z-link` | Underline-free parent; hovering it underlines `.z-link-text` children and styles `.z-link-muted` children. |
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+---
+
+# List (`.z-list`)
+
+> List spacing and markers: style types, marker colors, divider and striped variants.
+
+- **Kind:** css
+- **Category:** general
+
+## Examples
+
+### Spacing & Nesting
+
+Add `z-list` to a `ul` or `ol`. Items get consistent top margins, nested lists indent, and the last child of each item loses its bottom margin.
+
+```html
+<ul class="z-list">
+  <li>First item</li>
+  <li>
+    Second item
+    <ul>
+      <li>Nested item</li>
+      <li>Another nested item</li>
+    </ul>
+  </li>
+  <li>Third item</li>
+</ul>
+```
+
+### Marker Styles & Colors
+
+Pick a marker style (`z-list-disc`, `-circle`, `-square`, `-decimal`, `-hyphen`) and optionally a marker color (`z-list-muted`, `-primary`, `-secondary`). Colors style the `::marker` pseudo-element.
+
+```html
+<ul class="z-list z-list-disc z-list-primary">
+  <li>Primary disc marker</li>
+  <li>Another item</li>
+</ul>
+<ul class="z-list z-list-square z-list-muted">
+  <li>Muted square marker</li>
+  <li>Another item</li>
+</ul>
+<ol class="z-list z-list-decimal z-list-secondary">
+  <li>Secondary decimal marker</li>
+  <li>Another item</li>
+</ol>
+<ul class="z-list z-list-hyphen">
+  <li>Hyphen marker</li>
+  <li>Another item</li>
+</ul>
+```
+
+### Divider & Striped
+
+`z-list-divider` adds a top border and spacing between items; `z-list-striped` pads items and tints odd rows. Both are tunable through their `--z-list-divider-*` and `--z-list-striped-*` variables.
+
+```html
+<ul class="z-list z-list-divider">
+  <li>Separated item one</li>
+  <li>Separated item two</li>
+  <li>Separated item three</li>
+</ul>
+<ul class="z-list z-list-striped">
+  <li>Striped item one</li>
+  <li>Striped item two</li>
+  <li>Striped item three</li>
+</ul>
+```
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-list-divider-border-color` | `var(--z-border)` | `.z-list-divider > :nth-child(n + 2)` | `border-color` | Border color between divider-list items. |
+| `--z-list-divider-border-color-o` | `var(--z-border-o)` | `.z-list-divider > :nth-child(n + 2)` | `border-color` | Opacity applied to the divider-list border color. |
+| `--z-list-divider-border-width` | `1px` | `.z-list-divider > :nth-child(n + 2)` | `border-top-width` | Border width between divider-list items. |
+| `--z-list-divider-item-margin-top` | `0.5rem` | `.z-list-divider > :nth-child(n + 2)` | `margin-block-start` | Top margin of divider-list items after the first. |
+| `--z-list-divider-item-padding-top` | `0.5rem` | `.z-list-divider > :nth-child(n + 2)` | `padding-block-start` | Top padding of divider-list items after the first. |
+| `--z-list-indent` | `32px` | `.z-list-disc, .z-list-circle, .z-list-square, .z-list-decimal, .z-list-hyphen` | `padding-inline-start` | Inline padding for lists with markers. |
+| `--z-list-item-margin-top` | `0.5rem` | `.z-list > :nth-child(n + 2), .z-list > * > ul` | `margin-block-start` | Top margin between list items and before nested lists. |
+| `--z-list-marker-muted-color` | `var(--z-muted-f)` | `.z-list-muted > ::marker` | `color` | Marker color of the muted variant. |
+| `--z-list-marker-muted-color-o` | `100%` | `.z-list-muted > ::marker` | `color` | Opacity applied to the muted marker color. |
+| `--z-list-marker-primary-color` | `var(--z-primary)` | `.z-list-primary > ::marker` | `color` | Marker color of the primary variant. |
+| `--z-list-marker-primary-color-o` | `100%` | `.z-list-primary > ::marker` | `color` | Opacity applied to the primary marker color. |
+| `--z-list-marker-secondary-color` | `var(--z-secondary-f)` | `.z-list-secondary > ::marker` | `color` | Marker color of the secondary variant. |
+| `--z-list-marker-secondary-color-o` | `100%` | `.z-list-secondary > ::marker` | `color` | Opacity applied to the secondary marker color. |
+| `--z-list-striped-background-color` | `var(--z-muted)` | `.z-list-striped > :nth-of-type(odd)` | `background-color` | Background of odd striped rows. |
+| `--z-list-striped-background-color-o` | `var(--z-muted-o)` | `.z-list-striped > :nth-of-type(odd)` | `background-color` | Opacity applied to the striped background. |
+| `--z-list-striped-border-color` | `var(--z-border)` | `.z-list-striped > *:nth-of-type(odd)` | `border-color` | Border color of odd striped rows. |
+| `--z-list-striped-border-color-o` | `var(--z-border-o)` | `.z-list-striped > *:nth-of-type(odd)` | `border-color` | Opacity applied to the striped border color. |
+| `--z-list-striped-border-width` | `1px` | `.z-list-striped > *:nth-of-type(odd)` | `border-bottom-width`, `border-top-width` | Top and bottom border width of odd striped rows. |
+| `--z-list-striped-item-padding` | `0.5rem` | `.z-list-striped > *` | `padding` | Padding of striped items. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-list` | `root` | `.z-list` | Base list spacing; nested lists indent and items keep their bottom margin collapsed. |
+| `.z-list-circle` | `modifier` | `.z-list` | Circle markers. |
+| `.z-list-decimal` | `modifier` | `.z-list` | Decimal markers. |
+| `.z-list-disc` | `modifier` | `.z-list` | Disc markers. |
+| `.z-list-divider` | `modifier` | `.z-list` | Separates items with a top border and extra spacing. |
+| `.z-list-hyphen` | `modifier` | `.z-list` | Hyphen markers. |
+| `.z-list-muted` | `modifier` | `.z-list` | Muted-color markers. |
+| `.z-list-primary` | `modifier` | `.z-list` | Primary-color markers. |
+| `.z-list-secondary` | `modifier` | `.z-list` | Secondary-color markers. |
+| `.z-list-square` | `modifier` | `.z-list` | Square markers. |
+| `.z-list-striped` | `modifier` | `.z-list` | Padded items with a tinted background and borders on odd rows. |
+
+## Notes
+
+- Marker color variants style the `::marker` pseudo-element; combine them with a style type such as `z-list-disc`.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+---
+
+# Progress (`.z-progress`)
+
+> Styled native progress bar with an animated value track.
+
+- **Kind:** css
+- **Category:** feedback
+
+## Examples
+
+### Determinate & Indeterminate
+
+Add `z-progress` to a native `<progress>` element. Set `value` and `max` for determinate progress; omit `value` for an indeterminate bar. The value bar animates when the value changes.
+
+```html
+<progress class="z-progress" value="40" max="100">40%</progress>
+<progress class="z-progress" value="75" max="100">75%</progress>
+<progress class="z-progress">Loading…</progress>
+```
+
+> **Tip:** Recolor with `--z-progress-track-color` and `--z-progress-value-color`; resize with `--z-progress-height`.
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-progress-height` | `1rem` | `.z-progress` | `height` | Height of the progress bar. |
+| `--z-progress-margin-bottom` | `1.25rem` | `.z-progress` | `margin-block-end` | Bottom margin of the progress bar. |
+| `--z-progress-radius` | `500px` | `.z-progress` | `border-radius` | Corner radius of the track. |
+| `--z-progress-track-color` | `var(--z-primary)` | `.z-progress` | `background-color` | Track (background) color. |
+| `--z-progress-track-color-o` | `20%` | `.z-progress` | `background-color` | Opacity applied to the track color. |
+| `--z-progress-transition` | `width 0.6s ease` | `.z-progress` | `transition` | Transition applied to the value bar when the value changes. |
+| `--z-progress-value-color` | `var(--z-primary)` | `.z-progress` | `background-color` | Value bar color. |
+| `--z-progress-value-color-o` | `100%` | `.z-progress` | `background-color` | Opacity applied to the value bar color. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-progress` | `root` | `.z-progress` | Styles a native `<progress>` element: rounded track, tinted background, animated value bar. |
+
+## Notes
+
+- Keep the native semantics: set `value` and `max`, and provide fallback text inside the element.
+- Omit `value` for an indeterminate progress bar.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+---
+
+# Table (`.z-table`)
+
+> Table styling with divider, striped, hover, and size variants plus a responsive label layout.
+
+- **Kind:** css
+- **Category:** data
+
+## Examples
+
+### Basic Table
+
+Add `z-table` to a native `<table>`. Headers, caption, and footer get their own typography; cells share `--z-table-cell-padding`.
+
+```html
+<table class="z-table">
+  <caption>
+    Team roster
+  </caption>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Role</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ada</td>
+      <td>Engineer</td>
+      <td>Active</td>
+    </tr>
+    <tr>
+      <td>Grace</td>
+      <td>Admiral</td>
+      <td>Active</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="3">2 members</td>
+    </tr>
+  </tfoot>
+</table>
+```
+
+### Divider, Striped, Hover & Sizes
+
+Combine modifiers on the table: `z-table-divider`, `z-table-striped`, `z-table-hover`, `z-table-middle`, `z-table-justify`, and the `z-table-small` / `z-table-large` padding sizes. Mark a selected row with `z-active`.
+
+```html
+<table class="z-table z-table-divider z-table-striped z-table-hover z-table-small">
+  <thead>
+    <tr>
+      <th class="z-table-expand">Plan</th>
+      <th class="z-table-shrink">Price</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Starter</td>
+      <td>$9</td>
+    </tr>
+    <tr class="z-active">
+      <td>Pro</td>
+      <td>$29</td>
+    </tr>
+    <tr>
+      <td>Team</td>
+      <td>$99</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+> **Tip:** Use `z-table-shrink` on a cell to collapse its column and `z-table-expand` to claim the remaining width.
+
+### Responsive Labels
+
+Add `z-table-responsive` and give every body cell a `data-label` with its column header. Below 48rem the header hides and each cell shows its label beside the value. `z-table-responsive-compact` tightens the layout; `z-table-responsive-stack` puts labels above values.
+
+```html
+<table class="z-table z-table-responsive">
+  <thead>
+    <tr>
+      <th>Invoice</th>
+      <th>Date</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Invoice">#1024</td>
+      <td data-label="Date">2026-11-01</td>
+      <td data-label="Amount">$120</td>
+    </tr>
+    <tr>
+      <td data-label="Invoice">#1025</td>
+      <td data-label="Date">2026-11-15</td>
+      <td data-label="Amount">$80</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+> **Tip:** Drag the preview width across the 48rem breakpoint to see the layout switch.
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-table-active-bg` | `var(--z-info)` | `.z-table > tr.z-active, .z-table tbody tr.z-active` | `background-color` | Background of rows marked with `z-active`. |
+| `--z-table-active-bg-o` | `8%` | `.z-table > tr.z-active, .z-table tbody tr.z-active` | `background-color` | Opacity applied to the active row background. |
+| `--z-table-caption-color` | `var(--z-muted-f)` | `.z-table caption` | `color` | Caption text color. |
+| `--z-table-caption-color-o` | `100%` | `.z-table caption` | `color` | Opacity applied to the caption color. |
+| `--z-table-caption-font-size` | `0.875rem` | `.z-table caption` | `font-size` | Caption font size. |
+| `--z-table-cell-padding` | `1rem 0.75rem` | `.z-table` | `left`, `padding`, `padding-left`, `top` | Padding of header and body cells. |
+| `--z-table-expand-min-width` | `10rem` | `.z-table-expand` | `min-width` | Minimum width of `z-table-expand` cells. |
+| `--z-table-footer-font-size` | `0.875rem` | `.z-table tfoot` | `font-size` | Font size of the footer (`tfoot`). |
+| `--z-table-header-color` | `var(--z-muted-f)` | `.z-table th` | `color` | Header text color. |
+| `--z-table-header-color-o` | `100%` | `.z-table th` | `color` | Opacity applied to the header text color. |
+| `--z-table-header-font-size` | `0.875rem` | `.z-table th` | `font-size` | Header font size. |
+| `--z-table-header-font-weight` | `normal` | `.z-table th` | `font-weight` | Header font weight. |
+| `--z-table-hover-bg` | `var(--z-muted)` | `.z-table-hover > tr:hover, .z-table-hover tbody tr:hover` | `background-color` | Row background on hover. |
+| `--z-table-hover-bg-o` | `var(--z-muted-o)` | `.z-table-hover > tr:hover, .z-table-hover tbody tr:hover` | `background-color` | Opacity applied to the hover background. |
+| `--z-table-hover-transition` | `background-color 150ms ease-in-out` | `.z-table-hover > tr:hover, .z-table-hover tbody tr:hover` | `transition` | Transition applied to the hover background. |
+| `--z-table-responsive-label-color` | `var(--z-muted-f)` | `.z-table-responsive` | `color` | Label text color in the responsive layout. |
+| `--z-table-responsive-label-color-o` | `100%` | `.z-table-responsive` | `color` | Opacity applied to the responsive label color. |
+| `--z-table-responsive-label-size` | `0.875rem` | `.z-table-responsive` | `font-size` | Label font size in the responsive layout. |
+| `--z-table-responsive-label-weight` | `500` | `.z-table-responsive` | `font-weight` | Label font weight in the responsive layout. |
+| `--z-table-responsive-label-width` | `50%` | `.z-table-responsive` | `padding-left`, `width` | Width of the label column in the responsive layout. |
+| `--z-table-responsive-padding-y` | `0.5rem` | `.z-table-responsive` | `padding-bottom`, `padding-top` | Vertical cell padding in the responsive layout. |
+| `--z-table-responsive-stack-gap` | `0.25rem` | `.z-table-responsive.z-table-responsive-stack td[data-label]::before` | `margin-bottom` | Gap between label and value in the stacked responsive variant. |
+| `--z-table-striped-bg` | `var(--z-muted)` | `.z-table-striped > tr:nth-of-type(odd), .z-table-striped tbody tr:nth-of-type(odd)` | `background-color` | Background of odd striped rows. |
+| `--z-table-striped-bg-o` | `var(--z-muted-o)` | `.z-table-striped > tr:nth-of-type(odd), .z-table-striped tbody tr:nth-of-type(odd)` | `background-color` | Opacity applied to the striped background. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-table` | `root` | `.z-table` | Full-width collapsed table with padded cells. |
+| `.z-table-divider` | `modifier` | `.z-table` | Top border on every row except the first. |
+| `.z-table-expand` | `utility` | `.z-table` | Cell utility: minimum width so the column claims free space. |
+| `.z-table-hover` | `modifier` | `.z-table` | Tinted background on row hover with a short transition. |
+| `.z-table-justify` | `modifier` | `.z-table` | Removes outer cell padding so the table aligns with surrounding content. |
+| `.z-table-large` | `modifier` | `.z-table` | Larger cell padding. |
+| `.z-table-link` | `utility` | `.z-table` | Cell utility: moves padding onto a block-level link filling the cell. |
+| `.z-table-middle` | `modifier` | `.z-table` | Vertically centers cell content. |
+| `.z-table-responsive` | `modifier` | `.z-table` | Below 48rem, rows stack into blocks and `td[data-label]` cells show their label inline. |
+| `.z-table-responsive-compact` | `modifier` | `.z-table` | Narrower label column and tighter row padding in the responsive layout. |
+| `.z-table-responsive-stack` | `modifier` | `.z-table` | Responsive variant that places each label above its value instead of beside it. |
+| `.z-table-shrink` | `utility` | `.z-table` | Cell utility: collapses the column to its content width. |
+| `.z-table-small` | `modifier` | `.z-table` | Smaller cell padding. |
+| `.z-table-striped` | `modifier` | `.z-table` | Tinted background and borders on odd rows. |
+
+## Notes
+
+- In the responsive layout, give each body cell a `data-label` attribute with its column header text; it renders via `::before`.
+- Mark a selected row with `z-active` for the info-tinted highlight.
+
+## Guides
+
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+
+---
+
+# Styling with cls and stl
+
+> How the cls and stl attributes target internal parts of every component.
+
+Every component exposes named parts. `cls` adds classes to a part and `stl` adds inline styles; both take `key: value` pairs separated by `;`. A plain value without a key applies to the component's default part.
+
+| Syntax | Meaning |
+| --- | --- |
+| `cls="part: a b"` | Add classes `a b` to `part`. |
+| `stl="part: color: red"` | Set inline styles on `part`. |
+| `cls="a b"` | Apply to the default part when no key is given. |
+
+```html
+<z-calendar
+  cls="host-inner: z-cal shadow-lg; day-button: rounded-full"
+  stl="header: margin-block-end: 1rem"
+  value="2026-11-29"
+></z-calendar>
+```
+
+> **Note:** Default parts differ per component: `host-inner` for the calendar, `dialog` for the command palette, and `open` for the accordion's `cls`. Each component page lists its part keys and whether they support `cls`, `stl`, or both.
+
+---
+
+# Translating Components
+
+> Override built-in strings per instance or globally with the i18n attribute and the z-i18n script.
+
+Every component with text ships built-in English defaults. Override them per instance with `i18n="key: text; key: text"`, using the keys listed on the component page.
+
+```html
+<z-calendar
+  lang="fr"
+  i18n="prev-month: Mois précédent; next-month: Mois suivant; select-month: Choisir le mois"
+  value="2026-11-29"
+></z-calendar>
+```
+
+For site-wide translations, declare a global JSON script once. Keys can be flat or grouped under a component name.
+
+```html
+<script id="z-i18n" type="application/json">
+  {
+    "prev-month": "Mois précédent",
+    "next-month": "Mois suivant",
+    "z-cmd": {
+      "search-placeholder": "Rechercher…",
+      "empty-message": "Aucun résultat."
+    }
+  }
+</script>
+```
+
+> **Note:** Resolution order: instance `i18n` attribute, then the global `z-i18n` script, then the built-in defaults.
+
+---
+
+# Icon Resolution
+
+> How $icons resolves keys through page-level and instance-level repositories before built-ins.
+
+Components render icons by key. Provide your own SVGs in a `<template data-fn="icons">` inside the component, keyed with `data-key`. Options reference them with `data-icon`.
+
+```html
+<button type="button" class="z-button z-button-secondary" data-toggle="#cmd-icons-guide">Open palette</button>
+
+<z-cmd id="cmd-icons-guide">
+  <select data-fn="data-source" hidden>
+    <optgroup label="Actions">
+      <option value="run" data-icon="play">Run</option>
+    </optgroup>
+  </select>
+  <template data-fn="icons">
+    <svg data-key="play" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M8 5v14l11-7z"></path>
+    </svg>
+  </template>
+</z-cmd>
+```
+
+A page-level repository serves every component on the page:
+
+```html
+<template id="z-icons">
+  <svg data-key="play" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M8 5v14l11-7z"></path>
+  </svg>
+</template>
+```
+
+> **Note:** Resolution order: page-level `<template id="z-icons">`, then the instance `<template data-fn="icons">`, then the component's built-in icons.
+
+---
+
+# The data-source Convention
+
+> Components read options from a hidden select: groups, values, and data-* configuration.
+
+Data-driven components read a hidden `<select data-fn="data-source">` placed inside them. Optgroups become groups, options become items, and `data-*` attributes on options carry extra configuration.
+
+```html
+<button type="button" class="z-button z-button-secondary" data-toggle="#cmd-data-source">Open palette</button>
+
+<z-cmd id="cmd-data-source">
+  <select data-fn="data-source" hidden>
+    <optgroup label="Documents">
+      <option value="report" data-keywords="quarterly, finance" data-description="Q4 summary" data-kbd="⌘+R">
+        Report
+      </option>
+      <option value="invoice" data-icon="book">Invoice</option>
+    </optgroup>
+    <option value="scratch">Scratch pad</option>
+  </select>
+</z-cmd>
+```
+
+| Option attribute | Meaning |
+| --- | --- |
+| `value` | Identifier emitted in select events. |
+| `disabled` | Non-selectable; skipped by keyboard navigation. |
+| `selected` | Initially selected. |
+| `data-keywords` | Extra comma-separated search terms. |
+| `data-description` | Secondary line under the label; also searched. |
+| `data-icon` | Icon key resolved through the icon repositories. |
+| `data-kbd` | Keycap hint: `+` joins keys, spaces separate them. |
+| `data-shortcut` | Alternative keycap hint when `data-kbd` is absent. |
+
+> **Tip:** Add `data-reactive` to the select to re-parse it automatically when its DOM changes.
+
+---
+
+# Openers & Triggers
+
+> data-toggle, data-open, and data-close wire any element to a component without JavaScript.
+
+Put `data-toggle="#id"` on any element to toggle the component with that id, or `data-open="#id"` to only open it. `data-close` closes the nearest enclosing dialog, or the one matched by its selector. The element that opened a dialog receives focus back when it closes.
+
+```html
+<button type="button" class="z-button z-button-primary" data-toggle="#cmd-triggers">Toggle</button>
+<button type="button" class="z-button z-button-secondary" data-open="#cmd-triggers">Open</button>
+
+<z-cmd id="cmd-triggers">
+  <select data-fn="data-source" hidden>
+    <optgroup label="Actions">
+      <option value="ok">OK</option>
+    </optgroup>
+  </select>
+</z-cmd>
+```
+
+The same actions are available as methods:
+
+```js
+const palette = document.querySelector('#cmd-triggers');
+
+await palette.show(); // open, remembering the current focus for restore
+await palette.hide(); // close and restore focus
+await palette.toggle(); // flip the open state
+```
+
+> **Note:** Triggers are handled by a single document-level listener; they work for dynamically added elements too.
+
+---
+
+# Dialog Behavior
+
+> Shared attributes and focus/Esc behavior inherited by every dialog-based component.
+
+Dialog-based components share one behavior set: lazy mount on first open, teleport to `document.body` (unless `inline`), page scroll lock, a focus trap, Esc to close, and focus restore to the opener.
+
+| Attribute | Effect |
+| --- | --- |
+| `open` | Open on first render; stays in sync with show/hide. |
+| `center` | Vertically center the panel. |
+| `container` | Contained overlay presentation. |
+| `full` | Full-screen overlay presentation. |
+| `stack` | Allow stacked dialogs instead of hiding the others. |
+| `inline` | Keep the component in its original DOM position. |
+| `no-bg-close` | Ignore clicks on the overlay background. |
+| `no-esc-close` | Ignore the Esc key. |
+| `unmount` | Remove the rendered DOM after closing. |
+| `dialog-role` | Panel role: `dialog` or `alertdialog`. |
+
+```html
+<button type="button" class="z-button z-button-primary" data-toggle="#cmd-dialog">Open centered</button>
+
+<z-cmd id="cmd-dialog" center no-esc-close>
+  <select data-fn="data-source" hidden>
+    <optgroup label="Actions">
+      <option value="confirm">Confirm</option>
+    </optgroup>
+  </select>
+</z-cmd>
+```
+
+> **Warning:** Esc always acts on the topmost dialog. With `stack`, opening a dialog no longer closes the ones beneath it.

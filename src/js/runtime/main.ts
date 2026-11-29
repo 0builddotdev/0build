@@ -1,6 +1,7 @@
+import { BREAKPOINTS } from '$registry/runtime/common';
+import { RULES as defaultRules, type Rule } from '$registry/runtime/rules';
+
 import { decoder, encoder, escaper, variable, type ParsedClass } from './functions';
-import { BREAKPOINTS } from './registry/common';
-import { RULES as defaultRules, type Rule } from './registry/rules';
 
 // Plugins (debugger.ts removed; debugging is now per-plugin)
 import { arbitraryPropertiesPlugin } from './plugins/arbitrary-properties';

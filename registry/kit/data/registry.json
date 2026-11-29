@@ -1,0 +1,1079 @@
+{
+  "components": [
+    {
+      "category": "layout",
+      "id": "accordion",
+      "kind": "controller",
+      "path": "/docs/components/accordion",
+      "summary": "Collapsible content panels with single or multiple open items, animated height transitions, and keyboard navigation.",
+      "tag": "z-accordion",
+      "title": "Accordion"
+    },
+    {
+      "category": "general",
+      "id": "button",
+      "kind": "css",
+      "path": "/docs/components/button",
+      "summary": "Styled button classes with color schemes, outline/ghost/text variants, four sizes, and icon-only and grouped layouts.",
+      "tag": null,
+      "title": "Button"
+    },
+    {
+      "category": "inputs",
+      "id": "calendar",
+      "kind": "hwc",
+      "path": "/docs/components/calendar",
+      "summary": "Accessible date grid with keyboard navigation, a month/year jumper, marked and disabled dates, and i18n/icon overrides.",
+      "tag": "z-calendar",
+      "title": "Calendar"
+    },
+    {
+      "category": "overlays",
+      "id": "command",
+      "kind": "hwc",
+      "path": "/docs/components/command",
+      "summary": "Lazy-mounted modal command palette with live multi-token search, grouped actions, descriptions, and keycap hints.",
+      "tag": "z-cmd",
+      "title": "Command"
+    },
+    {
+      "category": "general",
+      "id": "avatar",
+      "kind": "css",
+      "path": "/docs/components/avatar",
+      "summary": "Image or initials avatar with rounded and bordered variants and a positionable status dot.",
+      "tag": null,
+      "title": "Avatar"
+    },
+    {
+      "category": "general",
+      "id": "badge",
+      "kind": "css",
+      "path": "/docs/components/badge",
+      "summary": "Small pill for counts and short statuses with four semantic color schemes.",
+      "tag": null,
+      "title": "Badge"
+    },
+    {
+      "category": "navigation",
+      "id": "breadcrumb",
+      "kind": "css",
+      "path": "/docs/components/breadcrumb",
+      "summary": "Hierarchical navigation trail with automatic dividers and an emphasized current page.",
+      "tag": null,
+      "title": "Breadcrumb"
+    },
+    {
+      "category": "layout",
+      "id": "card",
+      "kind": "css",
+      "path": "/docs/components/card",
+      "summary": "Content container with header, body, and footer regions and seven color schemes.",
+      "tag": null,
+      "title": "Card"
+    },
+    {
+      "category": "general",
+      "id": "label",
+      "kind": "css",
+      "path": "/docs/components/label",
+      "summary": "Compact solid-filled pill label with seven color schemes.",
+      "tag": null,
+      "title": "Label"
+    },
+    {
+      "category": "layout",
+      "id": "divider",
+      "kind": "css",
+      "path": "/docs/components/divider",
+      "summary": "Horizontal rules and small or vertical dividers for separating content.",
+      "tag": null,
+      "title": "Divider"
+    },
+    {
+      "category": "general",
+      "id": "link",
+      "kind": "css",
+      "path": "/docs/components/link",
+      "summary": "Link styles: underlined, muted, hover-only underline, reset, and parent toggle.",
+      "tag": null,
+      "title": "Link"
+    },
+    {
+      "category": "general",
+      "id": "list",
+      "kind": "css",
+      "path": "/docs/components/list",
+      "summary": "List spacing and markers: style types, marker colors, divider and striped variants.",
+      "tag": null,
+      "title": "List"
+    },
+    {
+      "category": "feedback",
+      "id": "progress",
+      "kind": "css",
+      "path": "/docs/components/progress",
+      "summary": "Styled native progress bar with an animated value track.",
+      "tag": null,
+      "title": "Progress"
+    },
+    {
+      "category": "data",
+      "id": "table",
+      "kind": "css",
+      "path": "/docs/components/table",
+      "summary": "Table styling with divider, striped, hover, and size variants plus a responsive label layout.",
+      "tag": null,
+      "title": "Table"
+    }
+  ],
+  "cssVars": [
+    {
+      "component": "accordion",
+      "name": "--z-accordion-border",
+      "scope": ".z-accordion"
+    },
+    {
+      "component": "accordion",
+      "name": "--z-accordion-border-o",
+      "scope": ".z-accordion"
+    },
+    {
+      "component": "accordion",
+      "name": "--z-accordion-border-style",
+      "scope": ".z-accordion > li, .z-accordion > div"
+    },
+    {
+      "component": "accordion",
+      "name": "--z-accordion-border-w",
+      "scope": ".z-accordion > li, .z-accordion > div"
+    },
+    {
+      "component": "accordion",
+      "name": "--z-accordion-transition",
+      "scope": ".z-accordion"
+    },
+    {
+      "component": "accordion",
+      "name": "--z-disabled-opacity",
+      "scope": ".z-accordion > .z-disabled > .z-accordion-title, .z-accordion-title.z-disabled, .z-accordion-title:disabled"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-bg",
+      "scope": ".z-button"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-bg-o",
+      "scope": ".z-button"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-border",
+      "scope": ".z-button"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-border-o",
+      "scope": ".z-button"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-color",
+      "scope": ".z-button"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-disabled-o",
+      "scope": ".z-button"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-font-size",
+      "scope": ".z-button"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-font-weight",
+      "scope": ".z-button"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-height",
+      "scope": ".z-button"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-hover-bg",
+      "scope": ".z-button"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-hover-bg-o",
+      "scope": ".z-button"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-hover-color",
+      "scope": ".z-button"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-icon-size",
+      "scope": ".z-button"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-line-height",
+      "scope": ".z-button"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-padding",
+      "scope": ".z-button"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-padding-block",
+      "scope": ".z-button"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-padding-inline",
+      "scope": ".z-button"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-radius",
+      "scope": ".z-button"
+    },
+    {
+      "component": "button",
+      "name": "--z-button-shadow",
+      "scope": ".z-button"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-cell-active-bg",
+      "scope": ".z-cal table tbody tr td.z-active button"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-cell-active-bg-o",
+      "scope": ".z-cal table tbody tr td.z-active button"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-cell-active-color",
+      "scope": ".z-cal table tbody tr td.z-active button"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-cell-active-color-o",
+      "scope": ".z-cal table tbody tr td.z-active button"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-cell-body-font-size",
+      "scope": ".z-cal table tbody tr td"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-cell-header-color",
+      "scope": ".z-cal table thead th"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-cell-header-color-o",
+      "scope": ".z-cal table thead th"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-cell-header-font-size",
+      "scope": ".z-cal table thead th"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-cell-hover-bg",
+      "scope": ".z-cal table tbody tr td button:hover"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-cell-hover-bg-o",
+      "scope": ".z-cal table tbody tr td button:hover"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-cell-hover-color",
+      "scope": ".z-cal table tbody tr td button:hover"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-cell-hover-color-o",
+      "scope": ".z-cal table tbody tr td button:hover"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-cell-oom-color",
+      "scope": ".z-cal table tbody tr td.z-cal-oom button"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-cell-oom-color-o",
+      "scope": ".z-cal table tbody tr td.z-cal-oom button"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-cell-padding",
+      "scope": ".z-cal table tbody tr td"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-cell-radius",
+      "scope": ".z-cal table tbody tr td"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-cell-size",
+      "scope": ".z-cal"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-divider-cell-margin-bottom",
+      "scope": ".z-cal-divider table tbody tr td"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-divider-table-body-row-gap",
+      "scope": ".z-cal-divider table tbody"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-divider-table-row-border-color",
+      "scope": ".z-cal-divider table tbody tr"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-divider-table-row-border-color-o",
+      "scope": ".z-cal-divider table tbody tr"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-divider-table-row-border-width",
+      "scope": ".z-cal-divider table tbody tr"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-header-column-gap",
+      "scope": ".z-cal-header"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-hover-duration",
+      "scope": ".z-cal table tbody tr td button:hover"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-jumper-column-gap",
+      "scope": ".z-cal-jumper"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-jumper-input-width",
+      "scope": ".z-cal-jumper"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-marked-bg",
+      "scope": ".z-cal-marked"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-marked-bg-o",
+      "scope": ".z-cal-marked"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-marked-border-color",
+      "scope": ".z-cal-marked"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-marked-border-color-o",
+      "scope": ".z-cal-marked"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-marked-dot-color",
+      "scope": ".z-cal-marked"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-marked-dot-color-o",
+      "scope": ".z-cal-marked"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-marked-dot-offset",
+      "scope": ".z-cal-marked::after"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-marked-dot-size",
+      "scope": ".z-cal-marked"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-table-body-row-gap",
+      "scope": ".z-cal table tbody"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-table-cell-gap",
+      "scope": ".z-cal table tbody tr, .z-cal table thead tr"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-table-row-gap",
+      "scope": ".z-cal table"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-title-font-weight",
+      "scope": ".z-cal-title"
+    },
+    {
+      "component": "command",
+      "name": "--z-cmd-bg",
+      "scope": ".z-cmd"
+    },
+    {
+      "component": "command",
+      "name": "--z-cmd-border-color",
+      "scope": ".z-cmd"
+    },
+    {
+      "component": "command",
+      "name": "--z-cmd-border-color-o",
+      "scope": ".z-cmd"
+    },
+    {
+      "component": "command",
+      "name": "--z-cmd-empty-padding",
+      "scope": ".z-cmd"
+    },
+    {
+      "component": "command",
+      "name": "--z-cmd-list-max-height",
+      "scope": ".z-cmd"
+    },
+    {
+      "component": "command",
+      "name": "--z-cmd-offset-top",
+      "scope": ".z-cmd"
+    },
+    {
+      "component": "command",
+      "name": "--z-cmd-panel-bg",
+      "scope": ".z-cmd"
+    },
+    {
+      "component": "command",
+      "name": "--z-cmd-panel-color",
+      "scope": ".z-cmd"
+    },
+    {
+      "component": "command",
+      "name": "--z-cmd-panel-radius",
+      "scope": ".z-cmd"
+    },
+    {
+      "component": "command",
+      "name": "--z-cmd-radius",
+      "scope": ".z-cmd"
+    },
+    {
+      "component": "command",
+      "name": "--z-cmd-shadow",
+      "scope": ".z-cmd"
+    },
+    {
+      "component": "command",
+      "name": "--z-cmd-width",
+      "scope": ".z-cmd"
+    },
+    {
+      "component": "avatar",
+      "name": "--z-avatar-bg",
+      "scope": ".z-avatar"
+    },
+    {
+      "component": "avatar",
+      "name": "--z-avatar-border",
+      "scope": ".z-avatar"
+    },
+    {
+      "component": "avatar",
+      "name": "--z-avatar-border-o",
+      "scope": ".z-avatar"
+    },
+    {
+      "component": "avatar",
+      "name": "--z-avatar-dot-bg",
+      "scope": ".z-avatar-dot-danger::after"
+    },
+    {
+      "component": "avatar",
+      "name": "--z-avatar-dot-border",
+      "scope": ".z-avatar-dot::after, .z-avatar-dot-top::after, .z-avatar-dot-top-right::after, .z-avatar-dot-right::after, .z-avatar-dot-bottom::after, .z-avatar-dot-bottom-right::after, .z-avatar-dot-bottom-left::after, .z-avatar-dot-left::after, .z-avatar-dot-top-left::after"
+    },
+    {
+      "component": "avatar",
+      "name": "--z-avatar-dot-size",
+      "scope": ".z-avatar-dot::after, .z-avatar-dot-top::after, .z-avatar-dot-top-right::after, .z-avatar-dot-right::after, .z-avatar-dot-bottom::after, .z-avatar-dot-bottom-right::after, .z-avatar-dot-bottom-left::after, .z-avatar-dot-left::after, .z-avatar-dot-top-left::after"
+    },
+    {
+      "component": "avatar",
+      "name": "--z-avatar-radius",
+      "scope": ".z-avatar"
+    },
+    {
+      "component": "avatar",
+      "name": "--z-avatar-size",
+      "scope": ".z-avatar"
+    },
+    {
+      "component": "badge",
+      "name": "--z-badge-bg",
+      "scope": ".z-badge"
+    },
+    {
+      "component": "badge",
+      "name": "--z-badge-bg-o",
+      "scope": ".z-badge"
+    },
+    {
+      "component": "badge",
+      "name": "--z-badge-border",
+      "scope": ".z-badge"
+    },
+    {
+      "component": "badge",
+      "name": "--z-badge-border-o",
+      "scope": ".z-badge"
+    },
+    {
+      "component": "badge",
+      "name": "--z-badge-color",
+      "scope": ".z-badge"
+    },
+    {
+      "component": "badge",
+      "name": "--z-badge-color-o",
+      "scope": ".z-badge"
+    },
+    {
+      "component": "badge",
+      "name": "--z-badge-shadow",
+      "scope": ".z-badge"
+    },
+    {
+      "component": "breadcrumb",
+      "name": "--z-breadcrumb-disabled-opacity",
+      "scope": ".z-breadcrumb > .z-disabled > *"
+    },
+    {
+      "component": "breadcrumb",
+      "name": "--z-breadcrumb-divider",
+      "scope": ".z-breadcrumb > :nth-child(n + 2):not(.z-first-column)::before"
+    },
+    {
+      "component": "breadcrumb",
+      "name": "--z-breadcrumb-divider-margin-end",
+      "scope": ".z-breadcrumb > :nth-child(n + 2):not(.z-first-column)::before"
+    },
+    {
+      "component": "breadcrumb",
+      "name": "--z-breadcrumb-divider-margin-start",
+      "scope": ".z-breadcrumb > :nth-child(n + 2):not(.z-first-column)::before"
+    },
+    {
+      "component": "card",
+      "name": "--z-card-adjacent-padding",
+      "scope": ".z-card"
+    },
+    {
+      "component": "card",
+      "name": "--z-card-bg",
+      "scope": ".z-card"
+    },
+    {
+      "component": "card",
+      "name": "--z-card-bg-o",
+      "scope": ".z-card"
+    },
+    {
+      "component": "card",
+      "name": "--z-card-border-color",
+      "scope": ".z-card"
+    },
+    {
+      "component": "card",
+      "name": "--z-card-border-color-o",
+      "scope": ".z-card"
+    },
+    {
+      "component": "card",
+      "name": "--z-card-border-width",
+      "scope": ".z-card"
+    },
+    {
+      "component": "card",
+      "name": "--z-card-color",
+      "scope": ".z-card"
+    },
+    {
+      "component": "card",
+      "name": "--z-card-color-o",
+      "scope": ".z-card"
+    },
+    {
+      "component": "card",
+      "name": "--z-card-header-footer-padding",
+      "scope": ".z-card"
+    },
+    {
+      "component": "card",
+      "name": "--z-card-padding",
+      "scope": ".z-card"
+    },
+    {
+      "component": "card",
+      "name": "--z-card-radius",
+      "scope": ".z-card"
+    },
+    {
+      "component": "card",
+      "name": "--z-card-shadow",
+      "scope": ".z-card"
+    },
+    {
+      "component": "card",
+      "name": "--z-card-title-font-size",
+      "scope": ".z-card-title"
+    },
+    {
+      "component": "card",
+      "name": "--z-card-title-height",
+      "scope": ".z-card-title"
+    },
+    {
+      "component": "card",
+      "name": "--z-card-title-tracking",
+      "scope": ".z-card-title"
+    },
+    {
+      "component": "card",
+      "name": "--z-card-title-weight",
+      "scope": ".z-card-title"
+    },
+    {
+      "component": "label",
+      "name": "--z-label-bg",
+      "scope": ".z-label"
+    },
+    {
+      "component": "label",
+      "name": "--z-label-bg-o",
+      "scope": ".z-label"
+    },
+    {
+      "component": "label",
+      "name": "--z-label-border",
+      "scope": ".z-label"
+    },
+    {
+      "component": "label",
+      "name": "--z-label-border-o",
+      "scope": ".z-label"
+    },
+    {
+      "component": "label",
+      "name": "--z-label-color",
+      "scope": ".z-label"
+    },
+    {
+      "component": "label",
+      "name": "--z-label-color-o",
+      "scope": ".z-label"
+    },
+    {
+      "component": "label",
+      "name": "--z-label-shadow",
+      "scope": ".z-label"
+    },
+    {
+      "component": "divider",
+      "name": "--z-divider-small-border-color",
+      "scope": ".z-divider-small"
+    },
+    {
+      "component": "divider",
+      "name": "--z-divider-small-border-color-o",
+      "scope": ".z-divider-small"
+    },
+    {
+      "component": "divider",
+      "name": "--z-divider-small-width",
+      "scope": ".z-divider-small"
+    },
+    {
+      "component": "divider",
+      "name": "--z-divider-vertical-border-color",
+      "scope": ".z-divider-vertical"
+    },
+    {
+      "component": "divider",
+      "name": "--z-divider-vertical-border-color-o",
+      "scope": ".z-divider-vertical"
+    },
+    {
+      "component": "divider",
+      "name": "--z-divider-vertical-height",
+      "scope": ".z-divider-vertical"
+    },
+    {
+      "component": "divider",
+      "name": "--z-hr-color",
+      "scope": ".z-hr"
+    },
+    {
+      "component": "divider",
+      "name": "--z-hr-color-o",
+      "scope": ".z-hr"
+    },
+    {
+      "component": "link",
+      "name": "--z-link-font-weight",
+      "scope": ".z-link"
+    },
+    {
+      "component": "link",
+      "name": "--z-link-muted-color",
+      "scope": "a.z-link-muted, .z-link-muted a, .z-link-toggle .z-link-muted"
+    },
+    {
+      "component": "link",
+      "name": "--z-link-muted-color-o",
+      "scope": "a.z-link-muted, .z-link-muted a, .z-link-toggle .z-link-muted"
+    },
+    {
+      "component": "link",
+      "name": "--z-link-muted-font-weight",
+      "scope": "a.z-link-muted, .z-link-muted a, .z-link-toggle .z-link-muted"
+    },
+    {
+      "component": "link",
+      "name": "--z-link-underline-offset",
+      "scope": ".z-link"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-divider-border-color",
+      "scope": ".z-list-divider > :nth-child(n + 2)"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-divider-border-color-o",
+      "scope": ".z-list-divider > :nth-child(n + 2)"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-divider-border-width",
+      "scope": ".z-list-divider > :nth-child(n + 2)"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-divider-item-margin-top",
+      "scope": ".z-list-divider > :nth-child(n + 2)"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-divider-item-padding-top",
+      "scope": ".z-list-divider > :nth-child(n + 2)"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-indent",
+      "scope": ".z-list-disc, .z-list-circle, .z-list-square, .z-list-decimal, .z-list-hyphen"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-item-margin-top",
+      "scope": ".z-list > :nth-child(n + 2), .z-list > * > ul"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-marker-muted-color",
+      "scope": ".z-list-muted > ::marker"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-marker-muted-color-o",
+      "scope": ".z-list-muted > ::marker"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-marker-primary-color",
+      "scope": ".z-list-primary > ::marker"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-marker-primary-color-o",
+      "scope": ".z-list-primary > ::marker"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-marker-secondary-color",
+      "scope": ".z-list-secondary > ::marker"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-marker-secondary-color-o",
+      "scope": ".z-list-secondary > ::marker"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-striped-background-color",
+      "scope": ".z-list-striped > :nth-of-type(odd)"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-striped-background-color-o",
+      "scope": ".z-list-striped > :nth-of-type(odd)"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-striped-border-color",
+      "scope": ".z-list-striped > *:nth-of-type(odd)"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-striped-border-color-o",
+      "scope": ".z-list-striped > *:nth-of-type(odd)"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-striped-border-width",
+      "scope": ".z-list-striped > *:nth-of-type(odd)"
+    },
+    {
+      "component": "list",
+      "name": "--z-list-striped-item-padding",
+      "scope": ".z-list-striped > *"
+    },
+    {
+      "component": "progress",
+      "name": "--z-progress-height",
+      "scope": ".z-progress"
+    },
+    {
+      "component": "progress",
+      "name": "--z-progress-margin-bottom",
+      "scope": ".z-progress"
+    },
+    {
+      "component": "progress",
+      "name": "--z-progress-radius",
+      "scope": ".z-progress"
+    },
+    {
+      "component": "progress",
+      "name": "--z-progress-track-color",
+      "scope": ".z-progress"
+    },
+    {
+      "component": "progress",
+      "name": "--z-progress-track-color-o",
+      "scope": ".z-progress"
+    },
+    {
+      "component": "progress",
+      "name": "--z-progress-transition",
+      "scope": ".z-progress"
+    },
+    {
+      "component": "progress",
+      "name": "--z-progress-value-color",
+      "scope": ".z-progress"
+    },
+    {
+      "component": "progress",
+      "name": "--z-progress-value-color-o",
+      "scope": ".z-progress"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-active-bg",
+      "scope": ".z-table > tr.z-active, .z-table tbody tr.z-active"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-active-bg-o",
+      "scope": ".z-table > tr.z-active, .z-table tbody tr.z-active"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-caption-color",
+      "scope": ".z-table caption"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-caption-color-o",
+      "scope": ".z-table caption"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-caption-font-size",
+      "scope": ".z-table caption"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-cell-padding",
+      "scope": ".z-table"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-expand-min-width",
+      "scope": ".z-table-expand"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-footer-font-size",
+      "scope": ".z-table tfoot"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-header-color",
+      "scope": ".z-table th"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-header-color-o",
+      "scope": ".z-table th"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-header-font-size",
+      "scope": ".z-table th"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-header-font-weight",
+      "scope": ".z-table th"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-hover-bg",
+      "scope": ".z-table-hover > tr:hover, .z-table-hover tbody tr:hover"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-hover-bg-o",
+      "scope": ".z-table-hover > tr:hover, .z-table-hover tbody tr:hover"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-hover-transition",
+      "scope": ".z-table-hover > tr:hover, .z-table-hover tbody tr:hover"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-responsive-label-color",
+      "scope": ".z-table-responsive"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-responsive-label-color-o",
+      "scope": ".z-table-responsive"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-responsive-label-size",
+      "scope": ".z-table-responsive"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-responsive-label-weight",
+      "scope": ".z-table-responsive"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-responsive-label-width",
+      "scope": ".z-table-responsive"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-responsive-padding-y",
+      "scope": ".z-table-responsive"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-responsive-stack-gap",
+      "scope": ".z-table-responsive.z-table-responsive-stack td[data-label]::before"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-striped-bg",
+      "scope": ".z-table-striped > tr:nth-of-type(odd), .z-table-striped tbody tr:nth-of-type(odd)"
+    },
+    {
+      "component": "table",
+      "name": "--z-table-striped-bg-o",
+      "scope": ".z-table-striped > tr:nth-of-type(odd), .z-table-striped tbody tr:nth-of-type(odd)"
+    }
+  ],
+  "generatedAt": "2026-11-29T16:25:00+08:00",
+  "icons": [
+    {
+      "key": "arrow-down",
+      "usedBy": [
+        "command"
+      ]
+    },
+    {
+      "key": "arrow-up",
+      "usedBy": [
+        "command"
+      ]
+    },
+    {
+      "key": "chevron-left",
+      "usedBy": [
+        "calendar"
+      ]
+    },
+    {
+      "key": "chevron-right",
+      "usedBy": [
+        "calendar"
+      ]
+    },
+    {
+      "key": "corner-down-left",
+      "usedBy": [
+        "command"
+      ]
+    },
+    {
+      "key": "search",
+      "usedBy": [
+        "command"
+      ]
+    }
+  ],
+  "package": "0build",
+  "schemaVersion": 1,
+  "version": "0.8.0"
+}

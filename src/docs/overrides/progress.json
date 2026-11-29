@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "progress",
+  "title": "Progress",
+  "category": "feedback",
+  "summary": "Styled native progress bar with an animated value track.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-progress": "Styles a native `<progress>` element: rounded track, tinted background, animated value bar."
+    },
+    "cssVars": {
+      "--z-progress-height": "Height of the progress bar.",
+      "--z-progress-margin-bottom": "Bottom margin of the progress bar.",
+      "--z-progress-radius": "Corner radius of the track.",
+      "--z-progress-track-color": "Track (background) color.",
+      "--z-progress-track-color-o": "Opacity applied to the track color.",
+      "--z-progress-transition": "Transition applied to the value bar when the value changes.",
+      "--z-progress-value-color": "Value bar color.",
+      "--z-progress-value-color-o": "Opacity applied to the value bar color."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-progress-height": "<length>",
+      "--z-progress-margin-bottom": "<length>",
+      "--z-progress-radius": "<length>",
+      "--z-progress-track-color": "<color>",
+      "--z-progress-track-color-o": "<percentage>",
+      "--z-progress-value-color": "<color>",
+      "--z-progress-value-color-o": "<percentage>"
+    }
+  },
+  "notes": [
+    "Keep the native semantics: set `value` and `max`, and provide fallback text inside the element.",
+    "Omit `value` for an indeterminate progress bar."
+  ],
+  "related": []
+}

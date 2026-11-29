@@ -23,8 +23,10 @@
 
     // "baseUrl": ".",
     "paths": {
-      "$js/*": ["./src/js/*"]
+      "$js/*": ["./src/js/*"],
+      "$registry/*": ["./registry/*"]
     }
   },
-  "include": ["src", "global.d.ts"]
+  "include": ["src", "registry", "global.d.ts"],
+  "exclude": ["src/docs/schema/*.test.ts"]
 }

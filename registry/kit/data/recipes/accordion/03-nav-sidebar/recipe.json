@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-nav-sidebar",
+  "component": "accordion",
+  "title": "Navigation Sidebar",
+  "description": "Collapsible nav groups built from a z-nav list with sublists.",
+  "order": 3,
+  "preview": {
+    "mode": "iframe",
+    "resizable": true,
+    "minHeight": 320
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "md": "On a `z-nav` container the accordion detects items with sublists: the direct link or button becomes the trigger and the nested `ul` (or `.z-nav-sub`) becomes the panel. Mark parent items with `z-parent`."
+    },
+    { "type": "code", "file": "code.html" },
+    {
+      "type": "note",
+      "variant": "tip",
+      "md": "This recipe renders in a resizable iframe so you can drag the viewport and watch the sidebar adapt."
+    }
+  ]
+}

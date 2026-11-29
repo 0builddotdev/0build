@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-responsive",
+  "component": "table",
+  "title": "Responsive Labels",
+  "description": "Stacked rows with inline labels below 48rem.",
+  "order": 3,
+  "preview": {
+    "mode": "iframe",
+    "resizable": true,
+    "minHeight": 320
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `z-table-responsive` and give every body cell a `data-label` with its column header. Below 48rem the header hides and each cell shows its label beside the value. `z-table-responsive-compact` tightens the layout; `z-table-responsive-stack` puts labels above values."
+    },
+    { "type": "code", "file": "code.html" },
+    {
+      "type": "note",
+      "variant": "tip",
+      "md": "Drag the preview width across the 48rem breakpoint to see the layout switch."
+    }
+  ]
+}

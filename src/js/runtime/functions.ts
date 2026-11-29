@@ -1,4 +1,4 @@
-import { BREAKPOINTS, PSEUDO_CLASSES, PSEUDO_ELEMENTS, STATES } from './registry/common';
+import { BREAKPOINTS, PSEUDO_CLASSES, PSEUDO_ELEMENTS, STATES } from '$registry/runtime/common';
 
 // ============================================================================
 // Registry Lookups

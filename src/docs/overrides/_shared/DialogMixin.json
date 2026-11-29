@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schema/shared-override.v1.json",
+  "base": "DialogMixin",
+  "descriptions": {
+    "attributes": {
+      "open": "Opens the dialog on first render and stays in sync with `show()` and `hide()`.",
+      "center": "Vertically centers the panel within the overlay.",
+      "container": "Adds `z-modal-container` to the overlay for a contained presentation.",
+      "full": "Adds `z-modal-full` to the overlay for a full-screen presentation.",
+      "stack": "Keeps other open dialogs open; without it, showing this dialog hides them. Stacked overlays receive increasing z-index.",
+      "inline": "Keeps the component in its original DOM position instead of teleporting it to `document.body`.",
+      "no-bg-close": "Disables closing when the overlay background is clicked.",
+      "no-esc-close": "Disables closing with the Esc key.",
+      "unmount": "Removes the rendered DOM after the close transition; the next show mounts it again.",
+      "dialog-role": "ARIA role of the panel: `dialog` or `alertdialog`.",
+      "aria-label": "Accessible name for the panel when no `aria-labelledby` is set.",
+      "aria-labelledby": "Id of the element that names the panel; takes precedence over `aria-label`."
+    },
+    "events": {
+      "before-show": "Fires before opening; call `preventDefault()` to abort.",
+      "before-hide": "Fires before closing; call `preventDefault()` to abort.",
+      "show": "Fires when the dialog starts opening, before the transition completes.",
+      "shown": "Fires after the open transition completes.",
+      "hide": "Fires when the dialog starts closing.",
+      "hidden": "Fires after the close transition completes and focus is restored to the opener.",
+      "mount": "Fires once when the dialog DOM is first mounted.",
+      "destroy": "Fires when the mounted DOM is removed, via `unmount` or `destroy()`."
+    },
+    "methods": {
+      "show": "Opens the dialog; the trigger element receives focus back on close.",
+      "hide": "Closes the dialog and restores focus to the opener.",
+      "toggle": "Opens the dialog if closed, otherwise closes it.",
+      "destroy": "Closes and unmounts the dialog DOM; optionally removes the host element as well."
+    },
+    "dataHooks": {
+      "data-toggle": "Clicking the element toggles the dialog matched by the selector (usually `#id`).",
+      "data-open": "Clicking the element opens the dialog matched by the selector without toggling."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-basic",
+  "component": "badge",
+  "title": "Counts & Statuses",
+  "description": "The default badge pill for counts and short statuses.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `z-badge` to an inline element. Badges size themselves to their content with a minimum width, so single digits stay circular."
+    },
+    { "type": "code", "file": "code.html" }
+  ]
+}

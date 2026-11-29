@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-markers",
+  "component": "list",
+  "title": "Marker Styles & Colors",
+  "description": "Disc, circle, square, decimal, and hyphen markers with color variants.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Pick a marker style (`z-list-disc`, `-circle`, `-square`, `-decimal`, `-hyphen`) and optionally a marker color (`z-list-muted`, `-primary`, `-secondary`). Colors style the `::marker` pseudo-element."
+    },
+    { "type": "code", "file": "code.html" }
+  ]
+}

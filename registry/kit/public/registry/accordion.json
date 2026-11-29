@@ -1,0 +1,784 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [],
+    "notes": [
+      "Triggers receive `aria-expanded` and `aria-controls`; panels receive `role=\"region\"` and `aria-labelledby` unless they are lists or already carry a role.",
+      "With `no-collapsible`, the last open trigger is marked `aria-disabled` because it cannot be closed."
+    ]
+  },
+  "attributes": [
+    {
+      "default": "false",
+      "description": "Allows several panels to stay open at once; otherwise opening one closes the others.",
+      "from": null,
+      "name": "multiple",
+      "property": "multiple",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Keeps at least one panel open: the last open panel cannot be closed, and the first enabled panel opens automatically.",
+      "from": null,
+      "name": "no-collapsible",
+      "property": "no-collapsible",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": null,
+      "description": "Open panels as a comma- or space-separated list of indices, values, or ids; `-1` closes all. Kept in sync with the open state.",
+      "from": null,
+      "name": "active",
+      "property": "active",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "150",
+      "description": "Panel transition duration in milliseconds; `0` disables animation.",
+      "from": null,
+      "name": "duration",
+      "property": "duration",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Skips panel transitions entirely, showing and hiding content instantly.",
+      "from": null,
+      "name": "no-animation",
+      "property": "no-animation",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "CSS selector for item elements within the container, replacing the default item detection.",
+      "from": null,
+      "name": "targets",
+      "property": "targets",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "CSS selector for the clickable trigger within each item, replacing `.z-accordion-title` detection.",
+      "from": null,
+      "name": "trigger",
+      "property": "trigger",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "CSS selector for the collapsible panel within each item, replacing `.z-accordion-content` detection.",
+      "from": null,
+      "name": "content",
+      "property": "content",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "category": "layout",
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": "z-accordion",
+      "class": ".z-accordion",
+      "description": "Root list container.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-accordion",
+      "class": ".z-accordion-content",
+      "description": "Collapsible panel associated with a trigger.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-accordion",
+      "class": ".z-accordion-icon",
+      "description": "Indicator icon in the trigger, styled to reflect the open state.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-accordion",
+      "class": ".z-accordion-title",
+      "description": "Clickable trigger that toggles its panel.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-accordion",
+      "class": ".z-open",
+      "description": "State class on open items.",
+      "role": "state"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border)",
+      "description": "Border color of the accordion items.",
+      "file": "src/css/kit-components/accordion.css",
+      "kind": "base",
+      "name": "--z-accordion-border",
+      "scope": ".z-accordion",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "Opacity applied to the item border color.",
+      "file": "src/css/kit-components/accordion.css",
+      "kind": "base",
+      "name": "--z-accordion-border-o",
+      "scope": ".z-accordion",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "border-style"
+      ],
+      "default": "solid",
+      "description": "Border style of each item.",
+      "file": "src/css/kit-components/accordion.css",
+      "kind": "hook",
+      "name": "--z-accordion-border-style",
+      "scope": ".z-accordion > li, .z-accordion > div",
+      "syntax": "<line-style>"
+    },
+    {
+      "affects": [
+        "border-width"
+      ],
+      "default": "0 0 1px 0",
+      "description": "Border widths per side of each item; the default draws only a bottom hairline.",
+      "file": "src/css/kit-components/accordion.css",
+      "kind": "hook",
+      "name": "--z-accordion-border-w",
+      "scope": ".z-accordion > li, .z-accordion > div",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "transition"
+      ],
+      "default": "150ms cubic-bezier(0.16, 1, 0.3, 1)",
+      "description": "Transition timing used for the accordion's animated state changes.",
+      "file": "src/css/kit-components/accordion.css",
+      "kind": "base",
+      "name": "--z-accordion-transition",
+      "scope": ".z-accordion",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "opacity"
+      ],
+      "default": "0.5",
+      "description": "Opacity of disabled triggers.",
+      "file": "src/css/kit-components/accordion.css",
+      "kind": "hook",
+      "name": "--z-disabled-opacity",
+      "scope": ".z-accordion > .z-disabled > .z-accordion-title, .z-accordion-title.z-disabled, .z-accordion-title:disabled",
+      "syntax": "<percentage>"
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-accordion-ignore",
+      "description": "Excludes the element from item detection.",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-accordion-item",
+      "description": "Turns the element into an accordion control: `open-all`, `close-all`, `next`, `previous`, or a target index, value, or id to toggle.",
+      "role": "trigger",
+      "values": [
+        "close-all",
+        "next",
+        "open-all",
+        "previous"
+      ]
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-fn",
+      "description": "Marks a deferred `<template>` child whose content is mounted into the container on demand.",
+      "from": "Controller",
+      "role": "config",
+      "values": [
+        "template"
+      ]
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-part",
+      "description": "Marks the list container (`list`) when the host itself is not the accordion list.",
+      "role": "marker",
+      "values": [
+        "list"
+      ]
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-value",
+      "description": "Identifies the item for `active` and toggle targets; falls back to the item id or index.",
+      "role": "read-only",
+      "values": []
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "description": "Fires before a panel closes; `preventDefault()` cancels the change.",
+      "detail": {
+        "fields": [
+          {
+            "name": "index",
+            "type": "number"
+          },
+          {
+            "name": "item",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "trigger",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "content",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "value",
+            "type": "string"
+          }
+        ],
+        "type": "{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }"
+      },
+      "name": "z-accordion:before-hide"
+    },
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "description": "Fires before a panel opens; `preventDefault()` cancels the change.",
+      "detail": {
+        "fields": [
+          {
+            "name": "index",
+            "type": "number"
+          },
+          {
+            "name": "item",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "trigger",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "content",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "value",
+            "type": "string"
+          }
+        ],
+        "type": "{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }"
+      },
+      "name": "z-accordion:before-show"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires after any open-state change; detail carries the active indices and the primarily affected item.",
+      "detail": {
+        "fields": [
+          {
+            "name": "activeIndices",
+            "type": "number[]"
+          },
+          {
+            "name": "index",
+            "type": "number"
+          },
+          {
+            "name": "open",
+            "type": "boolean"
+          },
+          {
+            "name": "item",
+            "type": "HTMLElement | null"
+          },
+          {
+            "name": "trigger",
+            "type": "HTMLElement | null"
+          },
+          {
+            "name": "content",
+            "type": "HTMLElement | null"
+          },
+          {
+            "name": "value",
+            "type": "string | null"
+          }
+        ],
+        "type": "{ activeIndices: number[]; index: number; open: boolean; item: HTMLElement | null; trigger: HTMLElement | null; content: HTMLElement | null; value: string | null }"
+      },
+      "name": "z-accordion:change"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires after a panel's close transition completes.",
+      "detail": {
+        "fields": [
+          {
+            "name": "index",
+            "type": "number"
+          },
+          {
+            "name": "item",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "trigger",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "content",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "value",
+            "type": "string"
+          }
+        ],
+        "type": "{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }"
+      },
+      "name": "z-accordion:hidden"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when a panel starts closing.",
+      "detail": {
+        "fields": [
+          {
+            "name": "index",
+            "type": "number"
+          },
+          {
+            "name": "item",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "trigger",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "content",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "value",
+            "type": "string"
+          }
+        ],
+        "type": "{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }"
+      },
+      "name": "z-accordion:hide"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when deferred template content is mounted into the container.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "from": "Controller",
+      "name": "z-accordion:mount"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when a panel starts opening.",
+      "detail": {
+        "fields": [
+          {
+            "name": "index",
+            "type": "number"
+          },
+          {
+            "name": "item",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "trigger",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "content",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "value",
+            "type": "string"
+          }
+        ],
+        "type": "{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }"
+      },
+      "name": "z-accordion:show"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires after a panel's open transition completes.",
+      "detail": {
+        "fields": [
+          {
+            "name": "index",
+            "type": "number"
+          },
+          {
+            "name": "item",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "trigger",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "content",
+            "type": "HTMLElement"
+          },
+          {
+            "name": "value",
+            "type": "string"
+          }
+        ],
+        "type": "{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }"
+      },
+      "name": "z-accordion:shown"
+    }
+  ],
+  "i18n": [],
+  "icons": [],
+  "id": "accordion",
+  "inherits": [
+    "Controller",
+    "Base"
+  ],
+  "keyboard": [
+    {
+      "action": "Move focus to the next / previous enabled trigger, wrapping at the ends.",
+      "keys": [
+        "ArrowDown",
+        "ArrowUp"
+      ],
+      "when": "Focus is on a trigger"
+    },
+    {
+      "action": "Move focus to the first / last enabled trigger.",
+      "keys": [
+        "Home",
+        "End"
+      ],
+      "when": "Focus is on a trigger"
+    },
+    {
+      "action": "Toggle the focused panel when the trigger is not a native button.",
+      "keys": [
+        " "
+      ],
+      "when": "Focus is on a non-button trigger"
+    },
+    {
+      "action": "Toggle the focused panel when the trigger is neither a button nor a link.",
+      "keys": [
+        "Enter"
+      ],
+      "when": "Focus is on a non-button, non-link trigger"
+    }
+  ],
+  "kind": "controller",
+  "methods": [
+    {
+      "description": "Returns the indices of open panels, sorted ascending.",
+      "name": "activeIndices",
+      "params": [],
+      "returns": "number[]",
+      "static": false
+    },
+    {
+      "description": "Closes the given panel; refuses to close the last one when `no-collapsible` is set.",
+      "name": "close",
+      "params": [
+        {
+          "default": null,
+          "name": "target",
+          "optional": false,
+          "type": "number | string"
+        },
+        {
+          "default": "true",
+          "name": "animate",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<boolean>",
+      "static": false
+    },
+    {
+      "description": "Closes all panels, keeping one open when `no-collapsible` is set.",
+      "name": "closeAll",
+      "params": [
+        {
+          "default": "true",
+          "name": "animate",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<boolean>",
+      "static": false
+    },
+    {
+      "description": "Opens the panel at the given index, value, or id; resolves `true` when open.",
+      "name": "open",
+      "params": [
+        {
+          "default": null,
+          "name": "target",
+          "optional": false,
+          "type": "number | string"
+        },
+        {
+          "default": "true",
+          "name": "animate",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<boolean>",
+      "static": false
+    },
+    {
+      "description": "Opens every enabled panel; with `multiple` off, opens only the first enabled one.",
+      "name": "openAll",
+      "params": [
+        {
+          "default": "true",
+          "name": "animate",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<boolean>",
+      "static": false
+    },
+    {
+      "description": "Re-scans the DOM and rebinds listeners after items change.",
+      "name": "refresh",
+      "params": [],
+      "returns": "void",
+      "static": false
+    },
+    {
+      "description": "Opens the given panel if closed, otherwise closes it.",
+      "name": "toggle",
+      "params": [
+        {
+          "default": null,
+          "name": "target",
+          "optional": false,
+          "type": "number | string"
+        },
+        {
+          "default": "true",
+          "name": "animate",
+          "optional": true,
+          "type": "boolean"
+        }
+      ],
+      "returns": "Promise<boolean>",
+      "static": false
+    }
+  ],
+  "notes": [
+    "Items are detected from direct children with a `.z-accordion-title` trigger and a `.z-accordion-content` panel; nav lists (`.z-nav`) use links and sublists instead.",
+    "Panel animation is skipped when the user prefers reduced motion."
+  ],
+  "parts": {
+    "defaultClsTarget": "open",
+    "defaultStlTarget": "host-inner",
+    "items": [
+      {
+        "defaultCls": "z-open",
+        "description": "Class applied to open items; the default `cls` target for this component.",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "open",
+        "supportsCls": true,
+        "supportsStl": false
+      }
+    ]
+  },
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Give the host the `z-accordion` class, then pair each `.z-accordion-title` trigger with a `.z-accordion-content` panel inside a list item. Add `z-open` to the item that starts open.",
+          "type": "text"
+        },
+        {
+          "code": "<z-accordion class=\"z-accordion\">\n  <li class=\"z-open\">\n    <button type=\"button\" class=\"z-accordion-title\">What is 0build?</button>\n    <div class=\"z-accordion-content\">\n      A dependency-free component kit: controllers, hybrid web components, and a CSS layer.\n    </div>\n  </li>\n  <li>\n    <button type=\"button\" class=\"z-accordion-title\">How do I install it?</button>\n    <div class=\"z-accordion-content\">\n      Load the core bundle, then the packs you need. No build step is required.\n    </div>\n  </li>\n  <li>\n    <button type=\"button\" class=\"z-accordion-title\">Does it need a framework?</button>\n    <div class=\"z-accordion-content\">\n      No. Components are plain custom elements and work in any stack.\n    </div>\n  </li>\n</z-accordion>",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "md": "Only one panel stays open at a time; set `multiple` to allow several.",
+          "type": "note",
+          "variant": "tip"
+        }
+      ],
+      "description": "A single-open accordion built from a list, triggers, and panels.",
+      "id": "01-basic",
+      "order": 1,
+      "title": "Basic Accordion"
+    },
+    {
+      "blocks": [
+        {
+          "md": "`multiple` lets several panels stay open at once. Combine it with `no-collapsible` to guarantee that at least one panel is always open — the last open panel refuses to close.",
+          "type": "text"
+        },
+        {
+          "code": "<z-accordion class=\"z-accordion\" multiple no-collapsible>\n  <li class=\"z-open\">\n    <button type=\"button\" class=\"z-accordion-title\">Shipping</button>\n    <div class=\"z-accordion-content\">Orders ship within two business days.</div>\n  </li>\n  <li class=\"z-open\">\n    <button type=\"button\" class=\"z-accordion-title\">Returns</button>\n    <div class=\"z-accordion-content\">Unopened items can be returned within 30 days.</div>\n  </li>\n  <li>\n    <button type=\"button\" class=\"z-accordion-title\">Warranty</button>\n    <div class=\"z-accordion-content\">Every product carries a two-year warranty.</div>\n  </li>\n</z-accordion>",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "md": "With `no-collapsible` and nothing open, the first enabled panel opens automatically.",
+          "type": "note",
+          "variant": "note"
+        }
+      ],
+      "description": "Allow several open panels, or guarantee that one panel always stays open.",
+      "id": "02-multiple",
+      "order": 2,
+      "title": "Multiple & Non-Collapsible"
+    },
+    {
+      "blocks": [
+        {
+          "md": "On a `z-nav` container the accordion detects items with sublists: the direct link or button becomes the trigger and the nested `ul` (or `.z-nav-sub`) becomes the panel. Mark parent items with `z-parent`.",
+          "type": "text"
+        },
+        {
+          "code": "<z-accordion class=\"z-nav z-dropdown-nav\" aria-label=\"Documentation sidebar\">\n  <li class=\"z-parent z-open\">\n    <a href=\"#components\">Components</a>\n    <ul class=\"z-nav-sub\">\n      <li><a href=\"#accordion\">Accordion</a></li>\n      <li><a href=\"#button\">Button</a></li>\n      <li><a href=\"#calendar\">Calendar</a></li>\n    </ul>\n  </li>\n  <li class=\"z-parent\">\n    <a href=\"#guides\">Guides</a>\n    <ul class=\"z-nav-sub\">\n      <li><a href=\"#styling\">Styling</a></li>\n      <li><a href=\"#i18n\">i18n</a></li>\n    </ul>\n  </li>\n  <li><a href=\"#changelog\">Changelog</a></li>\n</z-accordion>",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "md": "This recipe renders in a resizable iframe so you can drag the viewport and watch the sidebar adapt.",
+          "type": "note",
+          "variant": "tip"
+        }
+      ],
+      "description": "Collapsible nav groups built from a z-nav list with sublists.",
+      "id": "03-nav-sidebar",
+      "order": 3,
+      "title": "Navigation Sidebar"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Any element inside the component with `data-accordion-item` becomes a control. The value is a command (`open-all`, `close-all`, `next`, `previous`) or a target index, `data-value`, or id to toggle.",
+          "type": "text"
+        },
+        {
+          "code": "<z-accordion class=\"z-accordion\" multiple>\n  <div class=\"z-button-group\" data-accordion-ignore>\n    <button type=\"button\" class=\"z-button z-button-small z-button-secondary\" data-accordion-item=\"open-all\">Open all</button>\n    <button type=\"button\" class=\"z-button z-button-small z-button-secondary\" data-accordion-item=\"close-all\">Close all</button>\n    <button type=\"button\" class=\"z-button z-button-small z-button-secondary\" data-accordion-item=\"next\">Next</button>\n    <button type=\"button\" class=\"z-button z-button-small z-button-secondary\" data-accordion-item=\"previous\">Previous</button>\n    <button type=\"button\" class=\"z-button z-button-small z-button-secondary\" data-accordion-item=\"billing\">Toggle billing</button>\n  </div>\n  <li>\n    <button type=\"button\" class=\"z-accordion-title\">Profile</button>\n    <div class=\"z-accordion-content\">Name, avatar, and contact details.</div>\n  </li>\n  <li data-value=\"billing\">\n    <button type=\"button\" class=\"z-accordion-title\">Billing</button>\n    <div class=\"z-accordion-content\">Plan, payment method, and invoices.</div>\n  </li>\n  <li>\n    <button type=\"button\" class=\"z-accordion-title\">Security</button>\n    <div class=\"z-accordion-content\">Password and two-factor authentication.</div>\n  </li>\n</z-accordion>",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "md": "Controls must live inside the component — clicks are handled on the host. Mark control wrappers with `data-accordion-ignore` so they are not detected as items.",
+          "type": "note",
+          "variant": "warning"
+        }
+      ],
+      "description": "Drive the accordion with data-accordion-item buttons: open-all, close-all, next, previous, or a target.",
+      "id": "04-remote-controls",
+      "order": 4,
+      "title": "Remote Controls"
+    }
+  ],
+  "related": [],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/accordion.css"
+    ],
+    "cssSelectors": [
+      ".z-accordion",
+      ".z-accordion-*"
+    ],
+    "ts": "src/js/controllers/components/accordion.ts"
+  },
+  "summary": "Collapsible content panels with single or multiple open items, animated height transitions, and keyboard navigation.",
+  "tag": "z-accordion",
+  "title": "Accordion"
+}

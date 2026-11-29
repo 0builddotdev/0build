@@ -1,0 +1,153 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [],
+  "category": "general",
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-link",
+      "class": ".z-link",
+      "description": "Underlined link with medium font weight.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-link",
+      "class": ".z-link-muted",
+      "description": "Muted-color underlined link; also styles links inside a muted container.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-link",
+      "class": ".z-link-reset",
+      "description": "Removes underline and restores normal font weight.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-link",
+      "class": ".z-link-text",
+      "description": "Plain text link that underlines on hover.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-link",
+      "class": ".z-link-toggle",
+      "description": "Underline-free parent; hovering it underlines `.z-link-text` children and styles `.z-link-muted` children.",
+      "role": "modifier"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "font-weight"
+      ],
+      "default": "500",
+      "description": "Font weight of underlined links.",
+      "file": "src/css/kit-components/link.css",
+      "kind": "base",
+      "name": "--z-link-font-weight",
+      "scope": ".z-link",
+      "syntax": "<number>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-muted-f)",
+      "description": "Text color of muted links.",
+      "file": "src/css/kit-components/link.css",
+      "kind": "base",
+      "name": "--z-link-muted-color",
+      "scope": "a.z-link-muted, .z-link-muted a, .z-link-toggle .z-link-muted",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "Opacity applied to the muted link color.",
+      "file": "src/css/kit-components/link.css",
+      "kind": "base",
+      "name": "--z-link-muted-color-o",
+      "scope": "a.z-link-muted, .z-link-muted a, .z-link-toggle .z-link-muted",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "font-weight"
+      ],
+      "default": "500",
+      "description": "Font weight of muted links.",
+      "file": "src/css/kit-components/link.css",
+      "kind": "base",
+      "name": "--z-link-muted-font-weight",
+      "scope": "a.z-link-muted, .z-link-muted a, .z-link-toggle .z-link-muted",
+      "syntax": "<number>"
+    },
+    {
+      "affects": [
+        "text-underline-offset"
+      ],
+      "default": "4px",
+      "description": "Distance between the text and its underline.",
+      "file": "src/css/kit-components/link.css",
+      "kind": "base",
+      "name": "--z-link-underline-offset",
+      "scope": ".z-link",
+      "syntax": "<length>"
+    }
+  ],
+  "dataHooks": [],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "link",
+  "inherits": [],
+  "keyboard": [],
+  "kind": "css",
+  "methods": [],
+  "notes": [],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "`z-link` underlines; `z-link-muted` softens the color; `z-link-text` underlines only on hover; `z-link-reset` strips link styling. Wrap a group in `z-link-toggle` so hovering the parent reveals the child links.",
+          "type": "text"
+        },
+        {
+          "code": "<p><a href=\"#docs\" class=\"z-link\">Underlined link</a></p>\n<p><a href=\"#docs\" class=\"z-link-muted\">Muted link</a></p>\n<p><a href=\"#docs\" class=\"z-link-text\">Hover to underline</a></p>\n<p><a href=\"#docs\" class=\"z-link-reset\">Reset link</a></p>\n<p class=\"z-link-toggle\">\n  <a href=\"#docs\" class=\"z-link-text\">Toggle parent</a>\n  <span> · </span>\n  <a href=\"#docs\" class=\"z-link-muted\">muted child</a>\n</p>",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Underlined, muted, hover-underline, reset, and parent toggle.",
+      "id": "01-basic",
+      "order": 1,
+      "title": "Link Styles"
+    }
+  ],
+  "related": [],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/link.css"
+    ],
+    "cssSelectors": [
+      ".z-link",
+      ".z-link-*"
+    ],
+    "ts": null
+  },
+  "summary": "Link styles: underlined, muted, hover-only underline, reset, and parent toggle.",
+  "tag": null,
+  "title": "Link"
+}

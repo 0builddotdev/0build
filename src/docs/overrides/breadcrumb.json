@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "breadcrumb",
+  "title": "Breadcrumb",
+  "category": "navigation",
+  "summary": "Hierarchical navigation trail with automatic dividers and an emphasized current page.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-breadcrumb": "Navigation trail; wrap each crumb in a list item."
+    },
+    "cssVars": {
+      "--z-breadcrumb-disabled-opacity": "Opacity of crumbs inside a `z-disabled` item.",
+      "--z-breadcrumb-divider": "Divider character inserted before every crumb except the first.",
+      "--z-breadcrumb-divider-margin-end": "Space after the divider character.",
+      "--z-breadcrumb-divider-margin-start": "Space before the divider character."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-breadcrumb-disabled-opacity": "<number>",
+      "--z-breadcrumb-divider": "<string>",
+      "--z-breadcrumb-divider-margin-end": "<length>",
+      "--z-breadcrumb-divider-margin-start": "<length>"
+    }
+  },
+  "notes": [
+    "Structure: `.z-breadcrumb > li > a` or `span`; the last crumb is emphasized automatically.",
+    "Render the current page as a `span` or an anchor without `href`.",
+    "Add `z-disabled` to a crumb's `li` to mute it and block pointer events."
+  ],
+  "related": []
+}

@@ -1,7 +1,8 @@
+import { BREAKPOINTS } from '$registry/runtime/common';
+import { type Rule } from '$registry/runtime/rules';
+
 import { formatState, type Breakpoint, type ParsedClass } from '../functions';
 import { type ZRuntimeCore, type ZRuntimePlugin } from '../main';
-import { BREAKPOINTS } from '../registry/common';
-import { type Rule } from '../registry/rules';
 
 const ARBITRARY_PROPERTY_REGEX =
   /^((?:[a-zA-Z0-9]+:)*)\[([a-zA-Z-]+)\]((?::{1,2}[a-zA-Z-]+)*)=\{(.+)\}$/;

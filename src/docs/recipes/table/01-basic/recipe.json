@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-basic",
+  "component": "table",
+  "title": "Basic Table",
+  "description": "Caption, header, body, and footer with the base padding.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `z-table` to a native `<table>`. Headers, caption, and footer get their own typography; cells share `--z-table-cell-padding`."
+    },
+    { "type": "code", "file": "code.html" }
+  ]
+}

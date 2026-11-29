@@ -1,0 +1,367 @@
+{
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [],
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-button",
+      "class": ".z-button",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-button",
+      "class": ".z-button-danger",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-button",
+      "class": ".z-button-default",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-button",
+      "class": ".z-button-ghost",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-button",
+      "class": ".z-button-group",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-button",
+      "class": ".z-button-icon",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-button",
+      "class": ".z-button-info",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-button",
+      "class": ".z-button-large",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-button",
+      "class": ".z-button-medium",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-button",
+      "class": ".z-button-outline",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-button",
+      "class": ".z-button-primary",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-button",
+      "class": ".z-button-secondary",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-button",
+      "class": ".z-button-small",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-button",
+      "class": ".z-button-success",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-button",
+      "class": ".z-button-text",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-button",
+      "class": ".z-button-warning",
+      "description": "",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-button",
+      "class": ".z-button-xsmall",
+      "description": "",
+      "role": "element"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-bg)",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-bg",
+      "scope": ".z-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-bg-o",
+      "scope": ".z-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border)",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-border",
+      "scope": ".z-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-border-o",
+      "scope": ".z-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-bg-f)",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-color",
+      "scope": ".z-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "opacity"
+      ],
+      "default": "50%",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-disabled-o",
+      "scope": ".z-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "font-size"
+      ],
+      "default": "var(--z-global-font-size)",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-font-size",
+      "scope": ".z-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "font-weight"
+      ],
+      "default": "500",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-font-weight",
+      "scope": ".z-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height"
+      ],
+      "default": "calc(var(--z-global-font-size) * var(--z-interactive-height-multiplier))",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-height",
+      "scope": ".z-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-accent)",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-hover-bg",
+      "scope": ".z-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "4%",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-hover-bg-o",
+      "scope": ".z-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-accent-f)",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-hover-color",
+      "scope": ".z-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height",
+        "width"
+      ],
+      "default": "1rem",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-icon-size",
+      "scope": ".z-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "line-height"
+      ],
+      "default": "var(--z-global-line-height)",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-line-height",
+      "scope": ".z-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "var(--z-button-padding-block) var(--z-button-padding-inline)",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-padding",
+      "scope": ".z-button",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "calc( var(--z-global-font-size) * var(--z-interactive-padding-block-multiplier) )",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-padding-block",
+      "scope": ".z-button",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "calc( var(--z-global-font-size) * var(--z-interactive-padding-inline-multiplier) )",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-padding-inline",
+      "scope": ".z-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-end-end-radius",
+        "border-end-start-radius",
+        "border-radius",
+        "border-start-end-radius",
+        "border-start-start-radius"
+      ],
+      "default": "var(--z-global-radius)",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-radius",
+      "scope": ".z-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "var(--z-global-shadow-small)",
+      "description": "",
+      "file": "src/css/kit-components/button.css",
+      "kind": "base",
+      "name": "--z-button-shadow",
+      "scope": ".z-button",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "button",
+  "inherits": [],
+  "kind": "css",
+  "methods": [],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/button.css"
+    ],
+    "cssSelectors": [
+      ".z-button",
+      ".z-button-*"
+    ],
+    "ts": null
+  },
+  "tag": null
+}

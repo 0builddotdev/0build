@@ -1,0 +1,198 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [],
+  "category": "layout",
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-divider",
+      "class": ".z-divider-small",
+      "description": "Short centered horizontal rule, 100px wide by default.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-divider",
+      "class": ".z-divider-vertical",
+      "description": "Vertical rule, 100px tall by default, centered horizontally.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-divider",
+      "class": ".z-hr",
+      "description": "Full-width horizontal rule for `hr` elements.",
+      "role": "element"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "border-top"
+      ],
+      "default": "var(--z-border)",
+      "description": "Line color of the small divider.",
+      "file": "src/css/kit-components/divider.css",
+      "kind": "base",
+      "name": "--z-divider-small-border-color",
+      "scope": ".z-divider-small",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "border-top"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "Opacity applied to the small divider's line color.",
+      "file": "src/css/kit-components/divider.css",
+      "kind": "base",
+      "name": "--z-divider-small-border-color-o",
+      "scope": ".z-divider-small",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "width"
+      ],
+      "default": "100px",
+      "description": "Width of the small divider's line.",
+      "file": "src/css/kit-components/divider.css",
+      "kind": "base",
+      "name": "--z-divider-small-width",
+      "scope": ".z-divider-small",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "border-inline-start"
+      ],
+      "default": "var(--z-border)",
+      "description": "Line color of the vertical divider.",
+      "file": "src/css/kit-components/divider.css",
+      "kind": "base",
+      "name": "--z-divider-vertical-border-color",
+      "scope": ".z-divider-vertical",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "border-inline-start"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "Opacity applied to the vertical divider's line color.",
+      "file": "src/css/kit-components/divider.css",
+      "kind": "base",
+      "name": "--z-divider-vertical-border-color-o",
+      "scope": ".z-divider-vertical",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "height"
+      ],
+      "default": "100px",
+      "description": "Height of the vertical divider.",
+      "file": "src/css/kit-components/divider.css",
+      "kind": "base",
+      "name": "--z-divider-vertical-height",
+      "scope": ".z-divider-vertical",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border)",
+      "description": "Line color of a horizontal rule (`hr.z-hr`).",
+      "file": "src/css/kit-components/divider.css",
+      "kind": "base",
+      "name": "--z-hr-color",
+      "scope": ".z-hr",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "Opacity applied to the horizontal rule's line color.",
+      "file": "src/css/kit-components/divider.css",
+      "kind": "base",
+      "name": "--z-hr-color-o",
+      "scope": ".z-hr",
+      "syntax": "<percentage>"
+    }
+  ],
+  "dataHooks": [],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "divider",
+  "inherits": [],
+  "keyboard": [],
+  "kind": "css",
+  "methods": [],
+  "notes": [
+    "Use `hr.z-hr` for a full-width horizontal rule; any element with a `z-divider-*` class gets the 1px border reset.",
+    "The small divider draws its line with an `::after` pseudo-element."
+  ],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Use `hr.z-hr` for a full-width rule, `.z-divider-small` for a short centered line, and `.z-divider-vertical` for a vertical separator.",
+          "type": "text"
+        },
+        {
+          "code": "<p>Above the rule</p>\n<hr class=\"z-hr\" />\n<p>Below the rule</p>\n<div class=\"z-divider-small\"></div>\n<div class=\"z-divider-vertical\"></div>",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The three divider forms.",
+      "id": "01-basic",
+      "order": 1,
+      "title": "Horizontal, Small & Vertical"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set `--z-divider-small-width`, `--z-divider-vertical-height`, and the border-color variables inline or in a stylesheet.",
+          "type": "text"
+        },
+        {
+          "code": "<div\n  class=\"z-divider-small\"\n  style=\"--z-divider-small-width: 6rem; --z-divider-small-border-color: var(--z-primary)\"\n></div>\n<div\n  class=\"z-divider-vertical\"\n  style=\"--z-divider-vertical-height: 3rem; --z-divider-vertical-border-color: var(--z-danger)\"\n></div>",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Resize and recolor dividers with their CSS variables.",
+      "id": "02-custom-size",
+      "order": 2,
+      "title": "Custom Size & Color"
+    }
+  ],
+  "related": [],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/divider.css"
+    ],
+    "cssSelectors": [
+      ".z-divider",
+      ".z-divider-*",
+      ".z-hr"
+    ],
+    "ts": null
+  },
+  "summary": "Horizontal rules and small or vertical dividers for separating content.",
+  "tag": null,
+  "title": "Divider"
+}

@@ -1,7 +1,7 @@
 {
   "name": "0build",
   "private": true,
-  "version": "0.7.16",
+  "version": "0.8.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -14,7 +14,15 @@
     "build:runtime": "tsc && tsx tools/build.ts runtime",
     "build:rte": "tsc && tsx tools/build.ts rte",
     "rules:gen": "tsx tools/rules/generate.ts",
-    "size": "tsx tools/size.ts"
+    "size": "tsx tools/size.ts",
+    "docs:schema": "tsx tools/docs/gen-schema.ts",
+    "docs:extract": "tsx tools/docs/extract-ts.ts && tsx tools/docs/extract-css.ts",
+    "docs:registry": "tsx tools/docs/build-registry.ts",
+    "docs:build": "tsx tools/docs/build-bundle.ts",
+    "docs:release": "npm run docs:build && npm run docs:validate",
+    "docs:validate": "tsx tools/docs/validate.ts",
+    "docs:todo": "tsx tools/docs/todo.ts",
+    "docs:test": "node --import tsx --test \"src/docs/schema/*.test.ts\" \"tools/docs/*.test.ts\""
   },
   "dependencies": {
     "@floating-ui/dom": "^1.7.6",
@@ -42,9 +50,11 @@
     "postcss-selector-parser": "^7.1.7",
     "prettier": "^3.8.3",
     "prettier-plugin-curly": "^0.4.1",
+    "ts-morph": "^28.0.0",
     "tsx": "^4.23.15",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.60.1",
-    "vite": "^7.3.5"
+    "vite": "^7.3.5",
+    "zod": "^4.6.7"
   }
 }

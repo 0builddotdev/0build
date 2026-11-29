@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { minifyHTMLLiterals } from 'minify-html-literals';
 
 const SRC_JS_DIR = fileURLToPath(new URL('../src/js', import.meta.url));
+const REGISTRY_DIR = fileURLToPath(new URL('../registry', import.meta.url));
 
 export function minifyHtmlLiteralsPlugin() {
   return {
@@ -210,6 +211,7 @@ export function createViteConfig(bundle, overrides = {}) {
     resolve: {
       alias: {
         $js: SRC_JS_DIR,
+        $registry: REGISTRY_DIR,
       },
     },
     build: {

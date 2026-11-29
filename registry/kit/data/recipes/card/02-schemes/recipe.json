@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-schemes",
+  "component": "card",
+  "title": "Color Schemes",
+  "description": "Primary, secondary, and muted card surfaces.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Scheme modifiers recolor the surface, border, and text: `z-card-primary`, `z-card-secondary`, `z-card-danger`, `z-card-success`, `z-card-warning`, `z-card-info`, `z-card-muted`."
+    },
+    { "type": "code", "file": "code.html" }
+  ]
+}

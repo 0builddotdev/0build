@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schema/shared-override.v1.json",
+  "base": "BaseSelectMixin",
+  "descriptions": {
+    "events": {
+      "search": "Fires when the search term changes; `detail.value` carries the current term."
+    }
+  }
+}

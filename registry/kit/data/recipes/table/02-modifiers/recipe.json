@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-modifiers",
+  "component": "table",
+  "title": "Divider, Striped, Hover & Sizes",
+  "description": "Row separators, zebra stripes, hover highlight, and padding sizes.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Combine modifiers on the table: `z-table-divider`, `z-table-striped`, `z-table-hover`, `z-table-middle`, `z-table-justify`, and the `z-table-small` / `z-table-large` padding sizes. Mark a selected row with `z-active`."
+    },
+    { "type": "code", "file": "code.html" },
+    {
+      "type": "note",
+      "variant": "tip",
+      "md": "Use `z-table-shrink` on a cell to collapse its column and `z-table-expand` to claim the remaining width."
+    }
+  ]
+}

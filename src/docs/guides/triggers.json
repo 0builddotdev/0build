@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/guide.v1.json",
+  "id": "triggers",
+  "title": "Openers & Triggers",
+  "order": 5,
+  "summary": "data-toggle, data-open, and data-close wire any element to a component without JavaScript.",
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Put `data-toggle=\"#id\"` on any element to toggle the component with that id, or `data-open=\"#id\"` to only open it. `data-close` closes the nearest enclosing dialog, or the one matched by its selector. The element that opened a dialog receives focus back when it closes."
+    },
+    { "type": "code", "file": "triggers/01-buttons.html" },
+    {
+      "type": "text",
+      "md": "The same actions are available as methods:"
+    },
+    { "type": "snippet", "file": "triggers/snippet-api.js" },
+    {
+      "type": "note",
+      "variant": "note",
+      "md": "Triggers are handled by a single document-level listener; they work for dynamically added elements too."
+    }
+  ]
+}

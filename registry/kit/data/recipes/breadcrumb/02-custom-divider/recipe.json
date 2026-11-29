@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-custom-divider",
+  "component": "breadcrumb",
+  "title": "Custom Divider & Disabled Crumb",
+  "description": "Change the divider character and spacing, and mute unavailable crumbs.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Set `--z-breadcrumb-divider` to any quoted character and adjust its spacing with the margin variables. Add `z-disabled` to a crumb's `li` to mute it and block pointer events."
+    },
+    { "type": "code", "file": "code.html" }
+  ]
+}

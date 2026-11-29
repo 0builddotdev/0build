@@ -1,4 +1,4 @@
-export const NEW_RULES = 'src/js/runtime/registry/rules.ts';
+export const NEW_RULES = 'registry/runtime/rules.ts';
 
 export const SOURCES: { file: string; defaultLayer?: string }[] = [
   { file: 'src/css/constants.css' },

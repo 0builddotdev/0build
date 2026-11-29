@@ -1,0 +1,241 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "command",
+  "title": "Command",
+  "category": "overlays",
+  "summary": "Lazy-mounted modal command palette with live multi-token search, grouped actions, descriptions, and keycap hints.",
+  "descriptions": {
+    "attributes": {
+      "placeholder": "Overrides the search field placeholder from `i18n`.",
+      "shortcut": "Global keyboard shortcut that toggles the palette, e.g. `mod+k` or `/`.",
+      "prevent-close": "Keeps the palette open after an item is selected.",
+      "no-footer": "Hides the keyboard-hint and close bar.",
+      "icon": "Icon key that replaces the default `search` icon."
+    },
+    "parts": {
+      "overlay": "Modal overlay behind the palette.",
+      "dialog": "Dialog container; the default `cls` and `stl` target.",
+      "panel": "Panel holding the search field and results list.",
+      "search": "Search field wrapper (`role=\"search\"`).",
+      "search-icon": "Wrapper for the search icon.",
+      "search-input": "Combobox input that drives filtering.",
+      "divider": "Horizontal rule between the search field and the results.",
+      "list": "Scrollable results listbox.",
+      "separator": "Divider inserted between groups.",
+      "item": "One command row (`role=\"option\"`).",
+      "item-active": "Class on the focused command.",
+      "item-disabled": "Class on disabled commands.",
+      "item-header": "Group header row.",
+      "item-wrapper": "Layout wrapper for the icon and text column.",
+      "item-icon": "Wrapper for the command's icon.",
+      "item-content": "Text column: label and optional description.",
+      "item-text": "Command label.",
+      "item-subtitle": "Secondary description line.",
+      "item-shortcut": "Keycap hint container on the right.",
+      "item-link": "Clickable link covering the command row.",
+      "kbd": "Individual keycap.",
+      "footer": "Bottom hint bar.",
+      "footer-group": "Group of navigation hints.",
+      "footer-item": "Single hint: icon keycaps plus a label.",
+      "footer-kbd": "Keycap inside a footer hint.",
+      "footer-close": "Close button with the Esc hint.",
+      "empty": "Empty-state message shown when no command matches."
+    },
+    "i18n": {
+      "dialog-label": "Accessible name of the dialog.",
+      "search-placeholder": "Placeholder and aria-label of the search input.",
+      "list-label": "Accessible name of the results listbox.",
+      "empty-message": "Text shown when no command matches the search.",
+      "navigate-label": "Footer label for the arrow-key hint.",
+      "select-label": "Footer label for the Enter hint.",
+      "close-label": "Label and aria-label of the close button.",
+      "close-hint": "Keycap text on the close button."
+    },
+    "icons": {
+      "search": "Icon in the search field; replace it via the `icon` attribute.",
+      "arrow-up": "Up-arrow keycap in the navigate hint.",
+      "arrow-down": "Down-arrow keycap in the navigate hint.",
+      "corner-down-left": "Enter keycap in the select hint."
+    },
+    "events": {
+      "z-cmd:select": "Fires when a command is chosen; detail carries value, text, group, the option item, and the originating event. `preventDefault()` keeps the palette open."
+    },
+    "dataHooks": {
+      "data-close": "Closes the dialog matched by the selector, or the nearest enclosing dialog when no value is given.",
+      "data-index": "Index of the command within its group; used to resolve Enter selection.",
+      "data-key": "Group key of the command; used with `data-index` to resolve selection.",
+      "data-part": "Marks structural parts (overlay, dialog, list, search-input) for the component's DOM references."
+    },
+    "children": {
+      "config": "JSON configuration script parsed by the base class (i18n, cls, stl, floating).",
+      "config@data-fn": "Marks the script as configuration (value: `config`).",
+      "config@data-reactive": "Re-parses the configuration when the script mutates.",
+      "data-source": "Hidden select holding the commands; nothing renders until the palette opens.",
+      "data-source@data-fn": "Marks the select as the data source (value: `data-source`).",
+      "data-source@data-reactive": "Re-parses the commands when the select mutates.",
+      "data-source>optgroup": "Groups commands under a header and inserts a separator before later groups.",
+      "data-source>optgroup@label": "Group header text; also the default group key.",
+      "data-source>optgroup@disabled": "Makes the group non-selectable and skipped by keyboard navigation.",
+      "data-source>optgroup@data-key": "Overrides the group key used in the parsed data.",
+      "data-source>optgroup>option": "One command within the group.",
+      "data-source>optgroup>option@value": "Command identifier emitted in `event.detail.value`.",
+      "data-source>optgroup>option@disabled": "Makes the command non-selectable and skipped by keyboard navigation.",
+      "data-source>optgroup>option@selected": "Marks the command as initially selected.",
+      "data-source>optgroup>option@data-keywords": "Extra search terms, comma-separated; merged with the group's keywords.",
+      "data-source>optgroup>option@data-description": "Secondary line shown under the label; also searched.",
+      "data-source>optgroup>option@data-icon": "Icon key resolved through `$icons` for this command.",
+      "data-source>optgroup>option@data-kbd": "Keycap hint: `+` joins keys (⌘+K), spaces separate them (G S).",
+      "data-source>optgroup>option@data-shortcut": "Alternative keycap hint, used when `data-kbd` is absent.",
+      "data-source>option": "One ungrouped command.",
+      "data-source>option@value": "Command identifier emitted in `event.detail.value`.",
+      "data-source>option@disabled": "Makes the command non-selectable and skipped by keyboard navigation.",
+      "data-source>option@selected": "Marks the command as initially selected.",
+      "data-source>option@data-keywords": "Extra search terms, comma-separated.",
+      "data-source>option@data-description": "Secondary line shown under the label; also searched.",
+      "data-source>option@data-icon": "Icon key resolved through `$icons` for this command.",
+      "data-source>option@data-kbd": "Keycap hint: `+` joins keys (⌘+K), spaces separate them (G S).",
+      "data-source>option@data-shortcut": "Alternative keycap hint, used when `data-kbd` is absent.",
+      "icons": "Instance-level icon repository.",
+      "icons@data-fn": "Marks the template as an icon source (value: `icons`).",
+      "icons@data-reactive": "Re-parses the icons when the template mutates.",
+      "icons>*": "One icon element.",
+      "icons>*@data-key": "Icon key referenced by `data-icon` or the `icon` attribute.",
+      "template": "Deferred content template mounted by the base class.",
+      "template@data-fn": "Marks the template for deferred mounting (value: `template`).",
+      "template@data-reactive": "Re-parses the template when it mutates."
+    },
+    "aria": {
+      "dialog": "Modal dialog container (`aria-modal`), labelled by `dialog-label`.",
+      "overlay": "Overlay wrapper.",
+      "panel": "Panel wrapper.",
+      "search": "Search landmark (`role=\"search\"`).",
+      "search-input": "Combobox controlling the listbox; `aria-expanded` tracks the open state.",
+      "search-icon": "Search icon wrapper.",
+      "divider": "Separator between the search field and the results.",
+      "list": "Listbox of commands; the active option is announced via `aria-activedescendant`.",
+      "empty": "Status region announcing the empty message (`aria-live=\"polite\"`).",
+      "separator": "Group separator (`role=\"separator\"`).",
+      "item": "Command option; `aria-selected` tracks focus and `aria-disabled` marks unavailable commands.",
+      "item-header": "Group header (`role=\"presentation\"`).",
+      "item-link": "Link labelled by the command text.",
+      "item-wrapper": "Layout wrapper for icon and text.",
+      "item-icon": "Command icon wrapper.",
+      "item-content": "Text column wrapper.",
+      "item-text": "Command label text.",
+      "item-subtitle": "Description text.",
+      "item-shortcut": "Keycap hint wrapper.",
+      "footer": "Hint bar container.",
+      "footer-group": "Navigation hint group.",
+      "footer-item": "Single navigation hint.",
+      "footer-close": "Close button labelled by `close-label`."
+    },
+    "cssClasses": {
+      ".z-cmd": "Root palette class on the dialog.",
+      ".z-active": "State class on the focused command.",
+      ".z-cmd-empty": "Empty-state message styling.",
+      ".z-cmd-footer": "Footer bar layout.",
+      ".z-cmd-footer-close": "Close button styling.",
+      ".z-cmd-footer-group": "Hint group layout.",
+      ".z-cmd-footer-item": "Single hint layout.",
+      ".z-cmd-item-content": "Text column layout.",
+      ".z-cmd-item-shortcut": "Keycap hint layout.",
+      ".z-cmd-item-subtitle": "Description line styling.",
+      ".z-cmd-list": "Results list sizing and scrolling.",
+      ".z-cmd-panel": "Panel surface styling.",
+      ".z-custom-select-item-icon": "Command icon sizing.",
+      ".z-hr": "Divider rule styling.",
+      ".z-kbd": "Keycap styling.",
+      ".z-nav-divider": "Group separator styling.",
+      ".z-nav-header": "Group header styling."
+    },
+    "cssVars": {
+      "--z-cmd-bg": "Background of the palette surface.",
+      "--z-cmd-border-color": "Border and shadow color of the search divider.",
+      "--z-cmd-border-color-o": "Opacity applied to the divider border color.",
+      "--z-cmd-empty-padding": "Padding of the empty-state message.",
+      "--z-cmd-list-max-height": "Maximum height of the results list before it scrolls.",
+      "--z-cmd-offset-top": "Top offset of the palette from the viewport edge.",
+      "--z-cmd-panel-bg": "Background of the panel.",
+      "--z-cmd-panel-color": "Text color of the panel.",
+      "--z-cmd-panel-radius": "Bottom corner radius of the panel.",
+      "--z-cmd-radius": "Corner radius of the dialog.",
+      "--z-cmd-shadow": "Drop shadow of the dialog.",
+      "--z-cmd-width": "Width of the palette dialog; feeds `--z-modal-dialog-width`."
+    }
+  },
+  "attributeTokens": {
+    "shortcut": [
+      { "token": "mod", "aliases": [], "meaning": "⌘ on macOS/iOS, Ctrl on Windows/Linux." },
+      { "token": "ctrl", "aliases": ["control"], "meaning": "Ctrl modifier." },
+      { "token": "meta", "aliases": ["cmd", "command"], "meaning": "⌘ / Windows key modifier." },
+      { "token": "alt", "aliases": ["option"], "meaning": "Alt / Option modifier." },
+      { "token": "shift", "aliases": [], "meaning": "Shift modifier." }
+    ]
+  },
+  "roleOverrides": {
+    "cssClasses": {
+      ".z-cmd-empty": "element",
+      ".z-cmd-footer": "element",
+      ".z-cmd-footer-group": "element",
+      ".z-cmd-footer-item": "element",
+      ".z-cmd-item-content": "element",
+      ".z-cmd-item-shortcut": "element",
+      ".z-cmd-item-subtitle": "element",
+      ".z-cmd-list": "element",
+      ".z-cmd-panel": "element",
+      ".z-custom-select-item-icon": "element",
+      ".z-hr": "element",
+      ".z-kbd": "element",
+      ".z-nav-divider": "element",
+      ".z-nav-header": "element"
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-cmd-bg": "<color>",
+      "--z-cmd-border-color": "<color>",
+      "--z-cmd-border-color-o": "<percentage>",
+      "--z-cmd-empty-padding": "<length>",
+      "--z-cmd-list-max-height": "<length>",
+      "--z-cmd-offset-top": "<length>",
+      "--z-cmd-panel-bg": "<color>",
+      "--z-cmd-panel-color": "<color>",
+      "--z-cmd-panel-radius": "<length>",
+      "--z-cmd-radius": "<length>",
+      "--z-cmd-shadow": "<shadow>",
+      "--z-cmd-width": "<length>"
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["ArrowDown", "ArrowUp"],
+      "action": "Move to the next / previous enabled command, wrapping at the ends.",
+      "when": "The palette is open"
+    },
+    {
+      "keys": ["Home", "End"],
+      "action": "Jump to the first / last enabled command.",
+      "when": "The palette is open"
+    },
+    {
+      "keys": ["Enter"],
+      "action": "Select the focused command (`z-cmd:select`).",
+      "when": "The palette is open"
+    },
+    {
+      "keys": ["Escape"],
+      "action": "Close the palette and restore focus to the opener.",
+      "when": "The palette is open"
+    }
+  ],
+  "accessibilityNotes": [
+    "Disabled commands receive `aria-disabled=\"true\"` and are skipped by arrow-key navigation.",
+    "Focus moves to the search input on open; the listbox tracks the active option with `aria-activedescendant`."
+  ],
+  "notes": [
+    "The palette renders nothing until first opened (lazy mount); `unmount` removes the DOM after close.",
+    "Unmodified shortcuts are ignored while focus is in an input, textarea, select, or contenteditable element.",
+    "Search matches every whitespace-separated token against the label, value, group title, description, and keywords."
+  ],
+  "related": []
+}

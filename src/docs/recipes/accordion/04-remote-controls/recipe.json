@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-remote-controls",
+  "component": "accordion",
+  "title": "Remote Controls",
+  "description": "Drive the accordion with data-accordion-item buttons: open-all, close-all, next, previous, or a target.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Any element inside the component with `data-accordion-item` becomes a control. The value is a command (`open-all`, `close-all`, `next`, `previous`) or a target index, `data-value`, or id to toggle."
+    },
+    { "type": "code", "file": "code.html" },
+    {
+      "type": "note",
+      "variant": "warning",
+      "md": "Controls must live inside the component — clicks are handled on the host. Mark control wrappers with `data-accordion-ignore` so they are not detected as items."
+    }
+  ]
+}

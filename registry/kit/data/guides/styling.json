@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/guide.v1.json",
+  "id": "styling",
+  "title": "Styling with cls and stl",
+  "order": 1,
+  "summary": "How the cls and stl attributes target internal parts of every component.",
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Every component exposes named parts. `cls` adds classes to a part and `stl` adds inline styles; both take `key: value` pairs separated by `;`. A plain value without a key applies to the component's default part."
+    },
+    {
+      "type": "table",
+      "columns": ["Syntax", "Meaning"],
+      "rows": [
+        ["`cls=\"part: a b\"`", "Add classes `a b` to `part`."],
+        ["`stl=\"part: color: red\"`", "Set inline styles on `part`."],
+        ["`cls=\"a b\"`", "Apply to the default part when no key is given."]
+      ]
+    },
+    { "type": "code", "file": "styling/01-cls.html" },
+    {
+      "type": "note",
+      "variant": "note",
+      "md": "Default parts differ per component: `host-inner` for the calendar, `dialog` for the command palette, and `open` for the accordion's `cls`. Each component page lists its part keys and whether they support `cls`, `stl`, or both."
+    }
+  ]
+}

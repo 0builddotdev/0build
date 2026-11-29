@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-schemes",
+  "component": "badge",
+  "title": "Semantic Schemes",
+  "description": "Faint-tinted danger, warning, info, and success badges.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Semantic schemes tint the background and border while keeping the text in the scheme color: `z-badge-danger`, `z-badge-warning`, `z-badge-info`, `z-badge-success`."
+    },
+    { "type": "code", "file": "code.html" },
+    {
+      "type": "note",
+      "variant": "note",
+      "md": "For solid-filled pills use the label component instead."
+    }
+  ]
+}

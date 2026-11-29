@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-basic",
+  "component": "list",
+  "title": "Spacing & Nesting",
+  "description": "Base list spacing with nested lists.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `z-list` to a `ul` or `ol`. Items get consistent top margins, nested lists indent, and the last child of each item loses its bottom margin."
+    },
+    { "type": "code", "file": "code.html" }
+  ]
+}

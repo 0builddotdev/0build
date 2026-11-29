@@ -1,7 +1,8 @@
+import { COLORS, INTENSITIES } from '$registry/runtime/common';
+import { SCALED, VD } from '$registry/runtime/rules';
+
 import { decoder, encoder, variable, type ParsedClass } from '../functions';
 import { type ZRuntimeCore, type ZRuntimePlugin } from '../main';
-import { COLORS, INTENSITIES } from '../registry/common';
-import { SCALED, VD } from '../registry/rules';
 
 const COLOR_SET = new Set<string>(COLORS);
 const INTENSITY_SET = new Set<string>(INTENSITIES.map(String));
