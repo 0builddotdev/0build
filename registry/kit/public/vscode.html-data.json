@@ -136,6 +136,10 @@
           "name": "force-prevent-rerender"
         },
         {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
+        },
+        {
           "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
           "name": "cls"
         },
@@ -236,6 +240,10 @@
         {
           "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
           "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
         },
         {
           "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
@@ -785,6 +793,10 @@
           "name": "force-prevent-rerender"
         },
         {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
+        },
+        {
           "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
           "name": "cls"
         },
@@ -895,6 +907,10 @@
         {
           "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
           "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
         },
         {
           "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
@@ -1019,6 +1035,10 @@
         {
           "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
           "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
         },
         {
           "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
@@ -1183,6 +1203,10 @@
           "name": "force-prevent-rerender"
         },
         {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
+        },
+        {
           "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
           "name": "cls"
         },
@@ -1259,6 +1283,10 @@
         {
           "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
           "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
         },
         {
           "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
@@ -1343,6 +1371,10 @@
           "name": "force-prevent-rerender"
         },
         {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
+        },
+        {
           "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
           "name": "cls"
         },
@@ -1411,6 +1443,10 @@
         {
           "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
           "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
         },
         {
           "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
@@ -1497,6 +1533,10 @@
         {
           "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
           "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
         },
         {
           "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
@@ -1624,6 +1664,10 @@
           "name": "force-prevent-rerender"
         },
         {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
+        },
+        {
           "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
           "name": "cls"
         },
@@ -1702,6 +1746,10 @@
           "name": "force-prevent-rerender"
         },
         {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
+        },
+        {
           "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
           "name": "cls"
         },
@@ -1768,6 +1816,10 @@
           "name": "force-prevent-rerender"
         },
         {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
+        },
+        {
           "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
           "name": "cls"
         },
@@ -1810,6 +1862,10 @@
           "name": "force-prevent-rerender"
         },
         {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
+        },
+        {
           "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
           "name": "cls"
         },
@@ -1846,6 +1902,10 @@
         {
           "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
           "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
         },
         {
           "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
@@ -1906,6 +1966,10 @@
           "name": "force-prevent-rerender"
         },
         {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
+        },
+        {
           "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
           "name": "cls"
         },
@@ -1946,6 +2010,10 @@
         {
           "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
           "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
         },
         {
           "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",

@@ -109,6 +109,8 @@ export class Drop extends Hwc implements ToggleableElement, ActiveDropEntry {
 
   private triggerCleanup: (() => void) | null = null;
 
+  private hasAdoptedTemplate: boolean = false;
+
   public get element(): HTMLElement {
     return this;
   }
@@ -175,6 +177,10 @@ export class Drop extends Hwc implements ToggleableElement, ActiveDropEntry {
 
     if (this.$open && this.hasChanged(changedProperties, ['placement', 'stretch'])) {
       void this.updatePosition();
+    }
+
+    if (this.$mounted && changedProperties.has('template')) {
+      this.mountTemplate();
     }
   }
 
@@ -722,12 +728,17 @@ export class Drop extends Hwc implements ToggleableElement, ActiveDropEntry {
       return;
     }
 
-    const template =
-      this.HTMLTemplateContainer ??
-      this.querySelector<HTMLTemplateElement>(':scope > template[data-fn="template"]');
+    const fragment = this.cloneTemplateContent();
 
-    if (template) {
-      const fragment = template.content.cloneNode(true) as DocumentFragment;
+    if (this.hasAdoptedTemplate) {
+      this.HTMLDrop.replaceChildren();
+      this.hasAdoptedTemplate = false;
+    }
+
+    if (fragment) {
+      this.HTMLDrop.replaceChildren();
+      this.hasAdoptedTemplate = true;
+
       const meaningfulNodes = Array.from(fragment.childNodes).filter(
         node => !(node.nodeType === Node.TEXT_NODE && !(node.textContent ?? '').trim()),
       );
@@ -932,6 +943,7 @@ export class Drop extends Hwc implements ToggleableElement, ActiveDropEntry {
       return;
     }
 
+    this.hasAdoptedTemplate = false;
     this.HTMLDrop = null;
     this.boundDropElement = null;
     this.$mounted = false;

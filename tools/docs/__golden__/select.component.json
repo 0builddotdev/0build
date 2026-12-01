@@ -357,6 +357,17 @@
     },
     {
       "default": "''",
+      "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+      "from": "Hwc",
+      "name": "template",
+      "property": "template",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
       "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
       "from": "Base",
       "name": "cls",

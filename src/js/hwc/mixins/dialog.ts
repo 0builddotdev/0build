@@ -364,6 +364,8 @@ export const DialogMixin = <TBase extends Constructor<Hwc>>(BaseClass: TBase) =>
 
     private pointerDownOnOverlay: boolean = false;
 
+    private hasAdoptedTemplate: boolean = false;
+
     protected abstract readonly 'dialog-event-prefix': string;
 
     connectedCallback(): void {
@@ -390,6 +392,10 @@ export const DialogMixin = <TBase extends Constructor<Hwc>>(BaseClass: TBase) =>
         } else if (!this.open && this.$open) {
           void this.hide();
         }
+      }
+
+      if (this.$mounted && changedProperties.has('template')) {
+        this.onDialogMount();
       }
     }
 
@@ -659,6 +665,7 @@ export const DialogMixin = <TBase extends Constructor<Hwc>>(BaseClass: TBase) =>
 
       this.onDialogDestroy();
       this.resetAdoptedDialog();
+      this.hasAdoptedTemplate = false;
       this.HTMLOverlay = null;
       this.HTMLDialogPanel = null;
       this.boundOverlay = null;
@@ -681,12 +688,17 @@ export const DialogMixin = <TBase extends Constructor<Hwc>>(BaseClass: TBase) =>
     ): void {
       this.resetAdoptedDialog();
 
-      const template =
-        this.HTMLTemplateContainer ??
-        this.querySelector<HTMLTemplateElement>(':scope > template[data-fn="template"]');
+      const fragment = targetEl ? this.cloneTemplateContent() : null;
 
-      if (template && targetEl) {
-        const fragment = template.content.cloneNode(true) as DocumentFragment;
+      if (targetEl && this.hasAdoptedTemplate) {
+        targetEl.replaceChildren();
+        this.hasAdoptedTemplate = false;
+      }
+
+      if (fragment && targetEl) {
+        targetEl.replaceChildren();
+        this.hasAdoptedTemplate = true;
+
         const meaningfulNodes = Array.from(fragment.childNodes).filter(
           node => !(node.nodeType === Node.TEXT_NODE && !(node.textContent ?? '').trim()),
         );

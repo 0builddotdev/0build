@@ -86,6 +86,9 @@ export abstract class Hwc extends Base {
   @property({ type: Boolean })
   'force-prevent-rerender': boolean = false;
 
+  @property({ type: String })
+  template: string = '';
+
   @state()
   protected $i18n: { [key: string]: string } = {};
 
@@ -258,12 +261,111 @@ export abstract class Hwc extends Base {
     this.extractIconsFromTemplate(this.HTMLIconContainer, this.$i);
   }
 
+  protected resolveTemplateSource(): Element | null {
+    if (this.template && typeof document !== 'undefined') {
+      const trimmed = this.template.trim();
+
+      if (trimmed) {
+        let target: Element | null = trimmed.startsWith('#')
+          ? document.getElementById(trimmed.slice(1))
+          : document.getElementById(trimmed);
+
+        if (!target) {
+          try {
+            target = document.querySelector(trimmed);
+          } catch {
+            target = null;
+          }
+        }
+
+        if (target && target !== this && !target.contains(this)) {
+          return target;
+        }
+
+        return null;
+      }
+    }
+
+    return (
+      this.HTMLTemplateContainer ??
+      this.querySelector<HTMLTemplateElement>(':scope > template[data-fn="template"]')
+    );
+  }
+
+  protected cloneTemplateContent(): DocumentFragment | null {
+    const source = this.resolveTemplateSource();
+
+    if (!source || typeof document === 'undefined') {
+      return null;
+    }
+
+    if (source instanceof HTMLTemplateElement) {
+      return source.content.cloneNode(true) as DocumentFragment;
+    }
+
+    const fragment = document.createDocumentFragment();
+
+    for (const child of Array.from(source.childNodes)) {
+      fragment.appendChild(child.cloneNode(true));
+    }
+
+    const renderedInners = Array.from(fragment.querySelectorAll('[data-host-inner]'));
+
+    for (const el of renderedInners) {
+      if (!el.parentElement?.hasAttribute('force-prevent-rerender')) {
+        el.remove();
+      }
+    }
+
+    const walker = document.createTreeWalker(fragment, NodeFilter.SHOW_COMMENT);
+    const commentsToRemove: Comment[] = [];
+    let current = walker.nextNode();
+
+    while (current) {
+      const comment = current as Comment;
+      const text = comment.nodeValue ?? '';
+
+      if (text.startsWith('?lit$') || text === '?') {
+        commentsToRemove.push(comment);
+      }
+
+      current = walker.nextNode();
+    }
+
+    for (const comment of commentsToRemove) {
+      comment.remove();
+    }
+
+    return fragment;
+  }
+
   private parseTemplate(): void {
-    if (!this.HTMLTemplateContainer) {
+    const source = this.resolveTemplateSource();
+
+    if (!source) {
+      this.$template = '';
+
       return;
     }
 
-    this.$template = this.HTMLTemplateContainer.innerHTML.trim();
+    if (source instanceof HTMLTemplateElement) {
+      this.$template = source.innerHTML.trim();
+
+      return;
+    }
+
+    const fragment = this.cloneTemplateContent();
+
+    if (!fragment) {
+      this.$template = '';
+
+      return;
+    }
+
+    const container = document.createElement('div');
+
+    container.appendChild(fragment);
+    this.$template = container.innerHTML.trim();
   }
 
   protected parseConfig(): void {
@@ -388,7 +490,7 @@ export abstract class Hwc extends Base {
       this.parseIcons();
     }
 
-    if (this.HTMLTemplateContainer) {
+    if (this.HTMLTemplateContainer || this.template) {
       this.parseTemplate();
     }
 
@@ -414,6 +516,10 @@ export abstract class Hwc extends Base {
 
   protected override willUpdate(changedProperties: PropertyValues): void {
     super.willUpdate(changedProperties);
+
+    if (changedProperties.has('template')) {
+      this.parseTemplate();
+    }
 
     if (
       changedProperties.has('cls') &&
