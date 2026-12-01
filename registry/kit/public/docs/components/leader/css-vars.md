@@ -1,6 +1,6 @@
 # Leader — CSS Variables
 
-> Part of the [Leader](https://0build.dev/docs/components/leader.md) reference.
+> Part of the [Leader](https://next.0build.dev/docs/components/leader.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

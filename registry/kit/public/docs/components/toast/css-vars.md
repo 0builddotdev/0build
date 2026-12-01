@@ -1,6 +1,6 @@
 # Toast — CSS Variables
 
-> Part of the [Toast](https://0build.dev/docs/components/toast.md) reference.
+> Part of the [Toast](https://next.0build.dev/docs/components/toast.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

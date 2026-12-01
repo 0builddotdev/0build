@@ -1,6 +1,6 @@
 # Range Slider — CSS Classes
 
-> Part of the [Range Slider](https://0build.dev/docs/components/input-range.md) reference.
+> Part of the [Range Slider](https://next.0build.dev/docs/components/input-range.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

@@ -7,8 +7,8 @@
 
 ## Reference inventories
 
-- [CSS Variables (8)](https://0build.dev/docs/components/avatar/css-vars.md)
-- [CSS Classes (18)](https://0build.dev/docs/components/avatar/css-classes.md)
+- [CSS Variables (8)](https://next.0build.dev/docs/components/avatar/css-vars.md)
+- [CSS Classes (18)](https://next.0build.dev/docs/components/avatar/css-classes.md)
 
 ## Notes
 
@@ -17,9 +17,11 @@
 
 ## Guides
 
-- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
-- [Translating Components](https://0build.dev/docs/guides/i18n.md)
-- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
-- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
-- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
-- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
+- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
+- [Runtime](https://next.0build.dev/docs/guides/runtime.md)

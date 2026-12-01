@@ -1,6 +1,6 @@
 # Accordion — CSS Classes
 
-> Part of the [Accordion](https://0build.dev/docs/components/accordion.md) reference.
+> Part of the [Accordion](https://next.0build.dev/docs/components/accordion.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

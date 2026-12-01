@@ -1,0 +1,2727 @@
+{
+  "groups": [
+    {
+      "category": "layout",
+      "id": "aspect-ratio",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "aspect-ratio",
+              "value": "var(--aspect)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".aspect",
+          "variables": [
+            "--aspect"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "aspect-ratio",
+              "value": "1/1"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".aspect-square",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "aspect-ratio",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".aspect-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "aspect-ratio",
+              "value": "var(--aspect-video)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".aspect-video",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/aspect-ratio.css",
+        "src/css/constants/aspect-ratio.css",
+        "src/css/core-components/aspect-ratio.css"
+      ],
+      "title": "Aspect Ratio"
+    },
+    {
+      "category": "layout",
+      "id": "box-decoration-break",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "-webkit-box-decoration-break",
+              "value": "slice"
+            },
+            {
+              "prop": "box-decoration-break",
+              "value": "slice"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".box-decoration-slice",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "-webkit-box-decoration-break",
+              "value": "clone"
+            },
+            {
+              "prop": "box-decoration-break",
+              "value": "clone"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".box-decoration-clone",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/box-decoration-break.css"
+      ],
+      "title": "Box Decoration Break"
+    },
+    {
+      "category": "layout",
+      "id": "box-sizing",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "box-sizing",
+              "value": "border-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".box-border",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "box-sizing",
+              "value": "content-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".box-content",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/box-sizing.css"
+      ],
+      "title": "Box Sizing"
+    },
+    {
+      "category": "layout",
+      "id": "break-after",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-after",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-after-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-after",
+              "value": "avoid"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-after-avoid",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-after",
+              "value": "all"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-after-all",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-after",
+              "value": "avoid-page"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-after-avoid-page",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-after",
+              "value": "page"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-after-page",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-after",
+              "value": "left"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-after-left",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-after",
+              "value": "right"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-after-right",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-after",
+              "value": "column"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-after-column",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/break-after.css"
+      ],
+      "title": "Break After"
+    },
+    {
+      "category": "layout",
+      "id": "break-before",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-before",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-before-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-before",
+              "value": "avoid"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-before-avoid",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-before",
+              "value": "all"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-before-all",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-before",
+              "value": "avoid-page"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-before-avoid-page",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-before",
+              "value": "page"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-before-page",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-before",
+              "value": "left"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-before-left",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-before",
+              "value": "right"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-before-right",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-before",
+              "value": "column"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-before-column",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/break-before.css"
+      ],
+      "title": "Break Before"
+    },
+    {
+      "category": "layout",
+      "id": "break-inside",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-inside",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-inside-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-inside",
+              "value": "avoid"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-inside-avoid",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-inside",
+              "value": "avoid-page"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-inside-avoid-page",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "break-inside",
+              "value": "avoid-column"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-inside-avoid-column",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/break-inside.css"
+      ],
+      "title": "Break Inside"
+    },
+    {
+      "category": "layout",
+      "id": "clear",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "clear",
+              "value": "inline-start"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".clear-start",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "clear",
+              "value": "inline-end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".clear-end",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "clear",
+              "value": "left"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".clear-left",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "clear",
+              "value": "right"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".clear-right",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "clear",
+              "value": "both"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".clear-both",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "clear",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".clear-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/clear.css"
+      ],
+      "title": "Clear"
+    },
+    {
+      "category": "layout",
+      "id": "columns",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "columns",
+              "value": "var(--columns)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".columns",
+          "variables": [
+            "--columns"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "columns",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".columns-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "columns",
+              "value": "var(--container-3xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".columns-3xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "columns",
+              "value": "var(--container-2xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".columns-2xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "columns",
+              "value": "var(--container-xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".columns-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "columns",
+              "value": "var(--container-sm)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".columns-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "columns",
+              "value": "var(--container-md)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".columns-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "columns",
+              "value": "var(--container-lg)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".columns-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "columns",
+              "value": "var(--container-xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".columns-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "columns",
+              "value": "var(--container-2xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".columns-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "columns",
+              "value": "var(--container-3xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".columns-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "columns",
+              "value": "var(--container-4xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".columns-4xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "columns",
+              "value": "var(--container-5xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".columns-5xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "columns",
+              "value": "var(--container-6xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".columns-6xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "columns",
+              "value": "var(--container-7xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".columns-7xl",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/columns.css",
+        "src/css/constants/columns.css",
+        "src/css/core-components/columns.css"
+      ],
+      "title": "Columns"
+    },
+    {
+      "category": "layout",
+      "id": "display",
+      "notes": [
+        "Uses `.display-{value}` (for example `.display-flex`, `.display-hidden`) to avoid colliding with component or legacy classes."
+      ],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "block"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-block",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "inline-block"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-inline-block",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "inline"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-inline",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "flex"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-flex",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "inline-flex"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-inline-flex",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "table"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-table",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "inline-table"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-inline-table",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "table-caption"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-table-caption",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "table-cell"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-table-cell",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "table-column"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-table-column",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "table-column-group"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-table-column-group",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "table-footer-group"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-table-footer-group",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "table-header-group"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-table-header-group",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "table-row-group"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-table-row-group",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "table-row"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-table-row",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "flow-root"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-flow-root",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "grid"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-grid",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "inline-grid"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-inline-grid",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "contents"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-contents",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "list-item"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-list-item",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "display",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".display-hidden",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/display.css"
+      ],
+      "title": "Display"
+    },
+    {
+      "category": "layout",
+      "id": "float",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "float",
+              "value": "inline-start"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".float-start",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "float",
+              "value": "inline-end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".float-end",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "float",
+              "value": "right"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".float-right",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "float",
+              "value": "left"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".float-left",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "float",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".float-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/float.css"
+      ],
+      "title": "Float"
+    },
+    {
+      "category": "layout",
+      "id": "isolation",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "isolation",
+              "value": "isolate"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".isolate",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "isolation",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".isolation-auto",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/isolation.css"
+      ],
+      "title": "Isolation"
+    },
+    {
+      "category": "layout",
+      "id": "object-fit",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "object-fit",
+              "value": "contain"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".object-contain",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "object-fit",
+              "value": "cover"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".object-cover",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "object-fit",
+              "value": "fill"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".object-fill",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "object-fit",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".object-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "object-fit",
+              "value": "scale-down"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".object-scale-down",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/object-fit.css"
+      ],
+      "title": "Object Fit"
+    },
+    {
+      "category": "layout",
+      "id": "object-position",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "object-position",
+              "value": "var(--object-position)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".object-position",
+          "variables": [
+            "--object-position"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "object-position",
+              "value": "bottom"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".object-bottom",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "object-position",
+              "value": "center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".object-center",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "object-position",
+              "value": "left"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".object-left",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "object-position",
+              "value": "left bottom"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".object-left-bottom",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "object-position",
+              "value": "left top"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".object-left-top",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "object-position",
+              "value": "right"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".object-right",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "object-position",
+              "value": "right bottom"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".object-right-bottom",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "object-position",
+              "value": "right top"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".object-right-top",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "object-position",
+              "value": "top"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".object-top",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/object-position.css",
+        "src/css/constants/object-position.css"
+      ],
+      "title": "Object Position"
+    },
+    {
+      "category": "layout",
+      "id": "overflow",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overflow-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow",
+              "value": "hidden"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overflow-hidden",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow",
+              "value": "clip"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overflow-clip",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow",
+              "value": "visible"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overflow-visible",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow",
+              "value": "scroll"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overflow-scroll",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow-x",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overflow-x-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow-y",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overflow-y-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow-x",
+              "value": "hidden"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overflow-x-hidden",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow-y",
+              "value": "hidden"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overflow-y-hidden",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow-x",
+              "value": "clip"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overflow-x-clip",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow-y",
+              "value": "clip"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overflow-y-clip",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow-x",
+              "value": "visible"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overflow-x-visible",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow-y",
+              "value": "visible"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overflow-y-visible",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow-x",
+              "value": "scroll"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overflow-x-scroll",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow-y",
+              "value": "scroll"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overflow-y-scroll",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/overflow.css"
+      ],
+      "title": "Overflow"
+    },
+    {
+      "category": "layout",
+      "id": "overscroll-behavior",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overscroll-behavior",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overscroll-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overscroll-behavior",
+              "value": "contain"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overscroll-contain",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overscroll-behavior",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overscroll-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overscroll-behavior-y",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overscroll-y-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overscroll-behavior-y",
+              "value": "contain"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overscroll-y-contain",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overscroll-behavior-y",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overscroll-y-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overscroll-behavior-x",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overscroll-x-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overscroll-behavior-x",
+              "value": "contain"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overscroll-x-contain",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overscroll-behavior-x",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overscroll-x-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/overscroll-behavior.css"
+      ],
+      "title": "Overscroll Behavior"
+    },
+    {
+      "category": "layout",
+      "id": "position",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "position",
+              "value": "static"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".static",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "position",
+              "value": "fixed"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".fixed",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "position",
+              "value": "absolute"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".absolute",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "position",
+              "value": "relative"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".relative",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "position",
+              "value": "sticky"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".sticky",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/position.css"
+      ],
+      "title": "Position"
+    },
+    {
+      "category": "layout",
+      "id": "inset",
+      "notes": [
+        "Value-driven `.inset`, `.inset-x`, and `.inset-y` multiply by `var(--spacing)`; bracketed `.[inset]`, `.[inset-x]`, and `.[inset-y]` accept raw CSS lengths or percentages."
+      ],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "inset",
+              "value": "calc(var(--spacing) * var(--inset))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".inset",
+          "variables": [
+            "--inset"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "inset-inline-start",
+              "value": "calc(var(--spacing) * var(--start))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".start",
+          "variables": [
+            "--start"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "inset-inline-end",
+              "value": "calc(var(--spacing) * var(--end))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".end",
+          "variables": [
+            "--end"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "inset-inline",
+              "value": "calc(var(--spacing) * var(--inset-x))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".inset-x",
+          "variables": [
+            "--inset-x"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "inset-block",
+              "value": "calc(var(--spacing) * var(--inset-y))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".inset-y",
+          "variables": [
+            "--inset-y"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "inset",
+              "value": "var(--inset)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[inset]",
+          "variables": [
+            "--inset"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "inset-inline-start",
+              "value": "var(--start)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[start]",
+          "variables": [
+            "--start"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "inset-inline-end",
+              "value": "var(--end)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[end]",
+          "variables": [
+            "--end"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "inset-inline",
+              "value": "var(--inset-x)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[inset-x]",
+          "variables": [
+            "--inset-x"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "inset-block",
+              "value": "var(--inset-y)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[inset-y]",
+          "variables": [
+            "--inset-y"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "top",
+              "value": "100%"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".top-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "top",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".top-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "right",
+              "value": "100%"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".right-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "right",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".right-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "bottom",
+              "value": "100%"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bottom-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "bottom",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bottom-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "left",
+              "value": "100%"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".left-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "left",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".left-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "inset",
+              "value": "100%"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".inset-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "inset",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".inset-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "inset-inline",
+              "value": "100%"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".inset-x-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "inset-block",
+              "value": "100%"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".inset-y-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "inset-inline-start",
+              "value": "100%"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".start-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "inset-inline-end",
+              "value": "100%"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".end-full",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/inset.css",
+        "src/css/constants/inset.css"
+      ],
+      "title": "Inset"
+    },
+    {
+      "category": "layout",
+      "id": "top",
+      "notes": [
+        "`.top` is scaled by `var(--spacing)`; `.[top]` takes a raw CSS length or percentage."
+      ],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "top",
+              "value": "calc(var(--spacing) * var(--top))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".top",
+          "variables": [
+            "--top"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "top",
+              "value": "var(--top)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[top]",
+          "variables": [
+            "--top"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/top.css"
+      ],
+      "title": "Top"
+    },
+    {
+      "category": "layout",
+      "id": "right",
+      "notes": [
+        "`.right` is scaled by `var(--spacing)`; `.[right]` takes a raw CSS length or percentage."
+      ],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "right",
+              "value": "calc(var(--spacing) * var(--right))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".right",
+          "variables": [
+            "--right"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "right",
+              "value": "var(--right)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[right]",
+          "variables": [
+            "--right"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/right.css"
+      ],
+      "title": "Right"
+    },
+    {
+      "category": "layout",
+      "id": "bottom",
+      "notes": [
+        "`.bottom` is scaled by `var(--spacing)`; `.[bottom]` takes a raw CSS length or percentage."
+      ],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "bottom",
+              "value": "calc(var(--spacing) * var(--bottom))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".bottom",
+          "variables": [
+            "--bottom"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "bottom",
+              "value": "var(--bottom)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[bottom]",
+          "variables": [
+            "--bottom"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/bottom.css"
+      ],
+      "title": "Bottom"
+    },
+    {
+      "category": "layout",
+      "id": "left",
+      "notes": [
+        "`.left` is scaled by `var(--spacing)`; `.[left]` takes a raw CSS length or percentage."
+      ],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "left",
+              "value": "calc(var(--spacing) * var(--left))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".left",
+          "variables": [
+            "--left"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "left",
+              "value": "var(--left)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[left]",
+          "variables": [
+            "--left"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/left.css"
+      ],
+      "title": "Left"
+    },
+    {
+      "category": "layout",
+      "id": "visibility",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "visibility",
+              "value": "visible"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".visible",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "visibility",
+              "value": "hidden"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".invisible",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "visibility",
+              "value": "collapse"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".collapse",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/visibility.css"
+      ],
+      "title": "Visibility"
+    },
+    {
+      "category": "layout",
+      "id": "z-index",
+      "notes": [
+        "`.z` uses the raw integer provided in `--z` (not multiplied by `var(--spacing)`)."
+      ],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "z-index",
+              "value": "var(--z)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".z",
+          "variables": [
+            "--z"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "z-index",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".z-auto",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/z-index.css",
+        "src/css/constants/z-index.css"
+      ],
+      "title": "Z Index"
+    }
+  ],
+  "id": "layout",
+  "order": 1,
+  "summary": "Display, positioning, insets, overflow, columns, object fit, visibility, and z-index.",
+  "title": "Layout"
+}

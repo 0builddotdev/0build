@@ -1,6 +1,6 @@
 # Key-Value Editor — CSS Classes
 
-> Part of the [Key-Value Editor](https://0build.dev/docs/components/keyval.md) reference.
+> Part of the [Key-Value Editor](https://next.0build.dev/docs/components/keyval.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

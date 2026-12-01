@@ -7,8 +7,8 @@
 
 ## Reference inventories
 
-- [CSS Variables (20)](https://0build.dev/docs/components/slidenav/css-vars.md)
-- [CSS Classes (3)](https://0build.dev/docs/components/slidenav/css-classes.md)
+- [CSS Variables (20)](https://next.0build.dev/docs/components/slidenav/css-vars.md)
+- [CSS Classes (3)](https://next.0build.dev/docs/components/slidenav/css-classes.md)
 
 ## Notes
 
@@ -16,15 +16,17 @@
 
 ## Guides
 
-- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
-- [Translating Components](https://0build.dev/docs/guides/i18n.md)
-- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
-- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
-- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
-- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
+- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
+- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
 
 ## Related
 
-- [Slider](https://0build.dev/docs/components/slider.md)
-- [Slideshow](https://0build.dev/docs/components/slideshow.md)
-- [Lightbox](https://0build.dev/docs/components/lightbox.md)
+- [Slider](https://next.0build.dev/docs/components/slider.md)
+- [Slideshow](https://next.0build.dev/docs/components/slideshow.md)
+- [Lightbox](https://next.0build.dev/docs/components/lightbox.md)

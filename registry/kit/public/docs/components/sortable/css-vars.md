@@ -1,6 +1,6 @@
 # Sortable — CSS Variables
 
-> Part of the [Sortable](https://0build.dev/docs/components/sortable.md) reference.
+> Part of the [Sortable](https://next.0build.dev/docs/components/sortable.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

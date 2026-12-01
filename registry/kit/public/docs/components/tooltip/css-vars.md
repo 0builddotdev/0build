@@ -1,6 +1,6 @@
 # Tooltip — CSS Variables
 
-> Part of the [Tooltip](https://0build.dev/docs/components/tooltip.md) reference.
+> Part of the [Tooltip](https://next.0build.dev/docs/components/tooltip.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

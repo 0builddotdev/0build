@@ -1,6 +1,6 @@
 # Form — CSS Classes
 
-> Part of the [Form](https://0build.dev/docs/components/form.md) reference.
+> Part of the [Form](https://next.0build.dev/docs/components/form.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

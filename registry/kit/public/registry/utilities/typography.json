@@ -1,0 +1,2900 @@
+{
+  "groups": [
+    {
+      "category": "typography",
+      "id": "color",
+      "notes": [
+        "Supports `dark:` for dark mode and `/o` opacity variants via `color-opacity`."
+      ],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "color",
+              "value": "var(--color)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".color",
+          "variables": [
+            "--color"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "color",
+              "value": "var(--dark-color)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:color",
+          "variables": [
+            "--dark-color"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/color.css"
+      ],
+      "title": "Color"
+    },
+    {
+      "category": "typography",
+      "id": "color-opacity",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "color",
+              "value": "color-mix(in oklab, var(--color) var(--color-o, 100%), transparent)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".color/o",
+          "variables": [
+            "--color",
+            "--color-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "color",
+              "value": "color-mix( in oklab, var(--dark-color) var(--dark-color-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:color/o",
+          "variables": [
+            "--dark-color",
+            "--dark-color-o"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/color-opacity.css"
+      ],
+      "title": "Color Opacity"
+    },
+    {
+      "category": "typography",
+      "id": "content",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "content",
+              "value": "var(--content-before, '')"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".content-before::before",
+          "variables": [
+            "--content-before"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "content",
+              "value": "var(--content-after, '')"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".content-after::after",
+          "variables": [
+            "--content-after"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "content",
+              "value": "var(--dark-content-before, '')"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:content-before::before",
+          "variables": [
+            "--dark-content-before"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "content",
+              "value": "var(--dark-content-after, '')"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:content-after::after",
+          "variables": [
+            "--dark-content-after"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "content",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".content-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/content.css",
+        "src/css/constants/content.css"
+      ],
+      "title": "Content"
+    },
+    {
+      "category": "typography",
+      "id": "font-family",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-family",
+              "value": "var(--font-family)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".font-family",
+          "variables": [
+            "--font-family"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-family",
+              "value": "var(--font-family-mono)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".font-mono",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-family",
+              "value": "var(--font-family-sans)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".font-sans",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-family",
+              "value": "var(--font-family-serif)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".font-serif",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/font-family.css",
+        "src/css/core-components/font-family.css"
+      ],
+      "title": "Font Family"
+    },
+    {
+      "category": "typography",
+      "id": "font-size",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-size",
+              "value": "var(--font-size)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".font-size",
+          "variables": [
+            "--font-size"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-size",
+              "value": "var(--font-size-xs)"
+            },
+            {
+              "prop": "line-height",
+              "value": "var(--font-size-xs--line-height)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-size",
+              "value": "var(--font-size-sm)"
+            },
+            {
+              "prop": "line-height",
+              "value": "var(--font-size-sm--line-height)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-size",
+              "value": "var(--font-size-base)"
+            },
+            {
+              "prop": "line-height",
+              "value": "var(--font-size-base--line-height)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-base",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-size",
+              "value": "var(--font-size-lg)"
+            },
+            {
+              "prop": "line-height",
+              "value": "var(--font-size-lg--line-height)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-size",
+              "value": "var(--font-size-xl)"
+            },
+            {
+              "prop": "line-height",
+              "value": "var(--font-size-xl--line-height)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-size",
+              "value": "var(--font-size-2xl)"
+            },
+            {
+              "prop": "line-height",
+              "value": "var(--font-size-2xl--line-height)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-size",
+              "value": "var(--font-size-3xl)"
+            },
+            {
+              "prop": "line-height",
+              "value": "var(--font-size-3xl--line-height)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-size",
+              "value": "var(--font-size-4xl)"
+            },
+            {
+              "prop": "line-height",
+              "value": "var(--font-size-4xl--line-height)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-4xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-size",
+              "value": "var(--font-size-5xl)"
+            },
+            {
+              "prop": "line-height",
+              "value": "var(--font-size-5xl--line-height)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-5xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-size",
+              "value": "var(--font-size-6xl)"
+            },
+            {
+              "prop": "line-height",
+              "value": "var(--font-size-6xl--line-height)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-6xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-size",
+              "value": "var(--font-size-7xl)"
+            },
+            {
+              "prop": "line-height",
+              "value": "var(--font-size-7xl--line-height)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-7xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-size",
+              "value": "var(--font-size-8xl)"
+            },
+            {
+              "prop": "line-height",
+              "value": "var(--font-size-8xl--line-height)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-8xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-size",
+              "value": "var(--font-size-9xl)"
+            },
+            {
+              "prop": "line-height",
+              "value": "var(--font-size-9xl--line-height)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-9xl",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/font-size.css",
+        "src/css/core-components/font-size.css"
+      ],
+      "title": "Font Size"
+    },
+    {
+      "category": "typography",
+      "id": "font-smoothing",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "-webkit-font-smoothing",
+              "value": "antialiased"
+            },
+            {
+              "prop": "-moz-osx-font-smoothing",
+              "value": "grayscale"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".antialiased",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "-webkit-font-smoothing",
+              "value": "auto"
+            },
+            {
+              "prop": "-moz-osx-font-smoothing",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".subpixel-antialiased",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/font-smoothing.css"
+      ],
+      "title": "Font Smoothing"
+    },
+    {
+      "category": "typography",
+      "id": "font-style",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-style",
+              "value": "italic"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".italic",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-style",
+              "value": "normal"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".not-italic",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/font-style.css"
+      ],
+      "title": "Font Style"
+    },
+    {
+      "category": "typography",
+      "id": "font-variant-numeric",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-variant-numeric",
+              "value": "normal"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".normal-nums",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-ordinal",
+              "value": "ordinal"
+            },
+            {
+              "prop": "font-variant-numeric",
+              "value": "var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".ordinal",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-slashed-zero",
+              "value": "slashed-zero"
+            },
+            {
+              "prop": "font-variant-numeric",
+              "value": "var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".slashed-zero",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-numeric-figure",
+              "value": "lining-nums"
+            },
+            {
+              "prop": "font-variant-numeric",
+              "value": "var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".lining-nums",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-numeric-figure",
+              "value": "oldstyle-nums"
+            },
+            {
+              "prop": "font-variant-numeric",
+              "value": "var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".oldstyle-nums",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-numeric-spacing",
+              "value": "proportional-nums"
+            },
+            {
+              "prop": "font-variant-numeric",
+              "value": "var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".proportional-nums",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-numeric-spacing",
+              "value": "tabular-nums"
+            },
+            {
+              "prop": "font-variant-numeric",
+              "value": "var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".tabular-nums",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-numeric-fraction",
+              "value": "diagonal-fractions"
+            },
+            {
+              "prop": "font-variant-numeric",
+              "value": "var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".diagonal-fractions",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-numeric-fraction",
+              "value": "stacked-fractions"
+            },
+            {
+              "prop": "font-variant-numeric",
+              "value": "var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".stacked-fractions",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/font-variant-numeric.css",
+        "src/css/core-components/font-variant-numeric.css"
+      ],
+      "title": "Font Variant Numeric"
+    },
+    {
+      "category": "typography",
+      "id": "font-weight",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-weight",
+              "value": "900"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".font-black",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-weight",
+              "value": "700"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".font-bold",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-weight",
+              "value": "800"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".font-extrabold",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-weight",
+              "value": "200"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".font-extralight",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-weight",
+              "value": "300"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".font-light",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-weight",
+              "value": "500"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".font-medium",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-weight",
+              "value": "400"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".font-normal",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-weight",
+              "value": "600"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".font-semibold",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "font-weight",
+              "value": "100"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".font-thin",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/font-weight.css"
+      ],
+      "title": "Font Weight"
+    },
+    {
+      "category": "typography",
+      "id": "hyphens",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "-webkit-hyphens",
+              "value": "none"
+            },
+            {
+              "prop": "hyphens",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".hyphens-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "-webkit-hyphens",
+              "value": "manual"
+            },
+            {
+              "prop": "hyphens",
+              "value": "manual"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".hyphens-manual",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "-webkit-hyphens",
+              "value": "auto"
+            },
+            {
+              "prop": "hyphens",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".hyphens-auto",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/hyphens.css"
+      ],
+      "title": "Hyphens"
+    },
+    {
+      "category": "typography",
+      "id": "letter-spacing",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "letter-spacing",
+              "value": "var(--tracking)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".tracking",
+          "variables": [
+            "--tracking"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "letter-spacing",
+              "value": "-0em"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".-tracking-normal",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "letter-spacing",
+              "value": "0.025em"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".-tracking-tight",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "letter-spacing",
+              "value": "0.05em"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".-tracking-tighter",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "letter-spacing",
+              "value": "-0.025em"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".-tracking-wide",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "letter-spacing",
+              "value": "-0.05em"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".-tracking-wider",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "letter-spacing",
+              "value": "-0.1em"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".-tracking-widest",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "letter-spacing",
+              "value": "0em"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".tracking-normal",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "letter-spacing",
+              "value": "-0.025em"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".tracking-tight",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "letter-spacing",
+              "value": "-0.05em"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".tracking-tighter",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "letter-spacing",
+              "value": "0.025em"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".tracking-wide",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "letter-spacing",
+              "value": "0.05em"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".tracking-wider",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "letter-spacing",
+              "value": "0.1em"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".tracking-widest",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/letter-spacing.css",
+        "src/css/constants/letter-spacing.css"
+      ],
+      "title": "Letter Spacing"
+    },
+    {
+      "category": "typography",
+      "id": "line-clamp",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow",
+              "value": "hidden"
+            },
+            {
+              "prop": "display",
+              "value": "-webkit-box"
+            },
+            {
+              "prop": "-webkit-box-orient",
+              "value": "vertical"
+            },
+            {
+              "prop": "-webkit-line-clamp",
+              "value": "1"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".line-clamp-1",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow",
+              "value": "hidden"
+            },
+            {
+              "prop": "display",
+              "value": "-webkit-box"
+            },
+            {
+              "prop": "-webkit-box-orient",
+              "value": "vertical"
+            },
+            {
+              "prop": "-webkit-line-clamp",
+              "value": "2"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".line-clamp-2",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow",
+              "value": "hidden"
+            },
+            {
+              "prop": "display",
+              "value": "-webkit-box"
+            },
+            {
+              "prop": "-webkit-box-orient",
+              "value": "vertical"
+            },
+            {
+              "prop": "-webkit-line-clamp",
+              "value": "3"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".line-clamp-3",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow",
+              "value": "hidden"
+            },
+            {
+              "prop": "display",
+              "value": "-webkit-box"
+            },
+            {
+              "prop": "-webkit-box-orient",
+              "value": "vertical"
+            },
+            {
+              "prop": "-webkit-line-clamp",
+              "value": "4"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".line-clamp-4",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow",
+              "value": "hidden"
+            },
+            {
+              "prop": "display",
+              "value": "-webkit-box"
+            },
+            {
+              "prop": "-webkit-box-orient",
+              "value": "vertical"
+            },
+            {
+              "prop": "-webkit-line-clamp",
+              "value": "5"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".line-clamp-5",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow",
+              "value": "hidden"
+            },
+            {
+              "prop": "display",
+              "value": "-webkit-box"
+            },
+            {
+              "prop": "-webkit-box-orient",
+              "value": "vertical"
+            },
+            {
+              "prop": "-webkit-line-clamp",
+              "value": "6"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".line-clamp-6",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow",
+              "value": "visible"
+            },
+            {
+              "prop": "display",
+              "value": "block"
+            },
+            {
+              "prop": "-webkit-box-orient",
+              "value": "horizontal"
+            },
+            {
+              "prop": "-webkit-line-clamp",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".line-clamp-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/line-clamp.css"
+      ],
+      "title": "Line Clamp"
+    },
+    {
+      "category": "typography",
+      "id": "line-height",
+      "notes": [
+        "`.leading` multiplies `--leading` by `var(--spacing)`; `.[leading]` takes a raw unitless or length value."
+      ],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "line-height",
+              "value": "calc(var(--spacing) * var(--leading))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".leading",
+          "variables": [
+            "--leading"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "line-height",
+              "value": "var(--leading)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[leading]",
+          "variables": [
+            "--leading"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "line-height",
+              "value": "2"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".leading-loose",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "line-height",
+              "value": "1"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".leading-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "line-height",
+              "value": "1.5"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".leading-normal",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "line-height",
+              "value": "1.625"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".leading-relaxed",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "line-height",
+              "value": "1.375"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".leading-snug",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "line-height",
+              "value": "1.25"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".leading-tight",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/line-height.css",
+        "src/css/constants/line-height.css"
+      ],
+      "title": "Line Height"
+    },
+    {
+      "category": "typography",
+      "id": "list-style-image",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "list-style-image",
+              "value": "var(--list-image)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".list-image",
+          "variables": [
+            "--list-image"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "list-style-image",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".list-image-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/list-style-image.css",
+        "src/css/constants/list-style-image.css"
+      ],
+      "title": "List Style Image"
+    },
+    {
+      "category": "typography",
+      "id": "list-style-position",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "list-style-position",
+              "value": "inside"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".list-inside",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "list-style-position",
+              "value": "outside"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".list-outside",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/list-style-position.css"
+      ],
+      "title": "List Style Position"
+    },
+    {
+      "category": "typography",
+      "id": "list-style-type",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "list-style-type",
+              "value": "var(--list)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".list",
+          "variables": [
+            "--list"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "list-style-type",
+              "value": "decimal"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".list-decimal",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "list-style-type",
+              "value": "disc"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".list-disc",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "list-style-type",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".list-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/list-style-type.css",
+        "src/css/constants/list-style-type.css"
+      ],
+      "title": "List Style Type"
+    },
+    {
+      "category": "typography",
+      "id": "overflow-wrap",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow-wrap",
+              "value": "break-word"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".wrap-break-word",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow-wrap",
+              "value": "anywhere"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".wrap-anywhere",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow-wrap",
+              "value": "normal"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".wrap-normal",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/overflow-wrap.css"
+      ],
+      "title": "Overflow Wrap"
+    },
+    {
+      "category": "typography",
+      "id": "text-align",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-align",
+              "value": "left"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-left",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-align",
+              "value": "center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-center",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-align",
+              "value": "right"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-right",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-align",
+              "value": "justify"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-justify",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-align",
+              "value": "start"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-start",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-align",
+              "value": "end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-end",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/text-align.css"
+      ],
+      "title": "Text Align"
+    },
+    {
+      "category": "typography",
+      "id": "text-decoration-color",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-decoration-color",
+              "value": "var(--decoration)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".decoration",
+          "variables": [
+            "--decoration"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "text-decoration-color",
+              "value": "var(--dark-decoration)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:decoration",
+          "variables": [
+            "--dark-decoration"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-decoration-color",
+              "value": "inherit"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".decoration-inherit",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-decoration-color",
+              "value": "currentColor"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".decoration-current",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-decoration-color",
+              "value": "transparent"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".decoration-transparent",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/text-decoration-color.css",
+        "src/css/constants/text-decoration-color.css"
+      ],
+      "title": "Text Decoration Color"
+    },
+    {
+      "category": "typography",
+      "id": "text-decoration-color-opacity",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-decoration-color",
+              "value": "color-mix( in oklab, var(--decoration) var(--decoration-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".decoration/o",
+          "variables": [
+            "--decoration",
+            "--decoration-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "text-decoration-color",
+              "value": "color-mix( in oklab, var(--dark-decoration) var(--dark-decoration-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:decoration/o",
+          "variables": [
+            "--dark-decoration",
+            "--dark-decoration-o"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/text-decoration-color-opacity.css"
+      ],
+      "title": "Text Decoration Color Opacity"
+    },
+    {
+      "category": "typography",
+      "id": "text-decoration-line",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-decoration-line",
+              "value": "underline"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".underline",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-decoration-line",
+              "value": "overline"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".overline",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-decoration-line",
+              "value": "line-through"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".line-through",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-decoration-line",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".no-underline",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/text-decoration-line.css"
+      ],
+      "title": "Text Decoration Line"
+    },
+    {
+      "category": "typography",
+      "id": "text-decoration-style",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-decoration-style",
+              "value": "solid"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".decoration-solid",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-decoration-style",
+              "value": "double"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".decoration-double",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-decoration-style",
+              "value": "dotted"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".decoration-dotted",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-decoration-style",
+              "value": "dashed"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".decoration-dashed",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-decoration-style",
+              "value": "wavy"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".decoration-wavy",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/text-decoration-style.css"
+      ],
+      "title": "Text Decoration Style"
+    },
+    {
+      "category": "typography",
+      "id": "text-decoration-thickness",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-decoration-thickness",
+              "value": "var(--decoration-thickness)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".decoration-thickness",
+          "variables": [
+            "--decoration-thickness"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-decoration-thickness",
+              "value": "from-font"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".decoration-from-font",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-decoration-thickness",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".decoration-auto",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/text-decoration-thickness.css",
+        "src/css/constants/text-decoration-thickness.css"
+      ],
+      "title": "Text Decoration Thickness"
+    },
+    {
+      "category": "typography",
+      "id": "text-indent",
+      "notes": [
+        "`.indent` multiplies `--indent` by `var(--spacing)`; `.[indent]` accepts raw values."
+      ],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-indent",
+              "value": "calc(var(--spacing) * var(--indent))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".indent",
+          "variables": [
+            "--indent"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-indent",
+              "value": "var(--indent)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[indent]",
+          "variables": [
+            "--indent"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/text-indent.css"
+      ],
+      "title": "Text Indent"
+    },
+    {
+      "category": "typography",
+      "id": "text-overflow",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow",
+              "value": "hidden"
+            },
+            {
+              "prop": "text-overflow",
+              "value": "ellipsis"
+            },
+            {
+              "prop": "white-space",
+              "value": "nowrap"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".truncate",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-overflow",
+              "value": "ellipsis"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-ellipsis",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-overflow",
+              "value": "clip"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-clip",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/text-overflow.css"
+      ],
+      "title": "Text Overflow"
+    },
+    {
+      "category": "typography",
+      "id": "text-transform",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-transform",
+              "value": "uppercase"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".uppercase",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-transform",
+              "value": "lowercase"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".lowercase",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-transform",
+              "value": "capitalize"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".capitalize",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-transform",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".normal-case",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/text-transform.css"
+      ],
+      "title": "Text Transform"
+    },
+    {
+      "category": "typography",
+      "id": "text-underline-offset",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-underline-offset",
+              "value": "var(--underline-offset)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".underline-offset",
+          "variables": [
+            "--underline-offset"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-underline-offset",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".underline-offset-auto",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/text-underline-offset.css",
+        "src/css/constants/text-underline-offset.css"
+      ],
+      "title": "Text Underline Offset"
+    },
+    {
+      "category": "typography",
+      "id": "text-wrap",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-wrap",
+              "value": "wrap"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-wrap",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-wrap",
+              "value": "nowrap"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-nowrap",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-wrap",
+              "value": "balance"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-balance",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "text-wrap",
+              "value": "pretty"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".text-pretty",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/text-wrap.css"
+      ],
+      "title": "Text Wrap"
+    },
+    {
+      "category": "typography",
+      "id": "vertical-align",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "vertical-align",
+              "value": "var(--align)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".align",
+          "variables": [
+            "--align"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "vertical-align",
+              "value": "baseline"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".align-baseline",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "vertical-align",
+              "value": "top"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".align-top",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "vertical-align",
+              "value": "middle"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".align-middle",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "vertical-align",
+              "value": "bottom"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".align-bottom",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "vertical-align",
+              "value": "text-top"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".align-text-top",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "vertical-align",
+              "value": "text-bottom"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".align-text-bottom",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "vertical-align",
+              "value": "sub"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".align-sub",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "vertical-align",
+              "value": "super"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".align-super",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/vertical-align.css",
+        "src/css/constants/vertical-align.css"
+      ],
+      "title": "Vertical Align"
+    },
+    {
+      "category": "typography",
+      "id": "white-space",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "white-space",
+              "value": "normal"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".whitespace-normal",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "white-space",
+              "value": "nowrap"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".whitespace-nowrap",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "white-space",
+              "value": "pre"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".whitespace-pre",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "white-space",
+              "value": "pre-line"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".whitespace-pre-line",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "white-space",
+              "value": "pre-wrap"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".whitespace-pre-wrap",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "white-space",
+              "value": "break-spaces"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".whitespace-break-spaces",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/white-space.css"
+      ],
+      "title": "White Space"
+    },
+    {
+      "category": "typography",
+      "id": "word-break",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow-wrap",
+              "value": "normal"
+            },
+            {
+              "prop": "word-break",
+              "value": "normal"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-normal",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "overflow-wrap",
+              "value": "break-word"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-words",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "word-break",
+              "value": "break-all"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-all",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "word-break",
+              "value": "keep-all"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".break-keep",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/word-break.css"
+      ],
+      "title": "Word Break"
+    }
+  ],
+  "id": "typography",
+  "order": 5,
+  "summary": "Font family, size, weight, text color, decoration, alignment, wrapping, and list styles.",
+  "title": "Typography"
+}

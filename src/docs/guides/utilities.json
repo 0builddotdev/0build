@@ -1,0 +1,46 @@
+{
+  "$schema": "../schema/guide.v1.json",
+  "id": "utilities",
+  "title": "Utilities",
+  "order": 7,
+  "summary": "Value-driven CSS utilities, bracketed raw values, shorthand syntax, dark mode, opacity mixes, and runtime states.",
+  "blocks": [
+    {
+      "type": "text",
+      "md": "0build utilities pair one generic class per property with a CSS custom property so the stylesheet stays compact without a build step. Scaled utilities (such as `.m` and `.p`) multiply by `var(--spacing)`; bracketed utilities (such as `.[m]` and `.[p]`) accept raw CSS values."
+    },
+    {
+      "type": "table",
+      "columns": ["Class token", "CSS variable", "Behavior"],
+      "rows": [
+        ["`m`", "`--m`", "Scaled by `var(--spacing)`"],
+        ["`[m]`", "`--m`", "Raw CSS value (no spacing scale)"],
+        ["`sm:m`", "`--sm-m`", "Wrapped in `@media (min-width: 40rem)`"],
+        ["`dark:bg`", "`--dark-bg`", "Scoped under `.dark` ancestor"],
+        ["`bg/o`", "`--bg`, `--bg-o`", "`color-mix` with opacity percentage"],
+        ["`dark:sm:bg:hover`", "`--dark-sm-bg-hover`", "Generated on demand by `zRuntime`"]
+      ]
+    },
+    {
+      "type": "text",
+      "md": "Token order is fixed: optional `dark:` first, then breakpoint prefix (`sm:`, `md:`, `lg:`, `xl:`, `2xl:`), then the base class, then state (`:hover`, `:focus-visible`, etc.) and pseudo-element (`::before`, `::after`)."
+    },
+    {
+      "type": "snippet",
+      "file": "utilities/01-syntax.html"
+    },
+    {
+      "type": "text",
+      "md": "Any token containing `=` is expanded by the `inline-vars` runtime plugin into its class and inline variable: color tokens such as `bg=pink-500` resolve to `var(--color-pink-500)`, `/o` splits `color/opacity`, and non-numeric values on scaled keys (like `m=4px`) automatically redirect to `.[m]`. One-off CSS properties not in the built-in utility set can use `[property]={value}`."
+    },
+    {
+      "type": "snippet",
+      "file": "utilities/02-interactive.html"
+    },
+    {
+      "type": "note",
+      "variant": "note",
+      "md": "Pseudo-elements require a paired `content-before` or `content-after` class so the browser generates the pseudo-box. Include `z-not-ready` on `<html>` when using pseudo-elements or `=` shorthands to avoid layout shift before `zRuntime` injects styles."
+    }
+  ]
+}

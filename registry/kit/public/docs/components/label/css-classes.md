@@ -1,6 +1,6 @@
 # Label — CSS Classes
 
-> Part of the [Label](https://0build.dev/docs/components/label.md) reference.
+> Part of the [Label](https://next.0build.dev/docs/components/label.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

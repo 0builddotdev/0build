@@ -1,0 +1,225 @@
+{
+  "groups": [
+    {
+      "category": "svg",
+      "id": "fill",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "fill",
+              "value": "var(--fill)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".fill",
+          "variables": [
+            "--fill"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "fill",
+              "value": "var(--dark-fill)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:fill",
+          "variables": [
+            "--dark-fill"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/fill.css"
+      ],
+      "title": "Fill"
+    },
+    {
+      "category": "svg",
+      "id": "fill-opacity",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "fill",
+              "value": "color-mix(in oklab, var(--fill) var(--fill-o, 100%), transparent)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".fill/o",
+          "variables": [
+            "--fill",
+            "--fill-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "fill",
+              "value": "color-mix( in oklab, var(--dark-fill) var(--dark-fill-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:fill/o",
+          "variables": [
+            "--dark-fill",
+            "--dark-fill-o"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/fill-opacity.css"
+      ],
+      "title": "Fill Opacity"
+    },
+    {
+      "category": "svg",
+      "id": "stroke",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "stroke",
+              "value": "var(--stroke)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".stroke",
+          "variables": [
+            "--stroke"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "stroke",
+              "value": "var(--dark-stroke)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:stroke",
+          "variables": [
+            "--dark-stroke"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/stroke.css"
+      ],
+      "title": "Stroke"
+    },
+    {
+      "category": "svg",
+      "id": "stroke-opacity",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "stroke",
+              "value": "color-mix( in oklab, var(--stroke) var(--stroke-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".stroke/o",
+          "variables": [
+            "--stroke",
+            "--stroke-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "stroke",
+              "value": "color-mix( in oklab, var(--dark-stroke) var(--dark-stroke-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:stroke/o",
+          "variables": [
+            "--dark-stroke",
+            "--dark-stroke-o"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/stroke-opacity.css"
+      ],
+      "title": "Stroke Opacity"
+    },
+    {
+      "category": "svg",
+      "id": "stroke-width",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "stroke-width",
+              "value": "var(--stroke-w)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".stroke-w",
+          "variables": [
+            "--stroke-w"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/stroke-width.css"
+      ],
+      "title": "Stroke Width"
+    }
+  ],
+  "id": "svg",
+  "order": 14,
+  "summary": "SVG fill, fill opacity, stroke, stroke opacity, and stroke width utilities.",
+  "title": "SVG"
+}

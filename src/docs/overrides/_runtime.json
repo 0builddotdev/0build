@@ -1,0 +1,46 @@
+{
+  "api": {
+    "debug": "Boolean flag enabling per-plugin diagnostics in the browser console during development.",
+    "safelist": "Array of class strings or descriptor objects to pre-generate even when absent from the initial DOM.",
+    "customRules": "Array of custom `Rule` definitions merged ahead of style generation (matching selectors replace built-ins).",
+    "refresh": "Clears the internal rule cache and runs style generation from scratch.",
+    "regenerate": "Re-runs style generation while preserving the existing rule cache.",
+    "getCache": "Returns the internal `Map` of compiled CSS rules keyed by class, state, theme, and breakpoint.",
+    "getRules": "Returns the merged array of active built-in and custom `Rule` definitions.",
+    "decoder": "Parses a raw utility class token into a structured `ParsedClass` descriptor.",
+    "encoder": "Serializes a `ParsedClass` descriptor back into a utility class token string.",
+    "escaper": "Escapes special CSS selector characters (such as `:`, `[`, `]`, `/`) for generated rules.",
+    "variable": "Computes the expected CSS custom property name for a class, breakpoint, theme, and state."
+  },
+  "plugins": {
+    "cls-prevention": "Dispatches `z-runtime:init` / `z-runtime:ready` and swaps `z-not-ready` to `z-ready` on `<html>` after CSS injection.",
+    "custom-rules": "Validates and merges `window.zRuntime.customRules` into the active rule list.",
+    "inline-vars": "Expands `class=value` shorthands (colors, `/o` opacity, auto-bracketed scale redirects) into inline CSS variables and reports missing variables in debug mode.",
+    "dom-extractor": "Scans `[class]` elements for interactive pseudo-class/pseudo-element tokens and warns when paired `content-before`/`content-after` classes are missing.",
+    "safelist": "Expands `window.zRuntime.safelist` strings and `{ class, states, prefixes, dark }` combinations into compiled classes.",
+    "arbitrary-properties": "Parses `[property]={value}` tokens (including dark, breakpoint, and state variants) and registers one-off rules into `@layer utilities`."
+  },
+  "pluginHooks": {
+    "onInit": "Runs immediately when a plugin is registered via `.use(plugin)`.",
+    "onRulesLoad": "Transforms or extends the active `Rule[]` array at the start of `generate()`.",
+    "onElementScan": "Inspects each `[class]` DOM element and returns `ParsedClass[]` entries to compile.",
+    "onAdditionalClasses": "Provides extra `ParsedClass[]` entries not present in the DOM (such as safelists).",
+    "onBeforeInject": "Transforms the grouped `GeneratedCSS` layers right before `<style>` injection.",
+    "onAfterInject": "Runs after `<style id=\"z-interactive-styles\">` has been updated."
+  },
+  "ruleFields": {
+    "selector": "Base utility class name this rule matches (for example `opacity` or `[m]`).",
+    "properties": "CSS property name or ordered array of property names emitted by the rule.",
+    "values": "CSS value template(s) corresponding to `properties` (required unless `arbitrary: true`).",
+    "arbitrary": "When `true`, emits `var(--...)` directly from the computed CSS variable instead of static `values`.",
+    "placeholders": "Map of template placeholder tokens (for example `{var}`) in `values` to variable base names.",
+    "dark": "Whether the rule generates `.dark` scoped variants.",
+    "layer": "Target CSS cascade layer: `components`, `styles` (default), or `utilities`.",
+    "impliedPseudo": "Optional pseudo-selector suffix automatically appended to generated rules.",
+    "fallback": "Optional CSS fallback value placed inside `var(--name, fallback)` when `arbitrary: true`."
+  },
+  "events": {
+    "z-runtime:init": "Dispatched on `document` when the CLS-prevention plugin initializes.",
+    "z-runtime:ready": "Dispatched on `document` after runtime styles have been injected and `z-not-ready` has swapped to `z-ready`."
+  }
+}

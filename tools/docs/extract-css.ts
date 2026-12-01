@@ -6,7 +6,7 @@ import postcss, { type Declaration, type Rule } from 'postcss';
 
 import type { CssClass, CssVar } from '../../src/docs/schema/index.ts';
 import { components, type ComponentSource } from './components.ts';
-import { readJsonFile, registryDir, repoRoot, writeJsonFile } from './util.ts';
+import { parseDocsCli, readJsonFile, registryDir, repoRoot, writeJsonFile } from './util.ts';
 
 export interface CssFacts {
   cssClasses: CssClass[];
@@ -278,7 +278,10 @@ export function extractCssFacts(
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 
 if (isMain) {
-  for (const source of components) {
+  const cli = parseDocsCli();
+  const selected =
+    cli.ids.length > 0 ? components.filter(c => cli.ids.includes(c.id)) : components;
+  for (const source of selected) {
     const extracted = readJsonFile<{
       tag: string | null;
       parts: { items: { defaultCls: string }[] };
@@ -288,6 +291,11 @@ if (isMain) {
     const clsDefaults = extracted.parts.items.map(item => item.defaultCls).filter(Boolean);
     const facts = extractCssFacts(source, extracted.tag, clsDefaults);
     writeJsonFile(`${registryDir}/extracted/${source.id}.json`, { ...extracted, ...facts });
-    console.log(`${registryDir}/extracted/${source.id}.json (css)`);
+    if (!cli.quiet) {
+      console.log(`${registryDir}/extracted/${source.id}.json (css)`);
+    }
+  }
+  if (cli.quiet) {
+    console.log(`extract-css: ${selected.length} component(s)`);
   }
 }

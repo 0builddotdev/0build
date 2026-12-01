@@ -1,0 +1,14 @@
+<!-- Interactive states & pseudo-elements -->
+<button
+  class="bg=blue-600 bg:hover=blue-800 dark:bg=pink-600 dark:bg:hover=pink-700 px=5 py=2.5"
+>
+  Action
+</button>
+
+<div
+  class="content-before bg::before color::before"
+  style="--content-before: '0build'; --bg-before: var(--color-blue-600); --color-before: var(--color-white)"
+></div>
+
+<!-- Arbitrary CSS property ([property]={value}) -->
+<div class="[writing-mode]={vertical-lr} md:[writing-mode]={horizontal-tb}"></div>

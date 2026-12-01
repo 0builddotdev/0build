@@ -1,6 +1,6 @@
 # Placeholder — CSS Classes
 
-> Part of the [Placeholder](https://0build.dev/docs/components/placeholder.md) reference.
+> Part of the [Placeholder](https://next.0build.dev/docs/components/placeholder.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

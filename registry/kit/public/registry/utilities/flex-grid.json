@@ -1,0 +1,2794 @@
+{
+  "groups": [
+    {
+      "category": "flex-grid",
+      "id": "align-content",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-content",
+              "value": "normal"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".content-normal",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-content",
+              "value": "center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".content-center",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-content",
+              "value": "flex-start"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".content-start",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-content",
+              "value": "flex-end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".content-end",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-content",
+              "value": "space-between"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".content-between",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-content",
+              "value": "space-around"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".content-around",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-content",
+              "value": "space-evenly"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".content-evenly",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-content",
+              "value": "baseline"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".content-baseline",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-content",
+              "value": "stretch"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".content-stretch",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/align-content.css"
+      ],
+      "title": "Align Content"
+    },
+    {
+      "category": "flex-grid",
+      "id": "align-items",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-items",
+              "value": "flex-start"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".items-start",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-items",
+              "value": "flex-end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".items-end",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-items",
+              "value": "center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".items-center",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-items",
+              "value": "stretch"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".items-stretch",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-items",
+              "value": "baseline"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".items-baseline",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-items",
+              "value": "safe flex-end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".items-end-safe",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-items",
+              "value": "safe center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".items-center-safe",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-items",
+              "value": "last baseline"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".items-baseline-last",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/align-items.css"
+      ],
+      "title": "Align Items"
+    },
+    {
+      "category": "flex-grid",
+      "id": "align-self",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-self",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".self-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-self",
+              "value": "flex-start"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".self-start",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-self",
+              "value": "flex-end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".self-end",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-self",
+              "value": "center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".self-center",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-self",
+              "value": "stretch"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".self-stretch",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-self",
+              "value": "baseline"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".self-baseline",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-self",
+              "value": "safe flex-end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".self-end-safe",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-self",
+              "value": "safe center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".self-center-safe",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "align-self",
+              "value": "last baseline"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".self-baseline-last",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/align-self.css"
+      ],
+      "title": "Align Self"
+    },
+    {
+      "category": "flex-grid",
+      "id": "flex",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex",
+              "value": "var(--flex)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".flex",
+          "variables": [
+            "--flex"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex",
+              "value": "1 1 0%"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".flex-1",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex",
+              "value": "1 1 auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".flex-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex",
+              "value": "0 1 auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".flex-initial",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".flex-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/flex.css",
+        "src/css/constants/flex.css"
+      ],
+      "title": "Flex"
+    },
+    {
+      "category": "flex-grid",
+      "id": "flex-basis",
+      "notes": [
+        "`.basis` multiplies `--basis` by `var(--spacing)`; `.[basis]` accepts raw lengths or percentages."
+      ],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-basis",
+              "value": "calc(var(--spacing) * var(--basis))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".basis",
+          "variables": [
+            "--basis"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-basis",
+              "value": "var(--basis)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[basis]",
+          "variables": [
+            "--basis"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-basis",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".basis-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-basis",
+              "value": "100%"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".basis-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-basis",
+              "value": "var(--container-3xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".basis-3xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-basis",
+              "value": "var(--container-2xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".basis-2xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-basis",
+              "value": "var(--container-xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".basis-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-basis",
+              "value": "var(--container-sm)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".basis-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-basis",
+              "value": "var(--container-md)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".basis-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-basis",
+              "value": "var(--container-lg)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".basis-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-basis",
+              "value": "var(--container-xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".basis-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-basis",
+              "value": "var(--container-2xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".basis-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-basis",
+              "value": "var(--container-3xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".basis-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-basis",
+              "value": "var(--container-4xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".basis-4xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-basis",
+              "value": "var(--container-5xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".basis-5xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-basis",
+              "value": "var(--container-6xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".basis-6xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-basis",
+              "value": "var(--container-7xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".basis-7xl",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/flex-basis.css",
+        "src/css/constants/flex-basis.css",
+        "src/css/core-components/flex-basis.css"
+      ],
+      "title": "Flex Basis"
+    },
+    {
+      "category": "flex-grid",
+      "id": "flex-direction",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-direction",
+              "value": "row"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".flex-row",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-direction",
+              "value": "row-reverse"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".flex-row-reverse",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-direction",
+              "value": "column"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".flex-col",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-direction",
+              "value": "column-reverse"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".flex-col-reverse",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/flex-direction.css"
+      ],
+      "title": "Flex Direction"
+    },
+    {
+      "category": "flex-grid",
+      "id": "flex-grow",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-grow",
+              "value": "var(--grow)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".grow",
+          "variables": [
+            "--grow"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-grow",
+              "value": "1"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".grow-1",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-grow",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".grow-0",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/flex-grow.css",
+        "src/css/constants/flex-grow.css"
+      ],
+      "title": "Flex Grow"
+    },
+    {
+      "category": "flex-grid",
+      "id": "flex-shrink",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-shrink",
+              "value": "var(--shrink)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".shrink",
+          "variables": [
+            "--shrink"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-shrink",
+              "value": "1"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".shrink-1",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-shrink",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".shrink-0",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/flex-shrink.css",
+        "src/css/constants/flex-shrink.css"
+      ],
+      "title": "Flex Shrink"
+    },
+    {
+      "category": "flex-grid",
+      "id": "flex-wrap",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-wrap",
+              "value": "wrap"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".flex-wrap",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-wrap",
+              "value": "wrap-reverse"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".flex-wrap-reverse",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "flex-wrap",
+              "value": "nowrap"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".flex-nowrap",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/flex-wrap.css"
+      ],
+      "title": "Flex Wrap"
+    },
+    {
+      "category": "flex-grid",
+      "id": "gap",
+      "notes": [
+        "`.gap`, `.gap-x`, and `.gap-y` multiply by `var(--spacing)`; bracketed variants accept raw values."
+      ],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "gap",
+              "value": "calc(var(--spacing) * var(--gap))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".gap",
+          "variables": [
+            "--gap"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "column-gap",
+              "value": "calc(var(--spacing) * var(--gap-x))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".gap-x",
+          "variables": [
+            "--gap-x"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "row-gap",
+              "value": "calc(var(--spacing) * var(--gap-y))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".gap-y",
+          "variables": [
+            "--gap-y"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "gap",
+              "value": "var(--gap)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[gap]",
+          "variables": [
+            "--gap"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "column-gap",
+              "value": "var(--gap-x)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[gap-x]",
+          "variables": [
+            "--gap-x"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "row-gap",
+              "value": "var(--gap-y)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[gap-y]",
+          "variables": [
+            "--gap-y"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/gap.css"
+      ],
+      "title": "Gap"
+    },
+    {
+      "category": "flex-grid",
+      "id": "grid-auto-columns",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-auto-columns",
+              "value": "var(--auto-cols)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".auto-cols",
+          "variables": [
+            "--auto-cols"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-auto-columns",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".auto-cols-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-auto-columns",
+              "value": "min-content"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".auto-cols-min",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-auto-columns",
+              "value": "max-content"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".auto-cols-max",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-auto-columns",
+              "value": "minmax(0, 1fr)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".auto-cols-fr",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/grid-auto-columns.css",
+        "src/css/constants/grid-auto-columns.css"
+      ],
+      "title": "Grid Auto Columns"
+    },
+    {
+      "category": "flex-grid",
+      "id": "grid-auto-flow",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-auto-flow",
+              "value": "row"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".grid-flow-row",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-auto-flow",
+              "value": "column"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".grid-flow-col",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-auto-flow",
+              "value": "dense"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".grid-flow-dense",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-auto-flow",
+              "value": "row dense"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".grid-flow-row-dense",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-auto-flow",
+              "value": "column dense"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".grid-flow-col-dense",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/grid-auto-flow.css"
+      ],
+      "title": "Grid Auto Flow"
+    },
+    {
+      "category": "flex-grid",
+      "id": "grid-auto-rows",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-auto-rows",
+              "value": "var(--auto-rows)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".auto-rows",
+          "variables": [
+            "--auto-rows"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-auto-rows",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".auto-rows-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-auto-rows",
+              "value": "min-content"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".auto-rows-min",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-auto-rows",
+              "value": "max-content"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".auto-rows-max",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-auto-rows",
+              "value": "minmax(0, 1fr)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".auto-rows-fr",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/grid-auto-rows.css",
+        "src/css/constants/grid-auto-rows.css"
+      ],
+      "title": "Grid Auto Rows"
+    },
+    {
+      "category": "flex-grid",
+      "id": "grid-column",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-column",
+              "value": "var(--col)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".col",
+          "variables": [
+            "--col"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-column",
+              "value": "span var(--col-span) / span var(--col-span)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".col-span",
+          "variables": [
+            "--col-span"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-column-start",
+              "value": "var(--col-start)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".col-start",
+          "variables": [
+            "--col-start"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-column-end",
+              "value": "var(--col-end)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".col-end",
+          "variables": [
+            "--col-end"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-column",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".col-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-column",
+              "value": "1 / -1"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".col-span-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-column-start",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".col-start-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-column-end",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".col-end-auto",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/grid-column.css",
+        "src/css/constants/grid-column.css"
+      ],
+      "title": "Grid Column"
+    },
+    {
+      "category": "flex-grid",
+      "id": "grid-row",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-row",
+              "value": "var(--row)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".row",
+          "variables": [
+            "--row"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-row",
+              "value": "span var(--row-span) / span var(--row-span)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".row-span",
+          "variables": [
+            "--row-span"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-row-start",
+              "value": "var(--row-start)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".row-start",
+          "variables": [
+            "--row-start"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-row-end",
+              "value": "var(--row-end)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".row-end",
+          "variables": [
+            "--row-end"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-row",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".row-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-row",
+              "value": "1 / -1"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".row-span-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-row-start",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".row-start-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-row-end",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".row-end-auto",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/grid-row.css",
+        "src/css/constants/grid-row.css"
+      ],
+      "title": "Grid Row"
+    },
+    {
+      "category": "flex-grid",
+      "id": "grid-template-columns",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-template-columns",
+              "value": "repeat(var(--grid-cols), minmax(0, 1fr))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".grid-cols",
+          "variables": [
+            "--grid-cols"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-template-columns",
+              "value": "var(--grid-cols)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[grid-cols]",
+          "variables": [
+            "--grid-cols"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-template-columns",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".grid-cols-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-template-columns",
+              "value": "subgrid"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".grid-cols-subgrid",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/grid-template-columns.css",
+        "src/css/constants/grid-template-columns.css"
+      ],
+      "title": "Grid Template Columns"
+    },
+    {
+      "category": "flex-grid",
+      "id": "grid-template-rows",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-template-rows",
+              "value": "repeat(var(--grid-rows), minmax(0, 1fr))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".grid-rows",
+          "variables": [
+            "--grid-rows"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-template-rows",
+              "value": "var(--grid-rows)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[grid-rows]",
+          "variables": [
+            "--grid-rows"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-template-rows",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".grid-rows-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "grid-template-rows",
+              "value": "subgrid"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".grid-rows-subgrid",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/grid-template-rows.css",
+        "src/css/constants/grid-template-rows.css"
+      ],
+      "title": "Grid Template Rows"
+    },
+    {
+      "category": "flex-grid",
+      "id": "justify-content",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-content",
+              "value": "normal"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-normal",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-content",
+              "value": "flex-start"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-start",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-content",
+              "value": "flex-end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-end",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-content",
+              "value": "center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-center",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-content",
+              "value": "space-between"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-between",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-content",
+              "value": "space-around"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-around",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-content",
+              "value": "space-evenly"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-evenly",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-content",
+              "value": "stretch"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-stretch",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-content",
+              "value": "safe flex-end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-end-safe",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-content",
+              "value": "safe center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-center-safe",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-content",
+              "value": "normal"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-normal",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/justify-content.css"
+      ],
+      "title": "Justify Content"
+    },
+    {
+      "category": "flex-grid",
+      "id": "justify-items",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-items",
+              "value": "start"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-items-start",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-items",
+              "value": "end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-items-end",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-items",
+              "value": "center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-items-center",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-items",
+              "value": "stretch"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-items-stretch",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-items",
+              "value": "safe end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-items-end-safe",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-items",
+              "value": "safe center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-items-center-safe",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-items",
+              "value": "normal"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-items-normal",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/justify-items.css"
+      ],
+      "title": "Justify Items"
+    },
+    {
+      "category": "flex-grid",
+      "id": "justify-self",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-self",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-self-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-self",
+              "value": "start"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-self-start",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-self",
+              "value": "end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-self-end",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-self",
+              "value": "center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-self-center",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-self",
+              "value": "stretch"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-self-stretch",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-self",
+              "value": "safe end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-self-end-safe",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "justify-self",
+              "value": "safe center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".justify-self-center-safe",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/justify-self.css"
+      ],
+      "title": "Justify Self"
+    },
+    {
+      "category": "flex-grid",
+      "id": "order",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "order",
+              "value": "var(--order)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".order",
+          "variables": [
+            "--order"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "order",
+              "value": "9999"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".-order-first",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "order",
+              "value": "-9999"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".-order-last",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "order",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".-order-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "order",
+              "value": "-9999"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".order-first",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "order",
+              "value": "9999"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".order-last",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "order",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".order-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/order.css",
+        "src/css/constants/order.css"
+      ],
+      "title": "Order"
+    },
+    {
+      "category": "flex-grid",
+      "id": "place-content",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-content",
+              "value": "center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-content-center",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-content",
+              "value": "start"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-content-start",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-content",
+              "value": "end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-content-end",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-content",
+              "value": "space-between"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-content-between",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-content",
+              "value": "space-around"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-content-around",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-content",
+              "value": "space-evenly"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-content-evenly",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-content",
+              "value": "baseline"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-content-baseline",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-content",
+              "value": "stretch"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-content-stretch",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-content",
+              "value": "safe end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-content-end-safe",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-content",
+              "value": "safe center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-content-center-safe",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/place-content.css"
+      ],
+      "title": "Place Content"
+    },
+    {
+      "category": "flex-grid",
+      "id": "place-items",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-items",
+              "value": "start"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-items-start",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-items",
+              "value": "end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-items-end",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-items",
+              "value": "center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-items-center",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-items",
+              "value": "baseline"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-items-baseline",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-items",
+              "value": "stretch"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-items-stretch",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-items",
+              "value": "safe end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-items-end-safe",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-items",
+              "value": "safe center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-items-center-safe",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/place-items.css"
+      ],
+      "title": "Place Items"
+    },
+    {
+      "category": "flex-grid",
+      "id": "place-self",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-self",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-self-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-self",
+              "value": "start"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-self-start",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-self",
+              "value": "end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-self-end",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-self",
+              "value": "center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-self-center",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-self",
+              "value": "stretch"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-self-stretch",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-self",
+              "value": "safe end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-self-end-safe",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "place-self",
+              "value": "safe center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".place-self-center-safe",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/place-self.css"
+      ],
+      "title": "Place Self"
+    }
+  ],
+  "id": "flex-grid",
+  "order": 2,
+  "summary": "Flexbox direction, wrapping, grow/shrink, grid tracks, gaps, alignment, and ordering.",
+  "title": "Flex & Grid"
+}

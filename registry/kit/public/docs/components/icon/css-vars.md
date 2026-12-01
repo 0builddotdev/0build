@@ -1,6 +1,6 @@
 # Icon — CSS Variables
 
-> Part of the [Icon](https://0build.dev/docs/components/icon.md) reference.
+> Part of the [Icon](https://next.0build.dev/docs/components/icon.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

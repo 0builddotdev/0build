@@ -1,0 +1,264 @@
+{
+  "groups": [
+    {
+      "category": "tables",
+      "id": "border-collapse",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-collapse",
+              "value": "collapse"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-collapse",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-collapse",
+              "value": "separate"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-separate",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/border-collapse.css"
+      ],
+      "title": "Border Collapse"
+    },
+    {
+      "category": "tables",
+      "id": "border-spacing",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-spacing",
+              "value": "calc(var(--spacing) * var(--border-spacing))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".border-spacing",
+          "variables": [
+            "--border-spacing"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-spacing",
+              "value": "var(--border-spacing)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[border-spacing]",
+          "variables": [
+            "--border-spacing"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-border-spacing-x",
+              "value": "calc(var(--spacing) * var(--border-spacing-x))"
+            },
+            {
+              "prop": "border-spacing",
+              "value": "var(--tw-border-spacing-x) var(--tw-border-spacing-y)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".border-spacing-x",
+          "variables": [
+            "--border-spacing-x"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-border-spacing-x",
+              "value": "var(--border-spacing-x)"
+            },
+            {
+              "prop": "border-spacing",
+              "value": "var(--tw-border-spacing-x) var(--tw-border-spacing-y)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[border-spacing-x]",
+          "variables": [
+            "--border-spacing-x"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-border-spacing-y",
+              "value": "calc(var(--spacing) * var(--border-spacing-y))"
+            },
+            {
+              "prop": "border-spacing",
+              "value": "var(--tw-border-spacing-x) var(--tw-border-spacing-y)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".border-spacing-y",
+          "variables": [
+            "--border-spacing-y"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-border-spacing-y",
+              "value": "var(--border-spacing-y)"
+            },
+            {
+              "prop": "border-spacing",
+              "value": "var(--tw-border-spacing-x) var(--tw-border-spacing-y)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[border-spacing-y]",
+          "variables": [
+            "--border-spacing-y"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/border-spacing.css"
+      ],
+      "title": "Border Spacing"
+    },
+    {
+      "category": "tables",
+      "id": "caption-side",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "caption-side",
+              "value": "top"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".caption-top",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "caption-side",
+              "value": "bottom"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".caption-bottom",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/caption-side.css"
+      ],
+      "title": "Caption Side"
+    },
+    {
+      "category": "tables",
+      "id": "table-layout",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "table-layout",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".table-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "table-layout",
+              "value": "fixed"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".table-fixed",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/table-layout.css"
+      ],
+      "title": "Table Layout"
+    }
+  ],
+  "id": "tables",
+  "order": 10,
+  "summary": "Table border collapse, border spacing, caption placement, and layout algorithm.",
+  "title": "Tables"
+}

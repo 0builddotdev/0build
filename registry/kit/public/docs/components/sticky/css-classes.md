@@ -1,6 +1,6 @@
 # Sticky — CSS Classes
 
-> Part of the [Sticky](https://0build.dev/docs/components/sticky.md) reference.
+> Part of the [Sticky](https://next.0build.dev/docs/components/sticky.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

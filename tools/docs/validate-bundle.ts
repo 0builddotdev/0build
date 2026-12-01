@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { ManifestSchema } from '../../src/docs/schema/index.ts';
 import { hashBundleFile } from './build-bundle.ts';
 import type { DocsConfig } from './render-markdown.ts';
-import { docsDir, readJsonFile, registryDir, repoRoot } from './util.ts';
+import { loadDocsConfig, registryDir, repoRoot, readJsonFile } from './util.ts';
 import type { Issue } from './validate.ts';
 
 export function bundleCandidates(url: string, config: DocsConfig): string[] | null {
@@ -33,7 +33,7 @@ export function validateBundle(): Issue[] {
   const add = (component: string, rule: string, message: string) =>
     issues.push({ level: 'error', component, rule, message });
 
-  const config = readJsonFile<DocsConfig>(`${docsDir}/docs.config.json`);
+  const config = loadDocsConfig();
   const kitDir = join(repoRoot, registryDir);
   const llmsPath = join(kitDir, 'public/llms.txt');
 
@@ -43,7 +43,16 @@ export function validateBundle(): Issue[] {
     return issues;
   }
 
-  const linkSources = [llmsPath, ...walkMd(join(kitDir, 'public/docs/components')).filter(f => f.endsWith('.compact.md'))];
+  const linkSources = [
+    llmsPath,
+    ...walkMd(join(kitDir, 'public/docs/components')).filter(f => f.endsWith('.compact.md')),
+    ...[
+      join(kitDir, 'public/docs/utilities.compact.md'),
+      join(kitDir, 'public/docs/runtime.compact.md'),
+    ].filter(f => existsSync(f)),
+    ...walkMd(join(kitDir, 'public/docs/utilities')),
+    ...walkMd(join(kitDir, 'public/docs/runtime')),
+  ];
 
   for (const file of linkSources) {
     const text = readFileSync(file, 'utf8');

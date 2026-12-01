@@ -1,0 +1,354 @@
+{
+  "categories": [
+    {
+      "id": "layout",
+      "title": "Layout",
+      "order": 1,
+      "summary": "Display, positioning, insets, overflow, columns, object fit, visibility, and z-index.",
+      "utilities": [
+        "aspect-ratio",
+        "box-decoration-break",
+        "box-sizing",
+        "break-after",
+        "break-before",
+        "break-inside",
+        "clear",
+        "columns",
+        "display",
+        "float",
+        "isolation",
+        "object-fit",
+        "object-position",
+        "overflow",
+        "overscroll-behavior",
+        "position",
+        "inset",
+        "top",
+        "right",
+        "bottom",
+        "left",
+        "visibility",
+        "z-index"
+      ],
+      "notes": {
+        "display": [
+          "Uses `.display-{value}` (for example `.display-flex`, `.display-hidden`) to avoid colliding with component or legacy classes."
+        ],
+        "inset": [
+          "Value-driven `.inset`, `.inset-x`, and `.inset-y` multiply by `var(--spacing)`; bracketed `.[inset]`, `.[inset-x]`, and `.[inset-y]` accept raw CSS lengths or percentages."
+        ],
+        "top": [
+          "`.top` is scaled by `var(--spacing)`; `.[top]` takes a raw CSS length or percentage."
+        ],
+        "right": [
+          "`.right` is scaled by `var(--spacing)`; `.[right]` takes a raw CSS length or percentage."
+        ],
+        "bottom": [
+          "`.bottom` is scaled by `var(--spacing)`; `.[bottom]` takes a raw CSS length or percentage."
+        ],
+        "left": [
+          "`.left` is scaled by `var(--spacing)`; `.[left]` takes a raw CSS length or percentage."
+        ],
+        "z-index": [
+          "`.z` uses the raw integer provided in `--z` (not multiplied by `var(--spacing)`)."
+        ]
+      }
+    },
+    {
+      "id": "flex-grid",
+      "title": "Flex & Grid",
+      "order": 2,
+      "summary": "Flexbox direction, wrapping, grow/shrink, grid tracks, gaps, alignment, and ordering.",
+      "utilities": [
+        "align-content",
+        "align-items",
+        "align-self",
+        "flex",
+        "flex-basis",
+        "flex-direction",
+        "flex-grow",
+        "flex-shrink",
+        "flex-wrap",
+        "gap",
+        "grid-auto-columns",
+        "grid-auto-flow",
+        "grid-auto-rows",
+        "grid-column",
+        "grid-row",
+        "grid-template-columns",
+        "grid-template-rows",
+        "justify-content",
+        "justify-items",
+        "justify-self",
+        "order",
+        "place-content",
+        "place-items",
+        "place-self"
+      ],
+      "notes": {
+        "flex-basis": [
+          "`.basis` multiplies `--basis` by `var(--spacing)`; `.[basis]` accepts raw lengths or percentages."
+        ],
+        "gap": [
+          "`.gap`, `.gap-x`, and `.gap-y` multiply by `var(--spacing)`; bracketed variants accept raw values."
+        ]
+      }
+    },
+    {
+      "id": "spacing",
+      "title": "Spacing",
+      "order": 3,
+      "summary": "Scaled and raw margin, padding, and child spacing utilities.",
+      "utilities": ["margin", "padding", "space"],
+      "notes": {
+        "margin": [
+          "Standard `.m*` utilities multiply by `var(--spacing)`; bracketed `.[m*]` utilities accept raw values."
+        ],
+        "padding": [
+          "Standard `.p*` utilities multiply by `var(--spacing)`; bracketed `.[p*]` utilities accept raw values."
+        ],
+        "space": [
+          "`.space-x` and `.space-y` multiply by `var(--spacing)`; `.[space-x]` and `.[space-y]` accept raw values."
+        ]
+      }
+    },
+    {
+      "id": "sizing",
+      "title": "Sizing",
+      "order": 4,
+      "summary": "Width, height, square size, and min/max dimension utilities.",
+      "utilities": ["height", "max-height", "max-width", "min-height", "min-width", "size", "width"],
+      "notes": {
+        "size": [
+          "`.size` multiplies `--size` by `var(--spacing)` for both width and height; `.[size]` accepts raw values."
+        ]
+      }
+    },
+    {
+      "id": "typography",
+      "title": "Typography",
+      "order": 5,
+      "summary": "Font family, size, weight, text color, decoration, alignment, wrapping, and list styles.",
+      "utilities": [
+        "color",
+        "color-opacity",
+        "content",
+        "font-family",
+        "font-size",
+        "font-smoothing",
+        "font-style",
+        "font-variant-numeric",
+        "font-weight",
+        "hyphens",
+        "letter-spacing",
+        "line-clamp",
+        "line-height",
+        "list-style-image",
+        "list-style-position",
+        "list-style-type",
+        "overflow-wrap",
+        "text-align",
+        "text-decoration-color",
+        "text-decoration-color-opacity",
+        "text-decoration-line",
+        "text-decoration-style",
+        "text-decoration-thickness",
+        "text-indent",
+        "text-overflow",
+        "text-transform",
+        "text-underline-offset",
+        "text-wrap",
+        "vertical-align",
+        "white-space",
+        "word-break"
+      ],
+      "notes": {
+        "color": [
+          "Supports `dark:` for dark mode and `/o` opacity variants via `color-opacity`."
+        ],
+        "line-height": [
+          "`.leading` multiplies `--leading` by `var(--spacing)`; `.[leading]` takes a raw unitless or length value."
+        ],
+        "text-indent": [
+          "`.indent` multiplies `--indent` by `var(--spacing)`; `.[indent]` accepts raw values."
+        ]
+      }
+    },
+    {
+      "id": "backgrounds",
+      "title": "Backgrounds",
+      "order": 6,
+      "summary": "Background colors, opacity mixes, gradients, images, attachment, clip, origin, position, repeat, and size.",
+      "utilities": [
+        "background-attachment",
+        "background-blend-mode",
+        "background-clip",
+        "background-color",
+        "background-color-opacity",
+        "background-image",
+        "background-origin",
+        "background-position",
+        "background-repeat",
+        "background-size",
+        "gradient"
+      ],
+      "notes": {
+        "background-color": [
+          "Supports `dark:` and `/o` opacity variants (`background-color-opacity`)."
+        ]
+      }
+    },
+    {
+      "id": "borders",
+      "title": "Borders",
+      "order": 7,
+      "summary": "Border radius, width, color, style, dividers, and outline utilities.",
+      "utilities": [
+        "border-color",
+        "border-color-opacity",
+        "border-radius",
+        "border-style",
+        "border-width",
+        "divide",
+        "outline-color",
+        "outline-color-opacity",
+        "outline-offset",
+        "outline-style",
+        "outline-width"
+      ]
+    },
+    {
+      "id": "effects",
+      "title": "Effects",
+      "order": 8,
+      "summary": "Box shadows, rings, inset rings, opacity, blend modes, and CSS masks.",
+      "utilities": [
+        "box-shadow",
+        "box-shadow-opacity",
+        "inset-ring",
+        "inset-ring-opacity",
+        "inset-ring-width",
+        "mask-clip",
+        "mask-composite",
+        "mask-mode",
+        "mask-origin",
+        "mask-position",
+        "mask-repeat",
+        "mask-size",
+        "mask-type",
+        "mix-blend-mode",
+        "opacity",
+        "ring",
+        "ring-opacity",
+        "ring-width"
+      ]
+    },
+    {
+      "id": "filters",
+      "title": "Filters",
+      "order": 9,
+      "summary": "Element filters and backdrop filters (blur, brightness, contrast, grayscale, hue-rotate, invert, saturate, sepia).",
+      "utilities": [
+        "backdrop-blur",
+        "backdrop-brightness",
+        "backdrop-contrast",
+        "backdrop-filter",
+        "backdrop-grayscale",
+        "backdrop-hue-rotate",
+        "backdrop-invert",
+        "backdrop-opacity",
+        "backdrop-saturate",
+        "backdrop-sepia",
+        "blur",
+        "brightness",
+        "contrast",
+        "filter",
+        "grayscale",
+        "hue-rotate",
+        "invert",
+        "saturate",
+        "sepia"
+      ]
+    },
+    {
+      "id": "tables",
+      "title": "Tables",
+      "order": 10,
+      "summary": "Table border collapse, border spacing, caption placement, and layout algorithm.",
+      "utilities": ["border-collapse", "border-spacing", "caption-side", "table-layout"]
+    },
+    {
+      "id": "transitions-animation",
+      "title": "Transitions & Animation",
+      "order": 11,
+      "summary": "CSS animations and transition property, duration, delay, timing function, and behavior.",
+      "utilities": [
+        "animate",
+        "transition-behavior",
+        "transition-delay",
+        "transition-duration",
+        "transition-property",
+        "transition-timing-function"
+      ]
+    },
+    {
+      "id": "transforms",
+      "title": "Transforms",
+      "order": 12,
+      "summary": "2D/3D transforms: translate, rotate, scale, skew, perspective, transform origin, and backface visibility.",
+      "utilities": [
+        "backface-visibility",
+        "perspective",
+        "perspective-origin",
+        "rotate",
+        "scale",
+        "skew",
+        "transform",
+        "transform-origin",
+        "transform-style",
+        "translate"
+      ]
+    },
+    {
+      "id": "interactivity",
+      "title": "Interactivity",
+      "order": 13,
+      "summary": "Accent/caret colors, appearance, color scheme, cursor, pointer events, resize, scroll snap, touch action, and will-change.",
+      "utilities": [
+        "accent-color",
+        "accent-color-opacity",
+        "appearance",
+        "caret-color",
+        "caret-color-opacity",
+        "color-scheme",
+        "cursor",
+        "field-sizing",
+        "pointer-events",
+        "resize",
+        "scroll-behavior",
+        "scroll-margin",
+        "scroll-padding",
+        "scroll-snap-align",
+        "scroll-snap-stop",
+        "scroll-snap-type",
+        "touch-action",
+        "user-select",
+        "will-change"
+      ]
+    },
+    {
+      "id": "svg",
+      "title": "SVG",
+      "order": 14,
+      "summary": "SVG fill, fill opacity, stroke, stroke opacity, and stroke width utilities.",
+      "utilities": ["fill", "fill-opacity", "stroke", "stroke-opacity", "stroke-width"]
+    },
+    {
+      "id": "accessibility",
+      "title": "Accessibility",
+      "order": 15,
+      "summary": "Forced-colors media adjustment utilities.",
+      "utilities": ["forced-color-adjust"]
+    }
+  ]
+}

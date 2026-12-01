@@ -1,0 +1,1652 @@
+{
+  "groups": [
+    {
+      "category": "effects",
+      "id": "box-shadow",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-shadow-color",
+              "value": "var(--shadow, rgb(0 0 0 / 0.1))"
+            },
+            {
+              "prop": "--tw-shadow",
+              "value": "0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color)"
+            },
+            {
+              "prop": "box-shadow",
+              "value": "var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".shadow",
+          "variables": [
+            "--shadow"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "--tw-shadow-color",
+              "value": "var(--dark-shadow, rgb(0 0 0 / 0.1))"
+            },
+            {
+              "prop": "--tw-shadow",
+              "value": "0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color)"
+            },
+            {
+              "prop": "box-shadow",
+              "value": "var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:shadow",
+          "variables": [
+            "--dark-shadow"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "box-shadow",
+              "value": "var(--shadow)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[shadow]",
+          "variables": [
+            "--shadow"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "box-shadow",
+              "value": "var(--dark-shadow)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:[shadow]",
+          "variables": [
+            "--dark-shadow"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "box-shadow",
+              "value": "0 0 #0000"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".shadow-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-shadow",
+              "value": "0 1px var(--tw-shadow-color)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".shadow-2xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-shadow",
+              "value": "0 1px 2px 0 var(--tw-shadow-color)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".shadow-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-shadow",
+              "value": "0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".shadow-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-shadow",
+              "value": "0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".shadow-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-shadow",
+              "value": "0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".shadow-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-shadow",
+              "value": "0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".shadow-xl",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/box-shadow.css",
+        "src/css/constants/box-shadow.css",
+        "src/css/core-components/box-shadow.css"
+      ],
+      "title": "Box Shadow"
+    },
+    {
+      "category": "effects",
+      "id": "box-shadow-opacity",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-shadow-color",
+              "value": "color-mix( in oklab, var(--shadow) var(--shadow-o, 100%), transparent )"
+            },
+            {
+              "prop": "--tw-shadow",
+              "value": "0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color)"
+            },
+            {
+              "prop": "box-shadow",
+              "value": "var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".shadow/o",
+          "variables": [
+            "--shadow",
+            "--shadow-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "--tw-shadow-color",
+              "value": "color-mix( in oklab, var(--dark-shadow) var(--dark-shadow-o, 100%), transparent )"
+            },
+            {
+              "prop": "--tw-shadow",
+              "value": "0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color)"
+            },
+            {
+              "prop": "box-shadow",
+              "value": "var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:shadow/o",
+          "variables": [
+            "--dark-shadow",
+            "--dark-shadow-o"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/box-shadow-opacity.css"
+      ],
+      "title": "Box Shadow Opacity"
+    },
+    {
+      "category": "effects",
+      "id": "inset-ring",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-inset-ring-width",
+              "value": "1px"
+            },
+            {
+              "prop": "--tw-inset-ring-color",
+              "value": "var(--inset-ring, currentColor)"
+            },
+            {
+              "prop": "--tw-inset-ring-shadow",
+              "value": "inset 0 0 0 var(--tw-inset-ring-width) var(--tw-inset-ring-color)"
+            },
+            {
+              "prop": "box-shadow",
+              "value": "var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".inset-ring",
+          "variables": [
+            "--inset-ring"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "--tw-inset-ring-width",
+              "value": "1px"
+            },
+            {
+              "prop": "--tw-inset-ring-color",
+              "value": "var(--dark-inset-ring, currentColor)"
+            },
+            {
+              "prop": "--tw-inset-ring-shadow",
+              "value": "inset 0 0 0 var(--tw-inset-ring-width) var(--tw-inset-ring-color)"
+            },
+            {
+              "prop": "box-shadow",
+              "value": "var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:inset-ring",
+          "variables": [
+            "--dark-inset-ring"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/inset-ring.css"
+      ],
+      "title": "Inset Ring"
+    },
+    {
+      "category": "effects",
+      "id": "inset-ring-opacity",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-inset-ring-width",
+              "value": "1px"
+            },
+            {
+              "prop": "--tw-inset-ring-color",
+              "value": "color-mix( in oklab, var(--inset-ring) var(--inset-ring-o, 100%), transparent )"
+            },
+            {
+              "prop": "--tw-inset-ring-shadow",
+              "value": "inset 0 0 0 var(--tw-inset-ring-width) var(--tw-inset-ring-color)"
+            },
+            {
+              "prop": "box-shadow",
+              "value": "var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".inset-ring/o",
+          "variables": [
+            "--inset-ring",
+            "--inset-ring-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "--tw-inset-ring-width",
+              "value": "1px"
+            },
+            {
+              "prop": "--tw-inset-ring-color",
+              "value": "color-mix( in oklab, var(--dark-inset-ring) var(--dark-inset-ring-o, 100%), transparent )"
+            },
+            {
+              "prop": "--tw-inset-ring-shadow",
+              "value": "inset 0 0 0 var(--tw-inset-ring-width) var(--tw-inset-ring-color)"
+            },
+            {
+              "prop": "box-shadow",
+              "value": "var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:inset-ring/o",
+          "variables": [
+            "--dark-inset-ring",
+            "--dark-inset-ring-o"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/inset-ring-opacity.css"
+      ],
+      "title": "Inset Ring Opacity"
+    },
+    {
+      "category": "effects",
+      "id": "inset-ring-width",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-inset-ring-width",
+              "value": "var(--inset-ring-w)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".inset-ring-w",
+          "variables": [
+            "--inset-ring-w"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/inset-ring-width.css"
+      ],
+      "title": "Inset Ring Width"
+    },
+    {
+      "category": "effects",
+      "id": "mask-clip",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-clip",
+              "value": "border-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-clip-border",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-clip",
+              "value": "padding-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-clip-padding",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-clip",
+              "value": "content-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-clip-content",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-clip",
+              "value": "fill-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-clip-fill",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-clip",
+              "value": "stroke-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-clip-stroke",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-clip",
+              "value": "view-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-clip-view",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-clip",
+              "value": "no-clip"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-no-clip",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/mask-clip.css"
+      ],
+      "title": "Mask Clip"
+    },
+    {
+      "category": "effects",
+      "id": "mask-composite",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-composite",
+              "value": "add"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-add",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-composite",
+              "value": "subtract"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-subtract",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-composite",
+              "value": "intersect"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-intersect",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-composite",
+              "value": "exclude"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-exclude",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/mask-composite.css"
+      ],
+      "title": "Mask Composite"
+    },
+    {
+      "category": "effects",
+      "id": "mask-mode",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-mode",
+              "value": "alpha"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-alpha",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-mode",
+              "value": "luminance"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-luminance",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-mode",
+              "value": "match-source"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-match",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/mask-mode.css"
+      ],
+      "title": "Mask Mode"
+    },
+    {
+      "category": "effects",
+      "id": "mask-origin",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-origin",
+              "value": "border-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-origin-border",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-origin",
+              "value": "padding-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-origin-padding",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-origin",
+              "value": "content-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-origin-content",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-origin",
+              "value": "fill-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-origin-fill",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-origin",
+              "value": "stroke-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-origin-stroke",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-origin",
+              "value": "view-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-origin-view",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/mask-origin.css"
+      ],
+      "title": "Mask Origin"
+    },
+    {
+      "category": "effects",
+      "id": "mask-position",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-position",
+              "value": "var(--mask-position)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-position",
+          "variables": [
+            "--mask-position"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-position",
+              "value": "top left"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-top-left",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-position",
+              "value": "top"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-top",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-position",
+              "value": "top right"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-top-right",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-position",
+              "value": "left"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-left",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-position",
+              "value": "center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-center",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-position",
+              "value": "right"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-right",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-position",
+              "value": "bottom left"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-bottom-left",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-position",
+              "value": "bottom"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-bottom",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-position",
+              "value": "bottom right"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-bottom-right",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/mask-position.css",
+        "src/css/constants/mask-position.css"
+      ],
+      "title": "Mask Position"
+    },
+    {
+      "category": "effects",
+      "id": "mask-repeat",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-repeat",
+              "value": "repeat"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-repeat",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-repeat",
+              "value": "no-repeat"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-no-repeat",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-repeat",
+              "value": "repeat-x"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-repeat-x",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-repeat",
+              "value": "repeat-y"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-repeat-y",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-repeat",
+              "value": "space"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-repeat-space",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-repeat",
+              "value": "round"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-repeat-round",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/mask-repeat.css"
+      ],
+      "title": "Mask Repeat"
+    },
+    {
+      "category": "effects",
+      "id": "mask-size",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-size",
+              "value": "var(--mask-size)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-size",
+          "variables": [
+            "--mask-size"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-size",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-size",
+              "value": "cover"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-cover",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-size",
+              "value": "contain"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-contain",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/mask-size.css",
+        "src/css/constants/mask-size.css"
+      ],
+      "title": "Mask Size"
+    },
+    {
+      "category": "effects",
+      "id": "mask-type",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-type",
+              "value": "alpha"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-type-alpha",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mask-type",
+              "value": "luminance"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mask-type-luminance",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/mask-type.css"
+      ],
+      "title": "Mask Type"
+    },
+    {
+      "category": "effects",
+      "id": "mix-blend-mode",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mix-blend-mode",
+              "value": "normal"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mix-blend-normal",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mix-blend-mode",
+              "value": "multiply"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mix-blend-multiply",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mix-blend-mode",
+              "value": "screen"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mix-blend-screen",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mix-blend-mode",
+              "value": "overlay"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mix-blend-overlay",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mix-blend-mode",
+              "value": "darken"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mix-blend-darken",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mix-blend-mode",
+              "value": "lighten"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mix-blend-lighten",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mix-blend-mode",
+              "value": "color-dodge"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mix-blend-color-dodge",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mix-blend-mode",
+              "value": "color-burn"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mix-blend-color-burn",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mix-blend-mode",
+              "value": "hard-light"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mix-blend-hard-light",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mix-blend-mode",
+              "value": "soft-light"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mix-blend-soft-light",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mix-blend-mode",
+              "value": "difference"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mix-blend-difference",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mix-blend-mode",
+              "value": "exclusion"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mix-blend-exclusion",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mix-blend-mode",
+              "value": "hue"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mix-blend-hue",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mix-blend-mode",
+              "value": "saturation"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mix-blend-saturation",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mix-blend-mode",
+              "value": "color"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mix-blend-color",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mix-blend-mode",
+              "value": "luminosity"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mix-blend-luminosity",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mix-blend-mode",
+              "value": "plus-darker"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mix-blend-plus-darker",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "mix-blend-mode",
+              "value": "plus-lighter"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mix-blend-plus-lighter",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/mix-blend-mode.css"
+      ],
+      "title": "Mix Blend Mode"
+    },
+    {
+      "category": "effects",
+      "id": "opacity",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "opacity",
+              "value": "var(--opacity)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".opacity",
+          "variables": [
+            "--opacity"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/opacity.css"
+      ],
+      "title": "Opacity"
+    },
+    {
+      "category": "effects",
+      "id": "ring",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-ring-color",
+              "value": "var(--ring, currentColor)"
+            },
+            {
+              "prop": "--tw-ring-shadow",
+              "value": "var(--tw-ring-inset,) 0 0 0 calc(var(--tw-ring-width) + var(--tw-ring-offset-width)) var(--tw-ring-color)"
+            },
+            {
+              "prop": "box-shadow",
+              "value": "var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".ring",
+          "variables": [
+            "--ring"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "--tw-ring-color",
+              "value": "var(--dark-ring, currentColor)"
+            },
+            {
+              "prop": "--tw-ring-shadow",
+              "value": "var(--tw-ring-inset,) 0 0 0 calc(var(--tw-ring-width) + var(--tw-ring-offset-width)) var(--tw-ring-color)"
+            },
+            {
+              "prop": "box-shadow",
+              "value": "var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:ring",
+          "variables": [
+            "--dark-ring"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/ring.css"
+      ],
+      "title": "Ring"
+    },
+    {
+      "category": "effects",
+      "id": "ring-opacity",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-ring-width",
+              "value": "1px"
+            },
+            {
+              "prop": "--tw-ring-color",
+              "value": "color-mix( in oklab, var(--ring) var(--ring-o, 100%), transparent )"
+            },
+            {
+              "prop": "--tw-ring-shadow",
+              "value": "var(--tw-ring-inset,) 0 0 0 calc(var(--tw-ring-width) + var(--tw-ring-offset-width)) var(--tw-ring-color)"
+            },
+            {
+              "prop": "box-shadow",
+              "value": "var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".ring/o",
+          "variables": [
+            "--ring",
+            "--ring-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "--tw-ring-width",
+              "value": "1px"
+            },
+            {
+              "prop": "--tw-ring-color",
+              "value": "color-mix( in oklab, var(--dark-ring) var(--dark-ring-o, 100%), transparent )"
+            },
+            {
+              "prop": "--tw-ring-shadow",
+              "value": "var(--tw-ring-inset,) 0 0 0 calc(var(--tw-ring-width) + var(--tw-ring-offset-width)) var(--tw-ring-color)"
+            },
+            {
+              "prop": "box-shadow",
+              "value": "var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:ring/o",
+          "variables": [
+            "--dark-ring",
+            "--dark-ring-o"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/ring-opacity.css"
+      ],
+      "title": "Ring Opacity"
+    },
+    {
+      "category": "effects",
+      "id": "ring-width",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-ring-width",
+              "value": "var(--ring-w)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".ring-w",
+          "variables": [
+            "--ring-w"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/ring-width.css"
+      ],
+      "title": "Ring Width"
+    }
+  ],
+  "id": "effects",
+  "order": 8,
+  "summary": "Box shadows, rings, inset rings, opacity, blend modes, and CSS masks.",
+  "title": "Effects"
+}

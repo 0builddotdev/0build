@@ -1,6 +1,6 @@
 # Leader — CSS Classes
 
-> Part of the [Leader](https://0build.dev/docs/components/leader.md) reference.
+> Part of the [Leader](https://next.0build.dev/docs/components/leader.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

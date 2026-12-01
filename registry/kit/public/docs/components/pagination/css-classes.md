@@ -1,6 +1,6 @@
 # Pagination — CSS Classes
 
-> Part of the [Pagination](https://0build.dev/docs/components/pagination.md) reference.
+> Part of the [Pagination](https://next.0build.dev/docs/components/pagination.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

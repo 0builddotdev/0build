@@ -1,0 +1,8 @@
+<!-- Standard paired class + CSS variable -->
+<div class="m sm:m md:m" style="--m: 4; --sm-m: 8; --md-m: 16"></div>
+
+<!-- Raw value escape hatch -->
+<div class="[m]" style="--m: 4px"></div>
+
+<!-- Shorthand (=) syntax with scale auto-redirect, color, and /o opacity -->
+<div class="p=4 m=4px bg=pink-500 bg/o=var(--color-blue-800)/80 dark:bg/o=var(--color-green-800)/80"></div>

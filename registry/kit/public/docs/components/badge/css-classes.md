@@ -1,6 +1,6 @@
 # Badge — CSS Classes
 
-> Part of the [Badge](https://0build.dev/docs/components/badge.md) reference.
+> Part of the [Badge](https://next.0build.dev/docs/components/badge.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

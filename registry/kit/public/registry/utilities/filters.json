@@ -1,0 +1,866 @@
+{
+  "groups": [
+    {
+      "category": "filters",
+      "id": "backdrop-blur",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "backdrop-filter",
+              "value": "blur(var(--backdrop-blur))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-blur",
+          "variables": [
+            "--backdrop-blur"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-backdrop-blur",
+              "value": "blur(var(--blur-xs))"
+            },
+            {
+              "prop": "backdrop-filter",
+              "value": "var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-blur-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-backdrop-blur",
+              "value": "blur(var(--blur-sm))"
+            },
+            {
+              "prop": "backdrop-filter",
+              "value": "var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-blur-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-backdrop-blur",
+              "value": "blur(var(--blur-md))"
+            },
+            {
+              "prop": "backdrop-filter",
+              "value": "var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-blur-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-backdrop-blur",
+              "value": "blur(var(--blur-lg))"
+            },
+            {
+              "prop": "backdrop-filter",
+              "value": "var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-blur-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-backdrop-blur",
+              "value": "blur(var(--blur-xl))"
+            },
+            {
+              "prop": "backdrop-filter",
+              "value": "var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-blur-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-backdrop-blur",
+              "value": "blur(var(--blur-2xl))"
+            },
+            {
+              "prop": "backdrop-filter",
+              "value": "var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-blur-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-backdrop-blur",
+              "value": "blur(var(--blur-3xl))"
+            },
+            {
+              "prop": "backdrop-filter",
+              "value": "var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-blur-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-backdrop-blur",
+              "value": "blur(0)"
+            },
+            {
+              "prop": "backdrop-filter",
+              "value": "var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-blur-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/backdrop-blur.css",
+        "src/css/core-components/backdrop-blur.css"
+      ],
+      "title": "Backdrop Blur"
+    },
+    {
+      "category": "filters",
+      "id": "backdrop-brightness",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "backdrop-filter",
+              "value": "brightness(var(--backdrop-brightness))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-brightness",
+          "variables": [
+            "--backdrop-brightness"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/backdrop-brightness.css"
+      ],
+      "title": "Backdrop Brightness"
+    },
+    {
+      "category": "filters",
+      "id": "backdrop-contrast",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "backdrop-filter",
+              "value": "contrast(var(--backdrop-contrast))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-contrast",
+          "variables": [
+            "--backdrop-contrast"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/backdrop-contrast.css"
+      ],
+      "title": "Backdrop Contrast"
+    },
+    {
+      "category": "filters",
+      "id": "backdrop-filter",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "backdrop-filter",
+              "value": "var(--backdrop-filter)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-filter",
+          "variables": [
+            "--backdrop-filter"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "backdrop-filter",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-filter-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/backdrop-filter.css",
+        "src/css/constants/backdrop-filter.css"
+      ],
+      "title": "Backdrop Filter"
+    },
+    {
+      "category": "filters",
+      "id": "backdrop-grayscale",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "backdrop-filter",
+              "value": "grayscale(var(--backdrop-grayscale))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-grayscale",
+          "variables": [
+            "--backdrop-grayscale"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/backdrop-grayscale.css"
+      ],
+      "title": "Backdrop Grayscale"
+    },
+    {
+      "category": "filters",
+      "id": "backdrop-hue-rotate",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "backdrop-filter",
+              "value": "hue-rotate(var(--backdrop-hue-rotate))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-hue-rotate",
+          "variables": [
+            "--backdrop-hue-rotate"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/backdrop-hue-rotate.css"
+      ],
+      "title": "Backdrop Hue Rotate"
+    },
+    {
+      "category": "filters",
+      "id": "backdrop-invert",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "backdrop-filter",
+              "value": "invert(var(--backdrop-invert))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-invert",
+          "variables": [
+            "--backdrop-invert"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/backdrop-invert.css"
+      ],
+      "title": "Backdrop Invert"
+    },
+    {
+      "category": "filters",
+      "id": "backdrop-opacity",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "backdrop-filter",
+              "value": "opacity(var(--backdrop-opacity))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-opacity",
+          "variables": [
+            "--backdrop-opacity"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/backdrop-opacity.css"
+      ],
+      "title": "Backdrop Opacity"
+    },
+    {
+      "category": "filters",
+      "id": "backdrop-saturate",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "backdrop-filter",
+              "value": "saturate(var(--backdrop-saturate))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-saturate",
+          "variables": [
+            "--backdrop-saturate"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/backdrop-saturate.css"
+      ],
+      "title": "Backdrop Saturate"
+    },
+    {
+      "category": "filters",
+      "id": "backdrop-sepia",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "backdrop-filter",
+              "value": "sepia(var(--backdrop-sepia))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backdrop-sepia",
+          "variables": [
+            "--backdrop-sepia"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/backdrop-sepia.css"
+      ],
+      "title": "Backdrop Sepia"
+    },
+    {
+      "category": "filters",
+      "id": "blur",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "filter",
+              "value": "blur(var(--blur))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".blur",
+          "variables": [
+            "--blur"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "filter",
+              "value": "blur(0)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".blur-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "filter",
+              "value": "blur(var(--blur-xs))"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".blur-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "filter",
+              "value": "blur(var(--blur-sm))"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".blur-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "filter",
+              "value": "blur(var(--blur-md))"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".blur-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "filter",
+              "value": "blur(var(--blur-lg))"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".blur-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "filter",
+              "value": "blur(var(--blur-xl))"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".blur-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "filter",
+              "value": "blur(var(--blur-2xl))"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".blur-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "filter",
+              "value": "blur(var(--blur-3xl))"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".blur-3xl",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/blur.css",
+        "src/css/constants/blur.css",
+        "src/css/core-components/blur.css"
+      ],
+      "title": "Blur"
+    },
+    {
+      "category": "filters",
+      "id": "brightness",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "filter",
+              "value": "brightness(var(--brightness))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".brightness",
+          "variables": [
+            "--brightness"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/brightness.css"
+      ],
+      "title": "Brightness"
+    },
+    {
+      "category": "filters",
+      "id": "contrast",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "filter",
+              "value": "contrast(var(--contrast))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".contrast",
+          "variables": [
+            "--contrast"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/contrast.css"
+      ],
+      "title": "Contrast"
+    },
+    {
+      "category": "filters",
+      "id": "filter",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "filter",
+              "value": "var(--filter)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".filter",
+          "variables": [
+            "--filter"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "filter",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".filter-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/filter.css",
+        "src/css/constants/filter.css"
+      ],
+      "title": "Filter"
+    },
+    {
+      "category": "filters",
+      "id": "grayscale",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "filter",
+              "value": "grayscale(var(--grayscale))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".grayscale",
+          "variables": [
+            "--grayscale"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/grayscale.css"
+      ],
+      "title": "Grayscale"
+    },
+    {
+      "category": "filters",
+      "id": "hue-rotate",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "filter",
+              "value": "hue-rotate(var(--hue-rotate))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".hue-rotate",
+          "variables": [
+            "--hue-rotate"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/hue-rotate.css"
+      ],
+      "title": "Hue Rotate"
+    },
+    {
+      "category": "filters",
+      "id": "invert",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "filter",
+              "value": "invert(var(--invert))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".invert",
+          "variables": [
+            "--invert"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/invert.css"
+      ],
+      "title": "Invert"
+    },
+    {
+      "category": "filters",
+      "id": "saturate",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "filter",
+              "value": "saturate(var(--saturate))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".saturate",
+          "variables": [
+            "--saturate"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/saturate.css"
+      ],
+      "title": "Saturate"
+    },
+    {
+      "category": "filters",
+      "id": "sepia",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "filter",
+              "value": "sepia(var(--sepia))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".sepia",
+          "variables": [
+            "--sepia"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/sepia.css"
+      ],
+      "title": "Sepia"
+    }
+  ],
+  "id": "filters",
+  "order": 9,
+  "summary": "Element filters and backdrop filters (blur, brightness, contrast, grayscale, hue-rotate, invert, saturate, sepia).",
+  "title": "Filters"
+}

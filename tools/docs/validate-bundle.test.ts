@@ -3,11 +3,10 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 
-import type { DocsConfig } from './render-markdown.ts';
-import { docsDir, readJsonFile, registryDir, repoRoot } from './util.ts';
+import { loadDocsConfig, registryDir, repoRoot } from './util.ts';
 import { bundleCandidates } from './validate-bundle.ts';
 
-const config = readJsonFile<DocsConfig>(`${docsDir}/docs.config.json`);
+const config = loadDocsConfig([]);
 
 function resolves(url: string): boolean {
   const candidates = bundleCandidates(url, config);
@@ -16,16 +15,21 @@ function resolves(url: string): boolean {
 }
 
 test('bundle link mapping resolves every llms.txt URL shape', () => {
-  assert.ok(resolves('https://0build.dev/docs/components/command.md'));
-  assert.ok(resolves('https://0build.dev/docs/components/command.compact.md'));
-  assert.ok(resolves('https://0build.dev/docs/components/command/css-vars.md'));
-  assert.ok(resolves('https://0build.dev/docs/guides/styling.md'));
-  assert.ok(resolves('https://0build.dev/registry/index.json'));
-  assert.ok(resolves('https://0build.dev/registry/command.json'));
-  assert.ok(resolves('https://0build.dev/llms-full.txt'));
+  assert.ok(resolves(`${config.siteUrl}${config.componentsPath}/command.md`));
+  assert.ok(resolves(`${config.siteUrl}${config.componentsPath}/command.compact.md`));
+  assert.ok(resolves(`${config.siteUrl}${config.componentsPath}/command/css-vars.md`));
+  assert.ok(resolves(`${config.siteUrl}${config.guidesPath}/styling.md`));
+  assert.ok(resolves(`${config.siteUrl}/registry/index.json`));
+  assert.ok(resolves(`${config.siteUrl}/registry/command.json`));
+  assert.ok(resolves(`${config.siteUrl}/llms-full.txt`));
 });
 
-test('bundle link mapping rejects external and missing targets', () => {
+test('bundle link mapping honors custom siteUrl and rejects external/missing targets', () => {
+  const custom = { ...config, siteUrl: 'https://preview.example.com' };
+  assert.deepEqual(bundleCandidates('https://preview.example.com/docs/utilities/spacing.md', custom), [
+    'public/docs/utilities/spacing.md',
+    'public/docs/utilities/spacing.md.md',
+  ]);
   assert.equal(bundleCandidates('https://example.com/x', config), null);
-  assert.ok(!resolves('https://0build.dev/docs/components/nope.md'));
+  assert.ok(!resolves(`${config.siteUrl}${config.componentsPath}/nope.md`));
 });

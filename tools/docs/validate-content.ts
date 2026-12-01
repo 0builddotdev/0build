@@ -348,6 +348,33 @@ export function checkLegacyEngine(text: string, owner: string, where: string): I
     });
   }
 
+  if (/\bdata-fs\b/.test(text)) {
+    issues.push({
+      level: 'error',
+      component: owner,
+      rule: 'legacy-engine',
+      message: `${where}: legacy data-fs attribute reference — zRuntime scans [class] directly`,
+    });
+  }
+
+  if (/\b0\.7\.x\b/.test(text)) {
+    issues.push({
+      level: 'error',
+      component: owner,
+      rule: 'legacy-engine',
+      message: `${where}: stale 0.7.x version reference`,
+    });
+  }
+
+  if (/\bzRuntime\.getSafelist\b/.test(text)) {
+    issues.push({
+      level: 'error',
+      component: owner,
+      rule: 'legacy-engine',
+      message: `${where}: removed zRuntime.getSafelist API reference`,
+    });
+  }
+
   return issues;
 }
 
@@ -401,6 +428,7 @@ function checkBlocks(
   }
 
   for (const { md, where } of mdTexts) {
+    issues.push(...checkLegacyEngine(md, owner, where));
     for (const problem of checkInlineMd(md)) {
       add('invalid-inline-md', `${where}: ${problem}`);
     }

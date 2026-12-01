@@ -4,7 +4,18 @@ import type {
   ComponentRecord,
   CompiledBlock,
   CompiledRecipe,
+  RuntimeRegistry,
+  UtilitiesRegistry,
 } from '../../src/docs/schema/index.ts';
+import {
+  RUNTIME_SHARDS,
+  runtimeShardUrl,
+  runtimeUrl,
+} from './render-runtime-markdown.ts';
+import { utilitiesShardUrl, utilitiesUrl } from './render-utilities-markdown.ts';
+import type { DocsConfig } from './util.ts';
+
+export type { DocsConfig };
 
 export interface CompiledGuide {
   id: string;
@@ -12,13 +23,6 @@ export interface CompiledGuide {
   order: number;
   summary: string;
   blocks: CompiledBlock[];
-}
-
-export interface DocsConfig {
-  siteUrl: string;
-  playgroundUrl: string;
-  componentsPath: string;
-  guidesPath: string;
 }
 
 export type MdProfile = 'full' | 'compact';
@@ -483,11 +487,13 @@ export function renderLlmsIndex(
   records: ComponentRecord[],
   guides: { id: string; title: string }[],
   siteName: string,
+  utilities?: UtilitiesRegistry,
+  runtime?: RuntimeRegistry,
 ): string {
   const lines: string[] = [
     `# ${siteName}`,
     '',
-    '> Generated component documentation: API reference, recipes, and guides for the 0build kit.',
+    '> Generated documentation for the 0build kit, CSS utilities, and zRuntime.',
     '',
     '## Components',
     '',
@@ -499,6 +505,37 @@ export function renderLlmsIndex(
       r =>
         `- [${r.title} (compact)](${compactMdUrl(config, r.id)}): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.`,
     ),
+  ];
+
+  if (utilities) {
+    lines.push(
+      '',
+      '## Utilities',
+      '',
+      `- [Utilities (compact)](${utilitiesUrl(config)}.compact.md): token-efficient index linking category shards.`,
+      `- [Utilities (full)](${utilitiesUrl(config)}.md): complete CSS utility reference.`,
+      `- [Utilities JSON](${config.siteUrl}/registry/utilities.json): structured data for tooling and UI.`,
+      ...utilities.categories.map(
+        cat => `- [Utilities — ${cat.title}](${utilitiesShardUrl(config, cat.id)}): ${cat.summary}`,
+      ),
+    );
+  }
+
+  if (runtime) {
+    lines.push(
+      '',
+      '## Runtime',
+      '',
+      `- [zRuntime (compact)](${runtimeUrl(config)}.compact.md): token-efficient overview linking topic shards.`,
+      `- [zRuntime (full)](${runtimeUrl(config)}.md): complete runtime API, tokens, plugins, and custom rules reference.`,
+      `- [zRuntime JSON](${config.siteUrl}/registry/runtime.json): structured data for tooling and UI.`,
+      ...RUNTIME_SHARDS.map(
+        shard => `- [zRuntime — ${shard}](${runtimeShardUrl(config, shard)})`,
+      ),
+    );
+  }
+
+  lines.push(
     '',
     '## Guides',
     '',
@@ -515,7 +552,9 @@ export function renderLlmsIndex(
     `- [llms-css.txt](${config.siteUrl}/llms-css.txt)`,
     `- [llms-controllers.txt](${config.siteUrl}/llms-controllers.txt)`,
     `- [llms-hwc.txt](${config.siteUrl}/llms-hwc.txt)`,
-  ];
+    ...(utilities ? [`- [llms-utilities.txt](${config.siteUrl}/llms-utilities.txt)`] : []),
+    ...(runtime ? [`- [llms-runtime.txt](${config.siteUrl}/llms-runtime.txt)`] : []),
+  );
 
   return lines.join('\n') + '\n';
 }

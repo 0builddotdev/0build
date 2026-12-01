@@ -1,6 +1,6 @@
 # Link — CSS Variables
 
-> Part of the [Link](https://0build.dev/docs/components/link.md) reference.
+> Part of the [Link](https://next.0build.dev/docs/components/link.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

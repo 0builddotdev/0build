@@ -1,0 +1,2285 @@
+{
+  "groups": [
+    {
+      "category": "interactivity",
+      "id": "accent-color",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "accent-color",
+              "value": "var(--accent)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".accent",
+          "variables": [
+            "--accent"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "accent-color",
+              "value": "var(--dark-accent)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:accent",
+          "variables": [
+            "--dark-accent"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/accent-color.css"
+      ],
+      "title": "Accent Color"
+    },
+    {
+      "category": "interactivity",
+      "id": "accent-color-opacity",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "accent-color",
+              "value": "color-mix( in oklab, var(--accent) var(--accent-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".accent/o",
+          "variables": [
+            "--accent",
+            "--accent-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "accent-color",
+              "value": "color-mix( in oklab, var(--dark-accent) var(--dark-accent-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:accent/o",
+          "variables": [
+            "--dark-accent",
+            "--dark-accent-o"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/accent-color-opacity.css"
+      ],
+      "title": "Accent Color Opacity"
+    },
+    {
+      "category": "interactivity",
+      "id": "appearance",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "appearance",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".appearance-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "appearance",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".appearance-auto",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/appearance.css"
+      ],
+      "title": "Appearance"
+    },
+    {
+      "category": "interactivity",
+      "id": "caret-color",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "caret-color",
+              "value": "var(--caret)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".caret",
+          "variables": [
+            "--caret"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "caret-color",
+              "value": "var(--dark-caret)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:caret",
+          "variables": [
+            "--dark-caret"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/caret-color.css"
+      ],
+      "title": "Caret Color"
+    },
+    {
+      "category": "interactivity",
+      "id": "caret-color-opacity",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "caret-color",
+              "value": "color-mix( in oklab, var(--caret) var(--caret-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".caret/o",
+          "variables": [
+            "--caret",
+            "--caret-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "caret-color",
+              "value": "color-mix( in oklab, var(--dark-caret) var(--dark-caret-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:caret/o",
+          "variables": [
+            "--dark-caret",
+            "--dark-caret-o"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/caret-color-opacity.css"
+      ],
+      "title": "Caret Color Opacity"
+    },
+    {
+      "category": "interactivity",
+      "id": "color-scheme",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "color-scheme",
+              "value": "normal"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".scheme-normal",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "color-scheme",
+              "value": "dark"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".scheme-dark",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "color-scheme",
+              "value": "light"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".scheme-light",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "color-scheme",
+              "value": "light dark"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".scheme-light-dark",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "color-scheme",
+              "value": "only dark"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".scheme-only-dark",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "color-scheme",
+              "value": "only light"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".scheme-only-light",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/color-scheme.css"
+      ],
+      "title": "Color Scheme"
+    },
+    {
+      "category": "interactivity",
+      "id": "cursor",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "var(--cursor)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor",
+          "variables": [
+            "--cursor"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "default"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-default",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "pointer"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-pointer",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "wait"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-wait",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "text"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-text",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "move"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-move",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "help"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-help",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "not-allowed"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-not-allowed",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "context-menu"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-context-menu",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "progress"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-progress",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "cell"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-cell",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "crosshair"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-crosshair",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "vertical-text"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-vertical-text",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "alias"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-alias",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "copy"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-copy",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "no-drop"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-no-drop",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "grab"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-grab",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "grabbing"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-grabbing",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "all-scroll"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-all-scroll",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "col-resize"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-col-resize",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "row-resize"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-row-resize",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "n-resize"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-n-resize",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "e-resize"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-e-resize",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "s-resize"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-s-resize",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "w-resize"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-w-resize",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "ne-resize"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-ne-resize",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "nw-resize"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-nw-resize",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "se-resize"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-se-resize",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "sw-resize"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-sw-resize",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "ew-resize"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-ew-resize",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "ns-resize"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-ns-resize",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "nesw-resize"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-nesw-resize",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "nwse-resize"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-nwse-resize",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "zoom-in"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-zoom-in",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "cursor",
+              "value": "zoom-out"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".cursor-zoom-out",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/cursor.css",
+        "src/css/constants/cursor.css"
+      ],
+      "title": "Cursor"
+    },
+    {
+      "category": "interactivity",
+      "id": "field-sizing",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "field-sizing",
+              "value": "fixed"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".field-sizing-fixed",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "field-sizing",
+              "value": "content"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".field-sizing-content",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/field-sizing.css"
+      ],
+      "title": "Field Sizing"
+    },
+    {
+      "category": "interactivity",
+      "id": "pointer-events",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "pointer-events",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".pointer-events-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "pointer-events",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".pointer-events-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/pointer-events.css"
+      ],
+      "title": "Pointer Events"
+    },
+    {
+      "category": "interactivity",
+      "id": "resize",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "resize",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".resize-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "resize",
+              "value": "both"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".resize",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "resize",
+              "value": "vertical"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".resize-y",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "resize",
+              "value": "horizontal"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".resize-x",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/resize.css"
+      ],
+      "title": "Resize"
+    },
+    {
+      "category": "interactivity",
+      "id": "scroll-behavior",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-behavior",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".scroll-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-behavior",
+              "value": "smooth"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".scroll-smooth",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/scroll-behavior.css"
+      ],
+      "title": "Scroll Behavior"
+    },
+    {
+      "category": "interactivity",
+      "id": "scroll-margin",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-margin",
+              "value": "calc(var(--spacing) * var(--scroll-m))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".scroll-m",
+          "variables": [
+            "--scroll-m"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-margin",
+              "value": "var(--scroll-m)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[scroll-m]",
+          "variables": [
+            "--scroll-m"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-margin-top",
+              "value": "calc(var(--spacing) * var(--scroll-mt))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".scroll-mt",
+          "variables": [
+            "--scroll-mt"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-margin-top",
+              "value": "var(--scroll-mt)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[scroll-mt]",
+          "variables": [
+            "--scroll-mt"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-margin-bottom",
+              "value": "calc(var(--spacing) * var(--scroll-mb))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".scroll-mb",
+          "variables": [
+            "--scroll-mb"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-margin-bottom",
+              "value": "var(--scroll-mb)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[scroll-mb]",
+          "variables": [
+            "--scroll-mb"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-margin-left",
+              "value": "calc(var(--spacing) * var(--scroll-ml))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".scroll-ml",
+          "variables": [
+            "--scroll-ml"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-margin-left",
+              "value": "var(--scroll-ml)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[scroll-ml]",
+          "variables": [
+            "--scroll-ml"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-margin-right",
+              "value": "calc(var(--spacing) * var(--scroll-mr))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".scroll-mr",
+          "variables": [
+            "--scroll-mr"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-margin-right",
+              "value": "var(--scroll-mr)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[scroll-mr]",
+          "variables": [
+            "--scroll-mr"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-margin-inline-start",
+              "value": "calc(var(--spacing) * var(--scroll-ms))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".scroll-ms",
+          "variables": [
+            "--scroll-ms"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-margin-inline-start",
+              "value": "var(--scroll-ms)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[scroll-ms]",
+          "variables": [
+            "--scroll-ms"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-margin-inline-end",
+              "value": "calc(var(--spacing) * var(--scroll-me))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".scroll-me",
+          "variables": [
+            "--scroll-me"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-margin-inline-end",
+              "value": "var(--scroll-me)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[scroll-me]",
+          "variables": [
+            "--scroll-me"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-margin-inline",
+              "value": "calc(var(--spacing) * var(--scroll-mx))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".scroll-mx",
+          "variables": [
+            "--scroll-mx"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-margin-inline",
+              "value": "var(--scroll-mx)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[scroll-mx]",
+          "variables": [
+            "--scroll-mx"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-margin-block",
+              "value": "calc(var(--spacing) * var(--scroll-my))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".scroll-my",
+          "variables": [
+            "--scroll-my"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-margin-block",
+              "value": "var(--scroll-my)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[scroll-my]",
+          "variables": [
+            "--scroll-my"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/scroll-margin.css"
+      ],
+      "title": "Scroll Margin"
+    },
+    {
+      "category": "interactivity",
+      "id": "scroll-padding",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-padding",
+              "value": "calc(var(--spacing) * var(--scroll-p))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".scroll-p",
+          "variables": [
+            "--scroll-p"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-padding",
+              "value": "var(--scroll-p)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[scroll-p]",
+          "variables": [
+            "--scroll-p"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-padding-top",
+              "value": "calc(var(--spacing) * var(--scroll-pt))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".scroll-pt",
+          "variables": [
+            "--scroll-pt"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-padding-bottom",
+              "value": "calc(var(--spacing) * var(--scroll-pb))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".scroll-pb",
+          "variables": [
+            "--scroll-pb"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-padding-left",
+              "value": "calc(var(--spacing) * var(--scroll-pl))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".scroll-pl",
+          "variables": [
+            "--scroll-pl"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-padding-right",
+              "value": "calc(var(--spacing) * var(--scroll-pr))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".scroll-pr",
+          "variables": [
+            "--scroll-pr"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-padding-inline-start",
+              "value": "calc(var(--spacing) * var(--scroll-ps))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".scroll-ps",
+          "variables": [
+            "--scroll-ps"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-padding-inline-end",
+              "value": "calc(var(--spacing) * var(--scroll-pe))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".scroll-pe",
+          "variables": [
+            "--scroll-pe"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-padding-top",
+              "value": "var(--scroll-pt)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[scroll-pt]",
+          "variables": [
+            "--scroll-pt"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-padding-bottom",
+              "value": "var(--scroll-pb)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[scroll-pb]",
+          "variables": [
+            "--scroll-pb"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-padding-left",
+              "value": "var(--scroll-pl)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[scroll-pl]",
+          "variables": [
+            "--scroll-pl"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-padding-right",
+              "value": "var(--scroll-pr)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[scroll-pr]",
+          "variables": [
+            "--scroll-pr"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-padding-inline-start",
+              "value": "var(--scroll-ps)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[scroll-ps]",
+          "variables": [
+            "--scroll-ps"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-padding-inline-end",
+              "value": "var(--scroll-pe)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[scroll-pe]",
+          "variables": [
+            "--scroll-pe"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-padding-inline",
+              "value": "calc(var(--spacing) * var(--scroll-px))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".scroll-px",
+          "variables": [
+            "--scroll-px"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-padding-block",
+              "value": "calc(var(--spacing) * var(--scroll-py))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".scroll-py",
+          "variables": [
+            "--scroll-py"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-padding-inline",
+              "value": "var(--scroll-px)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[scroll-px]",
+          "variables": [
+            "--scroll-px"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-padding-block",
+              "value": "var(--scroll-py)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[scroll-py]",
+          "variables": [
+            "--scroll-py"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/scroll-padding.css"
+      ],
+      "title": "Scroll Padding"
+    },
+    {
+      "category": "interactivity",
+      "id": "scroll-snap-align",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-snap-align",
+              "value": "start"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".snap-start",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-snap-align",
+              "value": "end"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".snap-end",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-snap-align",
+              "value": "center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".snap-center",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-snap-align",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".snap-align-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/scroll-snap-align.css"
+      ],
+      "title": "Scroll Snap Align"
+    },
+    {
+      "category": "interactivity",
+      "id": "scroll-snap-stop",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-snap-stop",
+              "value": "normal"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".snap-normal",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-snap-stop",
+              "value": "always"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".snap-always",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/scroll-snap-stop.css"
+      ],
+      "title": "Scroll Snap Stop"
+    },
+    {
+      "category": "interactivity",
+      "id": "scroll-snap-type",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-snap-type",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".snap-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-scroll-snap-strictness",
+              "value": "mandatory"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".snap-mandatory",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-scroll-snap-strictness",
+              "value": "proximity"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".snap-proximity",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-snap-type",
+              "value": "x var(--tw-scroll-snap-strictness)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".snap-x",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-snap-type",
+              "value": "y var(--tw-scroll-snap-strictness)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".snap-y",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scroll-snap-type",
+              "value": "both var(--tw-scroll-snap-strictness)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".snap-both",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/scroll-snap-type.css",
+        "src/css/core-components/scroll-snap-type.css"
+      ],
+      "title": "Scroll Snap Type"
+    },
+    {
+      "category": "interactivity",
+      "id": "touch-action",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "touch-action",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".touch-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "touch-action",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".touch-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "touch-action",
+              "value": "pan-x"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".touch-pan-x",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "touch-action",
+              "value": "pan-left"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".touch-pan-left",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "touch-action",
+              "value": "pan-right"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".touch-pan-right",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "touch-action",
+              "value": "pan-y"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".touch-pan-y",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "touch-action",
+              "value": "pan-up"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".touch-pan-up",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "touch-action",
+              "value": "pan-down"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".touch-pan-down",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "touch-action",
+              "value": "pinch-zoom"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".touch-pinch-zoom",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "touch-action",
+              "value": "manipulation"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".touch-manipulation",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/touch-action.css"
+      ],
+      "title": "Touch Action"
+    },
+    {
+      "category": "interactivity",
+      "id": "user-select",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "user-select",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".select-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "user-select",
+              "value": "text"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".select-text",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "user-select",
+              "value": "all"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".select-all",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "user-select",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".select-auto",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/user-select.css"
+      ],
+      "title": "User Select"
+    },
+    {
+      "category": "interactivity",
+      "id": "will-change",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "will-change",
+              "value": "var(--will-change)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".will-change",
+          "variables": [
+            "--will-change"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "will-change",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".will-change-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "will-change",
+              "value": "scroll-position"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".will-change-scroll",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "will-change",
+              "value": "contents"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".will-change-contents",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "will-change",
+              "value": "transform"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".will-change-transform",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/will-change.css",
+        "src/css/constants/will-change.css"
+      ],
+      "title": "Will Change"
+    }
+  ],
+  "id": "interactivity",
+  "order": 13,
+  "summary": "Accent/caret colors, appearance, color scheme, cursor, pointer events, resize, scroll snap, touch action, and will-change.",
+  "title": "Interactivity"
+}

@@ -1,6 +1,6 @@
 # Time Input — CSS Variables
 
-> Part of the [Time Input](https://0build.dev/docs/components/input-time.md) reference.
+> Part of the [Time Input](https://next.0build.dev/docs/components/input-time.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

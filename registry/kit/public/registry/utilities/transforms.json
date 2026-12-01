@@ -1,0 +1,874 @@
+{
+  "groups": [
+    {
+      "category": "transforms",
+      "id": "backface-visibility",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "backface-visibility",
+              "value": "hidden"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backface-hidden",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "backface-visibility",
+              "value": "visible"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".backface-visible",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/backface-visibility.css"
+      ],
+      "title": "Backface Visibility"
+    },
+    {
+      "category": "transforms",
+      "id": "perspective",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "perspective",
+              "value": "var(--perspective)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".perspective",
+          "variables": [
+            "--perspective"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "perspective",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".perspective-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "perspective",
+              "value": "var(--perspective-dramatic)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".perspective-dramatic",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "perspective",
+              "value": "var(--perspective-near)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".perspective-near",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "perspective",
+              "value": "var(--perspective-normal)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".perspective-normal",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "perspective",
+              "value": "var(--perspective-midrange)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".perspective-midrange",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "perspective",
+              "value": "var(--perspective-distant)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".perspective-distant",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/perspective.css",
+        "src/css/constants/perspective.css",
+        "src/css/core-components/perspective.css"
+      ],
+      "title": "Perspective"
+    },
+    {
+      "category": "transforms",
+      "id": "perspective-origin",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "perspective-origin",
+              "value": "var(--perspective-origin)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".perspective-origin",
+          "variables": [
+            "--perspective-origin"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/perspective-origin.css"
+      ],
+      "title": "Perspective Origin"
+    },
+    {
+      "category": "transforms",
+      "id": "rotate",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "rotate",
+              "value": "var(--rotate)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rotate",
+          "variables": [
+            "--rotate"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-rotate-x",
+              "value": "rotateX(var(--rotate-x))"
+            },
+            {
+              "prop": "transform",
+              "value": "var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rotate-x",
+          "variables": [
+            "--rotate-x"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-rotate-y",
+              "value": "rotateY(var(--rotate-y))"
+            },
+            {
+              "prop": "transform",
+              "value": "var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rotate-y",
+          "variables": [
+            "--rotate-y"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-rotate-z",
+              "value": "rotateZ(var(--rotate-z))"
+            },
+            {
+              "prop": "transform",
+              "value": "var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rotate-z",
+          "variables": [
+            "--rotate-z"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transform",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rotate-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/rotate.css",
+        "src/css/constants/rotate.css"
+      ],
+      "title": "Rotate"
+    },
+    {
+      "category": "transforms",
+      "id": "scale",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-scale-x",
+              "value": "var(--scale)"
+            },
+            {
+              "prop": "--tw-scale-y",
+              "value": "var(--scale)"
+            },
+            {
+              "prop": "--tw-scale-z",
+              "value": "var(--scale)"
+            },
+            {
+              "prop": "scale",
+              "value": "var(--tw-scale-x) var(--tw-scale-y)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".scale",
+          "variables": [
+            "--scale"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-scale-x",
+              "value": "var(--scale-x)"
+            },
+            {
+              "prop": "scale",
+              "value": "var(--tw-scale-x) var(--tw-scale-y)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".scale-x",
+          "variables": [
+            "--scale-x"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-scale-y",
+              "value": "var(--scale-y)"
+            },
+            {
+              "prop": "scale",
+              "value": "var(--tw-scale-x) var(--tw-scale-y)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".scale-y",
+          "variables": [
+            "--scale-y"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-scale-z",
+              "value": "var(--scale-z)"
+            },
+            {
+              "prop": "scale",
+              "value": "var(--tw-scale-x) var(--tw-scale-y) var(--tw-scale-z)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".scale-z",
+          "variables": [
+            "--scale-z"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transform",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".scale-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "scale",
+              "value": "var(--tw-scale-x) var(--tw-scale-y) var(--tw-scale-z)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".scale-3d",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/scale.css",
+        "src/css/constants/scale.css",
+        "src/css/core-components/scale.css"
+      ],
+      "title": "Scale"
+    },
+    {
+      "category": "transforms",
+      "id": "skew",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-skew-x",
+              "value": "skewX(var(--skew))"
+            },
+            {
+              "prop": "--tw-skew-y",
+              "value": "skewY(var(--skew))"
+            },
+            {
+              "prop": "transform",
+              "value": "var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".skew",
+          "variables": [
+            "--skew"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-skew-x",
+              "value": "skewX(var(--skew-x))"
+            },
+            {
+              "prop": "transform",
+              "value": "var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".skew-x",
+          "variables": [
+            "--skew-x"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-skew-y",
+              "value": "skewY(var(--skew-y))"
+            },
+            {
+              "prop": "transform",
+              "value": "var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".skew-y",
+          "variables": [
+            "--skew-y"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/skew.css"
+      ],
+      "title": "Skew"
+    },
+    {
+      "category": "transforms",
+      "id": "transform",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transform",
+              "value": "var(--transform)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".transform",
+          "variables": [
+            "--transform"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transform",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".transform-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transform",
+              "value": "translateZ(0) var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".transform-gpu",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transform",
+              "value": "var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".transform-cpu",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/transform.css",
+        "src/css/constants/transform.css",
+        "src/css/core-components/transform.css"
+      ],
+      "title": "Transform"
+    },
+    {
+      "category": "transforms",
+      "id": "transform-origin",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transform-origin",
+              "value": "var(--origin)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".origin",
+          "variables": [
+            "--origin"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/transform-origin.css"
+      ],
+      "title": "Transform Origin"
+    },
+    {
+      "category": "transforms",
+      "id": "transform-style",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transform-style",
+              "value": "preserve-3d"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".transform-3d",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transform-style",
+              "value": "flat"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".transform-flat",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/transform-style.css"
+      ],
+      "title": "Transform Style"
+    },
+    {
+      "category": "transforms",
+      "id": "translate",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-translate-x",
+              "value": "calc(var(--spacing) * var(--translate))"
+            },
+            {
+              "prop": "--tw-translate-y",
+              "value": "calc(var(--spacing) * var(--translate))"
+            },
+            {
+              "prop": "translate",
+              "value": "var(--tw-translate-x) var(--tw-translate-y)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".translate",
+          "variables": [
+            "--translate"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-translate-x",
+              "value": "var(--translate)"
+            },
+            {
+              "prop": "--tw-translate-y",
+              "value": "var(--translate)"
+            },
+            {
+              "prop": "translate",
+              "value": "var(--tw-translate-x) var(--tw-translate-y)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[translate]",
+          "variables": [
+            "--translate"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-translate-x",
+              "value": "calc(var(--spacing) * var(--translate-x))"
+            },
+            {
+              "prop": "translate",
+              "value": "var(--tw-translate-x) var(--tw-translate-y)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".translate-x",
+          "variables": [
+            "--translate-x"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-translate-x",
+              "value": "var(--translate-x)"
+            },
+            {
+              "prop": "translate",
+              "value": "var(--tw-translate-x) var(--tw-translate-y)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[translate-x]",
+          "variables": [
+            "--translate-x"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-translate-y",
+              "value": "calc(var(--spacing) * var(--translate-y))"
+            },
+            {
+              "prop": "translate",
+              "value": "var(--tw-translate-x) var(--tw-translate-y)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".translate-y",
+          "variables": [
+            "--translate-y"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-translate-y",
+              "value": "var(--translate-y)"
+            },
+            {
+              "prop": "translate",
+              "value": "var(--tw-translate-x) var(--tw-translate-y)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[translate-y]",
+          "variables": [
+            "--translate-y"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-translate-z",
+              "value": "calc(var(--spacing) * var(--translate-z))"
+            },
+            {
+              "prop": "translate",
+              "value": "var(--tw-translate-x) var(--tw-translate-y) var(--tw-translate-z)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".translate-z",
+          "variables": [
+            "--translate-z"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-translate-z",
+              "value": "var(--translate-z)"
+            },
+            {
+              "prop": "translate",
+              "value": "var(--tw-translate-x) var(--tw-translate-y) var(--tw-translate-z)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[translate-z]",
+          "variables": [
+            "--translate-z"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "translate",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".translate-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/translate.css",
+        "src/css/constants/translate.css"
+      ],
+      "title": "Translate"
+    }
+  ],
+  "id": "transforms",
+  "order": 12,
+  "summary": "2D/3D transforms: translate, rotate, scale, skew, perspective, transform origin, and backface visibility.",
+  "title": "Transforms"
+}

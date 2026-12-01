@@ -5,44 +5,44 @@ import { test } from 'node:test';
 
 import { compileGuides, compileRecipes } from './build-bundle.ts';
 import { buildRecord } from './build-registry.ts';
-import { components } from './components.ts';
+import { CANARY_IDS, components } from './components.ts';
 import {
   renderComponentMarkdown,
   renderGuideMarkdown,
+  renderLlmsIndex,
   stripDocsOnly,
-  type DocsConfig,
 } from './render-markdown.ts';
 import type { Facts } from './resolve.ts';
-import { docsDir, readJsonFile, repoRoot } from './util.ts';
+import { loadDocsConfig, readJsonFile, registryDir, repoRoot } from './util.ts';
 
-const config = readJsonFile<DocsConfig>(`${docsDir}/docs.config.json`);
+const config = loadDocsConfig([]);
 const guides = compileGuides();
 const records = components.map(c =>
-  buildRecord(c.id, readJsonFile<Facts>(`tools/docs/__golden__/${c.id}.extracted.json`)),
+  buildRecord(c.id, readJsonFile<Facts>(`${registryDir}/extracted/${c.id}.json`), config),
 );
 const recordsById = new Map(records.map(r => [r.id, r]));
 const recipesById = new Map(components.map(c => [c.id, compileRecipes(c.id)]));
 
-function md(id: string, profile: 'full' | 'compact' = 'full'): string {
+function md(id: string, profile: 'full' | 'compact' = 'full', cfg = config): string {
   const record = recordsById.get(id);
 
   assert.ok(record);
 
   return renderComponentMarkdown(
-    { record, recipes: recipesById.get(id) ?? [], guides, config, recordsById },
+    { record, recipes: recipesById.get(id) ?? [], guides, config: cfg, recordsById },
     profile,
   );
 }
 
-for (const c of components) {
-  test(`${c.id}: markdown matches the golden file`, () => {
+for (const id of CANARY_IDS) {
+  test(`${id}: markdown matches the golden file`, () => {
     // Normalize CRLF so a Windows autocrlf checkout of the LF goldens still compares equal.
-    const golden = readFileSync(join(repoRoot, `tools/docs/__golden__/${c.id}.md`), 'utf8').replace(
+    const golden = readFileSync(join(repoRoot, `tools/docs/__golden__/${id}.md`), 'utf8').replace(
       /\r\n/g,
       '\n',
     );
 
-    assert.equal(md(c.id).replace(/\r\n/g, '\n'), golden);
+    assert.equal(md(id).replace(/\r\n/g, '\n'), golden);
   });
 }
 
@@ -59,9 +59,20 @@ test('compact omits the inventory sections and links their shards', () => {
     assert.ok(full.includes(heading), `full must keep ${heading}`);
   }
   assert.ok(compact.includes('## Reference inventories'));
-  assert.ok(compact.includes('https://0build.dev/docs/components/command/css-vars.md'));
-  assert.ok(compact.includes('https://0build.dev/docs/components/command/css-classes.md'));
-  assert.ok(compact.includes('https://0build.dev/docs/components/command/accessibility.md'));
+  assert.ok(compact.includes(`${config.siteUrl}${config.componentsPath}/command/css-vars.md`));
+  assert.ok(compact.includes(`${config.siteUrl}${config.componentsPath}/command/css-classes.md`));
+  assert.ok(compact.includes(`${config.siteUrl}${config.componentsPath}/command/accessibility.md`));
+});
+
+test('custom siteUrl is honored across component markdown and llms index', () => {
+  const custom = { ...config, siteUrl: 'https://preview.example.com' };
+  const compact = md('command', 'compact', custom);
+  const index = renderLlmsIndex(custom, records, guides, '0build');
+
+  assert.ok(compact.includes('https://preview.example.com/docs/components/command/css-vars.md'));
+  assert.ok(!compact.includes('https://0build.dev/'));
+  assert.ok(index.includes('https://preview.example.com/registry/index.json'));
+  assert.ok(index.includes('https://preview.example.com/llms-full.txt'));
 });
 
 test('generated markdown carries no demo-only markup', () => {

@@ -1,6 +1,6 @@
 # Lightbox — Accessibility
 
-> Part of the [Lightbox](https://0build.dev/docs/components/lightbox.md) reference.
+> Part of the [Lightbox](https://next.0build.dev/docs/components/lightbox.md) reference.
 
 | Part | Attributes | Description |
 | --- | --- | --- |

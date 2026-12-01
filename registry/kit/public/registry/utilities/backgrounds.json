@@ -1,0 +1,1467 @@
+{
+  "groups": [
+    {
+      "category": "backgrounds",
+      "id": "background-attachment",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-attachment",
+              "value": "fixed"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-fixed",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-attachment",
+              "value": "local"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-local",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-attachment",
+              "value": "scroll"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-scroll",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/background-attachment.css"
+      ],
+      "title": "Background Attachment"
+    },
+    {
+      "category": "backgrounds",
+      "id": "background-blend-mode",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-blend-mode",
+              "value": "normal"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-blend-normal",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-blend-mode",
+              "value": "multiply"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-blend-multiply",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-blend-mode",
+              "value": "screen"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-blend-screen",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-blend-mode",
+              "value": "overlay"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-blend-overlay",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-blend-mode",
+              "value": "darken"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-blend-darken",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-blend-mode",
+              "value": "lighten"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-blend-lighten",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-blend-mode",
+              "value": "color-dodge"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-blend-color-dodge",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-blend-mode",
+              "value": "color-burn"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-blend-color-burn",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-blend-mode",
+              "value": "hard-light"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-blend-hard-light",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-blend-mode",
+              "value": "soft-light"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-blend-soft-light",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-blend-mode",
+              "value": "difference"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-blend-difference",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-blend-mode",
+              "value": "exclusion"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-blend-exclusion",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-blend-mode",
+              "value": "hue"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-blend-hue",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-blend-mode",
+              "value": "saturation"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-blend-saturation",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-blend-mode",
+              "value": "color"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-blend-color",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-blend-mode",
+              "value": "luminosity"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-blend-luminosity",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/background-blend-mode.css"
+      ],
+      "title": "Background Blend Mode"
+    },
+    {
+      "category": "backgrounds",
+      "id": "background-clip",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-clip",
+              "value": "border-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-clip-border",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-clip",
+              "value": "padding-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-clip-padding",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-clip",
+              "value": "content-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-clip-content",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-clip",
+              "value": "text"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-clip-text",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/background-clip.css"
+      ],
+      "title": "Background Clip"
+    },
+    {
+      "category": "backgrounds",
+      "id": "background-color",
+      "notes": [
+        "Supports `dark:` and `/o` opacity variants (`background-color-opacity`)."
+      ],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-color",
+              "value": "var(--bg)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg",
+          "variables": [
+            "--bg"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "background-color",
+              "value": "var(--dark-bg)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:bg",
+          "variables": [
+            "--dark-bg"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/background-color.css"
+      ],
+      "title": "Background Color"
+    },
+    {
+      "category": "backgrounds",
+      "id": "background-color-opacity",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-color",
+              "value": "color-mix( in oklab, var(--bg) var(--bg-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".bg/o",
+          "variables": [
+            "--bg",
+            "--bg-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "background-color",
+              "value": "color-mix( in oklab, var(--dark-bg) var(--dark-bg-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:bg/o",
+          "variables": [
+            "--dark-bg",
+            "--dark-bg-o"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/background-color-opacity.css"
+      ],
+      "title": "Background Color Opacity"
+    },
+    {
+      "category": "backgrounds",
+      "id": "background-image",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-image",
+              "value": "var(--bg-image)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-image",
+          "variables": [
+            "--bg-image"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-image",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-image-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/background-image.css",
+        "src/css/constants/background-image.css"
+      ],
+      "title": "Background Image"
+    },
+    {
+      "category": "backgrounds",
+      "id": "background-origin",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-origin",
+              "value": "border-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-origin-border",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-origin",
+              "value": "padding-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-origin-padding",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-origin",
+              "value": "content-box"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-origin-content",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/background-origin.css"
+      ],
+      "title": "Background Origin"
+    },
+    {
+      "category": "backgrounds",
+      "id": "background-position",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-position",
+              "value": "var(--bg-position)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-position",
+          "variables": [
+            "--bg-position"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-position",
+              "value": "top left"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-top-left",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-position",
+              "value": "top"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-top",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-position",
+              "value": "top right"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-top-right",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-position",
+              "value": "left"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-left",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-position",
+              "value": "center"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-center",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-position",
+              "value": "right"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-right",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-position",
+              "value": "bottom left"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-bottom-left",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-position",
+              "value": "bottom"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-bottom",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-position",
+              "value": "bottom right"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-bottom-right",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/background-position.css",
+        "src/css/constants/background-position.css"
+      ],
+      "title": "Background Position"
+    },
+    {
+      "category": "backgrounds",
+      "id": "background-repeat",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-repeat",
+              "value": "repeat"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-repeat",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-repeat",
+              "value": "repeat-x"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-repeat-x",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-repeat",
+              "value": "repeat-y"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-repeat-y",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-repeat",
+              "value": "space"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-repeat-space",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-repeat",
+              "value": "round"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-repeat-round",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-repeat",
+              "value": "no-repeat"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-no-repeat",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/background-repeat.css"
+      ],
+      "title": "Background Repeat"
+    },
+    {
+      "category": "backgrounds",
+      "id": "background-size",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-size",
+              "value": "var(--bg-size)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-size",
+          "variables": [
+            "--bg-size"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-size",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-size",
+              "value": "cover"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-cover",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "background-size",
+              "value": "contain"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".bg-contain",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/background-size.css",
+        "src/css/constants/background-size.css"
+      ],
+      "title": "Background Size"
+    },
+    {
+      "category": "backgrounds",
+      "id": "gradient",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-position",
+              "value": "var(--linear, in oklab)"
+            },
+            {
+              "prop": "background-image",
+              "value": "linear-gradient(var(--tw-gradient-stops))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".linear",
+          "variables": [
+            "--linear"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-position",
+              "value": "var(--radial, in oklab)"
+            },
+            {
+              "prop": "background-image",
+              "value": "radial-gradient(var(--tw-gradient-stops))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".radial",
+          "variables": [
+            "--radial"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-position",
+              "value": "var(--conic, in oklab)"
+            },
+            {
+              "prop": "background-image",
+              "value": "conic-gradient(var(--tw-gradient-stops))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".conic",
+          "variables": [
+            "--conic"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-from-position",
+              "value": "var(--from-position)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".from-position",
+          "variables": [
+            "--from-position"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-from",
+              "value": "var(--from)"
+            },
+            {
+              "prop": "--tw-gradient-stops",
+              "value": "var( --tw-gradient-from-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-from) var(--tw-gradient-from-position) )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".from",
+          "variables": [
+            "--from"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-from",
+              "value": "var(--dark-from)"
+            },
+            {
+              "prop": "--tw-gradient-stops",
+              "value": "var( --tw-gradient-from-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-from) var(--tw-gradient-from-position) )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:from",
+          "variables": [
+            "--dark-from"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-from",
+              "value": "color-mix( in oklab, var(--from) var(--from-o, 100%), transparent )"
+            },
+            {
+              "prop": "--tw-gradient-stops",
+              "value": "var( --tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position) )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".from/o",
+          "variables": [
+            "--from",
+            "--from-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-from",
+              "value": "color-mix( in oklab, var(--dark-from) var(--dark-from-o, 100%), transparent )"
+            },
+            {
+              "prop": "--tw-gradient-stops",
+              "value": "var( --tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position) )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:from/o",
+          "variables": [
+            "--dark-from",
+            "--dark-from-o"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-via",
+              "value": "var(--via)"
+            },
+            {
+              "prop": "--tw-gradient-via-stops",
+              "value": "var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position)"
+            },
+            {
+              "prop": "--tw-gradient-stops",
+              "value": "var(--tw-gradient-via-stops)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".via",
+          "variables": [
+            "--via"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-via",
+              "value": "var(--dark-via)"
+            },
+            {
+              "prop": "--tw-gradient-via-stops",
+              "value": "var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position)"
+            },
+            {
+              "prop": "--tw-gradient-stops",
+              "value": "var(--tw-gradient-via-stops)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:via",
+          "variables": [
+            "--dark-via"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-via",
+              "value": "color-mix( in oklab, var(--via) var(--via-o, 100%), transparent )"
+            },
+            {
+              "prop": "--tw-gradient-via-stops",
+              "value": "var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position)"
+            },
+            {
+              "prop": "--tw-gradient-stops",
+              "value": "var(--tw-gradient-via-stops)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".via/o",
+          "variables": [
+            "--via",
+            "--via-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-via",
+              "value": "color-mix( in oklab, var(--dark-via) var(--dark-via-o, 100%), transparent )"
+            },
+            {
+              "prop": "--tw-gradient-via-stops",
+              "value": "var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position)"
+            },
+            {
+              "prop": "--tw-gradient-stops",
+              "value": "var(--tw-gradient-via-stops)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:via/o",
+          "variables": [
+            "--dark-via",
+            "--dark-via-o"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-via-position",
+              "value": "var(--via-position)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".via-position",
+          "variables": [
+            "--via-position"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-to",
+              "value": "var(--to)"
+            },
+            {
+              "prop": "--tw-gradient-stops",
+              "value": "var( --tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position) )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".to",
+          "variables": [
+            "--to"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-to",
+              "value": "var(--dark-to)"
+            },
+            {
+              "prop": "--tw-gradient-stops",
+              "value": "var( --tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position) )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:to",
+          "variables": [
+            "--dark-to"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-to",
+              "value": "color-mix( in oklab, var(--to) var(--to-o, 100%), transparent )"
+            },
+            {
+              "prop": "--tw-gradient-stops",
+              "value": "var( --tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position) )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".to/o",
+          "variables": [
+            "--to",
+            "--to-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-to",
+              "value": "color-mix( in oklab, var(--dark-to) var(--dark-to-o, 100%), transparent )"
+            },
+            {
+              "prop": "--tw-gradient-stops",
+              "value": "var( --tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position) )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:to/o",
+          "variables": [
+            "--dark-to",
+            "--dark-to-o"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-to-position",
+              "value": "var(--to-position)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".to-position",
+          "variables": [
+            "--to-position"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-position",
+              "value": "var(--gradient-position, in oklab)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".gradient-position",
+          "variables": [
+            "--gradient-position"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-position",
+              "value": "to top in oklab"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".linear-to-t",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-position",
+              "value": "to top right in oklab"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".linear-to-tr",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-position",
+              "value": "to right in oklab"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".linear-to-r",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-position",
+              "value": "to bottom right in oklab"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".linear-to-br",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-position",
+              "value": "to bottom in oklab"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".linear-to-b",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-position",
+              "value": "to bottom left in oklab"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".linear-to-bl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-position",
+              "value": "to left in oklab"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".linear-to-l",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-gradient-position",
+              "value": "to top left in oklab"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".linear-to-tl",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/gradient.css",
+        "src/css/constants/gradient.css"
+      ],
+      "title": "Gradient"
+    }
+  ],
+  "id": "backgrounds",
+  "order": 6,
+  "summary": "Background colors, opacity mixes, gradients, images, attachment, clip, origin, position, repeat, and size.",
+  "title": "Backgrounds"
+}

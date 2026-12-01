@@ -1,0 +1,463 @@
+{
+  "groups": [
+    {
+      "category": "transitions-animation",
+      "id": "animate",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "animation",
+              "value": "var(--animate)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".animate",
+          "variables": [
+            "--animate"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "animation",
+              "value": "var(--animate-spin)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".animate-spin",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "animation",
+              "value": "var(--animate-ping)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".animate-ping",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "animation",
+              "value": "var(--animate-pulse)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".animate-pulse",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "animation",
+              "value": "var(--animate-bounce)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".animate-bounce",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "animation",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".animate-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/animate.css",
+        "src/css/core-components/animate.css"
+      ],
+      "title": "Animate"
+    },
+    {
+      "category": "transitions-animation",
+      "id": "transition-behavior",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transition-behavior",
+              "value": "normal"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".transition-normal",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transition-behavior",
+              "value": "allow-discrete"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".transition-discrete",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/transition-behavior.css"
+      ],
+      "title": "Transition Behavior"
+    },
+    {
+      "category": "transitions-animation",
+      "id": "transition-delay",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transition-delay",
+              "value": "var(--delay)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".delay",
+          "variables": [
+            "--delay"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/transition-delay.css"
+      ],
+      "title": "Transition Delay"
+    },
+    {
+      "category": "transitions-animation",
+      "id": "transition-duration",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transition-duration",
+              "value": "var(--duration)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".duration",
+          "variables": [
+            "--duration"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transition-duration",
+              "value": "initial"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".duration-initial",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/transition-duration.css",
+        "src/css/constants/transition-duration.css"
+      ],
+      "title": "Transition Duration"
+    },
+    {
+      "category": "transitions-animation",
+      "id": "transition-property",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transition-property",
+              "value": "var(--transition, var(--default-transition-property))"
+            },
+            {
+              "prop": "transition-timing-function",
+              "value": "var(--default-transition-timing-function)"
+            },
+            {
+              "prop": "transition-duration",
+              "value": "var(--default-transition-duration)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".transition",
+          "variables": [
+            "--transition"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--default-transition-property",
+              "value": "all"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".transition-all",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--default-transition-property",
+              "value": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".transition-colors",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--default-transition-property",
+              "value": "opacity"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".transition-opacity",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--default-transition-property",
+              "value": "box-shadow"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".transition-shadow",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--default-transition-property",
+              "value": "transform, translate, scale, rotate"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".transition-transform",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transition-property",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".transition-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/transition-property.css",
+        "src/css/constants/transition-property.css"
+      ],
+      "title": "Transition Property"
+    },
+    {
+      "category": "transitions-animation",
+      "id": "transition-timing-function",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transition-timing-function",
+              "value": "var(--ease)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".ease",
+          "variables": [
+            "--ease"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transition-timing-function",
+              "value": "linear"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".ease-linear",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transition-timing-function",
+              "value": "initial"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".ease-initial",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transition-timing-function",
+              "value": "var(--ease-in)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".ease-in",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transition-timing-function",
+              "value": "var(--ease-out)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".ease-out",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "transition-timing-function",
+              "value": "var(--ease-in-out)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".ease-in-out",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/transition-timing-function.css",
+        "src/css/constants/transition-timing-function.css",
+        "src/css/core-components/transition-timing-function.css"
+      ],
+      "title": "Transition Timing Function"
+    }
+  ],
+  "id": "transitions-animation",
+  "order": 11,
+  "summary": "CSS animations and transition property, duration, delay, timing function, and behavior.",
+  "title": "Transitions & Animation"
+}

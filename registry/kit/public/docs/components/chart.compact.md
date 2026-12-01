@@ -43,7 +43,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Reference inventories
 
-- [Accessibility (4 ARIA parts)](https://0build.dev/docs/components/chart/accessibility.md)
+- [Accessibility (4 ARIA parts)](https://next.0build.dev/docs/components/chart/accessibility.md)
 
 ## i18n Keys
 
@@ -144,9 +144,11 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Guides
 
-- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
-- [Translating Components](https://0build.dev/docs/guides/i18n.md)
-- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
-- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
-- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
-- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
+- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
+- [Runtime](https://next.0build.dev/docs/guides/runtime.md)

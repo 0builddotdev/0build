@@ -1,0 +1,913 @@
+{
+  "groups": [
+    {
+      "category": "spacing",
+      "id": "margin",
+      "notes": [
+        "Standard `.m*` utilities multiply by `var(--spacing)`; bracketed `.[m*]` utilities accept raw values."
+      ],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin",
+              "value": "calc(var(--spacing) * var(--m))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".m",
+          "variables": [
+            "--m"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin",
+              "value": "var(--m)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[m]",
+          "variables": [
+            "--m"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-top",
+              "value": "calc(var(--spacing) * var(--mt))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".mt",
+          "variables": [
+            "--mt"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-top",
+              "value": "var(--mt)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[mt]",
+          "variables": [
+            "--mt"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-bottom",
+              "value": "calc(var(--spacing) * var(--mb))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".mb",
+          "variables": [
+            "--mb"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-bottom",
+              "value": "var(--mb)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[mb]",
+          "variables": [
+            "--mb"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-left",
+              "value": "calc(var(--spacing) * var(--ml))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".ml",
+          "variables": [
+            "--ml"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-left",
+              "value": "var(--ml)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[ml]",
+          "variables": [
+            "--ml"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-right",
+              "value": "calc(var(--spacing) * var(--mr))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".mr",
+          "variables": [
+            "--mr"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-right",
+              "value": "var(--mr)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[mr]",
+          "variables": [
+            "--mr"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-inline-start",
+              "value": "calc(var(--spacing) * var(--ms))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".ms",
+          "variables": [
+            "--ms"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-inline-start",
+              "value": "var(--ms)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[ms]",
+          "variables": [
+            "--ms"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-inline-end",
+              "value": "calc(var(--spacing) * var(--me))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".me",
+          "variables": [
+            "--me"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-inline-end",
+              "value": "var(--me)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[me]",
+          "variables": [
+            "--me"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-inline",
+              "value": "calc(var(--spacing) * var(--mx))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".mx",
+          "variables": [
+            "--mx"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-inline",
+              "value": "var(--mx)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[mx]",
+          "variables": [
+            "--mx"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-block",
+              "value": "calc(var(--spacing) * var(--my))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".my",
+          "variables": [
+            "--my"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-block",
+              "value": "var(--my)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[my]",
+          "variables": [
+            "--my"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".m-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-top",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mt-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-bottom",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mb-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-left",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".ml-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-right",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mr-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-inline-start",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".ms-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-inline-end",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".me-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-inline",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".mx-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-block",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".my-auto",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/margin.css",
+        "src/css/constants/margin.css"
+      ],
+      "title": "Margin"
+    },
+    {
+      "category": "spacing",
+      "id": "padding",
+      "notes": [
+        "Standard `.p*` utilities multiply by `var(--spacing)`; bracketed `.[p*]` utilities accept raw values."
+      ],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "padding",
+              "value": "calc(var(--spacing) * var(--p))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".p",
+          "variables": [
+            "--p"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "padding",
+              "value": "var(--p)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[p]",
+          "variables": [
+            "--p"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "padding-top",
+              "value": "calc(var(--spacing) * var(--pt))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".pt",
+          "variables": [
+            "--pt"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "padding-bottom",
+              "value": "calc(var(--spacing) * var(--pb))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".pb",
+          "variables": [
+            "--pb"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "padding-left",
+              "value": "calc(var(--spacing) * var(--pl))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".pl",
+          "variables": [
+            "--pl"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "padding-right",
+              "value": "calc(var(--spacing) * var(--pr))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".pr",
+          "variables": [
+            "--pr"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "padding-inline-start",
+              "value": "calc(var(--spacing) * var(--ps))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".ps",
+          "variables": [
+            "--ps"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "padding-inline-end",
+              "value": "calc(var(--spacing) * var(--pe))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".pe",
+          "variables": [
+            "--pe"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "padding-top",
+              "value": "var(--pt)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[pt]",
+          "variables": [
+            "--pt"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "padding-bottom",
+              "value": "var(--pb)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[pb]",
+          "variables": [
+            "--pb"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "padding-left",
+              "value": "var(--pl)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[pl]",
+          "variables": [
+            "--pl"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "padding-right",
+              "value": "var(--pr)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[pr]",
+          "variables": [
+            "--pr"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "padding-inline-start",
+              "value": "var(--ps)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[ps]",
+          "variables": [
+            "--ps"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "padding-inline-end",
+              "value": "var(--pe)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[pe]",
+          "variables": [
+            "--pe"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "padding-inline",
+              "value": "calc(var(--spacing) * var(--px))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".px",
+          "variables": [
+            "--px"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "padding-block",
+              "value": "calc(var(--spacing) * var(--py))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".py",
+          "variables": [
+            "--py"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "padding-inline",
+              "value": "var(--px)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[px]",
+          "variables": [
+            "--px"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "padding-block",
+              "value": "var(--py)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[py]",
+          "variables": [
+            "--py"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/padding.css"
+      ],
+      "title": "Padding"
+    },
+    {
+      "category": "spacing",
+      "id": "space",
+      "notes": [
+        "`.space-x` and `.space-y` multiply by `var(--spacing)`; `.[space-x]` and `.[space-y]` accept raw values."
+      ],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-inline-start",
+              "value": "calc( var(--spacing) * var(--space-x) * var(--tw-space-x-reverse) )"
+            },
+            {
+              "prop": "margin-inline-end",
+              "value": "calc( var(--spacing) * var(--space-x) * (1 - var(--tw-space-x-reverse)) )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".space-x > :not(:last-child)",
+          "variables": [
+            "--space-x"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-inline-start",
+              "value": "calc(var(--space-x) * var(--tw-space-x-reverse))"
+            },
+            {
+              "prop": "margin-inline-end",
+              "value": "calc(var(--space-x) * (1 - var(--tw-space-x-reverse)))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[space-x] > :not(:last-child)",
+          "variables": [
+            "--space-x"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-block-start",
+              "value": "calc( var(--spacing) * var(--space-y) * var(--tw-space-y-reverse) )"
+            },
+            {
+              "prop": "margin-block-end",
+              "value": "calc( var(--spacing) * var(--space-y) * (1 - var(--tw-space-y-reverse)) )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".space-y > :not(:last-child)",
+          "variables": [
+            "--space-y"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "margin-block-start",
+              "value": "calc(var(--space-y) * var(--tw-space-y-reverse))"
+            },
+            {
+              "prop": "margin-block-end",
+              "value": "calc(var(--space-y) * (1 - var(--tw-space-y-reverse)))"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[space-y] > :not(:last-child)",
+          "variables": [
+            "--space-y"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-space-x-reverse",
+              "value": "1"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".space-x-reverse :where(& > :not(:last-child))",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-space-y-reverse",
+              "value": "1"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".space-y-reverse :where(& > :not(:last-child))",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/space.css",
+        "src/css/constants/space.css"
+      ],
+      "title": "Space"
+    }
+  ],
+  "id": "spacing",
+  "order": 3,
+  "summary": "Scaled and raw margin, padding, and child spacing utilities.",
+  "title": "Spacing"
+}

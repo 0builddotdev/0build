@@ -1,6 +1,6 @@
 # Icon — CSS Classes
 
-> Part of the [Icon](https://0build.dev/docs/components/icon.md) reference.
+> Part of the [Icon](https://next.0build.dev/docs/components/icon.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

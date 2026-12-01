@@ -1,6 +1,6 @@
 # Alert — CSS Classes
 
-> Part of the [Alert](https://0build.dev/docs/components/alert.md) reference.
+> Part of the [Alert](https://next.0build.dev/docs/components/alert.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

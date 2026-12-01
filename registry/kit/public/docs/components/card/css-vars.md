@@ -1,6 +1,6 @@
 # Card — CSS Variables
 
-> Part of the [Card](https://0build.dev/docs/components/card.md) reference.
+> Part of the [Card](https://next.0build.dev/docs/components/card.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

@@ -1,0 +1,4153 @@
+{
+  "groups": [
+    {
+      "category": "borders",
+      "id": "border-color",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-color",
+              "value": "var(--border)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border",
+          "variables": [
+            "--border"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "border-color",
+              "value": "var(--dark-border)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:border",
+          "variables": [
+            "--dark-border"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-color",
+              "value": "var(--border-t)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-t",
+          "variables": [
+            "--border-t"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "border-top-color",
+              "value": "var(--dark-border-t)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:border-t",
+          "variables": [
+            "--dark-border-t"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-right-color",
+              "value": "var(--border-r)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-r",
+          "variables": [
+            "--border-r"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "border-right-color",
+              "value": "var(--dark-border-r)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:border-r",
+          "variables": [
+            "--dark-border-r"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-color",
+              "value": "var(--border-b)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-b",
+          "variables": [
+            "--border-b"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "border-bottom-color",
+              "value": "var(--dark-border-b)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:border-b",
+          "variables": [
+            "--dark-border-b"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-left-color",
+              "value": "var(--border-l)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-l",
+          "variables": [
+            "--border-l"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "border-left-color",
+              "value": "var(--dark-border-l)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:border-l",
+          "variables": [
+            "--dark-border-l"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-inline-start-color",
+              "value": "var(--border-s)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-s",
+          "variables": [
+            "--border-s"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "border-inline-start-color",
+              "value": "var(--dark-border-s)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:border-s",
+          "variables": [
+            "--dark-border-s"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-inline-end-color",
+              "value": "var(--border-e)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-e",
+          "variables": [
+            "--border-e"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "border-inline-end-color",
+              "value": "var(--dark-border-e)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:border-e",
+          "variables": [
+            "--dark-border-e"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-inline-color",
+              "value": "var(--border-x)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-x",
+          "variables": [
+            "--border-x"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "border-inline-color",
+              "value": "var(--dark-border-x)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:border-x",
+          "variables": [
+            "--dark-border-x"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-block-color",
+              "value": "var(--border-y)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-y",
+          "variables": [
+            "--border-y"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "border-block-color",
+              "value": "var(--dark-border-y)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:border-y",
+          "variables": [
+            "--dark-border-y"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/border-color.css"
+      ],
+      "title": "Border Color"
+    },
+    {
+      "category": "borders",
+      "id": "border-color-opacity",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-color",
+              "value": "color-mix( in oklab, var(--border) var(--border-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".border/o",
+          "variables": [
+            "--border",
+            "--border-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "border-color",
+              "value": "color-mix( in oklab, var(--dark-border) var(--dark-border-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:border/o",
+          "variables": [
+            "--dark-border",
+            "--dark-border-o"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-color",
+              "value": "color-mix( in oklab, var(--border-t) var(--border-t-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".border-t/o",
+          "variables": [
+            "--border-t",
+            "--border-t-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "border-top-color",
+              "value": "color-mix( in oklab, var(--dark-border-t) var(--dark-border-t-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:border-t/o",
+          "variables": [
+            "--dark-border-t",
+            "--dark-border-t-o"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-right-color",
+              "value": "color-mix( in oklab, var(--border-r) var(--border-r-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".border-r/o",
+          "variables": [
+            "--border-r",
+            "--border-r-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "border-right-color",
+              "value": "color-mix( in oklab, var(--dark-border-r) var(--dark-border-r-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:border-r/o",
+          "variables": [
+            "--dark-border-r",
+            "--dark-border-r-o"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-color",
+              "value": "color-mix( in oklab, var(--border-b) var(--border-b-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".border-b/o",
+          "variables": [
+            "--border-b",
+            "--border-b-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "border-bottom-color",
+              "value": "color-mix( in oklab, var(--dark-border-b) var(--dark-border-b-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:border-b/o",
+          "variables": [
+            "--dark-border-b",
+            "--dark-border-b-o"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-left-color",
+              "value": "color-mix( in oklab, var(--border-l) var(--border-l-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".border-l/o",
+          "variables": [
+            "--border-l",
+            "--border-l-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "border-left-color",
+              "value": "color-mix( in oklab, var(--dark-border-l) var(--dark-border-l-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:border-l/o",
+          "variables": [
+            "--dark-border-l",
+            "--dark-border-l-o"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-inline-start-color",
+              "value": "color-mix( in oklab, var(--border-s) var(--border-s-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".border-s/o",
+          "variables": [
+            "--border-s",
+            "--border-s-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "border-inline-start-color",
+              "value": "color-mix( in oklab, var(--dark-border-s) var(--dark-border-s-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:border-s/o",
+          "variables": [
+            "--dark-border-s",
+            "--dark-border-s-o"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-inline-end-color",
+              "value": "color-mix( in oklab, var(--border-e) var(--border-e-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".border-e/o",
+          "variables": [
+            "--border-e",
+            "--border-e-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "border-inline-end-color",
+              "value": "color-mix( in oklab, var(--dark-border-e) var(--dark-border-e-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:border-e/o",
+          "variables": [
+            "--dark-border-e",
+            "--dark-border-e-o"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-inline-color",
+              "value": "color-mix( in oklab, var(--border-x) var(--border-x-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".border-x/o",
+          "variables": [
+            "--border-x",
+            "--border-x-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "border-inline-color",
+              "value": "color-mix( in oklab, var(--dark-border-x) var(--dark-border-x-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:border-x/o",
+          "variables": [
+            "--dark-border-x",
+            "--dark-border-x-o"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-block-color",
+              "value": "color-mix( in oklab, var(--border-y) var(--border-y-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".border-y/o",
+          "variables": [
+            "--border-y",
+            "--border-y-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "border-block-color",
+              "value": "color-mix( in oklab, var(--dark-border-y) var(--dark-border-y-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:border-y/o",
+          "variables": [
+            "--dark-border-y",
+            "--dark-border-y-o"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/border-color-opacity.css"
+      ],
+      "title": "Border Color Opacity"
+    },
+    {
+      "category": "borders",
+      "id": "border-radius",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-radius",
+              "value": "var(--rounded)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded",
+          "variables": [
+            "--rounded"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "var(--rounded-s)"
+            },
+            {
+              "prop": "border-end-start-radius",
+              "value": "var(--rounded-s)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-s",
+          "variables": [
+            "--rounded-s"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "var(--rounded-e)"
+            },
+            {
+              "prop": "border-end-end-radius",
+              "value": "var(--rounded-e)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-e",
+          "variables": [
+            "--rounded-e"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--rounded-t)"
+            },
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--rounded-t)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-t",
+          "variables": [
+            "--rounded-t"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--rounded-r)"
+            },
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--rounded-r)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-r",
+          "variables": [
+            "--rounded-r"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--rounded-b)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--rounded-b)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-b",
+          "variables": [
+            "--rounded-b"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--rounded-l)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--rounded-l)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-l",
+          "variables": [
+            "--rounded-l"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "var(--rounded-ss)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ss",
+          "variables": [
+            "--rounded-ss"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "var(--rounded-se)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-se",
+          "variables": [
+            "--rounded-se"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-end-radius",
+              "value": "var(--rounded-ee)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ee",
+          "variables": [
+            "--rounded-ee"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-start-radius",
+              "value": "var(--rounded-es)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-es",
+          "variables": [
+            "--rounded-es"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--rounded-tl)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tl",
+          "variables": [
+            "--rounded-tl"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--rounded-tr)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tr",
+          "variables": [
+            "--rounded-tr"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--rounded-br)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-br",
+          "variables": [
+            "--rounded-br"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--rounded-bl)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-bl",
+          "variables": [
+            "--rounded-bl"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-radius",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-radius",
+              "value": "calc(infinity * 1px)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "0"
+            },
+            {
+              "prop": "border-end-start-radius",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-s-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "calc(infinity * 1px)"
+            },
+            {
+              "prop": "border-end-start-radius",
+              "value": "calc(infinity * 1px)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-s-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "0"
+            },
+            {
+              "prop": "border-end-end-radius",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-e-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "calc(infinity * 1px)"
+            },
+            {
+              "prop": "border-end-end-radius",
+              "value": "calc(infinity * 1px)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-e-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "0"
+            },
+            {
+              "prop": "border-top-right-radius",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-t-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "calc(infinity * 1px)"
+            },
+            {
+              "prop": "border-top-right-radius",
+              "value": "calc(infinity * 1px)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-t-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "0"
+            },
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-r-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "calc(infinity * 1px)"
+            },
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "calc(infinity * 1px)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-r-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "0"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-b-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "calc(infinity * 1px)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "calc(infinity * 1px)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-b-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "0"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-l-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "calc(infinity * 1px)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "calc(infinity * 1px)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-l-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ss-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "calc(infinity * 1px)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ss-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-se-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "calc(infinity * 1px)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-se-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-end-radius",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ee-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-end-radius",
+              "value": "calc(infinity * 1px)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ee-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-start-radius",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-es-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-start-radius",
+              "value": "calc(infinity * 1px)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-es-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tl-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "calc(infinity * 1px)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tl-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tr-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "calc(infinity * 1px)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tr-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-br-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "calc(infinity * 1px)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-br-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "0"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-bl-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "calc(infinity * 1px)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-bl-full",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-radius",
+              "value": "var(--radius-xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-radius",
+              "value": "var(--radius-sm)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-radius",
+              "value": "var(--radius-md)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-radius",
+              "value": "var(--radius-lg)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-radius",
+              "value": "var(--radius-xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-radius",
+              "value": "var(--radius-2xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-radius",
+              "value": "var(--radius-3xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-radius",
+              "value": "var(--radius-4xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-4xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "var(--radius-xs)"
+            },
+            {
+              "prop": "border-end-start-radius",
+              "value": "var(--radius-xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-s-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "var(--radius-sm)"
+            },
+            {
+              "prop": "border-end-start-radius",
+              "value": "var(--radius-sm)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-s-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "var(--radius-md)"
+            },
+            {
+              "prop": "border-end-start-radius",
+              "value": "var(--radius-md)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-s-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "var(--radius-lg)"
+            },
+            {
+              "prop": "border-end-start-radius",
+              "value": "var(--radius-lg)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-s-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "var(--radius-xl)"
+            },
+            {
+              "prop": "border-end-start-radius",
+              "value": "var(--radius-xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-s-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "var(--radius-2xl)"
+            },
+            {
+              "prop": "border-end-start-radius",
+              "value": "var(--radius-2xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-s-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "var(--radius-3xl)"
+            },
+            {
+              "prop": "border-end-start-radius",
+              "value": "var(--radius-3xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-s-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "var(--radius-4xl)"
+            },
+            {
+              "prop": "border-end-start-radius",
+              "value": "var(--radius-4xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-s-4xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "var(--radius-xs)"
+            },
+            {
+              "prop": "border-end-end-radius",
+              "value": "var(--radius-xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-e-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "var(--radius-sm)"
+            },
+            {
+              "prop": "border-end-end-radius",
+              "value": "var(--radius-sm)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-e-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "var(--radius-md)"
+            },
+            {
+              "prop": "border-end-end-radius",
+              "value": "var(--radius-md)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-e-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "var(--radius-lg)"
+            },
+            {
+              "prop": "border-end-end-radius",
+              "value": "var(--radius-lg)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-e-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "var(--radius-xl)"
+            },
+            {
+              "prop": "border-end-end-radius",
+              "value": "var(--radius-xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-e-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "var(--radius-2xl)"
+            },
+            {
+              "prop": "border-end-end-radius",
+              "value": "var(--radius-2xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-e-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "var(--radius-3xl)"
+            },
+            {
+              "prop": "border-end-end-radius",
+              "value": "var(--radius-3xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-e-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "var(--radius-4xl)"
+            },
+            {
+              "prop": "border-end-end-radius",
+              "value": "var(--radius-4xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-e-4xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-xs)"
+            },
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-t-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-sm)"
+            },
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-sm)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-t-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-md)"
+            },
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-md)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-t-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-lg)"
+            },
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-lg)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-t-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-xl)"
+            },
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-t-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-2xl)"
+            },
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-2xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-t-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-3xl)"
+            },
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-3xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-t-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-4xl)"
+            },
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-4xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-t-4xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-xs)"
+            },
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-r-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-sm)"
+            },
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-sm)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-r-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-md)"
+            },
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-md)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-r-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-lg)"
+            },
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-lg)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-r-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-xl)"
+            },
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-r-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-2xl)"
+            },
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-2xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-r-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-3xl)"
+            },
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-3xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-r-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-4xl)"
+            },
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-4xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-r-4xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-xs)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-b-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-sm)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-sm)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-b-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-md)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-md)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-b-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-lg)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-lg)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-b-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-xl)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-b-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-2xl)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-2xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-b-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-3xl)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-3xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-b-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-4xl)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-4xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-b-4xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-xs)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-l-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-sm)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-sm)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-l-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-md)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-md)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-l-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-lg)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-lg)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-l-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-xl)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-l-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-2xl)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-2xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-l-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-3xl)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-3xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-l-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-4xl)"
+            },
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-4xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-l-4xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "var(--radius-xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ss-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "var(--radius-sm)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ss-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "var(--radius-md)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ss-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "var(--radius-lg)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ss-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "var(--radius-xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ss-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "var(--radius-2xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ss-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "var(--radius-3xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ss-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-start-radius",
+              "value": "var(--radius-4xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ss-4xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "var(--radius-xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-se-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "var(--radius-sm)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-se-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "var(--radius-md)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-se-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "var(--radius-lg)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-se-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "var(--radius-xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-se-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "var(--radius-2xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-se-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "var(--radius-3xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-se-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-start-end-radius",
+              "value": "var(--radius-4xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-se-4xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-end-radius",
+              "value": "var(--radius-xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ee-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-end-radius",
+              "value": "var(--radius-sm)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ee-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-end-radius",
+              "value": "var(--radius-md)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ee-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-end-radius",
+              "value": "var(--radius-lg)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ee-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-end-radius",
+              "value": "var(--radius-xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ee-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-end-radius",
+              "value": "var(--radius-2xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ee-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-end-radius",
+              "value": "var(--radius-3xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ee-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-end-radius",
+              "value": "var(--radius-4xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-ee-4xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-start-radius",
+              "value": "var(--radius-xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-es-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-start-radius",
+              "value": "var(--radius-sm)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-es-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-start-radius",
+              "value": "var(--radius-md)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-es-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-start-radius",
+              "value": "var(--radius-lg)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-es-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-start-radius",
+              "value": "var(--radius-xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-es-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-start-radius",
+              "value": "var(--radius-2xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-es-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-start-radius",
+              "value": "var(--radius-3xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-es-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-end-start-radius",
+              "value": "var(--radius-4xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-es-4xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tl-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-sm)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tl-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-md)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tl-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-lg)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tl-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tl-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-2xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tl-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-3xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tl-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-left-radius",
+              "value": "var(--radius-4xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tl-4xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tr-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-sm)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tr-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-md)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tr-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-lg)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tr-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tr-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-2xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tr-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-3xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tr-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-right-radius",
+              "value": "var(--radius-4xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-tr-4xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-br-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-sm)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-br-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-md)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-br-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-lg)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-br-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-br-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-2xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-br-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-3xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-br-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-right-radius",
+              "value": "var(--radius-4xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-br-4xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-xs)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-bl-xs",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-sm)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-bl-sm",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-md)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-bl-md",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-lg)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-bl-lg",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-bl-xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-2xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-bl-2xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-3xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-bl-3xl",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-left-radius",
+              "value": "var(--radius-4xl)"
+            }
+          ],
+          "kind": "constant",
+          "layer": "components",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".rounded-bl-4xl",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/border-radius.css",
+        "src/css/constants/border-radius.css",
+        "src/css/core-components/border-radius.css"
+      ],
+      "title": "Border Radius"
+    },
+    {
+      "category": "borders",
+      "id": "border-style",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-border-style",
+              "value": "solid"
+            },
+            {
+              "prop": "border-style",
+              "value": "solid"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-solid",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-border-style",
+              "value": "dashed"
+            },
+            {
+              "prop": "border-style",
+              "value": "dashed"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-dashed",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-border-style",
+              "value": "dotted"
+            },
+            {
+              "prop": "border-style",
+              "value": "dotted"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-dotted",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-border-style",
+              "value": "double"
+            },
+            {
+              "prop": "border-style",
+              "value": "double"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-double",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-border-style",
+              "value": "hidden"
+            },
+            {
+              "prop": "border-style",
+              "value": "hidden"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-hidden",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-border-style",
+              "value": "none"
+            },
+            {
+              "prop": "border-style",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/border-style.css"
+      ],
+      "title": "Border Style"
+    },
+    {
+      "category": "borders",
+      "id": "border-width",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-width",
+              "value": "var(--border-w)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-w",
+          "variables": [
+            "--border-w"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-top-width",
+              "value": "var(--border-t-w)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-t-w",
+          "variables": [
+            "--border-t-w"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-right-width",
+              "value": "var(--border-r-w)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-r-w",
+          "variables": [
+            "--border-r-w"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-bottom-width",
+              "value": "var(--border-b-w)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-b-w",
+          "variables": [
+            "--border-b-w"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-left-width",
+              "value": "var(--border-l-w)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-l-w",
+          "variables": [
+            "--border-l-w"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-inline-start-width",
+              "value": "var(--border-s-w)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-s-w",
+          "variables": [
+            "--border-s-w"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-inline-end-width",
+              "value": "var(--border-e-w)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-e-w",
+          "variables": [
+            "--border-e-w"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-inline-width",
+              "value": "var(--border-x-w)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-x-w",
+          "variables": [
+            "--border-x-w"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "border-block-width",
+              "value": "var(--border-y-w)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".border-y-w",
+          "variables": [
+            "--border-y-w"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/border-width.css"
+      ],
+      "title": "Border Width"
+    },
+    {
+      "category": "borders",
+      "id": "divide",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-divide-x-reverse",
+              "value": "0"
+            },
+            {
+              "prop": "border-inline-style",
+              "value": "var(--tw-border-style)"
+            },
+            {
+              "prop": "border-inline-start-width",
+              "value": "calc( var(--spacing) * var(--border-w) * var(--tw-divide-x-reverse) )"
+            },
+            {
+              "prop": "border-inline-end-width",
+              "value": "calc( var(--spacing) * var(--border-w) * (1 - var(--tw-divide-x-reverse)) )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".divide-x :where(& > :not(:last-child))",
+          "variables": [
+            "--border-w"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-divide-x-reverse",
+              "value": "0"
+            },
+            {
+              "prop": "border-inline-style",
+              "value": "var(--tw-border-style)"
+            },
+            {
+              "prop": "border-inline-start-width",
+              "value": "calc( var(--border-w) * var(--tw-divide-x-reverse) )"
+            },
+            {
+              "prop": "border-inline-end-width",
+              "value": "calc( var(--border-w) * (1 - var(--tw-divide-x-reverse)) )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[divide-x] :where(& > :not(:last-child))",
+          "variables": [
+            "--border-w"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-divide-y-reverse",
+              "value": "0"
+            },
+            {
+              "prop": "border-block-style",
+              "value": "var(--tw-border-style)"
+            },
+            {
+              "prop": "border-block-start-width",
+              "value": "calc( var(--spacing) * var(--border-w) * var(--tw-divide-y-reverse) )"
+            },
+            {
+              "prop": "border-block-end-width",
+              "value": "calc( var(--spacing) * var(--border-w) * (1 - var(--tw-divide-y-reverse)) )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": true,
+          "selector": ".divide-y :where(& > :not(:last-child))",
+          "variables": [
+            "--border-w"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-divide-y-reverse",
+              "value": "0"
+            },
+            {
+              "prop": "border-block-style",
+              "value": "var(--tw-border-style)"
+            },
+            {
+              "prop": "border-block-start-width",
+              "value": "calc( var(--border-w) * var(--tw-divide-y-reverse) )"
+            },
+            {
+              "prop": "border-block-end-width",
+              "value": "calc( var(--border-w) * (1 - var(--tw-divide-y-reverse)) )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".[divide-y] :where(& > :not(:last-child))",
+          "variables": [
+            "--border-w"
+          ]
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-divide-x-reverse",
+              "value": "1"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".divide-x-reverse :where(& > :not(:last-child))",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "--tw-divide-y-reverse",
+              "value": "1"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".divide-y-reverse :where(& > :not(:last-child))",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/divide.css",
+        "src/css/constants/divide.css"
+      ],
+      "title": "Divide"
+    },
+    {
+      "category": "borders",
+      "id": "outline-color",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "outline-color",
+              "value": "var(--outline)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".outline",
+          "variables": [
+            "--outline"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "outline-color",
+              "value": "var(--dark-outline)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".dark:outline",
+          "variables": [
+            "--dark-outline"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/outline-color.css"
+      ],
+      "title": "Outline Color"
+    },
+    {
+      "category": "borders",
+      "id": "outline-color-opacity",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "outline-color",
+              "value": "color-mix( in oklab, var(--outline) var(--outline-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".outline/o",
+          "variables": [
+            "--outline",
+            "--outline-o"
+          ]
+        },
+        {
+          "dark": true,
+          "declarations": [
+            {
+              "prop": "outline-color",
+              "value": "color-mix( in oklab, var(--dark-outline) var(--dark-outline-o, 100%), transparent )"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": true,
+          "scaled": false,
+          "selector": ".dark:outline/o",
+          "variables": [
+            "--dark-outline",
+            "--dark-outline-o"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/outline-color-opacity.css"
+      ],
+      "title": "Outline Color Opacity"
+    },
+    {
+      "category": "borders",
+      "id": "outline-offset",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "outline-offset",
+              "value": "var(--outline-offset)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".outline-offset",
+          "variables": [
+            "--outline-offset"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/outline-offset.css"
+      ],
+      "title": "Outline Offset"
+    },
+    {
+      "category": "borders",
+      "id": "outline-style",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "outline",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".outline-none",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "outline",
+              "value": "2px solid transparent"
+            },
+            {
+              "prop": "outline-offset",
+              "value": "2px"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".outline-hidden",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "outline-style",
+              "value": "dashed"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".outline-dashed",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "outline-style",
+              "value": "dotted"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".outline-dotted",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "outline-style",
+              "value": "double"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".outline-double",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "outline-style",
+              "value": "solid"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".outline-solid",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/outline-style.css"
+      ],
+      "title": "Outline Style"
+    },
+    {
+      "category": "borders",
+      "id": "outline-width",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "outline-width",
+              "value": "var(--outline-w)"
+            }
+          ],
+          "kind": "value-driven",
+          "layer": "styles",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".outline-w",
+          "variables": [
+            "--outline-w"
+          ]
+        }
+      ],
+      "sources": [
+        "src/css/value-driven/outline-width.css"
+      ],
+      "title": "Outline Width"
+    }
+  ],
+  "id": "borders",
+  "order": 7,
+  "summary": "Border radius, width, color, style, dividers, and outline utilities.",
+  "title": "Borders"
+}

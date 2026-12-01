@@ -1,0 +1,50 @@
+{
+  "groups": [
+    {
+      "category": "accessibility",
+      "id": "forced-color-adjust",
+      "notes": [],
+      "responsive": true,
+      "rules": [
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "forced-color-adjust",
+              "value": "auto"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".forced-color-adjust-auto",
+          "variables": []
+        },
+        {
+          "dark": false,
+          "declarations": [
+            {
+              "prop": "forced-color-adjust",
+              "value": "none"
+            }
+          ],
+          "kind": "constant",
+          "layer": "utilities",
+          "opacity": false,
+          "scaled": false,
+          "selector": ".forced-color-adjust-none",
+          "variables": []
+        }
+      ],
+      "sources": [
+        "src/css/constants/forced-color-adjust.css"
+      ],
+      "title": "Forced Color Adjust"
+    }
+  ],
+  "id": "accessibility",
+  "order": 15,
+  "summary": "Forced-colors media adjustment utilities.",
+  "title": "Accessibility"
+}

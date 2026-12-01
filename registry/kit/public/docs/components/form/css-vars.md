@@ -1,6 +1,6 @@
 # Form — CSS Variables
 
-> Part of the [Form](https://0build.dev/docs/components/form.md) reference.
+> Part of the [Form](https://next.0build.dev/docs/components/form.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

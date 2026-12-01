@@ -8,11 +8,15 @@ import {
   GuideSchema,
   PublicRecordSchema,
   RecipeSchema,
+  RuntimeRegistrySchema,
+  UtilitiesRegistrySchema,
   type CompiledBlock,
   type CompiledRecipe,
   type ComponentRecord,
   type Manifest,
   type RegistryIndex,
+  type RuntimeRegistry,
+  type UtilitiesRegistry,
 } from '../../src/docs/schema/index.ts';
 import { components } from './components.ts';
 import {
@@ -24,9 +28,29 @@ import {
   stripDocsOnly,
   SHARD_SECTIONS,
   type CompiledGuide,
-  type DocsConfig,
 } from './render-markdown.ts';
-import { docsDir, readJsonFile, registryDir, repoRoot, writeJsonFile, writeTextFile } from './util.ts';
+import {
+  RUNTIME_SHARDS,
+  renderRuntimeCompactMarkdown,
+  renderRuntimeFullMarkdown,
+  renderRuntimeShardMarkdown,
+} from './render-runtime-markdown.ts';
+import {
+  renderUtilitiesCompactMarkdown,
+  renderUtilitiesFullMarkdown,
+  renderUtilityCategoryMarkdown,
+} from './render-utilities-markdown.ts';
+import {
+  docsDir,
+  loadDocsConfig,
+  parseDocsCli,
+  readJsonFile,
+  registryDir,
+  repoRoot,
+  writeJsonFile,
+  writeTextFile,
+  type DocsConfig,
+} from './util.ts';
 
 // Normalize CRLF so a Windows autocrlf checkout builds byte-identical files and hashes.
 export function normalizeEol(text: string): string {
@@ -139,8 +163,10 @@ function walkFiles(dir: string, base: string = dir): string[] {
   return out;
 }
 
-function buildBundle(): void {
-  const config = readJsonFile<DocsConfig>(`${docsDir}/docs.config.json`);
+export function buildBundle(
+  config: DocsConfig = loadDocsConfig(),
+  options: { quiet?: boolean } = {},
+): void {
   const pkg = readJsonFile<{ name: string; version: string }>('package.json');
   const kitDir = join(repoRoot, registryDir);
 
@@ -153,6 +179,27 @@ function buildBundle(): void {
 
     return readJsonFile<ComponentRecord>(p);
   });
+
+  const utilitiesPath = `${registryDir}/data/utilities.json`;
+  const runtimePath = `${registryDir}/data/runtime.json`;
+  if (!existsSync(join(repoRoot, utilitiesPath))) {
+    throw new Error(`${utilitiesPath} missing — run npm run docs:extract first`);
+  }
+  if (!existsSync(join(repoRoot, runtimePath))) {
+    throw new Error(`${runtimePath} missing — run npm run docs:extract first`);
+  }
+
+  const utilitiesRaw = readJsonFile<UtilitiesRegistry>(utilitiesPath);
+  const utilities: UtilitiesRegistry = UtilitiesRegistrySchema.parse({
+    ...utilitiesRaw,
+    $schema: `${config.siteUrl}/schema/utilities.v1.json`,
+  });
+  const runtimeRaw = readJsonFile<RuntimeRegistry>(runtimePath);
+  const runtime: RuntimeRegistry = RuntimeRegistrySchema.parse({
+    ...runtimeRaw,
+    $schema: `${config.siteUrl}/schema/runtime.v1.json`,
+  });
+
   const recipesById = new Map(components.map(c => [c.id, compileRecipes(c.id)]));
   const guides = compileGuides();
   const recordsById = new Map(records.map(r => [r.id, r]));
@@ -260,7 +307,43 @@ function buildBundle(): void {
     writeTextFile(`${registryDir}/public/docs/guides/${g.id}.md`, renderGuideMarkdown(g));
   }
 
-  writeTextFile(`${registryDir}/public/llms.txt`, renderLlmsIndex(config, records, guides, pkg.name));
+  // Utilities structured JSON + compact + category shards + full
+  writeJsonFile(`${registryDir}/public/registry/utilities.json`, utilities);
+  for (const cat of utilities.categories) {
+    writeJsonFile(`${registryDir}/public/registry/utilities/${cat.id}.json`, cat);
+    writeTextFile(
+      `${registryDir}/public/docs/utilities/${cat.id}.md`,
+      renderUtilityCategoryMarkdown(cat, config),
+    );
+  }
+  const utilitiesFull = renderUtilitiesFullMarkdown(utilities, config);
+  writeTextFile(`${registryDir}/public/docs/utilities.md`, utilitiesFull);
+  writeTextFile(
+    `${registryDir}/public/docs/utilities.compact.md`,
+    renderUtilitiesCompactMarkdown(utilities, config),
+  );
+  writeTextFile(`${registryDir}/public/llms-utilities.txt`, utilitiesFull);
+
+  // Runtime structured JSON + compact + topic shards + full
+  writeJsonFile(`${registryDir}/public/registry/runtime.json`, runtime);
+  for (const shard of RUNTIME_SHARDS) {
+    writeTextFile(
+      `${registryDir}/public/docs/runtime/${shard}.md`,
+      renderRuntimeShardMarkdown(runtime, shard, config),
+    );
+  }
+  const runtimeFull = renderRuntimeFullMarkdown(runtime, config);
+  writeTextFile(`${registryDir}/public/docs/runtime.md`, runtimeFull);
+  writeTextFile(
+    `${registryDir}/public/docs/runtime.compact.md`,
+    renderRuntimeCompactMarkdown(runtime, config),
+  );
+  writeTextFile(`${registryDir}/public/llms-runtime.txt`, runtimeFull);
+
+  writeTextFile(
+    `${registryDir}/public/llms.txt`,
+    renderLlmsIndex(config, records, guides, pkg.name, utilities, runtime),
+  );
   writeTextFile(`${registryDir}/public/llms-full.txt`, renderLlmsBundle(config, records, recipesById, guides));
 
   for (const kind of ['css', 'controllers', 'hwc'] as const) {
@@ -305,11 +388,16 @@ function buildBundle(): void {
 
   writeJsonFile(`${registryDir}/manifest.json`, manifest);
 
-  console.log(
-    `bundle: ${records.length} components, ${[...recipesById.values()].flat().length} recipes, ${guides.length} guides, ${Object.keys(files).length} hashed files`,
-  );
+  if (!options.quiet) {
+    console.log(
+      `bundle: ${records.length} components, ${utilities.categories.length} utility categories, ${runtime.plugins.length} runtime plugins, ${[...recipesById.values()].flat().length} recipes, ${guides.length} guides, ${Object.keys(files).length} hashed files`,
+    );
+  }
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 
-if (isMain) buildBundle();
+if (isMain) {
+  const cli = parseDocsCli();
+  buildBundle(loadDocsConfig(), { quiet: cli.quiet });
+}

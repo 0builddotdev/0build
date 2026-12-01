@@ -1,5 +1,5 @@
 {
-  "$schema": "https://0build.dev/schema/component.v1.json",
+  "$schema": "https://next.0build.dev/schema/component.v1.json",
   "accessibility": {
     "aria": [],
     "notes": []

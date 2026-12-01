@@ -1,6 +1,6 @@
 # Switcher — CSS Classes
 
-> Part of the [Switcher](https://0build.dev/docs/components/switcher.md) reference.
+> Part of the [Switcher](https://next.0build.dev/docs/components/switcher.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

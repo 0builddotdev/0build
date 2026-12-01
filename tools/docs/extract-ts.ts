@@ -29,7 +29,7 @@ import type {
   Sources,
 } from '../../src/docs/schema/index.ts';
 import { components, type ComponentSource } from './components.ts';
-import { registryDir, repoRoot, writeJsonFile } from './util.ts';
+import { parseDocsCli, registryDir, repoRoot, writeJsonFile } from './util.ts';
 
 export interface TsFacts {
   id: string;
@@ -68,11 +68,20 @@ const LIFECYCLE = new Set([
 
 const INTERNAL_DATA_ATTRS = new Set(['data-part', 'data-fn', 'data-host-inner', 'data-docs-only']);
 
-function createProject(): Project {
-  return new Project({
-    tsConfigFilePath: join(repoRoot, 'tsconfig.json'),
-    skipAddingFilesFromTsConfig: true,
-  });
+let sharedProject: Project | null = null;
+
+export function getSharedProject(): Project {
+  if (!sharedProject) {
+    sharedProject = new Project({
+      tsConfigFilePath: join(repoRoot, 'tsconfig.json'),
+      skipAddingFilesFromTsConfig: true,
+    });
+  }
+  return sharedProject;
+}
+
+export function getOrAddSourceFile(project: Project, absPath: string): SourceFile {
+  return project.getSourceFile(absPath) ?? project.addSourceFileAtPath(absPath);
 }
 
 function stripQuotes(name: string): string {
@@ -1321,8 +1330,8 @@ export function singletonFacts(
   const singleton = source.singleton;
   if (!singleton) throw new Error(`${source.id}: no singleton source`);
 
-  const project = createProject();
-  const file = project.addSourceFileAtPath(join(repoRoot, singleton.file));
+  const project = getSharedProject();
+  const file = getOrAddSourceFile(project, join(repoRoot, singleton.file));
   const prefix = singleton.scope.replace(/^\./, '');
 
   const hooks = new Map<string, DataHook>();
@@ -1330,7 +1339,7 @@ export function singletonFacts(
 
   const delegatePath = join(repoRoot, delegateRelPath);
   if (existsSync(delegatePath)) {
-    const delegate = project.addSourceFileAtPath(delegatePath);
+    const delegate = getOrAddSourceFile(project, delegatePath);
     for (const hook of collectDelegateHooks(delegate, file, prefix)) {
       if (!hooks.has(hook.attribute)) hooks.set(hook.attribute, hook);
     }
@@ -1356,8 +1365,8 @@ export function singletonFacts(
 
 export function extractTsFacts(source: ComponentSource): TsFacts {
   if (!source.ts) throw new Error(`${source.id}: no TS source`);
-  const project = createProject();
-  const file = project.addSourceFileAtPath(join(repoRoot, source.ts));
+  const project = getSharedProject();
+  const file = getOrAddSourceFile(project, join(repoRoot, source.ts));
 
   const cls = file
     .getClasses()
@@ -1412,7 +1421,10 @@ export function cssOnlyFacts(source: ComponentSource): TsFacts {
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 
 if (isMain) {
-  for (const source of components) {
+  const cli = parseDocsCli();
+  const selected =
+    cli.ids.length > 0 ? components.filter(c => cli.ids.includes(c.id)) : components;
+  for (const source of selected) {
     const facts = source.ts
       ? extractTsFacts(source)
       : source.singleton
@@ -1423,6 +1435,11 @@ if (isMain) {
       cssClasses: [],
       cssVars: [],
     });
-    console.log(`${registryDir}/extracted/${source.id}.json (ts)`);
+    if (!cli.quiet) {
+      console.log(`${registryDir}/extracted/${source.id}.json (ts)`);
+    }
+  }
+  if (cli.quiet) {
+    console.log(`extract-ts: ${selected.length} component(s)`);
   }
 }

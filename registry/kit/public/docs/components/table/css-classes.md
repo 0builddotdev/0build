@@ -1,6 +1,6 @@
 # Table — CSS Classes
 
-> Part of the [Table](https://0build.dev/docs/components/table.md) reference.
+> Part of the [Table](https://next.0build.dev/docs/components/table.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

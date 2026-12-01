@@ -1,6 +1,6 @@
 # Dialog — Accessibility
 
-> Part of the [Dialog](https://0build.dev/docs/components/dialog.md) reference.
+> Part of the [Dialog](https://next.0build.dev/docs/components/dialog.md) reference.
 
 | Part | Attributes | Description |
 | --- | --- | --- |

@@ -4,13 +4,16 @@ import { pathToFileURL } from 'node:url';
 
 import {
   OverrideSchema,
+  RuntimeRegistrySchema,
   SharedOverrideSchema,
+  UtilitiesRegistrySchema,
   type Manifest,
   type Override,
   type SharedOverride,
 } from '../../src/docs/schema/index.ts';
 import { components } from './components.ts';
 import { matchScopedRules } from './extract-css.ts';
+import { loadUtilityCategories, validateCategoryCoverage } from './extract-utilities.ts';
 import {
   contributingBases,
   factKeys,
@@ -20,7 +23,14 @@ import {
   type DescriptionSection,
   type Facts,
 } from './resolve.ts';
-import { docsDir, readJsonFile, registryDir, repoRoot, writeJsonFile } from './util.ts';
+import {
+  docsDir,
+  parseDocsCli,
+  readJsonFile,
+  registryDir,
+  repoRoot,
+  writeJsonFile,
+} from './util.ts';
 import { validateBundle } from './validate-bundle.ts';
 import { validateContent } from './validate-content.ts';
 
@@ -157,6 +167,74 @@ export function validateComponent(input: ValidateInput): Issue[] {
   return issues;
 }
 
+export function validateUtilities(): Issue[] {
+  const issues: Issue[] = [];
+  const add = (level: Issue['level'], rule: string, message: string) =>
+    issues.push({ level, component: 'utilities', rule, message });
+
+  const categoryMap = loadUtilityCategories();
+  const coverage = validateCategoryCoverage(categoryMap);
+  for (const name of coverage.uncategorized) {
+    add('error', 'uncategorized-utility', `CSS utility "${name}" is not mapped in ${docsDir}/utilities/categories.json`);
+  }
+  for (const name of coverage.stale) {
+    add('error', 'stale-utility', `categories.json maps "${name}" which has no CSS file`);
+  }
+  for (const name of coverage.duplicate) {
+    add('error', 'duplicate-utility', `categories.json lists "${name}" more than once`);
+  }
+
+  const extractedPath = `${registryDir}/extracted/utilities.json`;
+  if (!existsSync(join(repoRoot, extractedPath))) {
+    add('error', 'not-extracted', `${extractedPath} missing — run npm run docs:extract`);
+    return issues;
+  }
+
+  const parsed = UtilitiesRegistrySchema.safeParse(readJsonFile<unknown>(extractedPath));
+  if (!parsed.success) {
+    add('error', 'utilities-schema', JSON.stringify(parsed.error.issues));
+  }
+
+  return issues;
+}
+
+export function validateRuntime(): Issue[] {
+  const issues: Issue[] = [];
+  const add = (level: Issue['level'], rule: string, message: string) =>
+    issues.push({ level, component: 'runtime', rule, message });
+
+  const extractedPath = `${registryDir}/extracted/runtime.json`;
+  if (!existsSync(join(repoRoot, extractedPath))) {
+    add('error', 'not-extracted', `${extractedPath} missing — run npm run docs:extract`);
+    return issues;
+  }
+
+  const parsed = RuntimeRegistrySchema.safeParse(readJsonFile<unknown>(extractedPath));
+  if (!parsed.success) {
+    add('error', 'runtime-schema', JSON.stringify(parsed.error.issues));
+    return issues;
+  }
+
+  const r = parsed.data;
+  for (const item of r.api) {
+    if (!item.description) add('error', 'missing-description', `api "${item.name}" has no description in _runtime.json`);
+  }
+  for (const plugin of r.plugins) {
+    if (!plugin.description) add('error', 'missing-description', `plugin "${plugin.name}" has no description in _runtime.json`);
+  }
+  for (const hook of r.pluginHooks) {
+    if (!hook.description) add('error', 'missing-description', `pluginHook "${hook.name}" has no description in _runtime.json`);
+  }
+  for (const field of r.ruleFields) {
+    if (!field.description) add('error', 'missing-description', `ruleField "${field.name}" has no description in _runtime.json`);
+  }
+  for (const ev of r.events) {
+    if (!ev.description) add('error', 'missing-description', `event "${ev.name}" has no description in _runtime.json`);
+  }
+
+  return issues;
+}
+
 export function validateAll(): Issue[] {
   const issues: Issue[] = [];
   const allIds = components.map(c => c.id);
@@ -195,6 +273,8 @@ export function validateAll(): Issue[] {
     );
   }
 
+  issues.push(...validateUtilities());
+  issues.push(...validateRuntime());
   issues.push(...validateContent());
   issues.push(...validateBundle());
 
@@ -204,20 +284,23 @@ export function validateAll(): Issue[] {
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 
 if (isMain) {
+  const cli = parseDocsCli();
   const issues = validateAll();
-  for (const issue of issues) {
+  const errors = issues.filter(i => i.level === 'error');
+  const warnings = issues.filter(i => i.level === 'warning');
+  for (const issue of cli.quiet ? errors : issues) {
     console.log(`${issue.level.toUpperCase()} [${issue.component}] ${issue.rule}: ${issue.message}`);
   }
-  const errors = issues.filter(i => i.level === 'error').length;
-  const warnings = issues.filter(i => i.level === 'warning').length;
-  console.log(`\n${errors} error(s), ${warnings} warning(s)`);
-  process.exitCode = errors > 0 ? 1 : 0;
+  console.log(`${errors.length} error(s), ${warnings.length} warning(s)`);
+  process.exitCode = errors.length > 0 ? 1 : 0;
 
   const manifestPath = `${registryDir}/manifest.json`;
   if (existsSync(join(repoRoot, manifestPath))) {
     const manifest = readJsonFile<Manifest>(manifestPath);
-    manifest.validated = errors === 0;
+    manifest.validated = errors.length === 0;
     writeJsonFile(manifestPath, manifest);
-    console.log(`manifest.validated = ${manifest.validated}`);
+    if (!cli.quiet) {
+      console.log(`manifest.validated = ${manifest.validated}`);
+    }
   }
 }

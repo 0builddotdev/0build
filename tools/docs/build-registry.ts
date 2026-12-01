@@ -14,7 +14,16 @@ import { components } from './components.ts';
 import type { CssFacts } from './extract-css.ts';
 import type { TsFacts } from './extract-ts.ts';
 import { resolveDescription } from './resolve.ts';
-import { docsDir, readJsonFile, registryDir, repoRoot, writeJsonFile } from './util.ts';
+import {
+  docsDir,
+  loadDocsConfig,
+  parseDocsCli,
+  readJsonFile,
+  registryDir,
+  repoRoot,
+  writeJsonFile,
+  type DocsConfig,
+} from './util.ts';
 
 type Facts = TsFacts & CssFacts;
 
@@ -26,7 +35,11 @@ function loadJsonIf<T>(relPath: string): T | null {
   return existsSync(join(repoRoot, relPath)) ? readJsonFile<T>(relPath) : null;
 }
 
-export function buildRecord(id: string, factsInput?: Facts): ComponentRecord {
+export function buildRecord(
+  id: string,
+  factsInput?: Facts,
+  config: DocsConfig = loadDocsConfig(),
+): ComponentRecord {
   const facts = factsInput ?? readJsonFile<Facts>(`${registryDir}/extracted/${id}.json`);
   const override = loadJsonIf<Override>(`${docsDir}/overrides/${id}.json`);
   const shared = facts.inherits
@@ -76,7 +89,7 @@ export function buildRecord(id: string, factsInput?: Facts): ComponentRecord {
     }));
 
   const record: ComponentRecord = {
-    $schema: 'https://0build.dev/schema/component.v1.json',
+    $schema: `${config.siteUrl}/schema/component.v1.json`,
     schemaVersion: 1,
     id: facts.id,
     title: override?.title ?? capitalize(facts.id),
@@ -141,9 +154,18 @@ export function buildRecord(id: string, factsInput?: Facts): ComponentRecord {
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 
 if (isMain) {
-  for (const source of components) {
-    const record = buildRecord(source.id);
+  const cli = parseDocsCli();
+  const config = loadDocsConfig();
+  const selected =
+    cli.ids.length > 0 ? components.filter(c => cli.ids.includes(c.id)) : components;
+  for (const source of selected) {
+    const record = buildRecord(source.id, undefined, config);
     writeJsonFile(`${registryDir}/data/components/${source.id}.json`, record);
-    console.log(`${registryDir}/data/components/${source.id}.json`);
+    if (!cli.quiet) {
+      console.log(`${registryDir}/data/components/${source.id}.json`);
+    }
+  }
+  if (cli.quiet) {
+    console.log(`build-registry: ${selected.length} component(s)`);
   }
 }

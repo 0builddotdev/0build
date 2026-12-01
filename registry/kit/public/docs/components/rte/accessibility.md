@@ -1,6 +1,6 @@
 # Rich Text Editor — Accessibility
 
-> Part of the [Rich Text Editor](https://0build.dev/docs/components/rte.md) reference.
+> Part of the [Rich Text Editor](https://next.0build.dev/docs/components/rte.md) reference.
 
 | Part | Attributes | Description |
 | --- | --- | --- |

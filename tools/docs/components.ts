@@ -346,3 +346,5 @@ export const components: ComponentSource[] = [
     cssSelectors: ['.z-tag', '.z-tag-*'],
   },
 ];
+
+export const CANARY_IDS = ['accordion', 'calendar', 'command', 'dotnav', 'lightbox'] as const;

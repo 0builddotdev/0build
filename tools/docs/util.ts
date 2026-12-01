@@ -7,6 +7,78 @@ export const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '../..');
 export const docsDir = 'src/docs';
 export const registryDir = 'registry/kit';
 
+export interface DocsConfig {
+  siteUrl: string;
+  playgroundUrl: string;
+  componentsPath: string;
+  guidesPath: string;
+  utilitiesPath: string;
+  runtimePath: string;
+}
+
+export interface ParsedDocsCli {
+  ids: string[];
+  quiet: boolean;
+  updateGoldens: boolean;
+  siteUrl?: string;
+  playgroundUrl?: string;
+}
+
+export function stripTrailingSlash(url: string): string {
+  return url.replace(/\/+$/, '');
+}
+
+export function parseDocsCli(argv: string[] = process.argv.slice(2)): ParsedDocsCli {
+  const ids: string[] = [];
+  let quiet = false;
+  let updateGoldens = false;
+  let siteUrl: string | undefined;
+  let playgroundUrl: string | undefined;
+
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === '--') continue;
+    if (arg === '--quiet' || arg === '-q') {
+      quiet = true;
+    } else if (arg === '--update-goldens') {
+      updateGoldens = true;
+    } else if (arg === '--site-url' && i + 1 < argv.length) {
+      siteUrl = argv[++i];
+    } else if (arg.startsWith('--site-url=')) {
+      siteUrl = arg.slice('--site-url='.length);
+    } else if (arg === '--playground-url' && i + 1 < argv.length) {
+      playgroundUrl = argv[++i];
+    } else if (arg.startsWith('--playground-url=')) {
+      playgroundUrl = arg.slice('--playground-url='.length);
+    } else if (!arg.startsWith('-')) {
+      ids.push(arg);
+    }
+  }
+
+  return { ids, quiet, updateGoldens, siteUrl, playgroundUrl };
+}
+
+export function loadDocsConfig(argv: string[] = process.argv.slice(2)): DocsConfig {
+  const raw = readJsonFile<Partial<DocsConfig>>(`${docsDir}/docs.config.json`);
+  const cli = parseDocsCli(argv);
+
+  const siteUrl = stripTrailingSlash(
+    cli.siteUrl ?? process.env.DOCS_SITE_URL ?? raw.siteUrl ?? 'https://next.0build.dev',
+  );
+  const playgroundUrl = stripTrailingSlash(
+    cli.playgroundUrl ?? process.env.DOCS_PLAYGROUND_URL ?? raw.playgroundUrl ?? 'https://play.0build.dev',
+  );
+
+  return {
+    siteUrl,
+    playgroundUrl,
+    componentsPath: raw.componentsPath ?? '/docs/components',
+    guidesPath: raw.guidesPath ?? '/docs/guides',
+    utilitiesPath: raw.utilitiesPath ?? '/docs/utilities',
+    runtimePath: raw.runtimePath ?? '/docs/runtime',
+  };
+}
+
 export function sortKeys(value: unknown): unknown {
   if (Array.isArray(value)) {
     return value.map(sortKeys);

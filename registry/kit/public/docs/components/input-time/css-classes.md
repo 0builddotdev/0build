@@ -1,6 +1,6 @@
 # Time Input — CSS Classes
 
-> Part of the [Time Input](https://0build.dev/docs/components/input-time.md) reference.
+> Part of the [Time Input](https://next.0build.dev/docs/components/input-time.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |
