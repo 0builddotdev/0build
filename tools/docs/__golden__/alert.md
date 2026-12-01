@@ -5,40 +5,6 @@
 - **Kind:** css
 - **Category:** feedback
 
-## Examples
-
-### Dismissible Alert
-
-Put `data-close` on a button inside the alert; an empty value dismisses the nearest alert ancestor. The essentials bundle installs the document-level listener, so no component markup or initialization is needed.
-
-```html
-<div class="z-alert" id="alert-basic">
-  <strong>Heads up.</strong> Your trial ends in 3 days.
-  <button type="button" class="z-alert-close" data-close aria-label="Dismiss">✕</button>
-</div>
-```
-
-`z-alert:before-hide` is cancelable — `preventDefault()` keeps the alert. `z-alert:hide` fires once dismissal is confirmed. Both carry `target` and `trigger` in `event.detail`.
-
-> **Note:** The output line and its listener are marked `data-docs-only`: they appear in the preview but are stripped from Copy, Markdown, and Playground output.
-
-### Status Variants
-
-Add a status class next to `z-alert` to re-tint the background, border, and text. Unclassed links inside an alert are underlined automatically.
-
-```html
-<div class="display-grid gap-2">
-  <div class="z-alert z-alert-success">Payment received. <a href="#variants-note">View receipt</a></div>
-  <div class="z-alert z-alert-info">A new version is available.</div>
-  <div class="z-alert z-alert-warning">Your storage is almost full.</div>
-  <div class="z-alert z-alert-danger">
-    Connection lost. Retrying…
-    <button type="button" class="z-alert-close" data-close aria-label="Dismiss">✕</button>
-  </div>
-</div>
-<p id="variants-note">The receipt link above is underlined by the alert's unclassed-link rule.</p>
-```
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |

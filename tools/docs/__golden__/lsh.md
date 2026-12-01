@@ -6,18 +6,6 @@
 - **Category:** navigation
 - **Inherits:** `Hwc`, `Base`
 
-## Examples
-
-### Dark Mode Toggle
-
-`group="mode"` with `toggle` flips the `dark` class on `<html>`; the choice persists under `__Z_THEME__` and syncs across instances. Other groups apply their value as a root class (e.g. `theme-ocean`).
-
-```html
-<z-lsh group="mode" toggle>
-  <template data-fn="template">Toggle theme</template>
-</z-lsh>
-```
-
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

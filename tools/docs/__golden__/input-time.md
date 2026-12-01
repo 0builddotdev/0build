@@ -6,16 +6,6 @@
 - **Category:** inputs
 - **Inherits:** `InputMixin`, `Hwc`, `Base`
 
-## Examples
-
-### 24-Hour Time Field
-
-Arrow keys adjust the focused segment (PageUp/PageDown for larger steps); typing two digits auto-advances. `clock="12h"` adds an AM/PM toggle. `min`/`max` validate the committed `HH:MM` value.
-
-```html
-<z-input-time name="start" clock="24h" now></z-input-time>
-```
-
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

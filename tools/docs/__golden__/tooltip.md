@@ -5,33 +5,6 @@
 - **Kind:** css
 - **Category:** overlays
 
-## Examples
-
-### Hover & Focus Tooltips
-
-Add `data-tooltip` with the hint text to any element. The essentials bundle installs the shared listener: hover shows the tooltip after a short delay, keyboard focus shows it immediately, and <kbd>Escape</kbd> hides it.
-
-```html
-<div class="display-flex gap-2">
-  <button type="button" class="z-button" data-tooltip="Saves the current document">Save</button>
-  <button type="button" class="z-button z-button-primary" data-tooltip="Publishes to the live site">Publish</button>
-</div>
-```
-
-> **Note:** One shared tooltip element is reused for every trigger and positioned with Floating UI. A native `title` on the same element is stashed and used as fallback text.
-
-### Placement, Delay & Blur
-
-The `data-tooltip` value also accepts `key: value; …` options: `title`/`text`, `pos`/`placement`, `offset`, `delay`, `flip`, `shift`, `blur`, `cls`, and `stl`. Placement names like `top-left` map to Floating UI's `top-start`.
-
-```html
-<div class="display-flex gap-2">
-  <button type="button" class="z-button" data-tooltip="title:Below the trigger; pos:bottom; delay:0">Bottom, no delay</button>
-  <button type="button" class="z-button" data-tooltip="title:Blurred glass; blur:true; offset:14">Blur + offset</button>
-  <button type="button" class="z-button" data-tooltip="title:On the left; pos:left">Left side</button>
-</div>
-```
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |

@@ -5,35 +5,6 @@
 - **Kind:** css
 - **Category:** content
 
-## Examples
-
-### Comment Thread
-
-Each comment is an article with `.z-comment-header` (title + meta) and `.z-comment-body`. `.z-comment-primary` highlights the main comment; replies nest in `.z-comment-list`.
-
-```html
-<article class="z-comment z-comment-primary">
-  <div class="z-comment-header">
-    <h4 class="z-comment-title">Ada</h4>
-    <p class="z-comment-meta">2 hours ago</p>
-  </div>
-  <div class="z-comment-body">
-    <p>Ship it — the docs look great.</p>
-    <ul class="z-comment-list">
-      <li>
-        <article class="z-comment">
-          <div class="z-comment-header">
-            <h4 class="z-comment-title">Grace</h4>
-            <p class="z-comment-meta">1 hour ago</p>
-          </div>
-          <div class="z-comment-body"><p>Agreed, merging now.</p></div>
-        </article>
-      </li>
-    </ul>
-  </div>
-</article>
-```
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |

@@ -6,20 +6,6 @@
 - **Category:** inputs
 - **Inherits:** `InputMixin`, `Hwc`, `Base`
 
-## Examples
-
-### Rich Text Field
-
-Initial content goes in `<template data-fn="value">`. `toolbar` takes grouped JSON arrays of item keys; the default toolbar covers marks, lists, headings, alignment, and blockquote. Requires the editor pack (TipTap).
-
-```html
-<z-rte name="body" toolbar="[[&quot;bold&quot;,&quot;italic&quot;],[&quot;list&quot;,&quot;list-ordered&quot;]]">
-  <template data-fn="value">
-    <p>Hello <strong>world</strong>.</p>
-  </template>
-</z-rte>
-```
-
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

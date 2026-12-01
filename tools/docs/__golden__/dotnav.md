@@ -5,20 +5,6 @@
 - **Kind:** css
 - **Category:** navigation
 
-## Examples
-
-### Dot Indicators
-
-Each `li` holds a labeled link; `.z-active` elongates the dot. Add `.z-dotnav-vertical` for a vertical rail or `.z-dotnav-bare` to drop the container chrome. Carousels generate these items automatically.
-
-```html
-<ul class="z-dotnav">
-  <li class="z-active"><a href="#" aria-label="Slide 1"></a></li>
-  <li><a href="#" aria-label="Slide 2"></a></li>
-  <li><a href="#" aria-label="Slide 3"></a></li>
-</ul>
-```
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |

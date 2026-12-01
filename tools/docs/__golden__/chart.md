@@ -6,26 +6,6 @@
 - **Category:** data
 - **Inherits:** `Hwc`, `Base`
 
-## Examples
-
-### Line Chart
-
-Put ApexCharts options under the `apexCharts` key of the config script. `width`/`height` override the chart sizing; updating the script live updates the chart. Requires the chart pack (ApexCharts).
-
-```html
-<z-chart height="260">
-  <script type="application/json" data-fn="config">
-    {
-      "apexCharts": {
-        "chart": { "type": "line", "toolbar": { "show": false } },
-        "series": [{ "name": "Sales", "data": [10, 20, 15, 30] }],
-        "xaxis": { "categories": ["Q1", "Q2", "Q3", "Q4"] }
-      }
-    }
-  </script>
-</z-chart>
-```
-
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

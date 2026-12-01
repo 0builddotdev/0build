@@ -6,16 +6,6 @@
 - **Category:** inputs
 - **Inherits:** `InputMixin`, `Hwc`, `Base`
 
-## Examples
-
-### Tag Field
-
-Type and press <kbd>Enter</kbd> or a delimiter (default comma) to commit a tag; click a tag's text to edit it, or its × to remove it. `slugify` normalizes values, `max-tags` caps the count.
-
-```html
-<z-input-tag name="tags" value="design,docs" max-tags="5"></z-input-tag>
-```
-
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

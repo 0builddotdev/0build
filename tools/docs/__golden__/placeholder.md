@@ -5,19 +5,6 @@
 - **Kind:** css
 - **Category:** content
 
-## Examples
-
-### Empty State
-
-`.z-placeholder` renders a dashed, centered box for missing content; put explanatory text or an action inside.
-
-```html
-<div class="z-placeholder">
-  <p>No reports yet.</p>
-  <button type="button" class="z-button z-button-small z-button-primary">Create report</button>
-</div>
-```
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |

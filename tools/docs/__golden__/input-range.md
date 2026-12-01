@@ -6,16 +6,6 @@
 - **Category:** inputs
 - **Inherits:** `InputMixin`, `Hwc`, `Base`
 
-## Examples
-
-### Slider with Label
-
-Drag the knob or click the track; arrow keys step by `step`, PageUp/PageDown by ten steps. `label` shows the value above (`label-position="bottom"` below) the track. `multiple` adds a second knob for ranges.
-
-```html
-<z-input-range name="volume" min="0" max="100" step="5" value="40" label></z-input-range>
-```
-
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

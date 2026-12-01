@@ -6,41 +6,6 @@
 - **Category:** navigation
 - **Inherits:** `Controller`, `Base`
 
-## Examples
-
-### Nav / Table of Contents
-
-`nav` (or `mode="nav"`) turns a link list into a table of contents: the link whose section is in view gets the active class and `aria-current="location"`. `offset` shifts the activation line down from the viewport top. Scroll the preview to watch the active item change.
-
-```html
-<z-scrollspy nav offset="0">
-  <ul class="z-nav">
-    <li><a href="#spy-1">Introduction</a></li>
-    <li><a href="#spy-2">Usage</a></li>
-    <li><a href="#spy-3">API</a></li>
-  </ul>
-</z-scrollspy>
-<section id="spy-1" style="height: 600px; padding: 1rem;">Introduction</section>
-<section id="spy-2" style="height: 600px; padding: 1rem;">Usage</section>
-<section id="spy-3" style="height: 600px; padding: 1rem;">API</section>
-```
-
-> **Tip:** Add `scroll` for smooth scrolling on click, `closest` to choose which ancestor receives the active class, and `active-parent` to highlight parent `li.z-parent` items.
-
-### Reveal on Scroll
-
-In reveal mode (the default when `animation` is set), targets are hidden until they scroll into view, then animate in. `target` selects the elements (here direct child divs), `animation` picks the preset, and `delay` staggers them through a queue.
-
-```html
-<z-scrollspy animation="slide-top-small" target="> div" delay="100">
-  <div style="padding: 1rem; border: 1px solid var(--z-border); margin-bottom: 1rem;">First card</div>
-  <div style="padding: 1rem; border: 1px solid var(--z-border); margin-bottom: 1rem;">Second card</div>
-  <div style="padding: 1rem; border: 1px solid var(--z-border);">Third card</div>
-</z-scrollspy>
-```
-
-> **Note:** Add `repeat` to re-animate on every entry, `no-hidden` to keep targets visible beforehand, and `data-scrollspy-class` on an element to override its animation. Reduced-motion users see instant reveals.
-
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

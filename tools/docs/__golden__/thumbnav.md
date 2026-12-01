@@ -5,23 +5,6 @@
 - **Kind:** css
 - **Category:** navigation
 
-## Examples
-
-### Thumbnail Nav
-
-Each `li` holds a thumbnail link; the overlay gradient marks hover and active states. `.z-thumbnav-vertical` stacks the thumbnails. The lightbox generates these from `data-thumb` URLs.
-
-```html
-<ul class="z-thumbnav">
-  <li class="z-active">
-    <a href="#"><img src="https://picsum.photos/id/1015/80/60" alt="Slide 1" width="80" height="60"></a>
-  </li>
-  <li>
-    <a href="#"><img src="https://picsum.photos/id/1016/80/60" alt="Slide 2" width="80" height="60"></a>
-  </li>
-</ul>
-```
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |

@@ -6,16 +6,6 @@
 - **Category:** inputs
 - **Inherits:** `BaseCalendarMixin`, `DropdownMixin`, `InputMixin`, `Hwc`, `Base`
 
-## Examples
-
-### Date & Time Picker
-
-The trigger shows the formatted date (`display-format`); the submitted value stays ISO. `with-time` adds a time section (`clock="24h"` for 24-hour notation). Calendar attributes like `min`, `max`, and `disabled-dates` apply here too.
-
-```html
-<z-input-date name="due" display-format="MMM DD, YYYY" with-time></z-input-date>
-```
-
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

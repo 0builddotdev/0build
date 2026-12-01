@@ -5,19 +5,6 @@
 - **Kind:** css
 - **Category:** navigation
 
-## Examples
-
-### Arrow Controls
-
-`.z-slidenav` styles an arrow button; `.z-slidenav-container` positions the pair over content edges. Use `.z-slidenav-lg` for larger arrows. In carousels, `data-part="previous"`/`data-part="next"` wires them up.
-
-```html
-<div class="z-slidenav-container display-flex gap-2">
-  <a href="#" class="z-slidenav" aria-label="Previous">‹</a>
-  <a href="#" class="z-slidenav" aria-label="Next">›</a>
-</div>
-```
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |

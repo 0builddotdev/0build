@@ -6,20 +6,6 @@
 - **Category:** media
 - **Inherits:** `Hwc`, `Base`
 
-## Examples
-
-### Lucide Icons
-
-`icon` takes a Lucide name in kebab-case. Use `label` for meaningful icons, `decorative` for purely visual ones, and `size`/`color`/`fill` to style them.
-
-```html
-<div class="display-flex gap-2">
-  <z-icon icon="settings" label="Settings"></z-icon>
-  <z-icon icon="bell" size="24" label="Notifications"></z-icon>
-  <z-icon icon="heart" fill="currentColor" decorative></z-icon>
-</div>
-```
-
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

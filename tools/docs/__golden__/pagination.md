@@ -5,24 +5,6 @@
 - **Kind:** css
 - **Category:** navigation
 
-## Examples
-
-### Page Navigation
-
-A `ul` of links inside a labeled `nav`. The current page gets `.z-active` + `aria-current="page"`; unavailable steps get `.z-disabled` + `aria-disabled`. Size variants range from `.z-pagination-xsmall` to `.z-pagination-large`; color variants mirror the button palette.
-
-```html
-<nav aria-label="Pagination">
-  <ul class="z-pagination z-pagination-small">
-    <li class="z-disabled"><a href="#" aria-disabled="true">Previous</a></li>
-    <li class="z-active"><a href="#" aria-current="page">1</a></li>
-    <li><a href="#">2</a></li>
-    <li><a href="#">3</a></li>
-    <li><a href="#">Next</a></li>
-  </ul>
-</nav>
-```
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |

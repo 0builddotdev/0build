@@ -6,16 +6,6 @@
 - **Category:** inputs
 - **Inherits:** `InputMixin`, `Hwc`, `Base`
 
-## Examples
-
-### Verification Code
-
-Typing advances to the next field; pasting a full code distributes it across the fields. `z-input-pin:complete` fires when every field is filled. Add `.z-input-pin-separated` via `cls` for boxed fields.
-
-```html
-<z-input-pin name="code" length="6"></z-input-pin>
-```
-
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

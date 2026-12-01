@@ -5,23 +5,6 @@
 - **Kind:** css
 - **Category:** content
 
-## Examples
-
-### Status Tags
-
-`.z-tag` plus a variant class renders a compact chip. The tag input uses `.z-tag z-tag-secondary` for its chips.
-
-```html
-<div class="display-flex gap-2">
-  <span class="z-tag z-tag-primary">Primary</span>
-  <span class="z-tag z-tag-success">Success</span>
-  <span class="z-tag z-tag-warning">Warning</span>
-  <span class="z-tag z-tag-danger">Danger</span>
-  <span class="z-tag z-tag-info">Info</span>
-  <span class="z-tag z-tag-muted">Muted</span>
-</div>
-```
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |

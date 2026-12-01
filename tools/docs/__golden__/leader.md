@@ -5,25 +5,6 @@
 - **Kind:** css
 - **Category:** content
 
-## Examples
-
-### Dot Leader
-
-A flex row: label, `.z-leader-fill`, value. `.z-leader-hide` removes the fill when space is tight.
-
-```html
-<div class="z-leader">
-  <span>Introduction</span>
-  <span class="z-leader-fill"></span>
-  <span>1</span>
-</div>
-<div class="z-leader">
-  <span>Installation</span>
-  <span class="z-leader-fill"></span>
-  <span>4</span>
-</div>
-```
-
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |

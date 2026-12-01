@@ -6,46 +6,6 @@
 - **Category:** layout
 - **Inherits:** `Controller`, `Base`
 
-## Examples
-
-### Basic Sticky
-
-Wrap content in `z-sticky` and set `offset` to the distance from the viewport edge. Once you scroll past its natural position it sticks, and a placeholder preserves the layout slot. It uses native `position: sticky` when it can.
-
-```html
-<z-sticky class="z-sticky" offset="0">
-  <nav class="z-nav">
-    <li><a href="#">Section 1</a></li>
-    <li><a href="#">Section 2</a></li>
-    <li><a href="#">Section 3</a></li>
-  </nav>
-</z-sticky>
-<div style="height: 1200px; padding: 1rem;">
-  Scroll down — the navigation sticks to the top of the viewport.
-</div>
-```
-
-> **Note:** Sticking is bounded by the parent's box: by default the element stops at the parent's bottom edge. Scroll the preview to see it stick and release.
-
-### Show on Scroll Up
-
-`show-on-up` keeps the element hidden while scrolling down and reveals it when scrolling up. `animation` plays a preset (here `slide-top`) on enter and leave; `duration` tunes the timing.
-
-```html
-<z-sticky class="z-sticky" show-on-up animation="slide-top" offset="0">
-  <nav class="z-nav">
-    <li><a href="#">Home</a></li>
-    <li><a href="#">Articles</a></li>
-    <li><a href="#">About</a></li>
-  </nav>
-</z-sticky>
-<div style="height: 1600px; padding: 1rem;">
-  Scroll down to hide the bar, then scroll up to reveal it.
-</div>
-```
-
-> **Tip:** Use `overflow-flip` for elements taller than the viewport so their far end stays reachable, and `media` to disable sticking on small screens.
-
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

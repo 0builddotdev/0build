@@ -5,19 +5,6 @@
 - **Kind:** css
 - **Category:** feedback
 
-## Examples
-
-### Loading Spinner
-
-An empty element with `.z-spinner` animates a loading ring. Pair it with visually hidden status text so screen readers announce the loading state.
-
-```html
-<div class="display-flex gap-2">
-  <span class="z-spinner" role="status" aria-label="Loading"></span>
-  <span>Loading…</span>
-</div>
-```
-
 ## CSS Classes
 
 | Class | Role | Applies to | Description |

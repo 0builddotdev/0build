@@ -6,24 +6,6 @@
 - **Category:** inputs
 - **Inherits:** `BaseSelectMixin`, `DropdownMixin`, `InputMixin`, `Hwc`, `Base`
 
-## Examples
-
-### Grouped Select
-
-Options come from `<select data-fn="data-source" hidden>`; optgroups become headers. Add `searchable` for a filter field, `multiple` for multi-select, or `insertable` to let users add new options.
-
-```html
-<z-select name="role" placeholder="Choose a role" searchable>
-  <select data-fn="data-source" hidden>
-    <optgroup label="Team">
-      <option value="admin">Administrator</option>
-      <option value="editor">Editor</option>
-    </optgroup>
-    <option value="viewer">Viewer</option>
-  </select>
-</z-select>
-```
-
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

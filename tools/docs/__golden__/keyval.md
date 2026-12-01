@@ -6,21 +6,6 @@
 - **Category:** inputs
 - **Inherits:** `Hwc`, `Base`
 
-## Examples
-
-### Environment Editor
-
-Seed rows with `<select data-fn="data-source" hidden>` — the option text is the key, the option value is the value. <kbd>Mod+Enter</kbd> adds a row; the wand fills a random value, the eye masks it.
-
-```html
-<z-kv aria-label="Environment variables">
-  <select data-fn="data-source" hidden>
-    <option value="https://api.example.com">API_URL</option>
-    <option value="true">DEBUG</option>
-  </select>
-</z-kv>
-```
-
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
