@@ -2993,36 +2993,6 @@
     },
     {
       "component": "dotnav",
-      "name": "--z-dotnav-bg",
-      "scope": ".z-dotnav"
-    },
-    {
-      "component": "dotnav",
-      "name": "--z-dotnav-bg-o",
-      "scope": ".z-dotnav"
-    },
-    {
-      "component": "dotnav",
-      "name": "--z-dotnav-blur",
-      "scope": ".z-dotnav"
-    },
-    {
-      "component": "dotnav",
-      "name": "--z-dotnav-border-color",
-      "scope": ".z-dotnav"
-    },
-    {
-      "component": "dotnav",
-      "name": "--z-dotnav-border-color-o",
-      "scope": ".z-dotnav"
-    },
-    {
-      "component": "dotnav",
-      "name": "--z-dotnav-border-width",
-      "scope": ".z-dotnav"
-    },
-    {
-      "component": "dotnav",
       "name": "--z-dotnav-dot-active-color",
       "scope": ".z-dotnav"
     },
@@ -3064,21 +3034,6 @@
     {
       "component": "dotnav",
       "name": "--z-dotnav-gap",
-      "scope": ".z-dotnav"
-    },
-    {
-      "component": "dotnav",
-      "name": "--z-dotnav-padding",
-      "scope": ".z-dotnav"
-    },
-    {
-      "component": "dotnav",
-      "name": "--z-dotnav-radius",
-      "scope": ".z-dotnav"
-    },
-    {
-      "component": "dotnav",
-      "name": "--z-dotnav-shadow",
       "scope": ".z-dotnav"
     },
     {
@@ -3532,7 +3487,7 @@
       "scope": ".z-tag"
     }
   ],
-  "generatedAt": "2026-12-01T16:54:15+08:00",
+  "generatedAt": "2026-12-01T20:46:03+08:00",
   "icons": [
     {
       "key": "arrow-down",
@@ -3622,5 +3577,5 @@
   ],
   "package": "0build",
   "schemaVersion": 1,
-  "version": "0.8.2"
+  "version": "0.8.3"
 }

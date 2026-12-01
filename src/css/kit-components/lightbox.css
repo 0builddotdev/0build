@@ -205,6 +205,18 @@
     max-height: var(--z-lightbox-thumb-max-height);
   }
 
+  .z-lightbox-dotnav {
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.375rem 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+    background-color: color-mix(in srgb, var(--z-bg) 80%, transparent);
+    box-shadow: var(--z-global-shadow-small);
+    -webkit-backdrop-filter: blur(var(--z-global-blur));
+    backdrop-filter: blur(var(--z-global-blur));
+  }
+
   .z-lightbox-thumbnav:empty,
   .z-lightbox-dotnav:empty {
     display: none;

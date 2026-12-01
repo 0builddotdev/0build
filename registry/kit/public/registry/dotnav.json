@@ -18,91 +18,12 @@
     },
     {
       "appliesTo": ".z-dotnav",
-      "class": ".z-dotnav-bare",
-      "description": "Bare presentation without the container background/border.",
-      "role": "element"
-    },
-    {
-      "appliesTo": ".z-dotnav",
       "class": ".z-dotnav-vertical",
       "description": "Vertical dot orientation.",
       "role": "element"
     }
   ],
   "cssVars": [
-    {
-      "affects": [
-        "background-color"
-      ],
-      "default": "var(--z-bg)",
-      "description": "Container background base color, mixed with transparency using `--z-dotnav-bg-o`.",
-      "file": "src/css/kit-components/dotnav.css",
-      "kind": "base",
-      "name": "--z-dotnav-bg",
-      "scope": ".z-dotnav",
-      "syntax": ""
-    },
-    {
-      "affects": [
-        "background-color"
-      ],
-      "default": "80%",
-      "description": "Container background opacity percentage used in the mix.",
-      "file": "src/css/kit-components/dotnav.css",
-      "kind": "base",
-      "name": "--z-dotnav-bg-o",
-      "scope": ".z-dotnav",
-      "syntax": ""
-    },
-    {
-      "affects": [
-        "-webkit-backdrop-filter",
-        "backdrop-filter"
-      ],
-      "default": "var(--z-global-blur)",
-      "description": "Backdrop blur radius of the dot container.",
-      "file": "src/css/kit-components/dotnav.css",
-      "kind": "base",
-      "name": "--z-dotnav-blur",
-      "scope": ".z-dotnav",
-      "syntax": ""
-    },
-    {
-      "affects": [
-        "border"
-      ],
-      "default": "var(--z-border)",
-      "description": "Container border base color, mixed with transparency using `--z-dotnav-border-color-o`.",
-      "file": "src/css/kit-components/dotnav.css",
-      "kind": "base",
-      "name": "--z-dotnav-border-color",
-      "scope": ".z-dotnav",
-      "syntax": ""
-    },
-    {
-      "affects": [
-        "border"
-      ],
-      "default": "var(--z-border-o)",
-      "description": "Container border opacity percentage used in the mix.",
-      "file": "src/css/kit-components/dotnav.css",
-      "kind": "base",
-      "name": "--z-dotnav-border-color-o",
-      "scope": ".z-dotnav",
-      "syntax": ""
-    },
-    {
-      "affects": [
-        "border"
-      ],
-      "default": "1px",
-      "description": "Border width of the dot container.",
-      "file": "src/css/kit-components/dotnav.css",
-      "kind": "base",
-      "name": "--z-dotnav-border-width",
-      "scope": ".z-dotnav",
-      "syntax": ""
-    },
     {
       "affects": [
         "background-color"
@@ -210,42 +131,6 @@
       "file": "src/css/kit-components/dotnav.css",
       "kind": "base",
       "name": "--z-dotnav-gap",
-      "scope": ".z-dotnav",
-      "syntax": ""
-    },
-    {
-      "affects": [
-        "padding"
-      ],
-      "default": "0.375rem 0.5rem",
-      "description": "Padding of the dot container.",
-      "file": "src/css/kit-components/dotnav.css",
-      "kind": "base",
-      "name": "--z-dotnav-padding",
-      "scope": ".z-dotnav",
-      "syntax": ""
-    },
-    {
-      "affects": [
-        "border-radius"
-      ],
-      "default": "9999px",
-      "description": "Corner radius of the dot container.",
-      "file": "src/css/kit-components/dotnav.css",
-      "kind": "base",
-      "name": "--z-dotnav-radius",
-      "scope": ".z-dotnav",
-      "syntax": ""
-    },
-    {
-      "affects": [
-        "box-shadow"
-      ],
-      "default": "var(--z-global-shadow-small)",
-      "description": "Box shadow of the dot container.",
-      "file": "src/css/kit-components/dotnav.css",
-      "kind": "base",
-      "name": "--z-dotnav-shadow",
       "scope": ".z-dotnav",
       "syntax": ""
     },

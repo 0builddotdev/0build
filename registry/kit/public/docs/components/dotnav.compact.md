@@ -7,8 +7,8 @@
 
 ## Reference inventories
 
-- [CSS Variables (19)](https://0build.dev/docs/components/dotnav/css-vars.md)
-- [CSS Classes (3)](https://0build.dev/docs/components/dotnav/css-classes.md)
+- [CSS Variables (10)](https://0build.dev/docs/components/dotnav/css-vars.md)
+- [CSS Classes (2)](https://0build.dev/docs/components/dotnav/css-classes.md)
 
 ## Notes
 

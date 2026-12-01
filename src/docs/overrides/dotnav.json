@@ -7,20 +7,10 @@
   "descriptions": {
     "cssClasses": {
       ".z-dotnav": "Root class of the dot navigation list.",
-      ".z-dotnav-vertical": "Vertical dot orientation.",
-      ".z-dotnav-bare": "Bare presentation without the container background/border."
+      ".z-dotnav-vertical": "Vertical dot orientation."
     },
     "cssVars": {
       "--z-dotnav-gap": "Gap between dots.",
-      "--z-dotnav-padding": "Padding of the dot container.",
-      "--z-dotnav-radius": "Corner radius of the dot container.",
-      "--z-dotnav-shadow": "Box shadow of the dot container.",
-      "--z-dotnav-bg": "Container background base color, mixed with transparency using `--z-dotnav-bg-o`.",
-      "--z-dotnav-bg-o": "Container background opacity percentage used in the mix.",
-      "--z-dotnav-border-width": "Border width of the dot container.",
-      "--z-dotnav-border-color": "Container border base color, mixed with transparency using `--z-dotnav-border-color-o`.",
-      "--z-dotnav-border-color-o": "Container border opacity percentage used in the mix.",
-      "--z-dotnav-blur": "Backdrop blur radius of the dot container.",
       "--z-dotnav-transition": "Transition timing of the dots.",
       "--z-dotnav-dot-size": "Diameter of inactive dots.",
       "--z-dotnav-dot-radius": "Corner radius of dots.",
