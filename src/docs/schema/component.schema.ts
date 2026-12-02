@@ -4,6 +4,8 @@ import { CompiledBlockSchema } from './recipe.schema.ts';
 
 export const KindSchema = z.enum(['css', 'controller', 'hwc']);
 
+export const StatusSchema = z.enum(['stable', 'experimental', 'deprecated']);
+
 export const SingletonSourceSchema = z.object({
   file: z.string(),
   scope: z.string(),
@@ -196,6 +198,8 @@ export const ComponentRecordSchema = z.object({
   id: z.string(),
   title: z.string(),
   category: z.string(),
+  status: StatusSchema.optional(),
+  statusNote: z.string().optional(),
   kind: KindSchema,
   tag: z.string().nullable(),
   summary: z.string(),
@@ -230,6 +234,7 @@ export const PublicRecordSchema = ComponentRecordSchema.extend({
 });
 
 export type Kind = z.infer<typeof KindSchema>;
+export type StabilityStatus = z.infer<typeof StatusSchema>;
 export type SingletonSource = z.infer<typeof SingletonSourceSchema>;
 export type Sources = z.infer<typeof SourcesSchema>;
 export type AttributeToken = z.infer<typeof AttributeTokenSchema>;

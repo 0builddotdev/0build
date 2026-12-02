@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import {
+  AssetsManifestSchema,
   OverrideSchema,
   RuntimeRegistrySchema,
   SharedOverrideSchema,
@@ -11,6 +12,7 @@ import {
   type Override,
   type SharedOverride,
 } from '../../src/docs/schema/index.ts';
+import { BUNDLES, validateAssetsMetadata } from './assets.ts';
 import { components } from './components.ts';
 import { matchScopedRules } from './extract-css.ts';
 import { loadUtilityCategories, validateCategoryCoverage } from './extract-utilities.ts';
@@ -235,6 +237,88 @@ export function validateRuntime(): Issue[] {
   return issues;
 }
 
+export function validateAssets(): Issue[] {
+  const issues: Issue[] = [];
+  const add = (level: Issue['level'], rule: string, message: string) =>
+    issues.push({ level, component: 'assets', rule, message });
+
+  const metaCheck = validateAssetsMetadata();
+  for (const key of metaCheck.missing) {
+    add('error', 'missing-bundle-meta', `BUNDLES entry "${key}" is missing from ${docsDir}/assets/bundles.json`);
+  }
+  for (const key of metaCheck.stale) {
+    add('error', 'stale-bundle-meta', `${docsDir}/assets/bundles.json has "${key}" which is not in BUNDLES`);
+  }
+
+  const assetsPath = `${registryDir}/data/assets.json`;
+  if (!existsSync(join(repoRoot, assetsPath))) {
+    add('error', 'missing-assets-manifest', `${assetsPath} missing — run npm run docs:build`);
+    return issues;
+  }
+
+  const parsed = AssetsManifestSchema.safeParse(readJsonFile<unknown>(assetsPath));
+  if (!parsed.success) {
+    add('error', 'assets-schema', JSON.stringify(parsed.error.issues));
+    return issues;
+  }
+
+  const pkg = readJsonFile<{ version: string }>('package.json');
+  const assets = parsed.data;
+
+  if (assets.version !== pkg.version) {
+    add('error', 'version-mismatch', `assets.json version "${assets.version}" does not match package.json "${pkg.version}"`);
+  }
+  if (!assets.cdnBase.includes(`@${pkg.version}/dist`)) {
+    add('error', 'cdn-version-mismatch', `assets.json cdnBase "${assets.cdnBase}" does not reference @${pkg.version}`);
+  }
+
+  const bundleDiskPaths = new Set(BUNDLES.map(b => b.diskPath));
+  for (const css of assets.css) {
+    if (!existsSync(join(repoRoot, 'dist', css.path))) {
+      add('error', 'missing-dist-css', `dist/${css.path} does not exist`);
+    }
+  }
+  for (const js of [...assets.js.head, ...assets.js.body]) {
+    const distPath = `dist/${js.path}`;
+    if (!bundleDiskPaths.has(distPath)) {
+      add('error', 'unknown-js-bundle', `assets.json references "${distPath}" which is not in config/base.js BUNDLES`);
+    }
+    if (!existsSync(join(repoRoot, distPath))) {
+      add('error', 'missing-dist-js', `${distPath} does not exist`);
+    }
+  }
+
+  for (const rel of [`${registryDir}/public/boilerplate.txt`, `${registryDir}/public/boilerplate-minimal.txt`]) {
+    const abs = join(repoRoot, rel);
+    if (!existsSync(abs)) {
+      add('error', 'missing-boilerplate', `${rel} missing — run npm run docs:build`);
+      continue;
+    }
+    const text = readFileSync(abs, 'utf8');
+    const isMinimal = rel.endsWith('boilerplate-minimal.txt');
+    if (!text.includes(`@${pkg.version}/dist/`)) {
+      add('error', 'boilerplate-version-mismatch', `${rel} does not reference @${pkg.version}/dist/`);
+    }
+    for (const css of assets.css) {
+      if (!text.includes(`${assets.cdnBase}/${css.path}`)) {
+        add('error', 'boilerplate-missing-css', `${rel} is missing CSS asset "${css.path}"`);
+      }
+    }
+    for (const js of [...assets.js.head, ...assets.js.body]) {
+      const url = `${assets.cdnBase}/${js.path}`;
+      if (isMinimal && js.status === 'experimental') {
+        if (text.includes(url)) {
+          add('error', 'boilerplate-unexpected-experimental', `${rel} should omit experimental asset "${js.path}"`);
+        }
+      } else if (!text.includes(url)) {
+        add('error', 'boilerplate-missing-js', `${rel} is missing JS asset "${js.path}"`);
+      }
+    }
+  }
+
+  return issues;
+}
+
 export function validateAll(): Issue[] {
   const issues: Issue[] = [];
   const allIds = components.map(c => c.id);
@@ -275,6 +359,7 @@ export function validateAll(): Issue[] {
 
   issues.push(...validateUtilities());
   issues.push(...validateRuntime());
+  issues.push(...validateAssets());
   issues.push(...validateContent());
   issues.push(...validateBundle());
 

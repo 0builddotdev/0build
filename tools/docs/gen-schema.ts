@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 
 import {
+  AssetsManifestSchema,
   ComponentRecordSchema,
   GuideSchema,
   ManifestSchema,
@@ -12,7 +13,9 @@ import {
   PublicRecordSchema,
   RecipeSchema,
   RegistryIndexSchema,
+  RuntimeRegistrySchema,
   SharedOverrideSchema,
+  UtilitiesRegistrySchema,
 } from '../../src/docs/schema/index.ts';
 
 const outDir = join(dirname(fileURLToPath(import.meta.url)), '../../src/docs/schema');
@@ -26,6 +29,9 @@ const schemas = {
   'registry.v1.json': RegistryIndexSchema,
   'manifest.v1.json': ManifestSchema,
   'public-record.v1.json': PublicRecordSchema,
+  'assets.v1.json': AssetsManifestSchema,
+  'utilities.v1.json': UtilitiesRegistrySchema,
+  'runtime.v1.json': RuntimeRegistrySchema,
 } as const;
 
 mkdirSync(outDir, { recursive: true });

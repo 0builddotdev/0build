@@ -21,7 +21,11 @@ test('bundle link mapping resolves every llms.txt URL shape', () => {
   assert.ok(resolves(`${config.siteUrl}${config.guidesPath}/styling.md`));
   assert.ok(resolves(`${config.siteUrl}/registry/index.json`));
   assert.ok(resolves(`${config.siteUrl}/registry/command.json`));
+  assert.ok(resolves(`${config.siteUrl}/registry/assets.json`));
+  assert.ok(resolves(`${config.siteUrl}/boilerplate.txt`));
+  assert.ok(resolves(`${config.siteUrl}/boilerplate-minimal.txt`));
   assert.ok(resolves(`${config.siteUrl}/llms-full.txt`));
+  assert.ok(resolves(`${config.siteUrl}/llms-controllers.txt`));
 });
 
 test('bundle link mapping honors custom siteUrl and rejects external/missing targets', () => {

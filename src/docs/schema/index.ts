@@ -5,3 +5,4 @@ export * from './guide.schema.ts';
 export * from './manifest.schema.ts';
 export * from './utilities.schema.ts';
 export * from './runtime.schema.ts';
+export * from './assets.schema.ts';

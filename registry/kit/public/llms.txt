@@ -27,8 +27,8 @@
 - [Toast](https://next.0build.dev/docs/components/toast.md): Sonner-style stacked notifications created imperatively through `window.zToast`, grouped by screen position, with swipe dismissal and promise helpers.
 - [Tooltip](https://next.0build.dev/docs/components/tooltip.md): Singleton text hint shown on hover or keyboard focus of any `data-tooltip` element, positioned with Floating UI.
 - [Filter](https://next.0build.dev/docs/components/filter.md): Filters and sorts a list of items from declarative controls, with animated show/hide, grouped filters, and empty-state handling.
-- [Slider](https://next.0build.dev/docs/components/slider.md): Scroll-snap carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.
-- [Slideshow](https://next.0build.dev/docs/components/slideshow.md): Full-width deck carousel with slide/fade/scale/pull/push transitions, aspect-ratio sizing, drag/swipe, and autoplay.
+- [Slider](https://next.0build.dev/docs/components/slider.md) *(experimental)*: Scroll-snap carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.
+- [Slideshow](https://next.0build.dev/docs/components/slideshow.md) *(experimental)*: Full-width deck carousel with slide/fade/scale/pull/push transitions, aspect-ratio sizing, drag/swipe, and autoplay.
 - [Sortable](https://next.0build.dev/docs/components/sortable.md): Drag-and-drop reordering for lists, grids, and tables, with handles, cross-list groups, keyboard grabbing, and animated moves.
 - [Dialog](https://next.0build.dev/docs/components/dialog.md): Modal dialog with a backdrop overlay, centered/contained/full presentations, focus management, and stacked overlays.
 - [Drawer](https://next.0build.dev/docs/components/drawer.md): Panel sliding in from a screen edge with a drag handle, swipe-to-dismiss, and offcanvas-style presentations.
@@ -81,8 +81,8 @@
 - [Toast (compact)](https://next.0build.dev/docs/components/toast.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 - [Tooltip (compact)](https://next.0build.dev/docs/components/tooltip.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 - [Filter (compact)](https://next.0build.dev/docs/components/filter.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Slider (compact)](https://next.0build.dev/docs/components/slider.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Slideshow (compact)](https://next.0build.dev/docs/components/slideshow.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Slider (compact)](https://next.0build.dev/docs/components/slider.compact.md) *(experimental)*: token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Slideshow (compact)](https://next.0build.dev/docs/components/slideshow.compact.md) *(experimental)*: token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 - [Sortable (compact)](https://next.0build.dev/docs/components/sortable.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 - [Dialog (compact)](https://next.0build.dev/docs/components/dialog.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 - [Drawer (compact)](https://next.0build.dev/docs/components/drawer.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
@@ -140,6 +140,12 @@
 - [zRuntime — tokens](https://next.0build.dev/docs/runtime/tokens.md)
 - [zRuntime — plugins](https://next.0build.dev/docs/runtime/plugins.md)
 - [zRuntime — custom-rules](https://next.0build.dev/docs/runtime/custom-rules.md)
+
+## Starter Boilerplates & Assets
+
+- [Starter Boilerplate (annotated)](https://next.0build.dev/boilerplate.txt): full HTML starter with load order, pack cheat sheet, theme bootstrap, and pinned CDN assets.
+- [Starter Boilerplate (minimal)](https://next.0build.dev/boilerplate-minimal.txt): minimal HTML starter with CSS/JS tags and bootstrap scripts.
+- [Assets Manifest JSON](https://next.0build.dev/registry/assets.json): machine-readable CSS/JS asset manifest pinned to v0.8.3.
 
 ## Guides
 

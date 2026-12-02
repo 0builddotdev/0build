@@ -18,6 +18,11 @@ import {
   type RuntimeRegistry,
   type UtilitiesRegistry,
 } from '../../src/docs/schema/index.ts';
+import {
+  buildAssetsManifest,
+  renderBoilerplate,
+  renderBoilerplateMinimal,
+} from './assets.ts';
 import { components } from './components.ts';
 import {
   renderComponentMarkdown,
@@ -267,6 +272,8 @@ export function buildBundle(
       tag: r.tag,
       kind: r.kind,
       category: r.category,
+      ...(r.status ? { status: r.status } : {}),
+      ...(r.statusNote ? { statusNote: r.statusNote } : {}),
       summary: r.summary,
       path: `${config.componentsPath}/${r.id}`,
     })),
@@ -340,14 +347,25 @@ export function buildBundle(
   );
   writeTextFile(`${registryDir}/public/llms-runtime.txt`, runtimeFull);
 
+  // Starter boilerplates & assets manifest (derived from package.json + config/base.js)
+  const assets = buildAssetsManifest(config);
+  writeJsonFile(`${registryDir}/data/assets.json`, assets);
+  writeJsonFile(`${registryDir}/public/registry/assets.json`, assets);
+  writeTextFile(`${registryDir}/public/boilerplate.txt`, renderBoilerplate(assets));
+  writeTextFile(`${registryDir}/public/boilerplate-minimal.txt`, renderBoilerplateMinimal(assets));
+
   writeTextFile(
     `${registryDir}/public/llms.txt`,
-    renderLlmsIndex(config, records, guides, pkg.name, utilities, runtime),
+    renderLlmsIndex(config, records, guides, pkg.name, utilities, runtime, assets),
   );
   writeTextFile(`${registryDir}/public/llms-full.txt`, renderLlmsBundle(config, records, recipesById, guides));
 
-  for (const kind of ['css', 'controllers', 'hwc'] as const) {
-    writeTextFile(`${registryDir}/public/llms-${kind}.txt`, renderLlmsBundle(config, records, recipesById, guides, kind));
+  for (const [file, kind] of [
+    ['llms-css.txt', 'css'],
+    ['llms-controllers.txt', 'controller'],
+    ['llms-hwc.txt', 'hwc'],
+  ] as const) {
+    writeTextFile(`${registryDir}/public/${file}`, renderLlmsBundle(config, records, recipesById, guides, kind));
   }
 
   const vscode = {

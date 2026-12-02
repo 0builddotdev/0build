@@ -14,6 +14,17 @@
     "category": {
       "type": "string"
     },
+    "status": {
+      "type": "string",
+      "enum": [
+        "stable",
+        "experimental",
+        "deprecated"
+      ]
+    },
+    "statusNote": {
+      "type": "string"
+    },
     "summary": {
       "type": "string"
     },

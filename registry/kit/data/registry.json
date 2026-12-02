@@ -212,6 +212,8 @@
       "id": "slider",
       "kind": "controller",
       "path": "/docs/components/slider",
+      "status": "experimental",
+      "statusNote": "Under active stabilization; API and layout behavior may change before graduating to stable.",
       "summary": "Scroll-snap carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.",
       "tag": "z-slider",
       "title": "Slider"
@@ -221,6 +223,8 @@
       "id": "slideshow",
       "kind": "controller",
       "path": "/docs/components/slideshow",
+      "status": "experimental",
+      "statusNote": "Under active stabilization; API and transition behavior may change before graduating to stable.",
       "summary": "Full-width deck carousel with slide/fade/scale/pull/push transitions, aspect-ratio sizing, drag/swipe, and autoplay.",
       "tag": "z-slideshow",
       "title": "Slideshow"
@@ -3487,7 +3491,7 @@
       "scope": ".z-tag"
     }
   ],
-  "generatedAt": "2026-12-01T21:54:59+08:00",
+  "generatedAt": "2026-12-02T07:30:31+08:00",
   "icons": [
     {
       "key": "arrow-down",

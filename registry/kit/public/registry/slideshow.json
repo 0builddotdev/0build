@@ -559,6 +559,8 @@
     ],
     "ts": "src/js/controllers/components/slideshow.ts"
   },
+  "status": "experimental",
+  "statusNote": "Under active stabilization; API and transition behavior may change before graduating to stable.",
   "summary": "Full-width deck carousel with slide/fade/scale/pull/push transitions, aspect-ratio sizing, drag/swipe, and autoplay.",
   "tag": "z-slideshow",
   "title": "Slideshow"

@@ -1,0 +1,113 @@
+{
+  "css": [
+    {
+      "key": "kit",
+      "path": "css/kit.min.css",
+      "required": true,
+      "comment": "REQUIRED: Base stylesheet"
+    },
+    {
+      "key": "chart",
+      "path": "css/chart.min.css",
+      "required": false,
+      "pairPack": "chart",
+      "comment": "OPTIONAL: Charts stylesheet. Only needed if you load the `chart` pack below (z-chart)."
+    },
+    {
+      "key": "rte",
+      "path": "css/rte.min.css",
+      "required": false,
+      "pairPack": "rte",
+      "comment": "OPTIONAL: Rich Text Editor stylesheet. Only needed if you load the `rte` pack below (z-rte)."
+    }
+  ],
+  "js": {
+    "core": {
+      "provides": "Lit, FloatingUI, Base, Hwc, Controller, InputMixin, DropdownMixin, helpers",
+      "needsFromEssentials": "—",
+      "comment": "REQUIRED: Core. Load first, in <head>. Contains Lit, FloatingUI, and the shared building blocks (Base, Hwc, Controller, InputMixin, DropdownMixin, randomString, parseOptions) that essentials and every pack import via window.z* globals."
+    },
+    "essentials": {
+      "provides": "z-dialog, z-drawer, z-drop, z-accordion, z-switcher, z-lsh, tooltips, [data-toggle], [data-dismiss]",
+      "needsFromEssentials": "—",
+      "comment": "REQUIRED (in practice): Essentials. Must load AFTER core. Includes z-dialog, z-drawer, z-drop, z-accordion, z-switcher, z-lsh, tooltips, [data-toggle] and [data-dismiss] handling. Also exposes zDialog, zAnimation, zCss, zGesture and zSvg, which most packs below depend on. Skipping it will break those packs."
+    },
+    "runtime": {
+      "provides": "JIT CSS runtime (window.zRuntime)",
+      "needsFromEssentials": "none (independent)",
+      "comment": "OPTIONAL: Runtime (JIT CSS). Separate track from the JS bundles: it has no dependencies on core or essentials, and nothing depends on it."
+    },
+    "toast": {
+      "components": ["toast"],
+      "provides": "window.zToast",
+      "needsFromEssentials": "zCss, zSvg",
+      "comment": "Toast notifications: window.zToast"
+    },
+    "select": {
+      "components": ["select"],
+      "provides": "z-select",
+      "needsFromEssentials": "zSvg",
+      "comment": "Select dropdown: z-select"
+    },
+    "cmd": {
+      "components": ["command"],
+      "provides": "z-cmd (bundles its own BaseSelectMixin, so it does NOT require the select pack)",
+      "needsFromEssentials": "zDialog, zSvg",
+      "comment": "Command palette: z-cmd (self-contained, doesn't need the select pack)"
+    },
+    "date": {
+      "components": ["calendar", "input-date", "input-time"],
+      "provides": "z-calendar, z-input-date, z-input-time",
+      "needsFromEssentials": "zSvg",
+      "comment": "Date & time: z-calendar, z-input-date, z-input-time"
+    },
+    "inputs": {
+      "components": ["input-pin", "input-range", "input-tag", "keyval"],
+      "provides": "z-input-pin, z-input-range, z-input-tag, z-kv",
+      "needsFromEssentials": "zGesture, zSvg",
+      "comment": "Specialty inputs: z-input-pin, z-input-range, z-input-tag, z-kv"
+    },
+    "carousel": {
+      "components": ["slider", "slideshow"],
+      "provides": "z-slider, z-slideshow",
+      "needsFromEssentials": "zGesture, zAnimation",
+      "comment": "Carousels: z-slider, z-slideshow"
+    },
+    "lightbox": {
+      "components": ["lightbox"],
+      "provides": "z-lightbox",
+      "needsFromEssentials": "zDialog, zAnimation, zGesture, zSvg",
+      "comment": "Lightbox: z-lightbox"
+    },
+    "scroll": {
+      "components": ["sticky", "scrollspy"],
+      "provides": "z-sticky, z-scrollspy",
+      "needsFromEssentials": "zCss, zAnimation",
+      "comment": "Scroll helpers: z-sticky, z-scrollspy"
+    },
+    "lists": {
+      "components": ["filter", "sortable"],
+      "provides": "z-filter, z-sortable",
+      "needsFromEssentials": "zGesture",
+      "comment": "List tools: z-filter, z-sortable"
+    },
+    "icon": {
+      "components": ["icon"],
+      "provides": "z-icon, window.zLucide (Lucide icons)",
+      "needsFromEssentials": "none (core only)",
+      "comment": "Icons: z-icon + Lucide (window.zLucide). Core-only dependency."
+    },
+    "chart": {
+      "components": ["chart"],
+      "provides": "z-chart, window.zApexCharts (ApexCharts)",
+      "needsFromEssentials": "none (core only)",
+      "comment": "Charts: z-chart + ApexCharts (window.zApexCharts). Pair with chart.min.css above."
+    },
+    "rte": {
+      "components": ["rte"],
+      "provides": "z-rte (TipTap rich text editor)",
+      "needsFromEssentials": "none (core only)",
+      "comment": "Rich text editor: z-rte (TipTap). Pair with rte.min.css above."
+    }
+  }
+}

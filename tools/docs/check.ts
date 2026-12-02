@@ -1,7 +1,12 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import {
+  buildAssetsManifest,
+  renderBoilerplate,
+  renderBoilerplateMinimal,
+} from './assets.ts';
 import { buildRecord } from './build-registry.ts';
 import { components } from './components.ts';
 import { extractCssFacts } from './extract-css.ts';
@@ -63,6 +68,20 @@ function checkDocs(): void {
   }
   if (!matchesCommitted(`${registryDir}/data/runtime.json`, runtime)) {
     drifted.push(`${registryDir}/data/runtime.json`);
+  }
+
+  const assets = buildAssetsManifest(config);
+  if (!matchesCommitted(`${registryDir}/data/assets.json`, assets)) {
+    drifted.push(`${registryDir}/data/assets.json`);
+  }
+  for (const [rel, expectedText] of [
+    [`${registryDir}/public/boilerplate.txt`, renderBoilerplate(assets)],
+    [`${registryDir}/public/boilerplate-minimal.txt`, renderBoilerplateMinimal(assets)],
+  ] as const) {
+    const abs = join(repoRoot, rel);
+    if (!existsSync(abs) || readFileSync(abs, 'utf8').replace(/\r\n/g, '\n') !== expectedText) {
+      drifted.push(rel);
+    }
   }
 
   const issues = validateAll();

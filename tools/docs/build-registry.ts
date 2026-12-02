@@ -94,6 +94,8 @@ export function buildRecord(
     id: facts.id,
     title: override?.title ?? capitalize(facts.id),
     category: override?.category ?? '',
+    ...(override?.status && override.status !== 'stable' ? { status: override.status } : {}),
+    ...(override?.statusNote ? { statusNote: override.statusNote } : {}),
     kind: facts.kind,
     tag: facts.tag,
     summary: override?.summary ?? '',

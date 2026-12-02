@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "summary": {
+            "type": "string"
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "responsive": {
+                  "type": "boolean"
+                },
+                "notes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rules": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "selector": {
+                        "type": "string"
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "value-driven",
+                          "constant"
+                        ]
+                      },
+                      "layer": {
+                        "type": "string"
+                      },
+                      "declarations": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "prop": {
+                              "type": "string"
+                            },
+                            "value": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "prop",
+                            "value"
+                          ]
+                        }
+                      },
+                      "variables": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "scaled": {
+                        "type": "boolean"
+                      },
+                      "dark": {
+                        "type": "boolean"
+                      },
+                      "opacity": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "selector",
+                      "kind",
+                      "layer",
+                      "declarations",
+                      "variables",
+                      "scaled",
+                      "dark",
+                      "opacity"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "category",
+                "sources",
+                "responsive",
+                "notes",
+                "rules"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "order",
+          "summary",
+          "groups"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "categories"
+  ]
+}

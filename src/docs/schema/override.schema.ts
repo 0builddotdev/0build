@@ -5,6 +5,7 @@ import {
   CssClassRoleSchema,
   KeyboardEntrySchema,
   SourcesSchema,
+  StatusSchema,
 } from './component.schema.ts';
 
 const descriptionMap = z.record(z.string(), z.string()).optional();
@@ -28,6 +29,8 @@ export const OverrideSchema = z.object({
   id: z.string(),
   title: z.string().optional(),
   category: z.string().optional(),
+  status: StatusSchema.optional(),
+  statusNote: z.string().optional(),
   summary: z.string().optional(),
   sources: SourcesSchema.optional(),
   descriptions: DescriptionsSchema,

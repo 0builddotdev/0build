@@ -1,0 +1,950 @@
+# Accordion (`<z-accordion>`)
+
+> Collapsible content panels with single or multiple open items, animated height transitions, and keyboard navigation.
+
+- **Kind:** controller
+- **Category:** layout
+- **Inherits:** `Controller`, `Base`
+
+## Attributes
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `multiple` | `boolean` | `false` | — | Allows several panels to stay open at once; otherwise opening one closes the others. |
+| `no-collapsible` | `boolean` | `false` | — | Keeps at least one panel open: the last open panel cannot be closed, and the first enabled panel opens automatically. |
+| `active` | `string` | — | — | Open panels as a comma- or space-separated list of indices, values, or ids; `-1` closes all. Kept in sync with the open state. |
+| `duration` | `number` | `150` | — | Panel transition duration in milliseconds; `0` disables animation. |
+| `no-animation` | `boolean` | `false` | — | Skips panel transitions entirely, showing and hiding content instantly. |
+| `targets` | `string` | `''` | — | CSS selector for item elements within the container, replacing the default item detection. |
+| `trigger` | `string` | `''` | — | CSS selector for the clickable trigger within each item, replacing `.z-accordion-title` detection. |
+| `content` | `string` | `''` | — | CSS selector for the collapsible panel within each item, replacing `.z-accordion-content` detection. |
+
+### Inherited from `Base`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `cls` | `string` | `''` | `Base` | Adds classes to named parts as `key: classes` pairs; a plain string targets the default part. |
+| `stl` | `string` | `''` | `Base` | Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part. |
+
+## Styling Parts (`cls` / `stl`)
+
+Default `cls` target: `open`. Default `stl` target: `host-inner`.
+
+| Key | Default class | cls | stl | Description |
+| --- | --- | --- | --- | --- |
+| `open` | `z-open` | ✓ | — | Class applied to open items; the default `cls` target for this component. |
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-accordion-border` | `var(--z-border)` | `.z-accordion` | `border-color` | Border color of the accordion items. |
+| `--z-accordion-border-o` | `var(--z-border-o)` | `.z-accordion` | `border-color` | Opacity applied to the item border color. |
+| `--z-accordion-border-style` | `solid` | `.z-accordion > li, .z-accordion > div` | `border-style` | Border style of each item. |
+| `--z-accordion-border-w` | `0 0 1px 0` | `.z-accordion > li, .z-accordion > div` | `border-width` | Border widths per side of each item; the default draws only a bottom hairline. |
+| `--z-accordion-transition` | `150ms cubic-bezier(0.16, 1, 0.3, 1)` | `.z-accordion` | `transition` | Transition timing used for the accordion's animated state changes. |
+| `--z-disabled-opacity` | `0.5` | `.z-accordion > .z-disabled > .z-accordion-title, .z-accordion-title.z-disabled, .z-accordion-title:disabled` | `opacity` | Opacity of disabled triggers. |
+
+## Events
+
+| Event | Cancelable | Detail | Description |
+| --- | --- | --- | --- |
+| `z-accordion:before-hide` | ✓ | `{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }` | Fires before a panel closes; `preventDefault()` cancels the change. |
+| `z-accordion:before-show` | ✓ | `{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }` | Fires before a panel opens; `preventDefault()` cancels the change. |
+| `z-accordion:change` | — | `{ activeIndices: number[]; index: number; open: boolean; item: HTMLElement \| null; trigger: HTMLElement \| null; content: HTMLElement \| null; value: string \| null }` | Fires after any open-state change; detail carries the active indices and the primarily affected item. |
+| `z-accordion:hidden` | — | `{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }` | Fires after a panel's close transition completes. |
+| `z-accordion:hide` | — | `{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }` | Fires when a panel starts closing. |
+| `z-accordion:mount` | — | `Record<string, unknown>` | Fires when deferred template content is mounted into the container. |
+| `z-accordion:show` | — | `{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }` | Fires when a panel starts opening. |
+| `z-accordion:shown` | — | `{ index: number; item: HTMLElement; trigger: HTMLElement; content: HTMLElement; value: string }` | Fires after a panel's open transition completes. |
+
+## Methods
+
+| Method | Params | Returns | Description |
+| --- | --- | --- | --- |
+| `activeIndices()` | — | `number[]` | Returns the indices of open panels, sorted ascending. |
+| `close()` | `target: number \| string`, `animate?: boolean = true` | `Promise<boolean>` | Closes the given panel; refuses to close the last one when `no-collapsible` is set. |
+| `closeAll()` | `animate?: boolean = true` | `Promise<boolean>` | Closes all panels, keeping one open when `no-collapsible` is set. |
+| `open()` | `target: number \| string`, `animate?: boolean = true` | `Promise<boolean>` | Opens the panel at the given index, value, or id; resolves `true` when open. |
+| `openAll()` | `animate?: boolean = true` | `Promise<boolean>` | Opens every enabled panel; with `multiple` off, opens only the first enabled one. |
+| `refresh()` | — | `void` | Re-scans the DOM and rebinds listeners after items change. |
+| `toggle()` | `target: number \| string`, `animate?: boolean = true` | `Promise<boolean>` | Opens the given panel if closed, otherwise closes it. |
+
+## Data Hooks
+
+| Attribute | Values | Applies to | Role | Description |
+| --- | --- | --- | --- | --- |
+| `data-accordion-ignore` | — | `descendant` | `config` | Excludes the element from item detection. |
+| `data-accordion-item` | `close-all`, `next`, `open-all`, `previous` | `descendant` | `trigger` | Turns the element into an accordion control: `open-all`, `close-all`, `next`, `previous`, or a target index, value, or id to toggle. |
+| `data-fn` | `template` | `descendant` | `config` | Marks a deferred `<template>` child whose content is mounted into the container on demand. |
+| `data-part` | `list` | `descendant` | `marker` | Marks the list container (`list`) when the host itself is not the accordion list. |
+| `data-value` | — | `descendant` | `read-only` | Identifies the item for `active` and toggle targets; falls back to the item id or index. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-accordion` | `root` | `z-accordion` | Root list container. |
+| `.z-accordion-content` | `element` | `.z-accordion` | Collapsible panel associated with a trigger. |
+| `.z-accordion-icon` | `element` | `.z-accordion` | Indicator icon in the trigger, styled to reflect the open state. |
+| `.z-accordion-title` | `element` | `.z-accordion` | Clickable trigger that toggles its panel. |
+| `.z-open` | `state` | `.z-accordion` | State class on open items. |
+
+## Keyboard
+
+| Keys | Action | When |
+| --- | --- | --- |
+| `ArrowDown` / `ArrowUp` | Move focus to the next / previous enabled trigger, wrapping at the ends. | Focus is on a trigger |
+| `Home` / `End` | Move focus to the first / last enabled trigger. | Focus is on a trigger |
+| ` ` | Toggle the focused panel when the trigger is not a native button. | Focus is on a non-button trigger |
+| `Enter` | Toggle the focused panel when the trigger is neither a button nor a link. | Focus is on a non-button, non-link trigger |
+
+## Accessibility
+
+> Triggers receive `aria-expanded` and `aria-controls`; panels receive `role="region"` and `aria-labelledby` unless they are lists or already carry a role.
+
+> With `no-collapsible`, the last open trigger is marked `aria-disabled` because it cannot be closed.
+
+## Notes
+
+- Items are detected from direct children with a `.z-accordion-title` trigger and a `.z-accordion-content` panel; nav lists (`.z-nav`) use links and sublists instead.
+- Panel animation is skipped when the user prefers reduced motion.
+
+## Guides
+
+- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
+- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
+- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+
+---
+
+# Switcher (`<z-switcher>`)
+
+> Tabbed content switcher with a sliding indicator, keyboard navigation, collapsible and manual modes, and animated panel transitions.
+
+- **Kind:** controller
+- **Category:** navigation
+- **Inherits:** `Controller`, `Base`
+
+## Attributes
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `active` | `number` | — | — | Index of the active tab, kept in sync with the shown panel. Set `-1` to collapse all when `collapsible` is on; an invalid or disabled index falls back to the first enabled tab. |
+| `connect` | `string` | `''` | — | CSS selector for external panel containers, matched against the whole document. When empty, panels are taken from `.z-switcher` containers inside the host or from a following `.z-switcher` sibling. |
+| `no-connect` | `boolean` | `false` | — | Disables panel switching: the tablist still manages active state and keyboard focus, but no panels are shown or hidden. |
+| `manual` | `boolean` | `false` | — | Keyboard navigation moves focus without activating tabs; press Enter or Space to show the focused tab. |
+| `collapsible` | `boolean` | `false` | — | Allows the active tab to be closed by clicking it again (or pressing Enter/Space on it), leaving no panel open and `active` at `-1`. |
+| `orientation` | `'' \| 'horizontal' \| 'vertical'` | `''` | — | Overrides the tablist orientation used for keyboard navigation and `aria-orientation`. When empty, `.z-tab-left`, `.z-tab-right`, and `.z-nav` (without `.z-subnav`) infer vertical; everything else is horizontal. |
+| `media` | `string` | `''` | — | Media query that gates a left/right tablist's vertical side layout: while it matches the side class is kept, and when it stops matching the side class is removed. |
+| `animation` | `string` | `''` | — | Animation preset applied to a panel as it becomes active. A comma-separated pair uses the first class when moving forward and the second when moving backward. |
+| `duration` | `number` | `150` | — | Panel animation duration in milliseconds; non-finite or negative values fall back to 150. |
+| `no-indicator` | `boolean` | `false` | — | Disables the sliding indicator on `.z-tab` and `.z-tab-alt` tablists, leaving the active tab's static border or background in place. |
+
+### Inherited from `Base`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `cls` | `string` | `''` | `Base` | Adds classes to named parts as `key: classes` pairs; a plain string targets the default part. |
+| `stl` | `string` | `''` | `Base` | Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part. |
+
+## Styling Parts (`cls` / `stl`)
+
+Default `cls` target: `active`. Default `stl` target: `host-inner`.
+
+| Key | Default class | cls | stl | Description |
+| --- | --- | --- | --- | --- |
+| `active` | `z-active` | ✓ | — | Class applied to the active tab item, its trigger, and the active panel; the default `cls` target for this component. |
+
+## Events
+
+| Event | Cancelable | Detail | Description |
+| --- | --- | --- | --- |
+| `z-switcher:before-change` | ✓ | `{ index: number; previousIndex: number; item: HTMLElement \| null; trigger: HTMLElement \| null; value: string \| null }` | Fires before the active tab changes; `preventDefault()` cancels the switch. Detail carries the target `index`, `previousIndex`, `item`, `trigger`, and `value`. |
+| `z-switcher:change` | — | `{ index: number; previousIndex: number; item: HTMLElement \| null; trigger: HTMLElement \| null; value: string \| null }` | Fires after the active tab changes, with the same detail as `before-change`. |
+| `z-switcher:mount` | — | `Record<string, unknown>` | Fires when deferred template content is mounted into the container. |
+
+## Methods
+
+| Method | Params | Returns | Description |
+| --- | --- | --- | --- |
+| `index()` | — | `number` | Returns the index of the active tab, or `-1` when all tabs are collapsed. |
+| `refresh()` | — | `void` | Re-scans the tablist and panels, rebinds listeners, and re-measures the indicator after the DOM changes. |
+| `show()` | `target: number \| 'next' \| 'previous' \| string` | `boolean` | Shows a tab by index, by `next`/`previous` (wrapping over enabled tabs), or by a value/href string; returns `true` when the tab is shown. A negative index collapses all when `collapsible` is on. |
+
+## Data Hooks
+
+| Attribute | Values | Applies to | Role | Description |
+| --- | --- | --- | --- | --- |
+| `data-fn` | `template` | `descendant` | `config` | Marks a deferred `<template>` child whose content is mounted into the container on demand. |
+| `data-open` | — | `descendant` | `config` | Triggers carrying `data-open` are skipped during tab detection; the attribute belongs to the dialog toggle system, not the switcher. |
+| `data-switcher-ignore` | — | `descendant` | `config` | Excludes a tablist child from tab detection; `.z-nav-header` and `.z-nav-divider` children are ignored automatically. |
+| `data-switcher-item` | `next`, `previous` | `descendant` | `trigger` | Turns a descendant element into a remote control: clicking it shows the tab whose index, value, or href matches the attribute, or steps through enabled tabs with `next`/`previous`. |
+| `data-toggle` | — | `descendant` | `config` | Triggers carrying `data-toggle` are skipped during tab detection; the attribute belongs to the dialog toggle system, not the switcher. |
+| `data-value` | — | `descendant` | `read-only` | Identifies a tab for `show()` and `active` targeting; read from the trigger or its item, falling back to the trigger href or the tab index. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-active` | `state` | `.z-switcher` | State class marking the active tab item, its trigger, and the active panel. |
+| `.z-switcher` | `root` | `z-switcher` | Panel container: its direct children are the panels, and every child without `.z-active` is hidden. |
+
+## Keyboard
+
+| Keys | Action | When |
+| --- | --- | --- |
+| `ArrowRight` / `ArrowLeft` | Move focus to the next / previous enabled tab, wrapping at the ends; reversed in RTL. Also activates the tab unless `manual` is set. | Focus is on a tab in a horizontal tablist |
+| `ArrowDown` / `ArrowUp` | Move focus to the next / previous enabled tab, wrapping at the ends. Also activates the tab unless `manual` is set. | Focus is on a tab in a vertical tablist |
+| `Home` / `End` | Move focus to the first / last enabled tab. | Focus is on a tab |
+| `Enter` / ` ` | Show the focused tab, or collapse it when it is already active and `collapsible` is set. | Focus is on a tab |
+
+## Accessibility
+
+> The tablist gets `role="tablist"` and `aria-orientation`; each trigger gets `role="tab"`, `aria-selected`, `aria-controls`, and a roving `tabindex` (0 on the focused tab, -1 on the rest). Disabled triggers get `aria-disabled`.
+
+> Panels get `role="tabpanel"` and `aria-labelledby` pointing at their trigger; inactive panels are `hidden`. Tab item wrappers that have no role get `role="presentation"`.
+
+## Notes
+
+- The tablist is resolved from `[data-part="tablist"]` or `[role="tablist"]`, then `.z-tab`, `.z-tab-alt`, `.z-subnav`, or `.z-nav`, then the first layout child. Tabs are its direct children that are links, buttons, or `role="tab"` elements, or whose first direct child is one.
+- The sliding indicator is driven by the `--z-tab-indicator-*` variables on `.z-tab` and `.z-tab-alt` tablists (see the Tab component) and re-measures on resize.
+- Clicking a tab whose href is a real URL navigates normally when no panel containers are connected; hash links and connected panels always switch in place.
+
+## Guides
+
+- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
+- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
+- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+
+## Related
+
+- [Tab](https://next.0build.dev/docs/components/tab.md)
+
+---
+
+# Sticky (`<z-sticky>`)
+
+> Sticks an element to the viewport edge on scroll, with start/end boundaries, show-on-up reveal, overflow handling, and native-sticky fallback.
+
+- **Kind:** controller
+- **Category:** layout
+- **Inherits:** `Controller`, `Base`
+
+## Attributes
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `position` | `'top' \| 'bottom'` | `'top'` | — | Edge the element sticks to: `top` once scrolled past its natural position, or `bottom` of the viewport. |
+| `offset` | `string` | `'0'` | — | Distance from the sticking edge. Accepts a length (`px`, `rem`, `em`, viewport units, or `%` of the viewport height), a CSS selector whose visible height is used, `selector + length` / `selector - length`, or `!selector` for the nearest matching ancestor. |
+| `offset-end` | `string` | `'0'` | — | Distance from the opposite edge, used when computing overflow and the bottom sticking position; accepts the same syntax as `offset`. |
+| `start` | `string` | `''` | — | Scroll boundary where sticking begins: a length past the natural position (`%` of the element height), `true`/`parent` for the parent's inner bottom edge, or a selector for an element's edge. |
+| `end` | `string` | `''` | — | Scroll boundary where sticking stops: empty/`true`/`parent` for the parent's inner bottom, `false`/`none` for the document end, a length past the element, or a selector for an element's bottom edge. |
+| `show-on-up` | `boolean` | `false` | — | Only sticks while scrolling up; scrolling down hides the fixed element, playing the leave animation when `animation` is set. |
+| `overflow-flip` | `boolean` | `false` | — | When the element is taller than the viewport, flips it to stick from the opposite edge so its far end stays reachable instead of scrolling the overflow. |
+| `animation` | `string` | `''` | — | Animation preset played when the fixed element enters or leaves (with `show-on-up`, or when scrolling below its natural position). |
+| `duration` | `number` | `150` | — | Animation duration in milliseconds; non-finite or negative values fall back to 150. |
+| `media` | `string` | `''` | — | Media query that enables sticking; accepts a full query, a breakpoint shorthand (`sm`, `md`, `lg`, `xl`, `2xl`), or a bare pixel number. When it stops matching, the element returns to its natural position and is marked inactive. |
+| `target-offset` | `string` | `''` | — | Enables hash-navigation compensation: after jumping to an anchor, scrolls back so the sticky element does not cover the target. `true` adds no extra gap, a length adds clearance, and `false` disables it. |
+| `sel-target` | `string` | `''` | — | CSS selector for a descendant that receives the active/inactive classes instead of the host. |
+
+### Inherited from `Base`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `cls` | `string` | `''` | `Base` | Adds classes to named parts as `key: classes` pairs; a plain string targets the default part. |
+| `stl` | `string` | `''` | `Base` | Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part. |
+
+## Styling Parts (`cls` / `stl`)
+
+Default `cls` target: `active`. Default `stl` target: `host-inner`.
+
+| Key | Default class | cls | stl | Description |
+| --- | --- | --- | --- | --- |
+| `active` | `z-active` | ✓ | — | Class applied while the element is sticking (or to `sel-target`); the default `cls` target for this component. |
+| `below` | `z-sticky-below` | ✓ | — | Class applied once the page has scrolled past the element's natural position. |
+| `fixed` | `z-sticky-fixed` | ✓ | — | Class applied while the element is `position: fixed` rather than native sticky. |
+| `inactive` | — | ✓ | — | Class applied while the element is not sticking; empty by default. |
+
+## Events
+
+| Event | Cancelable | Detail | Description |
+| --- | --- | --- | --- |
+| `z-sticky:active` | — | `{ fixed: boolean; below: boolean; scroll: number; target: HTMLElement }` | Fires when the element starts sticking. Detail carries `fixed`, `below`, `scroll`, and `target`. |
+| `z-sticky:change` | — | `{ active: boolean; fixed: boolean; below: boolean; scroll: number; target: HTMLElement }` | Fires on any active-state change; detail adds an `active` boolean to the `fixed`, `below`, `scroll`, and `target` fields. |
+| `z-sticky:inactive` | — | `{ fixed: boolean; below: boolean; scroll: number; target: HTMLElement }` | Fires when the element stops sticking, with the same detail shape as `active`. |
+| `z-sticky:mount` | — | `Record<string, unknown>` | Fires when deferred template content is mounted into the container. |
+
+## Methods
+
+| Method | Params | Returns | Description |
+| --- | --- | --- | --- |
+| `isActive()` | — | `boolean` | Returns whether the element is currently sticking. |
+| `isBelow()` | — | `boolean` | Returns whether the page has scrolled past the element's natural position. |
+| `isFixed()` | — | `boolean` | Returns whether the element is currently `position: fixed` (as opposed to native sticky or static). |
+| `refresh()` | — | `void` | Re-measures the element and viewport and re-syncs the sticky state. |
+
+## Data Hooks
+
+| Attribute | Values | Applies to | Role | Description |
+| --- | --- | --- | --- | --- |
+| `data-fn` | `template` | `descendant` | `config` | Marks a deferred `<template>` child whose content is mounted into the container on demand. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-sticky` | `root` | `z-sticky` | Root class for a sticky element, also styled on the `z-sticky` host; creates the positioning and stacking context. |
+| `.z-sticky-fixed` | `state` | `.z-sticky` | State class applied while the element is fixed; zeroes its margin so the fixed position matches the layout slot. |
+| `.z-sticky-placeholder` | `element` | `.z-sticky` | Spacer inserted after the element while it is fixed to preserve the layout slot; pointer events are disabled so content beneath stays clickable. |
+
+## Accessibility
+
+> The layout placeholder is marked `aria-hidden="true"` and `hidden` when not in use, so assistive technology ignores it.
+
+## Notes
+
+- Uses native `position: sticky` when possible (top position, no `show-on-up`, no animation, default end, and no overflow-clipping ancestor); otherwise it fixes the element and inserts a placeholder.
+- When the element is taller than the viewport, scrolling accumulates overflow so both ends stay reachable.
+- A sticky element only sticks within its parent's box; the default `end` boundary is the parent's inner bottom edge.
+
+## Guides
+
+- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
+- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
+- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+
+## Related
+
+- [Scrollspy](https://next.0build.dev/docs/components/scrollspy.md)
+
+---
+
+# Scrollspy (`<z-scrollspy>`)
+
+> Scroll-driven behavior in two modes: nav highlights links whose sections are in view, and reveal animates elements as they enter the viewport.
+
+- **Kind:** controller
+- **Category:** navigation
+- **Inherits:** `Controller`, `Base`
+
+## Attributes
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `mode` | `'' \| 'nav' \| 'reveal'` | `''` | — | Forces a mode: `nav` highlights links whose targets scroll into view, `reveal` animates elements as they enter the viewport. When empty, the mode is inferred from the attributes and markup. |
+| `nav` | `boolean` | `false` | — | Shorthand for `mode="nav"`. |
+| `target` | `string` | `''` | — | CSS selector for the elements to watch: the animated targets in reveal mode (default: the host), or the links in nav mode (default: owned `a[href]`). |
+| `animation` | `string` | `''` | — | Animation preset(s) applied to reveal targets as they enter view; its presence also helps infer reveal mode. |
+| `no-hidden` | `boolean` | `false` | — | Keeps reveal targets visible before they enter view instead of hiding them with `opacity: 0`. |
+| `margin` | `string` | `'-1px'` | — | IntersectionObserver root margin for reveal mode; the default `-1px` shrinks the viewport by a pixel. |
+| `threshold` | `number` | `0` | — | IntersectionObserver threshold (0–1) for reveal mode: the fraction of the target that must be visible to trigger. |
+| `repeat` | `boolean` | `false` | — | Re-runs the reveal animation every time a target re-enters view, instead of revealing once. |
+| `delay` | `number` | `0` | — | Delay in milliseconds before each target reveals; targets reveal in sequence through a queue. |
+| `duration` | `number` | `0` | — | Overrides the reveal animation duration in milliseconds; `0` uses the animation's own duration. |
+| `closest` | `string` | `''` | — | CSS selector for the nav item that receives the active class, resolved with `closest()` from each link. `self`/`false` targets the link itself; by default the parent `<li>` is used when present. |
+| `offset` | `string` | `'0'` | — | Offset from the viewport top used to decide which nav target is active and where smooth scrolling lands; accepts a length, `%` of the viewport height, a selector, or `selector ± length`. |
+| `scroll` | `boolean` | `false` | — | Enables smooth scrolling to a nav target on click and updates the URL hash; falls back to instant scrolling when the user prefers reduced motion. |
+| `active-parent` | `boolean` | `false` | — | Also applies the active class to ancestor `li.z-parent` items that contain the active link. |
+
+### Inherited from `Base`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `cls` | `string` | `''` | `Base` | Adds classes to named parts as `key: classes` pairs; a plain string targets the default part. |
+| `stl` | `string` | `''` | `Base` | Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part. |
+
+## Styling Parts (`cls` / `stl`)
+
+Default `cls` target: `default`. Default `stl` target: `host-inner`.
+
+| Key | Default class | cls | stl | Description |
+| --- | --- | --- | --- | --- |
+| `active` | `z-active` | ✓ | — | Class applied to the active nav item when the `default` part is empty. |
+| `default` | — | ✓ | — | Default `cls` target. In nav mode its classes mark the active item (falling back to `active`); in reveal mode it is a fallback source of animation classes. |
+| `inview` | `z-scrollspy-inview` | ✓ | — | Class applied to reveal targets while they are in view. |
+| `reveal` | — | ✓ | — | Source of animation classes for reveal targets, used when `animation` is empty; per-element `data-scrollspy-class` overrides both. |
+
+## Events
+
+| Event | Cancelable | Detail | Description |
+| --- | --- | --- | --- |
+| `z-scrollspy:active` | — | `{ index: number; previousIndex: number; item: HTMLElement \| null; link: HTMLAnchorElement \| null; target: HTMLElement \| null; id: string \| null }` | Fires when the active nav target changes. Detail carries `index`, `previousIndex`, `item`, `link`, `target`, and `id`. |
+| `z-scrollspy:before-scroll` | ✓ | `{ index: number; item: HTMLElement; link: HTMLAnchorElement; target: HTMLElement; id: string }` | Fires before smooth-scrolling to a nav target on click; `preventDefault()` cancels the scroll. Detail carries `index`, `item`, `link`, `target`, and `id`. |
+| `z-scrollspy:change` | — | `{ index: number; previousIndex: number; item: HTMLElement \| null; link: HTMLAnchorElement \| null; target: HTMLElement \| null; id: string \| null }` | Fires alongside `active` on every nav active-state change, with the same detail. |
+| `z-scrollspy:inview` | — | `{ index: number; target: HTMLElement }` | Fires when a reveal target enters view. Detail carries `index` and `target`. |
+| `z-scrollspy:mount` | — | `Record<string, unknown>` | Fires when deferred template content is mounted into the container. |
+| `z-scrollspy:outview` | — | `{ index: number; target: HTMLElement }` | Fires when a reveal target leaves view (with `repeat`). Detail carries `index` and `target`. |
+| `z-scrollspy:scrolled` | — | `{ index: number; item: HTMLElement; link: HTMLAnchorElement; target: HTMLElement; id: string }` | Fires after a smooth scroll to a nav target is initiated, with the same detail as `before-scroll`. |
+
+## Methods
+
+| Method | Params | Returns | Description |
+| --- | --- | --- | --- |
+| `activeIndex()` | — | `number` | Returns the index of the active nav target, or `-1` in reveal mode or when none is active. |
+| `inviewElements()` | — | `HTMLElement[]` | Returns the reveal targets currently in view; empty in nav mode. |
+| `refresh()` | — | `void` | Tears down and re-initializes the observers and listeners after the DOM or attributes change. |
+
+## Data Hooks
+
+| Attribute | Values | Applies to | Role | Description |
+| --- | --- | --- | --- | --- |
+| `data-fn` | `template` | `descendant` | `config` | Marks a deferred `<template>` child whose content is mounted into the container on demand. |
+| `data-scrollspy-class` | — | `descendant` | `config` | Per-element override of the reveal animation classes, replacing the `animation` attribute and the `reveal`/`default` parts for that target. |
+
+## Accessibility
+
+> In nav mode the active link gets `aria-current="location"`; it is removed from all other links.
+
+## Notes
+
+- With `mode`/`nav` unset, reveal signals (`repeat`, `delay`, `no-hidden`, `animation`, or `z-animation-*` classes) select reveal mode; nav attributes (`closest`, `scroll`, `offset`, `active-parent`), a nav container (`.z-nav`, `.z-tab`, `.z-dotnav`, `.z-thumbnav`, etc.), or owned hash links select nav mode; otherwise reveal.
+- Reveal targets are hidden with `opacity: 0` until they enter view, unless `no-hidden` is set or the user prefers reduced motion, which reveals instantly.
+- Nav mode watches the nearest scrollable ancestor of the targets, or the window; the last target becomes active when the scroll reaches the bottom.
+
+## Guides
+
+- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
+- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
+- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+
+## Related
+
+- [Sticky](https://next.0build.dev/docs/components/sticky.md)
+
+---
+
+# Filter (`<z-filter>`)
+
+> Filters and sorts a list of items from declarative controls, with animated show/hide, grouped filters, and empty-state handling.
+
+- **Kind:** controller
+- **Category:** data
+- **Inherits:** `Controller`, `Base`
+
+## Attributes
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `target` | `string` | `''` | — | Selector of the container(s) whose children are filtered. Defaults to owned `[data-filter-target]` descendants; a selector with no internal match falls back to the document, so external lists work too. |
+| `sel-active` | `string` | `''` | — | Selector seeding the initial state from matching controls (e.g. `.z-active`); `false` disables seeding. Without it, controls carrying the active class seed the state. |
+| `animation` | `FilterAnimation` | `'slide'` | — | Transition style when items show/hide: `slide` (FLIP move/resize), `fade`, `delayed-fade` (staggered fade), or `none`/`false`/empty for instant updates. |
+| `no-animation` | `boolean` | `false` | — | Disables all transition animation regardless of `animation`. |
+| `duration` | `number` | `250` | — | Transition duration in milliseconds (default 250). |
+
+### Inherited from `Base`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `cls` | `string` | `''` | `Base` | Adds classes to named parts as `key: classes` pairs; a plain string targets the default part. |
+| `stl` | `string` | `''` | `Base` | Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part. |
+
+## Styling Parts (`cls` / `stl`)
+
+Default `cls` target: `active`. Default `stl` target: `host-inner`.
+
+| Key | Default class | cls | stl | Description |
+| --- | --- | --- | --- | --- |
+| `active` | `z-active` | ✓ | — | Class toggled on controls whose filter/sort configuration matches the current state (default `z-active`). |
+
+## Events
+
+| Event | Cancelable | Detail | Description |
+| --- | --- | --- | --- |
+| `z-filter:after-filter` | — | `{ state: FilterState; matchingCount: number; totalCount: number }` | Fires after the state is applied with `state`, `matchingCount`, and `totalCount`. |
+| `z-filter:before-filter` | ✓ | `{ state: { filter: { [x: string]: string; }; sort: string[]; }; previousState: FilterState }` | Cancelable; fires before a state change with `state` and `previousState` in detail. `preventDefault()` keeps the current state. |
+| `z-filter:change` | — | `{ state: FilterState; matchingCount: number; totalCount: number }` | Fires after every applied state change, with the same detail as `after-filter`. |
+| `z-filter:mount` | — | `Record<string, unknown>` | Fires when deferred template content is mounted into the container. |
+
+## Methods
+
+| Method | Params | Returns | Description |
+| --- | --- | --- | --- |
+| `apply()` | `controlEl: HTMLElement`, `animate?: boolean = true` | `Promise<void>` | Applies a control element's configuration (as if it were clicked), optionally without animation. |
+| `getState()` | — | `FilterState` | Returns a copy of the current state: `filter` (group → selector map) and `sort` (`[key, order]` or `[]`). |
+| `refresh()` | — | `void` | Re-indexes items, re-syncs control classes/ARIA, and re-applies the current state without events. |
+| `reset()` | `animate?: boolean = true` | `Promise<void>` | Clears all filters and sorting (back to the original order). |
+| `setState()` | `state: Partial<FilterState>`, `animate?: boolean = true` | `Promise<void>` | Sets the state directly, firing `before-filter`/`after-filter`/`change`; resolves when transitions finish. |
+
+## Data Hooks
+
+| Attribute | Values | Applies to | Role | Description |
+| --- | --- | --- | --- | --- |
+| `data-filter` | — | `descendant` | `config` | On a control: the CSS selector an item must match to stay visible. Empty value shows all items. |
+| `data-filter-control` | — | `descendant` | `config` | Marks a clickable control. The value is a filter selector, or `filter: …; group: …; sort: …; order: …` options; separate `data-filter`/`data-group`/`data-sort`/`data-order` attributes override the parsed keys. |
+| `data-filter-empty` | — | `descendant` | `config` | Marks an empty-state element; shown only when no items match. |
+| `data-filter-target` | — | `descendant` | `config` | Marks a container whose children are filtered when `target` is unset. |
+| `data-fn` | `template` | `descendant` | `config` | Marks a deferred `<template>` child whose content is mounted into the container on demand. |
+| `data-group` | — | `descendant` | `config` | On a control: names an independent filter group, so several groups can be active at once (AND-combined). |
+| `data-order` | `asc`, `desc` | `descendant` | `trigger` | Sort direction on a sort control: `asc` (default) or `desc`. |
+| `data-sort` | — | `descendant` | `config` | On a control: the attribute to sort by (`data-<key>` is also checked), or `:text` for text content. Empty value clears sorting. Numeric values sort numerically. |
+
+## Keyboard
+
+| Keys | Action | When |
+| --- | --- | --- |
+| `Enter` / `Space` | Activates the focused filter control (native buttons/links keep their default behavior). | — |
+
+## Accessibility
+
+> Controls get `aria-pressed` (or `aria-selected` for `role="tab"`) reflecting whether their configuration is active, and are kept button-accessible.
+
+> Hidden items receive both `hidden` and `display: none` so they leave the layout and accessibility tree.
+
+## Notes
+
+- Sorting reorders the DOM; clearing the sort restores the original item order.
+- A MutationObserver re-applies the state when items are added or removed, including in external targets.
+- Items marked `data-filter-empty` and `<template>` children are never treated as filterable items.
+
+## Guides
+
+- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
+- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
+- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+
+## Related
+
+- [Sortable](https://next.0build.dev/docs/components/sortable.md)
+
+---
+
+# Slider (`<z-slider>`)
+
+> Scroll-snap carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.
+
+- **Kind:** controller
+- **Category:** navigation
+- **Status:** experimental
+- **Inherits:** `CarouselBase`, `Controller`, `Base`
+
+> **Experimental:** Under active stabilization; API and layout behavior may change before graduating to stable.
+
+## Attributes
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `sets` | `boolean` | `false` | — | Navigates by viewport-wide sets of items instead of one item at a time; snap points land on set anchors. |
+| `center` | `boolean` | `false` | — | Centers the active item in the viewport instead of aligning it to the start. |
+| `active-mode` | `'all' \| 'first'` | `'all'` | — | Which visible items get the active class: `all` visible items (default) or only the `first`. |
+
+### Inherited from `CarouselBase`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `active` | `number` | — | `CarouselBase` | Index of the active slide; setting it navigates to that slide. `-1` before initialization. |
+| `finite` | `boolean` | `false` | `CarouselBase` | Stops at the first/last slide instead of looping; boundary controls are hidden and disabled. |
+| `autoplay` | `boolean` | `false` | `CarouselBase` | Advances automatically every `autoplay-interval` ms; ticks pause while hovered, focused within, dragging, or the document is hidden. |
+| `autoplay-interval` | `number` | `7000` | `CarouselBase` | Autoplay interval in milliseconds (minimum 500, default 7000). |
+| `no-pause-on-hover` | `boolean` | `false` | `CarouselBase` | Keeps autoplay running while the pointer is over the carousel. |
+| `no-drag` | `boolean` | `false` | `CarouselBase` | Disables pointer drag/swipe navigation. |
+| `duration` | `number` | `0` | `CarouselBase` | Transition duration in ms. When unset, the component default (slider 350, slideshow 450) divided by `velocity` is used; an explicit `0` makes transitions instant. |
+| `velocity` | `number` | `1` | `CarouselBase` | Speed multiplier applied to the default duration (default 1); ignored when `duration` is set. |
+| `easing` | `string` | `''` | `CarouselBase` | CSS easing for programmatic transitions; empty uses the component default. |
+
+### Inherited from `Base`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `cls` | `string` | `''` | `Base` | Adds classes to named parts as `key: classes` pairs; a plain string targets the default part. |
+| `stl` | `string` | `''` | `Base` | Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part. |
+
+## Styling Parts (`cls` / `stl`)
+
+Default `cls` target: `active`. Default `stl` target: `host-inner`.
+
+| Key | Default class | cls | stl | Description |
+| --- | --- | --- | --- | --- |
+| `active` | `z-active` | ✓ | — | Class applied to active slides and nav controls (default `z-active`). |
+| `dragging` | `z-dragging` | ✓ | — | Class applied to the items list while a pointer drag is in progress (default `z-dragging`). |
+| `next` | — | ✓ | — | Marker part for the next-arrow control (`data-part="next"`). |
+| `previous` | — | ✓ | — | Marker part for the previous-arrow control (`data-part="previous"`). |
+
+## Events
+
+| Event | Cancelable | Detail | Description |
+| --- | --- | --- | --- |
+| `z-slider:before-change` | ✓ | `Record<string, unknown>` | Cancelable; fires before the active slide changes. Detail carries `index`, `previousIndex`, `slide`, `previousSlide`, `value`, and `dir`. |
+| `z-slider:before-hide` | ✓ | `Record<string, unknown>` | Cancelable; fires before the outgoing slide hides, with the same detail as `before-change`. |
+| `z-slider:before-show` | ✓ | `Record<string, unknown>` | Cancelable; fires before the incoming slide shows, with the same detail as `before-change`. |
+| `z-slider:change` | — | `Record<string, unknown>` | Fires when the active slide changes, with the same detail as `before-change`. |
+| `z-slider:hidden` | — | `Record<string, unknown>` | Fires after the outgoing slide's transition completes. |
+| `z-slider:hide` | — | `Record<string, unknown>` | Fires when the outgoing slide starts hiding. |
+| `z-slider:mount` | — | `Record<string, unknown>` | Fires when deferred template content is mounted into the container. |
+| `z-slider:show` | — | `Record<string, unknown>` | Fires when the incoming slide starts showing. |
+| `z-slider:shown` | — | `Record<string, unknown>` | Fires after the incoming slide's transition completes. |
+
+## Methods
+
+| Method | Params | Returns | Description |
+| --- | --- | --- | --- |
+| `count()` | — | `number` | Returns the number of slides. |
+| `index()` | — | `number` | Returns the current active index. |
+| `next()` | `animate?: boolean = true` | `Promise<boolean>` | Advances to the next slide (wraps unless `finite`); resolves to whether the index changed. |
+| `previous()` | `animate?: boolean = true` | `Promise<boolean>` | Moves to the previous slide (wraps unless `finite`); resolves to whether the index changed. |
+| `refresh()` | — | `void` | Re-measures the track and re-initializes navigation, autoplay, and observers. |
+| `show()` | `target: number \| 'next' \| 'previous' \| 'first' \| 'last' \| string`, `animate?: boolean = true` | `Promise<boolean>` | Navigates to an index, `next`/`previous`/`first`/`last`, or a slide's `data-value`/id; resolves to whether the index changed. Cancelable `before-*` events can veto it. |
+| `startAutoplay()` | — | `void` | Starts the autoplay timer; a no-op unless `autoplay` is enabled. |
+| `stopAutoplay()` | — | `void` | Stops the autoplay timer. |
+
+## Data Hooks
+
+| Attribute | Values | Applies to | Role | Description |
+| --- | --- | --- | --- | --- |
+| `data-auto-nav-item` | — | `descendant` | `config` | Marks nav items generated by the carousel; a fully auto nav is rebuilt to match the slide count. |
+| `data-autoplay` | — | `descendant` | `config` | On a slide video: plays it while the slide is active. |
+| `data-fn` | `template` | `descendant` | `config` | Marks a deferred `<template>` child whose content is mounted into the container on demand. |
+| `data-keep-playing` | — | `descendant` | `config` | On a slide video: keeps it playing when the slide becomes inactive. |
+| `data-part` | `next`, `previous` | `descendant` | `marker` | Marks arrow controls: `data-part="previous"` and `data-part="next"`. |
+| `data-value` | — | `descendant` | `read-only` | On a slide: its command value, usable as a `show()` target and carried in event detail. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-dragging` | `state` | `.z-slider` | State class on the track during a drag; disables snap and smooth scrolling. |
+| `.z-slider` | `root` | `z-slider` | Root class, also styled on the `z-slider` host. |
+| `.z-slider-container` | `element` | `.z-slider` | Optional outer wrapper clipping the track. |
+| `.z-slider-items` | `element` | `.z-slider` | The scrollable, scroll-snapping track holding the slides. |
+
+## Keyboard
+
+| Keys | Action | When |
+| --- | --- | --- |
+| `ArrowLeft` / `ArrowRight` | Previous/next slide (direction flips in RTL). | — |
+| `ArrowLeft` / `ArrowRight` / `ArrowUp` / `ArrowDown` / `Home` / `End` | Move within a nav tablist; Home/End jump to the first/last slide. | Focus is inside a `.z-slider-nav` list. |
+
+## Accessibility
+
+> The host is a `role="region"` with `aria-roledescription="carousel"`; slides are `tabpanel`s (with nav) or `group`s labeled `n of total`.
+
+> Nav lists become `role="tablist"` with roving tabindex; arrow controls get `aria-controls` and localized labels.
+
+> The items list is `aria-live="polite"`, switched to `off` while autoplay runs.
+
+## Notes
+
+- The track is `.z-slider-items` (or `[data-part="items"]` / `[data-part="list"]`); nav is `.z-slider-nav` (or `[data-part="nav"]`).
+- Nav controls target slides with `data-slider-item="<index|value>"`; `data-slider-ignore` excludes a child from the slide list.
+- Looping reorders slides with CSS `order` and scroll compensation, so the DOM order (and tab order) stays canonical; `finite` disables it.
+- Drag navigation suppresses the follow-up click and ignores interactive content (buttons, inputs, `[data-no-drag]`, …).
+- Slide videos with `data-autoplay` play while active; others pause unless `data-keep-playing` is set.
+
+## Guides
+
+- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
+- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
+- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+
+## Related
+
+- [Slideshow](https://next.0build.dev/docs/components/slideshow.md)
+- [Switcher](https://next.0build.dev/docs/components/switcher.md)
+
+---
+
+# Slideshow (`<z-slideshow>`)
+
+> Full-width deck carousel with slide/fade/scale/pull/push transitions, aspect-ratio sizing, drag/swipe, and autoplay.
+
+- **Kind:** controller
+- **Category:** navigation
+- **Status:** experimental
+- **Inherits:** `CarouselBase`, `Controller`, `Base`
+
+> **Experimental:** Under active stabilization; API and transition behavior may change before graduating to stable.
+
+## Attributes
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `animation` | `SlideshowAnimation` | `'slide'` | — | Deck transition: `slide` (default), `fade`, `scale`, `pull`, or `push`. |
+| `ratio` | `string` | `'16:9'` | — | Aspect ratio of the items container, e.g. `16:9`; `false`/`none` removes the ratio. Sets `--z-slideshow-ratio` and `aspect-ratio` on the list. |
+| `min-height` | `string` | `''` | — | Minimum height of the items container; bare numbers are treated as pixels. |
+| `max-height` | `string` | `''` | — | Maximum height of the items container; bare numbers are treated as pixels. |
+
+### Inherited from `CarouselBase`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `active` | `number` | — | `CarouselBase` | Index of the active slide; setting it navigates to that slide. `-1` before initialization. |
+| `finite` | `boolean` | `false` | `CarouselBase` | Stops at the first/last slide instead of looping; boundary controls are hidden and disabled. |
+| `autoplay` | `boolean` | `false` | `CarouselBase` | Advances automatically every `autoplay-interval` ms; ticks pause while hovered, focused within, dragging, or the document is hidden. |
+| `autoplay-interval` | `number` | `7000` | `CarouselBase` | Autoplay interval in milliseconds (minimum 500, default 7000). |
+| `no-pause-on-hover` | `boolean` | `false` | `CarouselBase` | Keeps autoplay running while the pointer is over the carousel. |
+| `no-drag` | `boolean` | `false` | `CarouselBase` | Disables pointer drag/swipe navigation. |
+| `duration` | `number` | `0` | `CarouselBase` | Transition duration in ms. When unset, the component default (slider 350, slideshow 450) divided by `velocity` is used; an explicit `0` makes transitions instant. |
+| `velocity` | `number` | `1` | `CarouselBase` | Speed multiplier applied to the default duration (default 1); ignored when `duration` is set. |
+| `easing` | `string` | `''` | `CarouselBase` | CSS easing for programmatic transitions; empty uses the component default. |
+
+### Inherited from `Base`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `cls` | `string` | `''` | `Base` | Adds classes to named parts as `key: classes` pairs; a plain string targets the default part. |
+| `stl` | `string` | `''` | `Base` | Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part. |
+
+## Styling Parts (`cls` / `stl`)
+
+Default `cls` target: `active`. Default `stl` target: `host-inner`.
+
+| Key | Default class | cls | stl | Description |
+| --- | --- | --- | --- | --- |
+| `active` | `z-active` | ✓ | — | Class applied to the active slide and nav controls (default `z-active`). |
+| `dragging` | `z-dragging` | ✓ | — | Class applied to the items list while a pointer drag is in progress (default `z-dragging`). |
+| `next` | — | ✓ | — | Marker part for the next-arrow control (`data-part="next"`). |
+| `previous` | — | ✓ | — | Marker part for the previous-arrow control (`data-part="previous"`). |
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-slideshow-ratio` | `16 / 9` | `z-slideshow .z-slideshow-items` | `aspect-ratio` | Aspect ratio applied to the items container, set from the `ratio` attribute. |
+
+## Events
+
+| Event | Cancelable | Detail | Description |
+| --- | --- | --- | --- |
+| `z-slideshow:before-change` | ✓ | `Record<string, unknown>` | Cancelable; fires before the active slide changes. Detail carries `index`, `previousIndex`, `slide`, `previousSlide`, `value`, and `dir`. |
+| `z-slideshow:before-hide` | ✓ | `Record<string, unknown>` | Cancelable; fires before the outgoing slide hides, with the same detail as `before-change`. |
+| `z-slideshow:before-show` | ✓ | `Record<string, unknown>` | Cancelable; fires before the incoming slide shows, with the same detail as `before-change`. |
+| `z-slideshow:change` | — | `Record<string, unknown>` | Fires when the active slide changes, with the same detail as `before-change`. |
+| `z-slideshow:hidden` | — | `Record<string, unknown>` | Fires after the outgoing slide's transition completes. |
+| `z-slideshow:hide` | — | `Record<string, unknown>` | Fires when the outgoing slide starts hiding. |
+| `z-slideshow:mount` | — | `Record<string, unknown>` | Fires when deferred template content is mounted into the container. |
+| `z-slideshow:show` | — | `Record<string, unknown>` | Fires when the incoming slide starts showing. |
+| `z-slideshow:shown` | — | `Record<string, unknown>` | Fires after the incoming slide's transition completes. |
+
+## Methods
+
+| Method | Params | Returns | Description |
+| --- | --- | --- | --- |
+| `count()` | — | `number` | Returns the number of slides. |
+| `index()` | — | `number` | Returns the current active index. |
+| `next()` | `animate?: boolean = true` | `Promise<boolean>` | Advances to the next slide (wraps unless `finite`); resolves to whether the index changed. |
+| `previous()` | `animate?: boolean = true` | `Promise<boolean>` | Moves to the previous slide (wraps unless `finite`); resolves to whether the index changed. |
+| `refresh()` | — | `void` | Finalizes any running transition and re-initializes sizing, navigation, and autoplay. |
+| `show()` | `target: number \| 'next' \| 'previous' \| 'first' \| 'last' \| string`, `animate?: boolean = true` | `Promise<boolean>` | Navigates to an index, `next`/`previous`/`first`/`last`, or a slide's `data-value`/id; resolves to whether the index changed. Cancelable `before-*` events can veto it. |
+| `startAutoplay()` | — | `void` | Starts the autoplay timer; a no-op unless `autoplay` is enabled. |
+| `stopAutoplay()` | — | `void` | Stops the autoplay timer. |
+
+## Data Hooks
+
+| Attribute | Values | Applies to | Role | Description |
+| --- | --- | --- | --- | --- |
+| `data-auto-nav-item` | — | `descendant` | `config` | Marks nav items generated by the carousel; a fully auto nav is rebuilt to match the slide count. |
+| `data-autoplay` | — | `descendant` | `config` | On a slide video: plays it while the slide is active. |
+| `data-fn` | `template` | `descendant` | `config` | Marks a deferred `<template>` child whose content is mounted into the container on demand. |
+| `data-keep-playing` | — | `descendant` | `config` | On a slide video: keeps it playing when the slide becomes inactive. |
+| `data-part` | `next`, `previous` | `descendant` | `marker` | Marks arrow controls: `data-part="previous"` and `data-part="next"`. |
+| `data-value` | — | `descendant` | `read-only` | On a slide: its command value, usable as a `show()` target and carried in event detail. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-active` | `state` | `.z-slideshow` | State class on the visible slide. |
+| `.z-dragging` | `state` | `.z-slideshow` | State class on the deck during a drag. |
+| `.z-slideshow` | `root` | `z-slideshow` | Root class, also styled on the `z-slideshow` host. |
+| `.z-slideshow-items` | `element` | `.z-slideshow` | The deck container holding the slides; sized by `ratio`/`min-height`/`max-height`. |
+
+## Keyboard
+
+| Keys | Action | When |
+| --- | --- | --- |
+| `ArrowLeft` / `ArrowRight` | Previous/next slide (direction flips in RTL). | — |
+| `ArrowLeft` / `ArrowRight` / `ArrowUp` / `ArrowDown` / `Home` / `End` | Move within a nav tablist; Home/End jump to the first/last slide. | Focus is inside a `.z-slideshow-nav` list. |
+
+## Accessibility
+
+> The host is a `role="region"` with `aria-roledescription="carousel"`; slides are `tabpanel`s (with nav) or `group`s labeled `n of total`.
+
+> Nav lists become `role="tablist"` with roving tabindex; the items list is `aria-live="polite"`, switched to `off` while autoplay runs.
+
+## Notes
+
+- The deck is `.z-slideshow-items` (or `[data-part="items"]` / `[data-part="list"]`); nav is `.z-slideshow-nav` (or `[data-part="nav"]`).
+- Nav controls target slides with `data-slideshow-item="<index|value>"`; `data-slideshow-ignore` excludes a child from the slide list.
+- Only one slide is visible at a time; without an explicit active slide the first child shows.
+- Drag navigation suppresses the follow-up click and ignores interactive content; slide videos follow `data-autoplay`/`data-keep-playing`.
+
+## Guides
+
+- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
+- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
+- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+
+## Related
+
+- [Slider](https://next.0build.dev/docs/components/slider.md)
+- [Switcher](https://next.0build.dev/docs/components/switcher.md)
+
+---
+
+# Sortable (`<z-sortable>`)
+
+> Drag-and-drop reordering for lists, grids, and tables, with handles, cross-list groups, keyboard grabbing, and animated moves.
+
+- **Kind:** controller
+- **Category:** data
+- **Inherits:** `Controller`, `Base`
+
+## Attributes
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `target` | `string` | `''` | — | Selector of the sortable container inside the host. Defaults to `[data-sortable-target]`, a single `ul`/`ol`/`table` child (tables use their first `tbody`), or the host itself. |
+| `group` | `string` | `''` | — | Shared group name; items can be dragged between sortables with the same non-empty group. |
+| `handle` | `string` | `''` | — | Selector for drag handles inside each item. Defaults to `[data-sortable-handle]`; with no handles the whole item is draggable. |
+| `threshold` | `number` | `5` | — | Pointer movement in pixels before a drag starts (default 5), so clicks on items still work. |
+| `duration` | `number` | `150` | — | Move animation duration in milliseconds (default 150). |
+| `no-animation` | `boolean` | `false` | — | Disables move animations. |
+| `disabled` | `boolean` | `false` | — | Disables dragging and keyboard grabbing; cancels any active session. |
+
+### Inherited from `Base`
+
+| Attribute | Type | Default | From | Description |
+| --- | --- | --- | --- | --- |
+| `cls` | `string` | `''` | `Base` | Adds classes to named parts as `key: classes` pairs; a plain string targets the default part. |
+| `stl` | `string` | `''` | `Base` | Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part. |
+
+## Styling Parts (`cls` / `stl`)
+
+Default `cls` target: `custom`. Default `stl` target: `host-inner`.
+
+| Key | Default class | cls | stl | Description |
+| --- | --- | --- | --- | --- |
+| `base` | `z-sortable` | ✓ | — | Class applied to the managed container (default `z-sortable`). |
+| `custom` | — | ✓ | — | Extra class applied to the container; the default `cls` target for this component (empty by default). |
+| `drag` | `z-sortable-drag` | ✓ | — | Class of the floating drag clone (default `z-sortable-drag`). |
+| `drag-state` | `z-drag` | ✓ | — | Class applied to `<html>` while a drag is active (default `z-drag`), forcing grabbing cursors. |
+| `empty` | `z-sortable-empty` | ✓ | — | Class applied to the container when it has no items (default `z-sortable-empty`). |
+| `item` | `z-sortable-item` | ✓ | — | Class applied to each sortable item (default `z-sortable-item`). |
+| `no-drag` | `z-sortable-nodrag` | ✓ | — | Class applied to non-draggable items (default `z-sortable-nodrag`). |
+| `placeholder` | `z-sortable-placeholder` | ✓ | — | Class of the gap element left at the drag position (default `z-sortable-placeholder`). |
+
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-sortable-drag-z-index` | `1050` | `.z-sortable-drag` | `z-index` | Stacking order of the floating drag clone. |
+| `--z-sortable-empty-min-height` | `3.5rem` | `.z-sortable-empty` | `min-height` | Minimum height reserved by an empty container as a drop target. |
+| `--z-sortable-placeholder-opacity` | `0` | `.z-sortable-placeholder` | `opacity` | Opacity of the drop-position placeholder. |
+
+## Events
+
+| Event | Cancelable | Detail | Description |
+| --- | --- | --- | --- |
+| `z-sortable:added` | — | `{ item: HTMLElement; index: number; from: Sortable; sortable: Sortable }` | Fires on the receiving sortable when an item arrives from another group member. Detail includes the item and its new index. |
+| `z-sortable:cancel` | — | `{ item: HTMLElement; sortable: this }` | Fires when a session is cancelled (Escape or a vetoed start) and the item returns to its origin. |
+| `z-sortable:change` | — | `{ item: HTMLElement; action: "moved"; index: number; previousIndex: number; values: string[] }` | Fires after any reorder with `item`, `action` (`moved`/`added`/`removed`), indices, and the serialized `values`. |
+| `z-sortable:mount` | — | `Record<string, unknown>` | Fires when deferred template content is mounted into the container. |
+| `z-sortable:move` | — | `{ item: HTMLElement; sortable: this; targetSortable: Sortable }` | Fires while the dragged item hovers a new position (and on keyboard moves). Detail includes the item and target index. |
+| `z-sortable:moved` | — | `{ item: HTMLElement; index: number; previousIndex: number; sortable: this }` | Fires after an item is moved (drag drop, keyboard drop, or `move()`). Detail: `item`, `index`, `previousIndex`, `sortable`. |
+| `z-sortable:removed` | — | `{ item: HTMLElement; previousIndex: number; to: Sortable; sortable: Sortable }` | Fires on the origin sortable when an item leaves for another group member. |
+| `z-sortable:start` | ✓ | `{ item: HTMLElement; index: number; sortable: this }` | Cancelable; fires when a drag or keyboard grab begins. Detail: `item`, `index`, `sortable`. `preventDefault()` cancels the session. |
+| `z-sortable:stop` | — | `{ item: HTMLElement; index: number; sortable: this }` | Fires when a drag or keyboard session ends, whether dropped or cancelled. |
+
+## Methods
+
+| Method | Params | Returns | Description |
+| --- | --- | --- | --- |
+| `hasAnimatingItems()` | — | `boolean` | Returns whether move animations are still running. |
+| `insertItemAnimated()` | `item: HTMLElement`, `reference: Element \| null` | `void` | Inserts an element at an index with the move animation. |
+| `items()` | — | `HTMLElement[]` | Returns the current item elements in DOM order. |
+| `move()` | `fromIndex: number`, `toIndex: number`, `animate?: boolean = true` | `Promise<void>` | Moves the item at `fromIndex` to `toIndex`, optionally without animation; fires `moved`/`change`/`stop`. |
+| `refresh()` | — | `void` | Re-syncs container/item classes, handles, and observers. |
+| `removeItemAnimated()` | `item: HTMLElement` | `void` | Removes an element with the move animation. |
+| `serialize()` | `attribute?: string = 'data-id'` | `string[]` | Returns the item order as strings: the given attribute (default `data-id`), falling back to `data-value` then `id`. |
+
+## Data Hooks
+
+| Attribute | Values | Applies to | Role | Description |
+| --- | --- | --- | --- | --- |
+| `data-fn` | `template` | `descendant` | `config` | Marks a deferred `<template>` child whose content is mounted into the container on demand. |
+| `data-sortable-handle` | — | `descendant` | `config` | Marks a drag handle inside an item; only handles start drags when present. |
+| `data-sortable-item` | — | `descendant` | `config` | Marks (and is auto-added to) sortable items. |
+| `data-sortable-nodrag` | — | `descendant` | `config` | Excludes an item from dragging. |
+| `data-sortable-target` | — | `descendant` | `config` | Marks the sortable container when `target` is unset. |
+| `data-value` | — | `descendant` | `read-only` | Fallback identity used by `serialize()` when the serialized attribute is absent. |
+
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-sortable` | `root` | `z-sortable` | Root class on the managed container. |
+| `.z-sortable-drag` | `state` | `.z-sortable` | The floating clone that follows the pointer during a drag. |
+| `.z-sortable-empty` | `state` | `.z-sortable` | State class on an empty container; reserves a minimum drop area. |
+| `.z-sortable-handle` | `element` | `.z-sortable` | Drag-handle affordance with a grab cursor. |
+| `.z-sortable-placeholder` | `state` | `.z-sortable` | The gap element marking the current drop position. |
+
+## Keyboard
+
+| Keys | Action | When |
+| --- | --- | --- |
+| `Space` / `Enter` | Grab the focused item (or its handle); press again to drop. | — |
+| `ArrowUp` / `ArrowDown` / `ArrowLeft` / `ArrowRight` / `Home` / `End` | Move the grabbed item within the list. | An item is grabbed. |
+| `PageUp` / `PageDown` | Move the grabbed item to the previous/next sortable in the same group (Alt+arrows also works). | An item is grabbed and `group` is set. |
+| `Escape` | Cancel the grab or drag and return the item to its origin. | — |
+
+## Accessibility
+
+> Handles are kept button-accessible; keyboard grabbing moves items with live position feedback and restores focus after drops.
+
+> Interactive content inside items (inputs, buttons, links, editable regions) never starts a drag.
+
+## Notes
+
+- Dragging uses a floating clone plus a placeholder; the original item stays in the DOM until drop.
+- Near viewport edges the page auto-scrolls while dragging.
+- A MutationObserver keeps classes and handles in sync when items change; the follow-up click after a drag is suppressed.
+
+## Guides
+
+- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
+- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
+- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+
+## Related
+
+- [Filter](https://next.0build.dev/docs/components/filter.md)

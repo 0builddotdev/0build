@@ -1,0 +1,215 @@
+{
+  "$schema": "https://next.0build.dev/schema/assets.v1.json",
+  "cdnBase": "https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.3/dist",
+  "css": [
+    {
+      "comment": "REQUIRED: Base stylesheet",
+      "key": "kit",
+      "path": "css/kit.min.css",
+      "required": true
+    },
+    {
+      "comment": "OPTIONAL: Charts stylesheet. Only needed if you load the `chart` pack below (z-chart).",
+      "key": "chart",
+      "pairPack": "chart",
+      "path": "css/chart.min.css",
+      "required": false
+    },
+    {
+      "comment": "OPTIONAL: Rich Text Editor stylesheet. Only needed if you load the `rte` pack below (z-rte).",
+      "key": "rte",
+      "pairPack": "rte",
+      "path": "css/rte.min.css",
+      "required": false
+    }
+  ],
+  "js": {
+    "body": [
+      {
+        "comment": "OPTIONAL: Runtime (JIT CSS). Separate track from the JS bundles: it has no dependencies on core or essentials, and nothing depends on it.",
+        "key": "runtime",
+        "needsFromEssentials": "none (independent)",
+        "path": "js/runtime.iife.js",
+        "provides": "JIT CSS runtime (window.zRuntime)",
+        "required": false,
+        "tier": "runtime"
+      },
+      {
+        "comment": "Toast notifications: window.zToast",
+        "components": [
+          "toast"
+        ],
+        "key": "toast",
+        "needsFromEssentials": "zCss, zSvg",
+        "path": "js/pack/toast.iife.js",
+        "provides": "window.zToast",
+        "required": false,
+        "tier": "pack"
+      },
+      {
+        "comment": "Select dropdown: z-select",
+        "components": [
+          "select"
+        ],
+        "key": "select",
+        "needsFromEssentials": "zSvg",
+        "path": "js/pack/select.iife.js",
+        "provides": "z-select",
+        "required": false,
+        "tier": "pack"
+      },
+      {
+        "comment": "Command palette: z-cmd (self-contained, doesn't need the select pack)",
+        "components": [
+          "command"
+        ],
+        "key": "cmd",
+        "needsFromEssentials": "zDialog, zSvg",
+        "path": "js/pack/cmd.iife.js",
+        "provides": "z-cmd (bundles its own BaseSelectMixin, so it does NOT require the select pack)",
+        "required": false,
+        "tier": "pack"
+      },
+      {
+        "comment": "Date & time: z-calendar, z-input-date, z-input-time",
+        "components": [
+          "calendar",
+          "input-date",
+          "input-time"
+        ],
+        "key": "date",
+        "needsFromEssentials": "zSvg",
+        "path": "js/pack/date.iife.js",
+        "provides": "z-calendar, z-input-date, z-input-time",
+        "required": false,
+        "tier": "pack"
+      },
+      {
+        "comment": "Specialty inputs: z-input-pin, z-input-range, z-input-tag, z-kv",
+        "components": [
+          "input-pin",
+          "input-range",
+          "input-tag",
+          "keyval"
+        ],
+        "key": "inputs",
+        "needsFromEssentials": "zGesture, zSvg",
+        "path": "js/pack/inputs.iife.js",
+        "provides": "z-input-pin, z-input-range, z-input-tag, z-kv",
+        "required": false,
+        "tier": "pack"
+      },
+      {
+        "comment": "Carousels: z-slider, z-slideshow",
+        "components": [
+          "slider",
+          "slideshow"
+        ],
+        "key": "carousel",
+        "needsFromEssentials": "zGesture, zAnimation",
+        "path": "js/pack/carousel.iife.js",
+        "provides": "z-slider, z-slideshow",
+        "required": false,
+        "status": "experimental",
+        "statusNote": "Under active stabilization; API and layout behavior may change before graduating to stable.",
+        "tier": "pack"
+      },
+      {
+        "comment": "Lightbox: z-lightbox",
+        "components": [
+          "lightbox"
+        ],
+        "key": "lightbox",
+        "needsFromEssentials": "zDialog, zAnimation, zGesture, zSvg",
+        "path": "js/pack/lightbox.iife.js",
+        "provides": "z-lightbox",
+        "required": false,
+        "tier": "pack"
+      },
+      {
+        "comment": "Scroll helpers: z-sticky, z-scrollspy",
+        "components": [
+          "sticky",
+          "scrollspy"
+        ],
+        "key": "scroll",
+        "needsFromEssentials": "zCss, zAnimation",
+        "path": "js/pack/scroll.iife.js",
+        "provides": "z-sticky, z-scrollspy",
+        "required": false,
+        "tier": "pack"
+      },
+      {
+        "comment": "List tools: z-filter, z-sortable",
+        "components": [
+          "filter",
+          "sortable"
+        ],
+        "key": "lists",
+        "needsFromEssentials": "zGesture",
+        "path": "js/pack/lists.iife.js",
+        "provides": "z-filter, z-sortable",
+        "required": false,
+        "tier": "pack"
+      },
+      {
+        "comment": "Icons: z-icon + Lucide (window.zLucide). Core-only dependency.",
+        "components": [
+          "icon"
+        ],
+        "key": "icon",
+        "needsFromEssentials": "none (core only)",
+        "path": "js/pack/icon.iife.js",
+        "provides": "z-icon, window.zLucide (Lucide icons)",
+        "required": false,
+        "tier": "pack"
+      },
+      {
+        "comment": "Charts: z-chart + ApexCharts (window.zApexCharts). Pair with chart.min.css above.",
+        "components": [
+          "chart"
+        ],
+        "key": "chart",
+        "needsFromEssentials": "none (core only)",
+        "path": "js/pack/chart.iife.js",
+        "provides": "z-chart, window.zApexCharts (ApexCharts)",
+        "required": false,
+        "tier": "pack"
+      },
+      {
+        "comment": "Rich text editor: z-rte (TipTap). Pair with rte.min.css above.",
+        "components": [
+          "rte"
+        ],
+        "key": "rte",
+        "needsFromEssentials": "none (core only)",
+        "path": "js/pack/rte.iife.js",
+        "provides": "z-rte (TipTap rich text editor)",
+        "required": false,
+        "tier": "pack"
+      }
+    ],
+    "head": [
+      {
+        "comment": "REQUIRED: Core. Load first, in <head>. Contains Lit, FloatingUI, and the shared building blocks (Base, Hwc, Controller, InputMixin, DropdownMixin, randomString, parseOptions) that essentials and every pack import via window.z* globals.",
+        "key": "core",
+        "needsFromEssentials": "—",
+        "path": "js/core.iife.js",
+        "provides": "Lit, FloatingUI, Base, Hwc, Controller, InputMixin, DropdownMixin, helpers",
+        "required": true,
+        "tier": "root"
+      },
+      {
+        "comment": "REQUIRED (in practice): Essentials. Must load AFTER core. Includes z-dialog, z-drawer, z-drop, z-accordion, z-switcher, z-lsh, tooltips, [data-toggle] and [data-dismiss] handling. Also exposes zDialog, zAnimation, zCss, zGesture and zSvg, which most packs below depend on. Skipping it will break those packs.",
+        "key": "essentials",
+        "needsFromEssentials": "—",
+        "path": "js/essentials.iife.js",
+        "provides": "z-dialog, z-drawer, z-drop, z-accordion, z-switcher, z-lsh, tooltips, [data-toggle], [data-dismiss]",
+        "required": true,
+        "tier": "essentials"
+      }
+    ]
+  },
+  "schemaVersion": 1,
+  "version": "0.8.3"
+}

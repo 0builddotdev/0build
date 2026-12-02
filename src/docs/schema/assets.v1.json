@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "version": {
+      "type": "string"
+    },
+    "cdnBase": {
+      "type": "string",
+      "format": "uri"
+    },
+    "css": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "pairPack": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "path",
+          "required"
+        ]
+      }
+    },
+    "js": {
+      "type": "object",
+      "properties": {
+        "head": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "tier": {
+                "type": "string",
+                "enum": [
+                  "root",
+                  "essentials",
+                  "runtime",
+                  "pack"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "stable",
+                  "experimental",
+                  "deprecated"
+                ]
+              },
+              "statusNote": {
+                "type": "string"
+              },
+              "components": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "provides": {
+                "type": "string"
+              },
+              "needsFromEssentials": {
+                "type": "string"
+              },
+              "comment": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "path",
+              "tier",
+              "required"
+            ]
+          }
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "tier": {
+                "type": "string",
+                "enum": [
+                  "root",
+                  "essentials",
+                  "runtime",
+                  "pack"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "stable",
+                  "experimental",
+                  "deprecated"
+                ]
+              },
+              "statusNote": {
+                "type": "string"
+              },
+              "components": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "provides": {
+                "type": "string"
+              },
+              "needsFromEssentials": {
+                "type": "string"
+              },
+              "comment": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "path",
+              "tier",
+              "required"
+            ]
+          }
+        }
+      },
+      "required": [
+        "head",
+        "body"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "version",
+    "cdnBase",
+    "css",
+    "js"
+  ]
+}

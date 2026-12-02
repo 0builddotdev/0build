@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { KindSchema } from './component.schema.ts';
+import { KindSchema, StatusSchema } from './component.schema.ts';
 
 export const RegistryComponentSchema = z.object({
   id: z.string(),
@@ -8,6 +8,8 @@ export const RegistryComponentSchema = z.object({
   tag: z.string().nullable(),
   kind: KindSchema,
   category: z.string(),
+  status: StatusSchema.optional(),
+  statusNote: z.string().optional(),
   summary: z.string(),
   path: z.string(),
 });

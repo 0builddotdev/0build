@@ -1,4 +1,5 @@
 import type {
+  AssetsManifest,
   ChildContent,
   ChildElement,
   ComponentRecord,
@@ -373,11 +374,21 @@ export function renderComponentMarkdown(input: ComponentMdInput, profile: MdProf
   lines.push(`# ${record.title} (${tick(handle)})`, '', `> ${record.summary}`, '');
   lines.push(`- **Kind:** ${record.kind}`);
   lines.push(`- **Category:** ${record.category}`);
+  if (record.status && record.status !== 'stable') {
+    lines.push(`- **Status:** ${record.status}`);
+  }
 
   if (record.inherits.length > 0) {
     lines.push(`- **Inherits:** ${record.inherits.map(tick).join(', ')}`);
   }
   lines.push('');
+
+  if (record.status && record.status !== 'stable') {
+    const label = record.status.charAt(0).toUpperCase() + record.status.slice(1);
+    const note =
+      record.statusNote ?? `This component is marked ${record.status} and may change.`;
+    lines.push(`> **${label}:** ${note}`, '');
+  }
 
   lines.push(...section('Examples', renderExamples(recipes)));
   lines.push(...section('Attributes', renderAttributes(record)));
@@ -489,7 +500,11 @@ export function renderLlmsIndex(
   siteName: string,
   utilities?: UtilitiesRegistry,
   runtime?: RuntimeRegistry,
+  assets?: AssetsManifest,
 ): string {
+  const statusTag = (r: ComponentRecord) =>
+    r.status && r.status !== 'stable' ? ` *(${r.status})*` : '';
+
   const lines: string[] = [
     `# ${siteName}`,
     '',
@@ -497,13 +512,13 @@ export function renderLlmsIndex(
     '',
     '## Components',
     '',
-    ...records.map(r => `- [${r.title}](${fullMdUrl(config, r.id)}): ${r.summary}`),
+    ...records.map(r => `- [${r.title}](${fullMdUrl(config, r.id)})${statusTag(r)}: ${r.summary}`),
     '',
     '## Compact variants',
     '',
     ...records.map(
       r =>
-        `- [${r.title} (compact)](${compactMdUrl(config, r.id)}): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.`,
+        `- [${r.title} (compact)](${compactMdUrl(config, r.id)})${statusTag(r)}: token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.`,
     ),
   ];
 
@@ -536,6 +551,16 @@ export function renderLlmsIndex(
   }
 
   lines.push(
+    ...(assets
+      ? [
+          '',
+          '## Starter Boilerplates & Assets',
+          '',
+          `- [Starter Boilerplate (annotated)](${config.siteUrl}/boilerplate.txt): full HTML starter with load order, pack cheat sheet, theme bootstrap, and pinned CDN assets.`,
+          `- [Starter Boilerplate (minimal)](${config.siteUrl}/boilerplate-minimal.txt): minimal HTML starter with CSS/JS tags and bootstrap scripts.`,
+          `- [Assets Manifest JSON](${config.siteUrl}/registry/assets.json): machine-readable CSS/JS asset manifest pinned to v${assets.version}.`,
+        ]
+      : []),
     '',
     '## Guides',
     '',

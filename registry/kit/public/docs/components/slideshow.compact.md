@@ -4,7 +4,10 @@
 
 - **Kind:** controller
 - **Category:** navigation
+- **Status:** experimental
 - **Inherits:** `CarouselBase`, `Controller`, `Base`
+
+> **Experimental:** Under active stabilization; API and transition behavior may change before graduating to stable.
 
 ## Attributes
 

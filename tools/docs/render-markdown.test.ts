@@ -75,6 +75,16 @@ test('custom siteUrl is honored across component markdown and llms index', () =>
   assert.ok(index.includes('https://preview.example.com/llms-full.txt'));
 });
 
+test('experimental status renders callout in component markdown and tag in llms index', () => {
+  const sliderMd = md('slider');
+  const index = renderLlmsIndex(config, records, guides, '0build');
+
+  assert.ok(sliderMd.includes('- **Status:** experimental'));
+  assert.ok(sliderMd.includes('> **Experimental:**'));
+  assert.ok(index.includes('[Slider](') && index.includes('*(experimental)*'));
+  assert.ok(index.includes('[Slideshow]('));
+});
+
 test('generated markdown carries no demo-only markup', () => {
   for (const c of components) {
     assert.ok(!/<[^>]*\bdata-docs-only\b[^>]*>/.test(md(c.id)));
