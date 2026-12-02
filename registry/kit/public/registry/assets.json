@@ -110,8 +110,6 @@
         "path": "js/pack/carousel.iife.js",
         "provides": "z-slider, z-slideshow",
         "required": false,
-        "status": "experimental",
-        "statusNote": "Under active stabilization; API and layout behavior may change before graduating to stable.",
         "tier": "pack"
       },
       {

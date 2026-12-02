@@ -3,8 +3,6 @@
   "id": "slider",
   "title": "Slider",
   "category": "navigation",
-  "status": "experimental",
-  "statusNote": "Under active stabilization; API and layout behavior may change before graduating to stable.",
   "summary": "Transform-driven carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.",
   "descriptions": {
     "attributes": {

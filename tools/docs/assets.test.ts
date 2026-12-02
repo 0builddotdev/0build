@@ -39,7 +39,7 @@ test('buildAssetsManifest tracks package.json version, BUNDLES order, and existi
   );
 
   const carousel = assets.js.body.find(j => j.key === 'carousel');
-  assert.equal(carousel?.status, 'experimental');
+  assert.equal(carousel?.status, undefined);
   assert.deepEqual(carousel?.components, ['slider', 'slideshow']);
 
   for (const css of assets.css) {
@@ -52,7 +52,16 @@ test('buildAssetsManifest tracks package.json version, BUNDLES order, and existi
 
 test('renderBoilerplate comments out experimental packs and renderBoilerplateMinimal omits them', () => {
   const config = loadDocsConfig([]);
-  const assets = buildAssetsManifest(config, '9.9.9');
+  const baseAssets = buildAssetsManifest(config, '9.9.9');
+  const assets = {
+    ...baseAssets,
+    js: {
+      ...baseAssets.js,
+      body: baseAssets.js.body.map(j =>
+        j.key === 'carousel' ? { ...j, status: 'experimental' as const } : j,
+      ),
+    },
+  };
   const full = renderBoilerplate(assets);
   const minimal = renderBoilerplateMinimal(assets);
 

@@ -42,6 +42,7 @@
     <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/cmd.iife.js" type="module"></script>
     <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/date.iife.js" type="module"></script>
     <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/inputs.iife.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/carousel.iife.js" type="module"></script>
     <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/lightbox.iife.js" type="module"></script>
     <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/scroll.iife.js" type="module"></script>
     <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/lists.iife.js" type="module"></script>

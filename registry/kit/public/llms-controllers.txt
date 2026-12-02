@@ -540,10 +540,7 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 
 - **Kind:** controller
 - **Category:** navigation
-- **Status:** experimental
 - **Inherits:** `CarouselBase`, `Controller`, `Base`
-
-> **Experimental:** Under active stabilization; API and layout behavior may change before graduating to stable.
 
 ## Attributes
 
@@ -679,10 +676,7 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 
 - **Kind:** controller
 - **Category:** navigation
-- **Status:** experimental
 - **Inherits:** `CarouselBase`, `Controller`, `Base`
-
-> **Experimental:** Under active stabilization; API and transition behavior may change before graduating to stable.
 
 ## Attributes
 

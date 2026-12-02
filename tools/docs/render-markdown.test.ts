@@ -76,11 +76,30 @@ test('custom siteUrl is honored across component markdown and llms index', () =>
 });
 
 test('experimental status renders callout in component markdown and tag in llms index', () => {
-  const sliderMd = md('slider');
-  const index = renderLlmsIndex(config, records, guides, '0build');
+  const base = recordsById.get('slider');
+  assert.ok(base);
+  const expRecord = {
+    ...base,
+    status: 'experimental' as const,
+    statusNote: 'Under active stabilization.',
+  };
+  const expRecordsById = new Map(recordsById);
+  expRecordsById.set('slider', expRecord);
+  const expRecords = records.map(r => (r.id === 'slider' ? expRecord : r));
+  const expMd = renderComponentMarkdown(
+    {
+      record: expRecord,
+      recipes: recipesById.get('slider') ?? [],
+      guides,
+      config,
+      recordsById: expRecordsById,
+    },
+    'full',
+  );
+  const index = renderLlmsIndex(config, expRecords, guides, '0build');
 
-  assert.ok(sliderMd.includes('- **Status:** experimental'));
-  assert.ok(sliderMd.includes('> **Experimental:**'));
+  assert.ok(expMd.includes('- **Status:** experimental'));
+  assert.ok(expMd.includes('> **Experimental:**'));
   assert.ok(index.includes('[Slider](') && index.includes('*(experimental)*'));
   assert.ok(index.includes('[Slideshow]('));
 });

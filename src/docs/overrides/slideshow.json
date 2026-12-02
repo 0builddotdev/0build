@@ -3,8 +3,6 @@
   "id": "slideshow",
   "title": "Slideshow",
   "category": "navigation",
-  "status": "experimental",
-  "statusNote": "Under active stabilization; API and transition behavior may change before graduating to stable.",
   "summary": "Full-width deck carousel with slide/fade/scale/pull/push transitions, aspect-ratio sizing, drag/swipe, and autoplay.",
   "descriptions": {
     "attributes": {

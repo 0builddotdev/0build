@@ -26,7 +26,7 @@
   date      | z-calendar, z-input-date, z-input-time     | zSvg
   inputs    | z-input-pin, z-input-range, z-input-tag,   | zGesture, zSvg
             | z-kv                                       |
-  carousel  | [EXPERIMENTAL] z-slider, z-slideshow       | zGesture, zAnimation
+  carousel  | z-slider, z-slideshow                      | zGesture, zAnimation
   lightbox  | z-lightbox                                 | zDialog, zAnimation,
             |                                            | zGesture, zSvg
   scroll    | z-sticky, z-scrollspy                      | zCss, zAnimation
@@ -151,13 +151,11 @@
       type="module"
     ></script>
 
-    <!-- EXPERIMENTAL — Carousels: z-slider, z-slideshow (uncomment to opt in) -->
-    <!--
+    <!-- Carousels: z-slider, z-slideshow -->
     <script
       src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/carousel.iife.js"
       type="module"
     ></script>
-    -->
 
     <!-- Lightbox: z-lightbox -->
     <script
