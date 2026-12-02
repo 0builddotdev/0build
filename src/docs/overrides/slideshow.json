@@ -25,6 +25,7 @@
     },
     "cssClasses": {
       ".z-slideshow": "Root class, also styled on the `z-slideshow` host.",
+      ".z-slideshow-viewport": "Overflow-clipping viewport wrapper around `.z-slideshow-items`; auto-created if omitted and sized by `ratio`/`min-height`/`max-height`.",
       ".z-slideshow-items": "The deck container holding the slides; sized by `ratio`/`min-height`/`max-height`.",
       ".z-active": "State class on the visible slide.",
       ".z-dragging": "State class on the deck during a drag."
@@ -35,6 +36,7 @@
   },
   "roleOverrides": {
     "cssClasses": {
+      ".z-slideshow-viewport": "element",
       ".z-slideshow-items": "element"
     }
   },

@@ -1,6 +1,6 @@
 # Slider (`<z-slider>`)
 
-> Scroll-snap carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.
+> Transform-driven carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.
 
 - **Kind:** controller
 - **Category:** navigation
@@ -91,10 +91,10 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |
-| `.z-dragging` | `state` | `.z-slider` | State class on the track during a drag; disables snap and smooth scrolling. |
+| `.z-dragging` | `state` | `.z-slider` | State class on the track while a pointer drag is in progress. |
 | `.z-slider` | `root` | `z-slider` | Root class, also styled on the `z-slider` host. |
 | `.z-slider-container` | `element` | `.z-slider` | Optional outer wrapper clipping the track. |
-| `.z-slider-items` | `element` | `.z-slider` | The scrollable, scroll-snapping track holding the slides. |
+| `.z-slider-items` | `element` | `.z-slider` | The flex track holding the slides, translated horizontally by Embla. |
 
 ## Keyboard
 
@@ -115,7 +115,7 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 
 - The track is `.z-slider-items` (or `[data-part="items"]` / `[data-part="list"]`); nav is `.z-slider-nav` (or `[data-part="nav"]`).
 - Nav controls target slides with `data-slider-item="<index|value>"`; `data-slider-ignore` excludes a child from the slide list.
-- Looping reorders slides with CSS `order` and scroll compensation, so the DOM order (and tab order) stays canonical; `finite` disables it.
+- Looping wraps boundary slides seamlessly without DOM cloning or reordering, keeping DOM and tab order canonical; `finite` disables it.
 - Drag navigation suppresses the follow-up click and ignores interactive content (buttons, inputs, `[data-no-drag]`, …).
 - Slide videos with `data-autoplay` play while active; others pause unless `data-keep-playing` is set.
 

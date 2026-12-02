@@ -5,7 +5,7 @@
   "category": "navigation",
   "status": "experimental",
   "statusNote": "Under active stabilization; API and layout behavior may change before graduating to stable.",
-  "summary": "Scroll-snap carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.",
+  "summary": "Transform-driven carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.",
   "descriptions": {
     "attributes": {
       "sets": "Navigates by viewport-wide sets of items instead of one item at a time; snap points land on set anchors.",
@@ -25,8 +25,8 @@
     "cssClasses": {
       ".z-slider": "Root class, also styled on the `z-slider` host.",
       ".z-slider-container": "Optional outer wrapper clipping the track.",
-      ".z-slider-items": "The scrollable, scroll-snapping track holding the slides.",
-      ".z-dragging": "State class on the track during a drag; disables snap and smooth scrolling."
+      ".z-slider-items": "The flex track holding the slides, translated horizontally by Embla.",
+      ".z-dragging": "State class on the track while a pointer drag is in progress."
     }
   },
   "roleOverrides": {
@@ -53,7 +53,7 @@
   "notes": [
     "The track is `.z-slider-items` (or `[data-part=\"items\"]` / `[data-part=\"list\"]`); nav is `.z-slider-nav` (or `[data-part=\"nav\"]`).",
     "Nav controls target slides with `data-slider-item=\"<index|value>\"`; `data-slider-ignore` excludes a child from the slide list.",
-    "Looping reorders slides with CSS `order` and scroll compensation, so the DOM order (and tab order) stays canonical; `finite` disables it.",
+    "Looping wraps boundary slides seamlessly without DOM cloning or reordering, keeping DOM and tab order canonical; `finite` disables it.",
     "Drag navigation suppresses the follow-up click and ignores interactive content (buttons, inputs, `[data-no-drag]`, …).",
     "Slide videos with `data-autoplay` play while active; others pause unless `data-keep-playing` is set."
   ],

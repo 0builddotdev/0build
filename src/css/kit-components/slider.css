@@ -12,6 +12,13 @@
     position: relative;
   }
 
+  z-slider:has(> .z-slider-items),
+  z-slider:has(> [data-part='items']),
+  z-slider:has(> [data-part='list']) {
+    overflow: hidden;
+    overflow: clip;
+  }
+
   .z-slider-container {
     overflow: hidden;
     overflow: clip;
@@ -25,22 +32,13 @@
   }
 
   z-slider .z-slider-items {
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-    touch-action: pan-x pan-y;
-    will-change: scroll-position;
-  }
-
-  z-slider .z-slider-items::-webkit-scrollbar {
-    display: none;
+    position: static;
+    will-change: auto;
+    backface-visibility: hidden;
+    touch-action: pan-y pinch-zoom;
   }
 
   z-slider .z-slider-items.z-dragging {
-    scroll-snap-type: none;
-    scroll-behavior: auto;
     cursor: grabbing;
     user-select: none;
   }
@@ -53,10 +51,6 @@
   }
 
   z-slider .z-slider-items > * {
-    scroll-snap-align: start;
-  }
-
-  z-slider[center] .z-slider-items > * {
-    scroll-snap-align: center;
+    min-width: 0;
   }
 }

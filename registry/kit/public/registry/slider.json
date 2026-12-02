@@ -173,7 +173,7 @@
     {
       "appliesTo": ".z-slider",
       "class": ".z-dragging",
-      "description": "State class on the track during a drag; disables snap and smooth scrolling.",
+      "description": "State class on the track while a pointer drag is in progress.",
       "role": "state"
     },
     {
@@ -191,7 +191,7 @@
     {
       "appliesTo": ".z-slider",
       "class": ".z-slider-items",
-      "description": "The scrollable, scroll-snapping track holding the slides.",
+      "description": "The flex track holding the slides, translated horizontally by Embla.",
       "role": "element"
     }
   ],
@@ -468,7 +468,7 @@
   "notes": [
     "The track is `.z-slider-items` (or `[data-part=\"items\"]` / `[data-part=\"list\"]`); nav is `.z-slider-nav` (or `[data-part=\"nav\"]`).",
     "Nav controls target slides with `data-slider-item=\"<index|value>\"`; `data-slider-ignore` excludes a child from the slide list.",
-    "Looping reorders slides with CSS `order` and scroll compensation, so the DOM order (and tab order) stays canonical; `finite` disables it.",
+    "Looping wraps boundary slides seamlessly without DOM cloning or reordering, keeping DOM and tab order canonical; `finite` disables it.",
     "Drag navigation suppresses the follow-up click and ignores interactive content (buttons, inputs, `[data-no-drag]`, …).",
     "Slide videos with `data-autoplay` play while active; others pause unless `data-keep-playing` is set."
   ],
@@ -536,7 +536,7 @@
   },
   "status": "experimental",
   "statusNote": "Under active stabilization; API and layout behavior may change before graduating to stable.",
-  "summary": "Scroll-snap carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.",
+  "summary": "Transform-driven carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.",
   "tag": "z-slider",
   "title": "Slider"
 }

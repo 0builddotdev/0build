@@ -1,35 +1,13 @@
+import EmblaCarousel, { type EmblaCarouselType, type EmblaOptionsType } from 'embla-carousel';
 import { type PropertyValues } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { clampNumber, evaluateEasing } from '$js/shared/helpers/animation';
-import {
-  computeVelocity,
-  recordVelocitySample,
-  startPointerTrack,
-  type DragVelocitySample,
-} from '$js/shared/helpers/gesture';
 import { CarouselBase, type CarouselSlideEntry } from '../shared/carousel';
 
-interface SlideGeometry {
-  index: number;
-  start: number;
-  end: number;
-  width: number;
-  snapScroll: number;
+interface PendingTransition {
+  prevSlide: CarouselSlideEntry | null;
+  detail: Record<string, unknown>;
+  resolve?: (changed: boolean) => void;
 }
-
-interface SliderTrackMetrics {
-  listWidth: number;
-  scrollWidth: number;
-  maxScroll: number;
-  maxIndex: number;
-  setAnchors: number[];
-  canSeamlessLoop: boolean;
-  geometries: Map<number, SlideGeometry>;
-}
-
-const DRAG_THRESHOLD_PX = 6;
-const FLICK_VELOCITY_THRESHOLD = 0.35;
-const MIN_FLICK_DISTANCE_PX = 12;
 
 @customElement('z-slider')
 export class Slider extends CarouselBase {
@@ -56,47 +34,21 @@ export class Slider extends CarouselBase {
   @property({ type: String, attribute: 'active-mode' })
   'active-mode': 'all' | 'first' = 'all';
 
-  private visualOrder: number[] = [];
+  private embla: EmblaCarouselType | null = null;
 
   private boundList: HTMLElement | null = null;
 
-  private resizeObserver: ResizeObserver | null = null;
+  private slides: CarouselSlideEntry[] = [];
 
-  private observedElements: Set<Element> = new Set();
+  private isTransitioning: boolean = false;
 
-  private resizeRafId: number | null = null;
+  private programmaticTargetSnap: number | null = null;
 
-  private scrollSyncRafId: number | null = null;
-
-  private scrollTweenRafId: number | null = null;
-
-  private scrollSettleTimer: number | null = null;
-
-  private tweenFinishResolver: (() => void) | null = null;
-
-  private isProgrammaticTween: boolean = false;
-
-  private isAdjustingOrder: boolean = false;
-
-  private stopPointerTrack: (() => void) | null = null;
-
-  private startX: number = 0;
-
-  private startY: number = 0;
-
-  private dragOriginX: number = 0;
-
-  private dragOriginScroll: number = 0;
-
-  private dragSamples: DragVelocitySample[] = [];
+  private pendingTransition: PendingTransition | null = null;
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.cancelScrollTween();
-    this.cleanupDrag(true);
-    this.detachListListeners();
-    this.detachResizeObserver();
-    this.clearTimers();
+    this.teardownEmbla();
   }
 
   protected firstUpdated(changedProperties: PropertyValues): void {
@@ -112,27 +64,28 @@ export class Slider extends CarouselBase {
     }
 
     if (
-      changedProperties.has('finite') ||
-      changedProperties.has('sets') ||
-      changedProperties.has('center') ||
-      changedProperties.has('active-mode')
+      this.hasChanged(changedProperties, [
+        'finite',
+        'sets',
+        'center',
+        'active-mode',
+        'no-drag',
+        'duration',
+        'velocity',
+      ])
     ) {
       this.refresh();
 
       return;
     }
 
-    if (changedProperties.has('active') && this.active >= 0) {
+    if (changedProperties.has('active') && this.active >= 0 && this.active !== this.currentIndex) {
       void this.show(this.active, true);
     }
   }
 
   public refresh(): void {
-    this.cancelScrollTween();
-    this.cleanupDrag(true);
-    this.detachListListeners();
-    this.detachResizeObserver();
-    this.clearTimers();
+    this.teardownEmbla();
     this.initializeSlider();
   }
 
@@ -140,44 +93,32 @@ export class Slider extends CarouselBase {
     target: number | 'next' | 'previous' | 'first' | 'last' | string,
     animate: boolean = true,
   ): Promise<boolean> {
-    const list = this.resolveList();
+    const embla = this.embla;
+    const list = this.boundList;
 
-    if (!list) {
+    if (!embla || !list || this.slides.length === 0) {
       return false;
     }
 
-    const slides = this.resolveSlides(list);
-
-    if (slides.length === 0) {
-      return false;
-    }
-
-    const metrics = this.measureTrack(list, slides);
-    const resolved = this.resolveTarget(target, slides, metrics);
+    const resolved = this.resolveTarget(target, embla);
 
     if (!resolved) {
       return false;
     }
 
-    const { targetIndex, dir } = resolved;
+    const { targetSnap, targetIndex, dir } = resolved;
+    const currentSnap = embla.selectedScrollSnap();
 
-    if (targetIndex === this.currentIndex) {
-      const targetGeo = metrics.geometries.get(targetIndex);
-
-      if (targetGeo) {
-        if (animate) {
-          await this.tweenScrollTo(list, targetGeo.snapScroll, this.resolveEffectiveDuration());
-        } else {
-          this.setLogicalScroll(list, targetGeo.snapScroll);
-        }
-      }
+    if (targetSnap === currentSnap && targetIndex === this.currentIndex) {
+      embla.scrollTo(targetSnap, !animate || this.resolveEmblaDuration() === 0);
+      this.syncVisualState();
 
       return true;
     }
 
     const previousIndex = this.currentIndex;
-    const prevSlide = previousIndex >= 0 ? (slides[previousIndex] ?? null) : null;
-    const nextSlide = slides[targetIndex] ?? null;
+    const prevSlide = previousIndex >= 0 ? (this.slides[previousIndex] ?? null) : null;
+    const nextSlide = this.slides[targetIndex] ?? null;
 
     if (!nextSlide) {
       return false;
@@ -189,32 +130,25 @@ export class Slider extends CarouselBase {
       dir,
     });
 
-    if (!this.emit('before-change', detail, true)) {
+    if (
+      !this.emit('before-change', detail, true) ||
+      (prevSlide && !this.emit('before-hide', detail, true)) ||
+      !this.emit('before-show', detail, true)
+    ) {
       this._active = previousIndex;
 
       return false;
     }
 
-    if (prevSlide && !this.emit('before-hide', detail, true)) {
-      this._active = previousIndex;
-
-      return false;
-    }
-
-    if (!this.emit('before-show', detail, true)) {
-      this._active = previousIndex;
-
-      return false;
-    }
-
-    this.cancelScrollTween();
-
-    const updatedMetrics = this.prepareWrapForTarget(list, slides, metrics, targetIndex, dir);
+    this.cancelPendingTransition(false);
 
     this.currentIndex = targetIndex;
     this._active = targetIndex;
-
     this.unwrapSlideTemplate(nextSlide.el, nextSlide.index);
+
+    const instant = !animate || this.resolveEmblaDuration() === 0;
+
+    this.isTransitioning = !instant;
 
     if (prevSlide) {
       this.emit('hide', detail);
@@ -223,39 +157,35 @@ export class Slider extends CarouselBase {
     this.emit('show', detail);
     this.emit('change', detail);
 
-    const targetGeo = updatedMetrics.geometries.get(targetIndex);
-    const targetScroll = targetGeo ? targetGeo.snapScroll : 0;
-    const durationMs = animate ? this.resolveEffectiveDuration() : 0;
-
-    if (!animate || durationMs <= 0) {
-      this.setLogicalScroll(list, targetScroll);
-      this.syncVisualState(list, slides, updatedMetrics);
-
-      if (prevSlide) {
-        this.emit('hidden', detail);
-      }
-
-      this.emit('shown', detail);
+    if (instant) {
+      this.programmaticTargetSnap = targetSnap;
+      embla.scrollTo(targetSnap, true);
+      this.programmaticTargetSnap = null;
+      this.isTransitioning = false;
+      this.syncVisualState();
+      this.emitSettled(prevSlide, detail);
 
       return true;
     }
 
-    this.syncVisualState(list, slides, updatedMetrics);
-    await this.tweenScrollTo(list, targetScroll, durationMs);
+    return new Promise<boolean>(resolve => {
+      this.pendingTransition = { prevSlide, detail, resolve };
+      this.programmaticTargetSnap = targetSnap;
+      embla.scrollTo(targetSnap, false);
+      this.programmaticTargetSnap = null;
+      this.syncVisualState();
 
-    if (this.isConnected) {
-      const settledMetrics = this.measureTrack(list, slides);
+      const engine = embla.internalEngine();
+      const willMove = Math.abs(engine.target.get() - engine.location.get()) >= 1;
 
-      this.syncVisualState(list, slides, settledMetrics);
-    }
-
-    if (prevSlide) {
-      this.emit('hidden', detail);
-    }
-
-    this.emit('shown', detail);
-
-    return true;
+      if (!willMove && this.pendingTransition?.resolve === resolve) {
+        this.pendingTransition = null;
+        this.isTransitioning = false;
+        this.syncVisualState();
+        this.emitSettled(prevSlide, detail);
+        resolve(true);
+      }
+    });
   }
 
   private initializeSlider(): void {
@@ -269,32 +199,65 @@ export class Slider extends CarouselBase {
 
     const slides = this.resolveSlides(list);
 
-    this.syncVisualOrderArray(slides.length, true);
+    this.boundList = list;
+    this.slides = slides;
     this.syncNavStructure(slides);
 
-    const metrics = this.measureTrack(list, slides);
-    const initialIndex = this.resolveInitialIndex(slides, metrics);
+    if (slides.length === 0) {
+      this.currentIndex = -1;
+      this._active = -1;
+      this.syncAriaAndControls(list, slides, -1, 0, null, {
+        canPrev: false,
+        canNext: false,
+        canScroll: false,
+      });
+      this.isInitialized = true;
 
-    this.currentIndex = initialIndex;
-    this._active = initialIndex;
-
-    const initialGeo = initialIndex >= 0 ? metrics.geometries.get(initialIndex) : undefined;
-
-    if (initialGeo) {
-      this.isAdjustingOrder = true;
-      list.style.scrollSnapType = 'none';
-      list.style.scrollBehavior = 'auto';
-      this.setLogicalScroll(list, initialGeo.snapScroll);
-      list.style.removeProperty('scroll-snap-type');
-      list.style.removeProperty('scroll-behavior');
-      this.isAdjustingOrder = false;
+      return;
     }
 
-    const postMetrics = this.measureTrack(list, slides);
+    const viewport = list.parentElement ?? this;
+    const initialSlideIndex = this.resolveInitialSlideIndex(slides);
+    const options: EmblaOptionsType = {
+      container: list,
+      slides: slides.map(s => s.el),
+      loop: !this.finite,
+      align: this.center ? 'center' : 'start',
+      containScroll: this.finite && !this.center ? 'trimSnaps' : false,
+      slidesToScroll: this.sets ? 'auto' : 1,
+      direction: this.isRtl() ? 'rtl' : 'ltr',
+      startIndex: 0,
+      duration: this.resolveEmblaDuration(),
+      watchDrag: this.createEmblaWatchDrag(),
+      watchResize: true,
+      watchSlides: false,
+    };
 
-    this.syncVisualState(list, slides, postMetrics);
-    this.bindListListeners(list);
-    this.observeResize(list, slides);
+    const embla = EmblaCarousel(viewport, options);
+
+    this.embla = embla;
+
+    if (initialSlideIndex > 0) {
+      const initialSnap = this.snapIndexForSlide(embla, initialSlideIndex);
+
+      if (initialSnap > 0) {
+        embla.scrollTo(initialSnap, true);
+      }
+    }
+
+    this.currentIndex = this.anchorForSnap(embla, embla.selectedScrollSnap());
+    this._active = this.currentIndex;
+
+    embla.on('pointerDown', this.handlePointerDown);
+    embla.on('pointerUp', this.handlePointerUp);
+    embla.on('scroll', this.handleEmblaScroll);
+    embla.on('select', this.handleEmblaSelect);
+    embla.on('settle', this.handleEmblaSettle);
+    embla.on('reInit', this.handleEmblaReInit);
+    embla.on('slidesInView', this.handleSlidesInView);
+
+    this.isTransitioning = false;
+    this.syncVisualState();
     this.isInitialized = true;
 
     if (this.autoplay) {
@@ -302,1020 +265,330 @@ export class Slider extends CarouselBase {
     }
   }
 
-  private clearTimers(): void {
-    if (typeof window === 'undefined') {
-      return;
+  private teardownEmbla(): void {
+    this.cancelPendingTransition(false);
+    this.setDraggingState(this.boundList, false);
+    this.isTransitioning = false;
+    this.programmaticTargetSnap = null;
+
+    if (this.embla) {
+      this.embla.destroy();
+      this.embla = null;
     }
 
-    if (this.resizeRafId !== null) {
-      window.cancelAnimationFrame(this.resizeRafId);
-      this.resizeRafId = null;
-    }
-
-    if (this.scrollSyncRafId !== null) {
-      window.cancelAnimationFrame(this.scrollSyncRafId);
-      this.scrollSyncRafId = null;
-    }
-
-    if (this.scrollSettleTimer !== null) {
-      window.clearTimeout(this.scrollSettleTimer);
-      this.scrollSettleTimer = null;
-    }
+    this.boundList = null;
+    this.slides = [];
   }
 
-  private syncVisualOrderArray(count: number, forceReset: boolean = false): void {
-    if (
-      forceReset ||
-      this.finite ||
-      count < 2 ||
-      this.visualOrder.length !== count ||
-      !this.visualOrder.every(idx => idx >= 0 && idx < count)
-    ) {
-      this.visualOrder = Array.from({ length: count }, (_, idx) => idx);
-    }
-  }
-
-  private getLogicalScroll(list: HTMLElement): number {
-    if (this.isRtl()) {
-      return Math.max(0, -list.scrollLeft);
-    }
-
-    return Math.max(0, list.scrollLeft);
-  }
-
-  private setLogicalScroll(list: HTMLElement, value: number): void {
-    const maxScroll = Math.max(0, list.scrollWidth - list.clientWidth);
-    const clamped = clampNumber(value, 0, maxScroll);
-
-    list.scrollLeft = this.isRtl() ? -clamped : clamped;
-  }
-
-  private measureTrack(list: HTMLElement, slides: CarouselSlideEntry[]): SliderTrackMetrics {
-    this.syncVisualOrderArray(slides.length, false);
-
-    if (this.finite || slides.length < 2) {
-      for (const slide of slides) {
-        if (slide.el.style.order) {
-          slide.el.style.removeProperty('order');
-        }
-      }
-    } else {
-      this.visualOrder.forEach((slideIndex, orderPos) => {
-        const slide = slides[slideIndex];
-
-        if (slide) {
-          slide.el.style.order = String(orderPos);
-        }
-      });
-    }
-
-    const rtl = this.isRtl();
-    const listWidth = list.clientWidth;
-    const scrollWidth = list.scrollWidth;
-    const maxScroll = Math.max(0, scrollWidth - listWidth);
-    const logicalScroll = this.getLogicalScroll(list);
-    const listRect = list.getBoundingClientRect();
-    const contentLeft = listRect.left + list.clientLeft;
-    const contentRight = contentLeft + listWidth;
-    const computedStyle = typeof window !== 'undefined' ? window.getComputedStyle(list) : null;
-    const gap = computedStyle ? Number.parseFloat(computedStyle.columnGap) || 0 : 0;
-
-    const geometries = new Map<number, SlideGeometry>();
-    const canonicalWidths: number[] = new Array(slides.length).fill(0);
-    let maxSlideWidth = 0;
-
-    for (const slide of slides) {
-      const rect = slide.el.getBoundingClientRect();
-      const width = rect.width;
-      const start = rtl
-        ? contentRight - rect.right + logicalScroll
-        : rect.left - contentLeft + logicalScroll;
-      const end = start + width;
-
-      canonicalWidths[slide.index] = width;
-      maxSlideWidth = Math.max(maxSlideWidth, width);
-
-      const rawSnap = this.center ? start - (listWidth - width) / 2 : start;
-      const snapScroll = clampNumber(rawSnap, 0, maxScroll);
-
-      geometries.set(slide.index, {
-        index: slide.index,
-        start,
-        end,
-        width,
-        snapScroll,
-      });
-    }
-
-    const canonicalStarts: number[] = [];
-    let accLeft = 0;
-
-    for (let i = 0; i < slides.length; i++) {
-      canonicalStarts.push(accLeft);
-      accLeft += canonicalWidths[i] + (i < slides.length - 1 ? gap : 0);
-    }
-
-    let maxIndex = Math.max(0, slides.length - 1);
-
-    if (maxScroll <= 1 || slides.length <= 1) {
-      maxIndex = 0;
-    } else if (this.finite && !this.center) {
-      const firstTrailing = canonicalStarts.findIndex(pos => pos >= maxScroll - 1);
-
-      maxIndex = firstTrailing !== -1 ? firstTrailing : slides.length - 1;
-    }
-
-    const setAnchors: number[] = [];
-
-    if (this.sets && slides.length > 0 && listWidth > 0) {
-      let setWidth = 0;
-
-      for (let i = 0; i < slides.length; i++) {
-        const w = canonicalWidths[i];
-
-        if (i > 0 && setWidth + gap + w > listWidth + 1) {
-          setWidth = 0;
-        }
-
-        if (this.center) {
-          const nextW = canonicalWidths[(i + 1) % slides.length] ?? 0;
-
-          if (setWidth < listWidth / 2 && setWidth + w + nextW / 2 > listWidth / 2) {
-            setAnchors.push(i);
-            setWidth = (listWidth - w) / 2;
-          }
-        } else if (setWidth === 0) {
-          const anchor = this.finite ? Math.min(i, maxIndex) : i;
-
-          if (!setAnchors.includes(anchor)) {
-            setAnchors.push(anchor);
-          }
-        }
-
-        setWidth += w + gap;
-      }
-
-      if (setAnchors.length === 0) {
-        setAnchors.push(0);
-      }
-
-      if (this.finite && this.center && setAnchors.length > 0) {
-        maxIndex = setAnchors[setAnchors.length - 1];
-      }
-    }
-
-    const setAnchorLookup = this.sets && setAnchors.length > 0 ? new Set(setAnchors) : null;
-
-    for (const slide of slides) {
-      if (setAnchorLookup) {
-        slide.el.style.scrollSnapAlign = setAnchorLookup.has(slide.index)
-          ? this.center
-            ? 'center'
-            : 'start'
-          : 'none';
-      } else if (slide.el.style.scrollSnapAlign) {
-        slide.el.style.removeProperty('scroll-snap-align');
-      }
-    }
-
-    const totalTrackWidth =
-      canonicalWidths.reduce((sum, w) => sum + w, 0) + gap * Math.max(0, slides.length - 1);
-    const requiredBuffer = maxSlideWidth + gap + (this.center ? listWidth * 0.5 : 0);
-    const canSeamlessLoop =
-      !this.finite &&
-      slides.length > 1 &&
-      maxScroll > 1 &&
-      listWidth > 0 &&
-      totalTrackWidth >= listWidth + requiredBuffer;
-
-    return {
-      listWidth,
-      scrollWidth,
-      maxScroll,
-      maxIndex,
-      setAnchors,
-      canSeamlessLoop,
-      geometries,
-    };
-  }
-
-  private resolveInitialIndex(slides: CarouselSlideEntry[], metrics: SliderTrackMetrics): number {
+  private resolveInitialSlideIndex(slides: CarouselSlideEntry[]): number {
     if (slides.length === 0) {
       return -1;
     }
 
     if (this.hasAttribute('active') && this.active >= 0) {
-      return this.clampValidIndex(this.active, slides.length, metrics);
+      return Math.min(this.active, slides.length - 1);
     }
 
     const preActive = slides.find(slide => this.hasClasses(slide.el, this.$cls.active));
 
-    if (preActive) {
-      return this.clampValidIndex(preActive.index, slides.length, metrics);
-    }
-
-    return 0;
+    return preActive ? preActive.index : 0;
   }
 
-  private clampValidIndex(rawIndex: number, count: number, metrics: SliderTrackMetrics): number {
-    if (count === 0) {
-      return -1;
-    }
+  private getSnapAnchors(embla: EmblaCarouselType): number[] {
+    const registry = embla.internalEngine().slideRegistry;
 
-    const clamped = this.finite
-      ? clampNumber(rawIndex, 0, metrics.maxIndex)
-      : ((rawIndex % count) + count) % count;
-
-    if (this.sets && metrics.setAnchors.length > 0) {
-      if (metrics.setAnchors.includes(clamped)) {
-        return clamped;
+    return registry.map((group, snapIdx) => {
+      if (!group || group.length === 0) {
+        return Math.min(snapIdx, Math.max(0, this.slides.length - 1));
       }
 
-      let best = metrics.setAnchors[0];
-
-      for (const anchor of metrics.setAnchors) {
-        if (anchor <= clamped) {
-          best = anchor;
-        }
+      if (this.sets && this.center) {
+        return group[Math.floor(group.length / 2)] ?? group[0];
       }
 
-      return best;
+      return group[0];
+    });
+  }
+
+  private anchorForSnap(embla: EmblaCarouselType, snapIdx: number): number {
+    const anchors = this.getSnapAnchors(embla);
+
+    return anchors[snapIdx] ?? Math.min(Math.max(0, snapIdx), Math.max(0, this.slides.length - 1));
+  }
+
+  private snapIndexForSlide(embla: EmblaCarouselType, slideIndex: number): number {
+    const registry = embla.internalEngine().slideRegistry;
+    const direct = registry.findIndex(group => group.includes(slideIndex));
+
+    if (direct !== -1) {
+      return direct;
     }
 
-    return clamped;
+    const anchors = this.getSnapAnchors(embla);
+    let bestSnap = 0;
+    let bestDist = Infinity;
+
+    anchors.forEach((anchor, idx) => {
+      const dist = Math.abs(anchor - slideIndex);
+
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestSnap = idx;
+      }
+    });
+
+    return bestSnap;
   }
 
   private resolveTarget(
     target: number | 'next' | 'previous' | 'first' | 'last' | string,
-    slides: CarouselSlideEntry[],
-    metrics: SliderTrackMetrics,
-  ): { targetIndex: number; dir: 1 | -1 } | null {
-    const count = slides.length;
+    embla: EmblaCarouselType,
+  ): { targetSnap: number; targetIndex: number; dir: 1 | -1 } | null {
+    const snapCount = embla.scrollSnapList().length;
+    const slideCount = this.slides.length;
 
-    if (count === 0) {
+    if (snapCount === 0 || slideCount === 0) {
       return null;
     }
 
-    const current = this.currentIndex >= 0 ? this.currentIndex : 0;
+    const currentSnap = embla.selectedScrollSnap();
 
     if (target === 'first') {
-      const firstIdx = this.sets && metrics.setAnchors.length > 0 ? metrics.setAnchors[0] : 0;
-
-      return { targetIndex: firstIdx, dir: firstIdx >= current ? 1 : -1 };
+      return {
+        targetSnap: 0,
+        targetIndex: this.anchorForSnap(embla, 0),
+        dir: currentSnap === 0 ? 1 : -1,
+      };
     }
 
     if (target === 'last') {
-      const lastIdx =
-        this.sets && metrics.setAnchors.length > 0
-          ? metrics.setAnchors[metrics.setAnchors.length - 1]
-          : metrics.maxIndex;
+      const lastSnap = snapCount - 1;
 
-      return { targetIndex: lastIdx, dir: lastIdx >= current ? 1 : -1 };
+      return {
+        targetSnap: lastSnap,
+        targetIndex: this.anchorForSnap(embla, lastSnap),
+        dir: lastSnap >= currentSnap ? 1 : -1,
+      };
     }
 
     if (target === 'next' || target === 'previous') {
       const step = target === 'next' ? 1 : -1;
 
-      if (this.sets && metrics.setAnchors.length > 0) {
-        const anchors = metrics.setAnchors;
-        const pos = anchors.indexOf(current);
-        const currentPos = pos !== -1 ? pos : 0;
-        const nextPos = this.finite
-          ? clampNumber(currentPos + step, 0, anchors.length - 1)
-          : (currentPos + step + anchors.length) % anchors.length;
-
-        return { targetIndex: anchors[nextPos], dir: step };
-      }
-
       if (this.finite) {
-        return {
-          targetIndex: clampNumber(current + step, 0, metrics.maxIndex),
-          dir: step,
-        };
+        if (step > 0 && !embla.canScrollNext()) {
+          return null;
+        }
+
+        if (step < 0 && !embla.canScrollPrev()) {
+          return null;
+        }
       }
+
+      const targetSnap = (currentSnap + step + snapCount) % snapCount;
 
       return {
-        targetIndex: (current + step + count) % count,
+        targetSnap,
+        targetIndex: this.anchorForSnap(embla, targetSnap),
         dir: step,
       };
     }
 
-    let resolved: number | null = null;
+    let resolvedSlide: number | null = null;
 
     if (typeof target === 'number') {
       if (Number.isInteger(target)) {
-        resolved = target;
+        resolvedSlide = this.finite
+          ? Math.max(0, Math.min(target, slideCount - 1))
+          : ((target % slideCount) + slideCount) % slideCount;
       }
     } else {
-      resolved = this.resolveCommandToIndex(target, slides);
+      resolvedSlide = this.resolveCommandToIndex(target, this.slides);
     }
 
-    if (resolved === null) {
+    if (resolvedSlide === null) {
       return null;
     }
 
-    const validIndex = this.clampValidIndex(resolved, count, metrics);
-    let dir: 1 | -1 = validIndex >= current ? 1 : -1;
+    const targetSnap = this.snapIndexForSlide(embla, resolvedSlide);
+    const targetIndex = this.sets ? this.anchorForSnap(embla, targetSnap) : resolvedSlide;
 
-    if (!this.finite && count > 2) {
-      const forwardDist = (validIndex - current + count) % count;
-      const backwardDist = (current - validIndex + count) % count;
-
-      dir = forwardDist <= backwardDist ? 1 : -1;
-    }
-
-    return { targetIndex: validIndex, dir };
+    return {
+      targetSnap,
+      targetIndex,
+      dir: targetIndex >= (this.currentIndex >= 0 ? this.currentIndex : 0) ? 1 : -1,
+    };
   }
 
-  private applyVisualOrder(
-    list: HTMLElement,
-    slides: CarouselSlideEntry[],
-    nextOrder: number[],
-    anchorSlide: HTMLElement,
-  ): void {
-    this.isAdjustingOrder = true;
-    list.style.scrollSnapType = 'none';
-    list.style.scrollBehavior = 'auto';
+  private syncVisualState(): void {
+    const embla = this.embla;
+    const list = this.boundList;
 
-    const beforeX = anchorSlide.getBoundingClientRect().left;
-
-    nextOrder.forEach((slideIndex, pos) => {
-      const slide = slides[slideIndex];
-
-      if (slide) {
-        slide.el.style.order = String(pos);
-      }
-    });
-
-    this.visualOrder = nextOrder;
-
-    const afterX = anchorSlide.getBoundingClientRect().left;
-
-    list.scrollLeft += afterX - beforeX;
-    list.style.removeProperty('scroll-snap-type');
-    list.style.removeProperty('scroll-behavior');
-    this.isAdjustingOrder = false;
-  }
-
-  private prepareWrapForTarget(
-    list: HTMLElement,
-    slides: CarouselSlideEntry[],
-    metrics: SliderTrackMetrics,
-    targetIndex: number,
-    dir: 1 | -1,
-  ): SliderTrackMetrics {
-    if (this.finite || !metrics.canSeamlessLoop || this.currentIndex < 0) {
-      return metrics;
+    if (!embla || !list) {
+      return;
     }
 
-    const anchorSlide = slides[this.currentIndex]?.el;
+    const slides = this.slides;
+    const anchors = this.getSnapAnchors(embla);
+    const selectedSnap = embla.selectedScrollSnap();
+    const activeIndex =
+      this.currentIndex >= 0 && this.currentIndex < slides.length
+        ? this.currentIndex
+        : (anchors[selectedSnap] ?? 0);
 
-    if (!anchorSlide) {
-      return metrics;
-    }
-
-    let currentMetrics = metrics;
-
-    for (let guard = 0; guard < slides.length; guard++) {
-      const currentPos = this.visualOrder.indexOf(this.currentIndex);
-      const targetPos = this.visualOrder.indexOf(targetIndex);
-      const targetGeo = currentMetrics.geometries.get(targetIndex);
-      const logicalScroll = this.getLogicalScroll(list);
-
-      if (!targetGeo) {
-        break;
-      }
-
-      if (dir > 0) {
-        const hasTrailingRoom =
-          !this.center ||
-          targetGeo.start - (currentMetrics.listWidth - targetGeo.width) / 2 <=
-            currentMetrics.maxScroll + 1;
-
-        if (targetPos > currentPos && hasTrailingRoom) {
-          break;
-        }
-
-        const firstIdx = this.visualOrder[0];
-        const firstGeo = currentMetrics.geometries.get(firstIdx);
-
-        if (firstIdx === this.currentIndex || !firstGeo || firstGeo.end > logicalScroll + 2) {
-          break;
-        }
-
-        const nextOrder = [...this.visualOrder.slice(1), firstIdx];
-
-        this.applyVisualOrder(list, slides, nextOrder, anchorSlide);
-        currentMetrics = this.measureTrack(list, slides);
-      } else {
-        const hasLeadingRoom =
-          !this.center || targetGeo.start - (currentMetrics.listWidth - targetGeo.width) / 2 >= -1;
-
-        if (targetPos < currentPos && hasLeadingRoom) {
-          break;
-        }
-
-        const lastIdx = this.visualOrder[this.visualOrder.length - 1];
-        const lastGeo = currentMetrics.geometries.get(lastIdx);
-
-        if (
-          lastIdx === this.currentIndex ||
-          !lastGeo ||
-          lastGeo.start < logicalScroll + currentMetrics.listWidth - 2
-        ) {
-          break;
-        }
-
-        const nextOrder = [lastIdx, ...this.visualOrder.slice(0, -1)];
-
-        this.applyVisualOrder(list, slides, nextOrder, anchorSlide);
-        currentMetrics = this.measureTrack(list, slides);
-      }
-    }
-
-    return currentMetrics;
-  }
-
-  private shiftLoopIfAtDragEdge(
-    list: HTMLElement,
-    slides: CarouselSlideEntry[],
-    nextLogicalScroll: number,
-  ): number {
-    if (this.finite || this.visualOrder.length < 2) {
-      return 0;
-    }
-
-    const listWidth = list.clientWidth;
-    const maxScroll = Math.max(0, list.scrollWidth - listWidth);
-    const currentAnchorIdx = this.visualOrder[Math.min(1, this.visualOrder.length - 1)];
-    const anchorSlide = slides[currentAnchorIdx]?.el;
-
-    if (!anchorSlide) {
-      return 0;
-    }
-
-    if (nextLogicalScroll < 0) {
-      const lastIdx = this.visualOrder[this.visualOrder.length - 1];
-      const metrics = this.measureTrack(list, slides);
-      const lastGeo = metrics.geometries.get(lastIdx);
-      const logicalScroll = this.getLogicalScroll(list);
-
-      if (metrics.canSeamlessLoop && lastGeo && lastGeo.start >= logicalScroll + listWidth - 2) {
-        const prevScroll = this.getLogicalScroll(list);
-        const nextOrder = [lastIdx, ...this.visualOrder.slice(0, -1)];
-
-        this.applyVisualOrder(list, slides, nextOrder, anchorSlide);
-
-        const newScroll = this.getLogicalScroll(list);
-
-        return newScroll - prevScroll;
-      }
-    } else if (nextLogicalScroll > maxScroll) {
-      const firstIdx = this.visualOrder[0];
-      const metrics = this.measureTrack(list, slides);
-      const firstGeo = metrics.geometries.get(firstIdx);
-      const logicalScroll = this.getLogicalScroll(list);
-
-      if (metrics.canSeamlessLoop && firstGeo && firstGeo.end <= logicalScroll + 2) {
-        const prevScroll = this.getLogicalScroll(list);
-        const nextOrder = [...this.visualOrder.slice(1), firstIdx];
-
-        this.applyVisualOrder(list, slides, nextOrder, anchorSlide);
-
-        const newScroll = this.getLogicalScroll(list);
-
-        return newScroll - prevScroll;
-      }
-    }
-
-    return 0;
-  }
-
-  private cancelScrollTween(): void {
-    if (this.scrollTweenRafId !== null && typeof window !== 'undefined') {
-      window.cancelAnimationFrame(this.scrollTweenRafId);
-      this.scrollTweenRafId = null;
-    }
-
-    this.isProgrammaticTween = false;
-
-    if (this.boundList) {
-      this.boundList.style.removeProperty('scroll-snap-type');
-      this.boundList.style.removeProperty('scroll-behavior');
-    }
-
-    if (this.tweenFinishResolver) {
-      const resolve = this.tweenFinishResolver;
-
-      this.tweenFinishResolver = null;
-      resolve();
-    }
-  }
-
-  private tweenScrollTo(
-    list: HTMLElement,
-    targetLogicalScroll: number,
-    durationMs: number,
-  ): Promise<void> {
-    this.cancelScrollTween();
-
-    const startScroll = this.getLogicalScroll(list);
-    const delta = targetLogicalScroll - startScroll;
-
-    if (Math.abs(delta) < 0.5 || durationMs <= 0 || typeof window === 'undefined') {
-      this.setLogicalScroll(list, targetLogicalScroll);
-
-      return Promise.resolve();
-    }
-
-    this.isProgrammaticTween = true;
-    list.style.scrollSnapType = 'none';
-    list.style.scrollBehavior = 'auto';
-
-    const easingStr = this.resolveEffectiveEasing();
-    const startTime = performance.now();
-
-    return new Promise<void>(resolve => {
-      this.tweenFinishResolver = resolve;
-
-      const step = (now: number) => {
-        if (!this.isProgrammaticTween || !this.isConnected) {
-          return;
-        }
-
-        const elapsed = now - startTime;
-        const progress = clampNumber(elapsed / durationMs, 0, 1);
-        const eased = evaluateEasing(easingStr, progress);
-
-        this.setLogicalScroll(list, startScroll + delta * eased);
-
-        if (progress >= 1) {
-          this.scrollTweenRafId = null;
-          this.isProgrammaticTween = false;
-          list.style.removeProperty('scroll-snap-type');
-          list.style.removeProperty('scroll-behavior');
-          this.tweenFinishResolver = null;
-          resolve();
-
-          return;
-        }
-
-        this.scrollTweenRafId = window.requestAnimationFrame(step);
-      };
-
-      this.scrollTweenRafId = window.requestAnimationFrame(step);
-    });
-  }
-
-  private findClosestIndexForScroll(
-    slides: CarouselSlideEntry[],
-    metrics: SliderTrackMetrics,
-    logicalScroll: number,
-  ): number {
-    const candidates =
-      this.sets && metrics.setAnchors.length > 0
-        ? metrics.setAnchors
-        : slides
-            .filter(slide => !this.finite || slide.index <= metrics.maxIndex)
-            .map(slide => slide.index);
-
-    if (candidates.length === 0) {
-      return 0;
-    }
-
-    let bestIndex = candidates[0];
-    let bestDistance = Number.POSITIVE_INFINITY;
-
-    for (const idx of candidates) {
-      const geo = metrics.geometries.get(idx);
-
-      if (!geo) {
-        continue;
-      }
-
-      const dist = Math.abs(geo.snapScroll - logicalScroll);
-
-      if (dist < bestDistance) {
-        bestDistance = dist;
-        bestIndex = idx;
-      }
-    }
-
-    return bestIndex;
-  }
-
-  private syncVisualState(
-    list: HTMLElement,
-    slides: CarouselSlideEntry[],
-    metrics: SliderTrackMetrics,
-  ): void {
-    const logicalScroll = this.getLogicalScroll(list);
-    const hasMeasuredViewport = metrics.listWidth > 0;
-    const viewLeft = logicalScroll - 2;
-    const viewRight = logicalScroll + metrics.listWidth + 2;
-    const visibleIndices = new Set<number>();
-
-    if (hasMeasuredViewport) {
-      for (const slide of slides) {
-        const geo = metrics.geometries.get(slide.index);
-
-        if (!geo) {
-          continue;
-        }
-
-        const clampedWidth = Math.min(geo.width, metrics.listWidth);
-
-        if (geo.start >= viewLeft && geo.start + clampedWidth <= viewRight) {
-          visibleIndices.add(slide.index);
-        }
-      }
-    }
-
-    if (visibleIndices.size === 0 && this.currentIndex >= 0 && slides[this.currentIndex]) {
-      visibleIndices.add(this.currentIndex);
-    }
-
-    const activeIndices =
-      this['active-mode'] === 'first'
-        ? new Set(this.currentIndex >= 0 ? [this.currentIndex] : [])
-        : visibleIndices;
+    const inViewRaw = embla.slidesInView();
+    const inViewSet = new Set<number>(inViewRaw.length > 0 ? inViewRaw : [activeIndex]);
+    const activeSet =
+      this['active-mode'] === 'first' ? new Set<number>([activeIndex]) : inViewSet;
 
     for (const slide of slides) {
-      const isActive = activeIndices.has(slide.index);
-      const isInView = visibleIndices.has(slide.index);
+      const isInView = inViewSet.has(slide.index);
+      const isActive = activeSet.has(slide.index);
 
       if (isInView) {
         this.unwrapSlideTemplate(slide.el, slide.index);
       }
 
       this.toggleClasses(slide.el, this.$cls.active, isActive);
-
-      if (hasMeasuredViewport) {
-        slide.el.setAttribute('aria-hidden', isInView ? 'false' : 'true');
-        slide.el.inert = !isInView;
-      } else {
-        const keepAccessible = slide.index === this.currentIndex;
-
-        slide.el.setAttribute('aria-hidden', keepAccessible ? 'false' : 'true');
-        slide.el.inert = !keepAccessible;
-      }
+      slide.el.classList.toggle('z-transition-active', isActive && !this.isTransitioning);
+      slide.el.setAttribute('aria-hidden', isInView ? 'false' : 'true');
+      slide.el.inert = !isInView;
     }
 
-    this.syncSlideMedia(slides, activeIndices);
+    this.syncSlideMedia(slides, activeSet);
 
-    const allowedNavIndices =
-      this.sets && metrics.setAnchors.length > 0 ? new Set(metrics.setAnchors) : null;
+    const canScroll =
+      embla.scrollSnapList().length > 1 && (embla.canScrollPrev() || embla.canScrollNext());
+    const allowedNavIndices = this.sets ? new Set(anchors) : null;
+    const maxIndex = !canScroll
+      ? 0
+      : this.finite && anchors.length > 0
+        ? anchors[anchors.length - 1]
+        : Math.max(0, slides.length - 1);
 
-    this.syncAriaAndControls(list, slides, this.currentIndex, metrics.maxIndex, allowedNavIndices);
+    this.syncAriaAndControls(list, slides, activeIndex, maxIndex, allowedNavIndices, {
+      canPrev: embla.canScrollPrev(),
+      canNext: embla.canScrollNext(),
+      canScroll,
+    });
   }
 
-  private bindListListeners(list: HTMLElement): void {
-    if (this.boundList === list) {
+  private emitSettled(prevSlide: CarouselSlideEntry | null, detail: Record<string, unknown>): void {
+    if (prevSlide) {
+      this.emit('hidden', detail);
+    }
+
+    this.emit('shown', detail);
+  }
+
+  private cancelPendingTransition(result: boolean): void {
+    const pending = this.pendingTransition;
+
+    if (!pending) {
       return;
     }
 
-    this.detachListListeners();
-    this.boundList = list;
-    list.addEventListener('scroll', this.handleListScroll, { passive: true });
-    list.addEventListener('scrollend', this.handleListScrollEnd);
-    list.addEventListener('wheel', this.handleUserScrollInterrupt, { passive: true });
-    list.addEventListener('touchstart', this.handleUserScrollInterrupt, { passive: true });
-    list.addEventListener('pointerdown', this.handlePointerDown);
+    this.pendingTransition = null;
+    pending.resolve?.(result);
   }
 
-  private detachListListeners(): void {
-    if (!this.boundList) {
+  private handlePointerDown = (): void => {
+    this.setDraggingState(this.boundList, true);
+  };
+
+  private handlePointerUp = (): void => {
+    this.setDraggingState(this.boundList, false);
+  };
+
+  private handleEmblaScroll = (): void => {
+    const embla = this.embla;
+
+    if (!embla || !this.isTransitioning) {
       return;
     }
 
-    this.boundList.removeEventListener('scroll', this.handleListScroll);
-    this.boundList.removeEventListener('scrollend', this.handleListScrollEnd);
-    this.boundList.removeEventListener('wheel', this.handleUserScrollInterrupt);
-    this.boundList.removeEventListener('touchstart', this.handleUserScrollInterrupt);
-    this.boundList.removeEventListener('pointerdown', this.handlePointerDown);
-    this.boundList = null;
-  }
-
-  private handleUserScrollInterrupt = (): void => {
-    if (this.isProgrammaticTween) {
-      this.cancelScrollTween();
+    if (this.isEmblaVisuallySettled(embla)) {
+      this.isTransitioning = false;
+      this.syncVisualState();
     }
   };
 
-  private handleListScroll = (): void => {
-    if (this.isAdjustingOrder || this.isProgrammaticTween || typeof window === 'undefined') {
+  private handleEmblaSelect = (): void => {
+    const embla = this.embla;
+
+    if (!embla) {
       return;
     }
 
-    if (this.scrollSyncRafId === null) {
-      this.scrollSyncRafId = window.requestAnimationFrame(() => {
-        this.scrollSyncRafId = null;
-        this.syncFromCurrentScroll(false);
-      });
-    }
+    const selectedSnap = embla.selectedScrollSnap();
 
-    if (this.scrollSettleTimer !== null) {
-      window.clearTimeout(this.scrollSettleTimer);
-    }
+    if (this.programmaticTargetSnap === selectedSnap) {
+      this.syncVisualState();
 
-    this.scrollSettleTimer = window.setTimeout(() => {
-      this.scrollSettleTimer = null;
-      this.syncFromCurrentScroll(true);
-    }, 120);
-  };
-
-  private handleListScrollEnd = (): void => {
-    if (this.isAdjustingOrder || this.isProgrammaticTween) {
       return;
     }
 
-    if (this.scrollSettleTimer !== null && typeof window !== 'undefined') {
-      window.clearTimeout(this.scrollSettleTimer);
-      this.scrollSettleTimer = null;
-    }
+    const newIndex = this.anchorForSnap(embla, selectedSnap);
 
-    this.syncFromCurrentScroll(true);
-  };
-
-  private syncFromCurrentScroll(isSettled: boolean): void {
-    const list = this.boundList ?? this.resolveList();
-
-    if (!list || !this.isConnected) {
-      return;
-    }
-
-    const slides = this.resolveSlides(list);
-
-    if (slides.length === 0) {
-      return;
-    }
-
-    const metrics = this.measureTrack(list, slides);
-    const logicalScroll = this.getLogicalScroll(list);
-    const nextIndex = this.findClosestIndexForScroll(slides, metrics, logicalScroll);
-
-    if (nextIndex !== this.currentIndex) {
+    if (newIndex !== this.currentIndex) {
       const previousIndex = this.currentIndex;
-      const prevSlide = previousIndex >= 0 ? (slides[previousIndex] ?? null) : null;
-      const nextSlide = slides[nextIndex] ?? null;
-
-      this.currentIndex = nextIndex;
-      this._active = nextIndex;
+      const prevSlide = previousIndex >= 0 ? (this.slides[previousIndex] ?? null) : null;
+      const nextSlide = this.slides[newIndex] ?? null;
 
       if (nextSlide) {
-        const detail = this.createSlideDetail(nextIndex, previousIndex, nextSlide.el, {
+        const dir: 1 | -1 = newIndex >= previousIndex ? 1 : -1;
+        const detail = this.createSlideDetail(newIndex, previousIndex, nextSlide.el, {
           previousSlide: prevSlide?.el ?? null,
           value: nextSlide.value,
+          dir,
         });
 
+        this.currentIndex = newIndex;
+        this._active = newIndex;
+        this.unwrapSlideTemplate(nextSlide.el, nextSlide.index);
+        this.isTransitioning = true;
+
+        if (prevSlide) {
+          this.emit('hide', detail);
+        }
+
+        this.emit('show', detail);
         this.emit('change', detail);
 
-        if (isSettled) {
-          if (prevSlide) {
-            this.emit('hidden', detail);
-          }
-
-          this.emit('shown', detail);
-        }
+        this.cancelPendingTransition(true);
+        this.pendingTransition = { prevSlide, detail };
       }
     }
 
-    this.syncVisualState(list, slides, metrics);
-  }
-
-  private handlePointerDown = (event: PointerEvent): void => {
-    if (
-      !this.isDragEnabled() ||
-      event.pointerType !== 'mouse' ||
-      event.button !== 0 ||
-      event.defaultPrevented
-    ) {
-      return;
-    }
-
-    const list = this.boundList ?? this.resolveList();
-    const target = event.target instanceof Element ? event.target : null;
-
-    if (!list || !target || this.isInteractiveDragBlocker(target)) {
-      return;
-    }
-
-    const slides = this.resolveSlides(list);
-
-    if (slides.length < 2) {
-      return;
-    }
-
-    this.cancelScrollTween();
-    this.isDragging = false;
-    this.startX = event.clientX;
-    this.startY = event.clientY;
-    this.dragOriginX = event.clientX;
-    this.dragOriginScroll = this.getLogicalScroll(list);
-    this.dragSamples = [];
-    this.stopPointerTrack?.();
-    this.stopPointerTrack = startPointerTrack(event.pointerId, {
-      onMove: this.handlePointerMove,
-      onUp: this.handlePointerUp,
-      onCancel: this.handlePointerCancel,
-    });
+    this.syncVisualState();
   };
 
-  private handlePointerMove = (event: PointerEvent): void => {
-    if (!this.boundList) {
-      return;
-    }
+  private handleEmblaSettle = (): void => {
+    this.isTransitioning = false;
+    this.syncVisualState();
 
-    const list = this.boundList;
-    const dx = event.clientX - this.startX;
-    const dy = event.clientY - this.startY;
+    const pending = this.pendingTransition;
 
-    if (!this.isDragging) {
-      if (Math.abs(dx) < DRAG_THRESHOLD_PX && Math.abs(dy) < DRAG_THRESHOLD_PX) {
-        return;
-      }
-
-      if (Math.abs(dy) > Math.abs(dx)) {
-        this.cleanupDrag(false);
-
-        return;
-      }
-
-      this.isDragging = true;
-      this.dragOriginX = event.clientX;
-      this.dragOriginScroll = this.getLogicalScroll(list);
-      this.toggleClasses(list, this.$cls.dragging, true);
-      recordVelocitySample(this.dragSamples, event.clientX);
-    }
-
-    if (event.cancelable) {
-      event.preventDefault();
-    }
-
-    const rtl = this.isRtl();
-    const deltaFromOrigin = (event.clientX - this.dragOriginX) * (rtl ? -1 : 1);
-    let desiredScroll = this.dragOriginScroll - deltaFromOrigin;
-    const slides = this.resolveSlides(list);
-    const shift = this.shiftLoopIfAtDragEdge(list, slides, desiredScroll);
-
-    if (shift !== 0) {
-      this.dragOriginScroll += shift;
-      desiredScroll += shift;
-    }
-
-    this.setLogicalScroll(list, desiredScroll);
-    recordVelocitySample(this.dragSamples, event.clientX);
-  };
-
-  private handlePointerUp = (event: PointerEvent): void => {
-    const wasDragging = this.isDragging;
-    const list = this.boundList;
-    const dragDeltaX = event.clientX - this.dragOriginX;
-    const pointerVelocity = computeVelocity(this.dragSamples);
-
-    this.cleanupDrag(false);
-
-    if (!wasDragging || !list) {
-      return;
-    }
-
-    this.scheduleSuppressClick();
-
-    const slides = this.resolveSlides(list);
-    const metrics = this.measureTrack(list, slides);
-    const logicalScroll = this.getLogicalScroll(list);
-    const rtl = this.isRtl();
-    const logicalVelocity = pointerVelocity * (rtl ? -1 : 1);
-    const logicalDragDist = Math.abs(dragDeltaX);
-
-    let targetIndex = this.findClosestIndexForScroll(slides, metrics, logicalScroll);
-
-    if (
-      Math.abs(logicalVelocity) >= FLICK_VELOCITY_THRESHOLD &&
-      logicalDragDist >= MIN_FLICK_DISTANCE_PX &&
-      targetIndex === this.currentIndex
-    ) {
-      const flickDir = logicalVelocity < 0 ? 'next' : 'previous';
-      const flickResolved = this.resolveTarget(flickDir, slides, metrics);
-
-      if (flickResolved) {
-        targetIndex = flickResolved.targetIndex;
-      }
-    }
-
-    if (targetIndex !== this.currentIndex) {
-      void this.show(targetIndex, true);
-    } else {
-      const targetGeo = metrics.geometries.get(targetIndex);
-
-      if (targetGeo) {
-        void this.tweenScrollTo(list, targetGeo.snapScroll, this.resolveEffectiveDuration(220));
-      }
+    if (pending) {
+      this.pendingTransition = null;
+      this.emitSettled(pending.prevSlide, pending.detail);
+      pending.resolve?.(true);
     }
   };
 
-  private handlePointerCancel = (): void => {
-    this.cleanupDrag(true);
-  };
+  private handleEmblaReInit = (): void => {
+    const embla = this.embla;
 
-  private cleanupDrag(snapBack: boolean): void {
-    this.stopPointerTrack?.();
-    this.stopPointerTrack = null;
-    this.isDragging = false;
-    this.dragSamples = [];
-
-    if (this.boundList) {
-      this.toggleClasses(this.boundList, this.$cls.dragging, false);
-
-      if (snapBack && this.currentIndex >= 0) {
-        const slides = this.resolveSlides(this.boundList);
-        const metrics = this.measureTrack(this.boundList, slides);
-        const targetGeo = metrics.geometries.get(this.currentIndex);
-
-        if (targetGeo) {
-          this.setLogicalScroll(this.boundList, targetGeo.snapScroll);
-        }
-      }
-    }
-  }
-
-  private observeResize(list: HTMLElement, slides: CarouselSlideEntry[]): void {
-    if (typeof ResizeObserver === 'undefined') {
+    if (!embla) {
       return;
     }
 
-    const targets = new Set<Element>([this, list, ...slides.map(slide => slide.el)]);
+    this.currentIndex = this.anchorForSnap(embla, embla.selectedScrollSnap());
+    this._active = this.currentIndex;
+    this.isTransitioning = false;
+    this.syncVisualState();
+  };
 
-    if (!this.resizeObserver) {
-      this.resizeObserver = new ResizeObserver(() => {
-        if (this.resizeRafId !== null || typeof window === 'undefined') {
-          return;
-        }
-
-        this.resizeRafId = window.requestAnimationFrame(() => {
-          this.resizeRafId = null;
-
-          if (!this.isConnected || this.isDragging || this.isProgrammaticTween) {
-            return;
-          }
-
-          const activeList = this.resolveList();
-
-          if (!activeList) {
-            return;
-          }
-
-          const activeSlides = this.resolveSlides(activeList);
-          const metrics = this.measureTrack(activeList, activeSlides);
-          const validIndex = this.clampValidIndex(
-            this.currentIndex >= 0 ? this.currentIndex : 0,
-            activeSlides.length,
-            metrics,
-          );
-
-          if (validIndex !== this.currentIndex) {
-            this.currentIndex = validIndex;
-            this._active = validIndex;
-          }
-
-          const targetGeo = metrics.geometries.get(validIndex);
-
-          if (targetGeo && metrics.listWidth > 0) {
-            this.isAdjustingOrder = true;
-            activeList.style.scrollSnapType = 'none';
-            activeList.style.scrollBehavior = 'auto';
-            this.setLogicalScroll(activeList, targetGeo.snapScroll);
-            activeList.style.removeProperty('scroll-snap-type');
-            activeList.style.removeProperty('scroll-behavior');
-            this.isAdjustingOrder = false;
-          }
-
-          this.syncVisualState(activeList, activeSlides, metrics);
-        });
-      });
-    } else {
-      this.resizeObserver.disconnect();
-    }
-
-    this.observedElements = targets;
-
-    for (const el of this.observedElements) {
-      this.resizeObserver.observe(el);
-    }
-  }
-
-  private detachResizeObserver(): void {
-    if (this.resizeObserver) {
-      this.resizeObserver.disconnect();
-      this.resizeObserver = null;
-    }
-
-    this.observedElements.clear();
-  }
-}
-
-declare global {
-  interface HTMLElementTagNameMap {
-    'z-slider': Slider;
-  }
+  private handleSlidesInView = (): void => {
+    this.syncVisualState();
+  };
 }

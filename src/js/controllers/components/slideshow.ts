@@ -1,24 +1,21 @@
+import EmblaCarousel, {
+  type EmblaCarouselType,
+  type EmblaOptionsType,
+  type EmblaPluginType,
+} from 'embla-carousel';
+import Fade from 'embla-carousel-fade';
 import { type PropertyValues } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import {
-  applyDeckSlideFrame,
-  clampNumber,
-  clearDeckSlideStyles,
-  createDeckTransition,
-} from '$js/shared/helpers/animation';
-import {
-  computeVelocity,
-  recordVelocitySample,
-  startPointerTrack,
-  type DragVelocitySample,
-} from '$js/shared/helpers/gesture';
+import { cleanEmptyStyle } from '$js/shared/base';
 import { CarouselBase, type CarouselSlideEntry } from '../shared/carousel';
 
 export type SlideshowAnimation = 'slide' | 'fade' | 'scale' | 'pull' | 'push';
 
-const DRAG_THRESHOLD_PX = 6;
-const FLICK_VELOCITY_THRESHOLD = 0.35;
-const MIN_FLICK_DISTANCE_PX = 12;
+interface PendingTransition {
+  prevSlide: CarouselSlideEntry | null;
+  detail: Record<string, unknown>;
+  resolve?: (changed: boolean) => void;
+}
 
 @customElement('z-slideshow')
 export class Slideshow extends CarouselBase {
@@ -48,29 +45,23 @@ export class Slideshow extends CarouselBase {
   @property({ type: String, attribute: 'max-height' })
   'max-height': string = '';
 
+  private embla: EmblaCarouselType | null = null;
+
+  private boundViewport: HTMLElement | null = null;
+
   private boundList: HTMLElement | null = null;
 
-  private readonly deckTransition = createDeckTransition();
+  private slides: CarouselSlideEntry[] = [];
 
-  private stopPointerTrack: (() => void) | null = null;
+  private isTransitioning: boolean = false;
 
-  private startX: number = 0;
+  private programmaticTargetIndex: number | null = null;
 
-  private startY: number = 0;
-
-  private dragDir: 1 | -1 = 1;
-
-  private dragNextIndex: number = -1;
-
-  private dragPercent: number = 0;
-
-  private dragSamples: DragVelocitySample[] = [];
+  private pendingTransition: PendingTransition | null = null;
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.finalizeActiveTransition();
-    this.resetDragVisuals();
-    this.detachListListeners();
+    this.teardownEmbla();
   }
 
   protected firstUpdated(changedProperties: PropertyValues): void {
@@ -86,32 +77,33 @@ export class Slideshow extends CarouselBase {
     }
 
     if (this.hasChanged(changedProperties, ['ratio', 'min-height', 'max-height'])) {
-      const list = this.resolveList();
-
-      if (list) {
-        this.syncContainerSizing(list);
+      if (this.boundViewport && this.boundList) {
+        this.syncContainerSizing(this.boundViewport, this.boundList);
+        this.embla?.reInit();
       }
     }
 
-    if (changedProperties.has('finite')) {
-      const list = this.resolveList();
+    if (
+      this.hasChanged(changedProperties, [
+        'animation',
+        'finite',
+        'no-drag',
+        'duration',
+        'velocity',
+      ])
+    ) {
+      this.refresh();
 
-      if (list) {
-        const slides = this.resolveSlides(list);
-
-        this.syncStaticState(list, slides);
-      }
+      return;
     }
 
-    if (changedProperties.has('active') && this.active >= 0) {
+    if (changedProperties.has('active') && this.active >= 0 && this.active !== this.currentIndex) {
       void this.show(this.active, true);
     }
   }
 
   public refresh(): void {
-    this.finalizeActiveTransition();
-    this.resetDragVisuals();
-    this.detachListListeners();
+    this.teardownEmbla();
     this.initializeSlideshow();
   }
 
@@ -119,21 +111,14 @@ export class Slideshow extends CarouselBase {
     target: number | 'next' | 'previous' | 'first' | 'last' | string,
     animate: boolean = true,
   ): Promise<boolean> {
-    const list = this.resolveList();
+    const embla = this.embla;
+    const list = this.boundList;
 
-    if (!list) {
+    if (!embla || !list || this.slides.length === 0) {
       return false;
     }
 
-    const slides = this.resolveSlides(list);
-
-    if (slides.length === 0) {
-      return false;
-    }
-
-    this.finalizeActiveTransition();
-
-    const resolved = this.resolveTarget(target, slides);
+    const resolved = this.resolveTarget(target, embla);
 
     if (!resolved) {
       return false;
@@ -142,12 +127,15 @@ export class Slideshow extends CarouselBase {
     const { targetIndex, dir } = resolved;
 
     if (targetIndex === this.currentIndex) {
+      embla.scrollTo(targetIndex, !animate || this.resolveEmblaDuration() === 0);
+      this.syncStaticState();
+
       return true;
     }
 
     const previousIndex = this.currentIndex;
-    const prevSlide = previousIndex >= 0 ? (slides[previousIndex] ?? null) : null;
-    const nextSlide = slides[targetIndex] ?? null;
+    const prevSlide = previousIndex >= 0 ? (this.slides[previousIndex] ?? null) : null;
+    const nextSlide = this.slides[targetIndex] ?? null;
 
     if (!nextSlide) {
       return false;
@@ -159,25 +147,64 @@ export class Slideshow extends CarouselBase {
       dir,
     });
 
-    if (!this.emit('before-change', detail, true)) {
+    if (
+      !this.emit('before-change', detail, true) ||
+      (prevSlide && !this.emit('before-hide', detail, true)) ||
+      !this.emit('before-show', detail, true)
+    ) {
       this._active = previousIndex;
 
       return false;
     }
 
-    if (prevSlide && !this.emit('before-hide', detail, true)) {
-      this._active = previousIndex;
+    this.cancelPendingTransition(false);
 
-      return false;
+    this.currentIndex = targetIndex;
+    this._active = targetIndex;
+    this.unwrapSlideTemplate(nextSlide.el, nextSlide.index);
+
+    const instant = !animate || this.resolveEmblaDuration() === 0;
+
+    this.isTransitioning = !instant;
+
+    if (prevSlide) {
+      this.emit('hide', detail);
     }
 
-    if (!this.emit('before-show', detail, true)) {
-      this._active = previousIndex;
+    this.emit('show', detail);
+    this.emit('change', detail);
 
-      return false;
+    if (instant) {
+      this.programmaticTargetIndex = targetIndex;
+      embla.scrollTo(targetIndex, true);
+      this.programmaticTargetIndex = null;
+      this.isTransitioning = false;
+      this.clearTweenStyles();
+      this.syncStaticState();
+      this.emitSettled(prevSlide, detail);
+
+      return true;
     }
 
-    return this.runTransition(list, slides, prevSlide, nextSlide, dir, 0, animate, detail);
+    return new Promise<boolean>(resolve => {
+      this.pendingTransition = { prevSlide, detail, resolve };
+      this.programmaticTargetIndex = targetIndex;
+      embla.scrollTo(targetIndex, false);
+      this.programmaticTargetIndex = null;
+      this.syncStaticState();
+
+      const engine = embla.internalEngine();
+      const willMove = Math.abs(engine.target.get() - engine.location.get()) >= 1;
+
+      if (!willMove && this.pendingTransition?.resolve === resolve) {
+        this.pendingTransition = null;
+        this.isTransitioning = false;
+        this.clearTweenStyles();
+        this.syncStaticState();
+        this.emitSettled(prevSlide, detail);
+        resolve(true);
+      }
+    });
   }
 
   private initializeSlideshow(): void {
@@ -189,23 +216,108 @@ export class Slideshow extends CarouselBase {
       return;
     }
 
-    this.syncContainerSizing(list);
+    const viewport = this.ensureViewport(list);
+
+    this.boundViewport = viewport;
+    this.boundList = list;
+    this.syncContainerSizing(viewport, list);
 
     const slides = this.resolveSlides(list);
 
+    this.slides = slides;
     this.syncNavStructure(slides);
 
-    const initialIndex = this.resolveInitialIndex(slides);
+    if (slides.length === 0) {
+      this.currentIndex = -1;
+      this._active = -1;
+      this.syncAriaAndControls(list, slides, -1, 0, null, {
+        canPrev: false,
+        canNext: false,
+        canScroll: false,
+      });
+      this.isInitialized = true;
 
-    this.currentIndex = initialIndex;
-    this._active = initialIndex;
-    this.syncStaticState(list, slides);
-    this.bindListListeners(list);
+      return;
+    }
+
+    const initialIndex = this.resolveInitialIndex(slides);
+    const plugins: EmblaPluginType[] =
+      this.animation === 'fade' || this.animation === 'scale' ? [Fade()] : [];
+    const options: EmblaOptionsType = {
+      container: list,
+      slides: slides.map(s => s.el),
+      loop: !this.finite,
+      align: 'start',
+      containScroll: false,
+      slidesToScroll: 1,
+      direction: this.isRtl() ? 'rtl' : 'ltr',
+      startIndex: initialIndex,
+      duration: this.resolveEmblaDuration(),
+      watchDrag: this.createEmblaWatchDrag(),
+      watchResize: true,
+      watchSlides: false,
+    };
+
+    const embla = EmblaCarousel(viewport, options, plugins);
+
+    this.embla = embla;
+    this.currentIndex = embla.selectedScrollSnap();
+    this._active = this.currentIndex;
+    this.isTransitioning = false;
+
+    embla.on('pointerDown', this.handlePointerDown);
+    embla.on('pointerUp', this.handlePointerUp);
+    embla.on('scroll', this.handleEmblaScroll);
+    embla.on('select', this.handleEmblaSelect);
+    embla.on('settle', this.handleEmblaSettle);
+    embla.on('reInit', this.handleEmblaReInit);
+
+    this.clearTweenStyles();
+    this.syncStaticState();
     this.isInitialized = true;
 
     if (this.autoplay) {
       this.startAutoplay();
     }
+  }
+
+  private teardownEmbla(): void {
+    this.cancelPendingTransition(false);
+    this.setDraggingState(this.boundList, false);
+    this.isTransitioning = false;
+    this.programmaticTargetIndex = null;
+    this.clearTweenStyles();
+
+    if (this.embla) {
+      this.embla.destroy();
+      this.embla = null;
+    }
+
+    this.boundViewport = null;
+    this.boundList = null;
+    this.slides = [];
+  }
+
+  private ensureViewport(list: HTMLElement): HTMLElement {
+    const parent = list.parentElement;
+
+    if (parent && parent.classList.contains('z-slideshow-viewport')) {
+      return parent;
+    }
+
+    const viewport = document.createElement('div');
+
+    viewport.className = 'z-slideshow-viewport';
+
+    if (parent) {
+      parent.insertBefore(viewport, list);
+    } else {
+      this.appendChild(viewport);
+    }
+
+    viewport.appendChild(list);
+
+    return viewport;
   }
 
   private normalizeCssLength(raw: string): string {
@@ -222,36 +334,44 @@ export class Slideshow extends CarouselBase {
     return trimmed;
   }
 
-  private syncContainerSizing(list: HTMLElement): void {
+  private syncContainerSizing(viewport: HTMLElement, list: HTMLElement): void {
+    list.style.removeProperty('--z-slideshow-ratio');
+    list.style.removeProperty('aspect-ratio');
+    list.style.removeProperty('min-height');
+    list.style.removeProperty('max-height');
+    cleanEmptyStyle(list);
+
     const rawRatio = this.ratio.trim();
 
     if (rawRatio === 'false' || rawRatio === 'none') {
-      list.style.removeProperty('--z-slideshow-ratio');
-      list.style.aspectRatio = 'auto';
+      viewport.style.removeProperty('--z-slideshow-ratio');
+      viewport.style.aspectRatio = 'auto';
     } else if (rawRatio) {
       const normalized = rawRatio.replace(':', ' / ');
 
-      list.style.setProperty('--z-slideshow-ratio', normalized);
-      list.style.aspectRatio = normalized;
+      viewport.style.setProperty('--z-slideshow-ratio', normalized);
+      viewport.style.aspectRatio = normalized;
     } else {
-      list.style.removeProperty('--z-slideshow-ratio');
-      list.style.removeProperty('aspect-ratio');
+      viewport.style.removeProperty('--z-slideshow-ratio');
+      viewport.style.removeProperty('aspect-ratio');
     }
 
     const minH = this.normalizeCssLength(this['min-height']);
     const maxH = this.normalizeCssLength(this['max-height']);
 
     if (minH) {
-      list.style.minHeight = minH;
+      viewport.style.minHeight = minH;
     } else {
-      list.style.removeProperty('min-height');
+      viewport.style.removeProperty('min-height');
     }
 
     if (maxH) {
-      list.style.maxHeight = maxH;
+      viewport.style.maxHeight = maxH;
     } else {
-      list.style.removeProperty('max-height');
+      viewport.style.removeProperty('max-height');
     }
+
+    cleanEmptyStyle(viewport);
   }
 
   private resolveInitialIndex(slides: CarouselSlideEntry[]): number {
@@ -265,11 +385,7 @@ export class Slideshow extends CarouselBase {
 
     const preActive = slides.find(slide => this.hasClasses(slide.el, this.$cls.active));
 
-    if (preActive) {
-      return preActive.index;
-    }
-
-    return 0;
+    return preActive ? preActive.index : 0;
   }
 
   private clampIndex(rawIndex: number, count: number): number {
@@ -278,7 +394,7 @@ export class Slideshow extends CarouselBase {
     }
 
     if (this.finite) {
-      return clampNumber(rawIndex, 0, count - 1);
+      return Math.max(0, Math.min(rawIndex, count - 1));
     }
 
     return ((rawIndex % count) + count) % count;
@@ -286,9 +402,9 @@ export class Slideshow extends CarouselBase {
 
   private resolveTarget(
     target: number | 'next' | 'previous' | 'first' | 'last' | string,
-    slides: CarouselSlideEntry[],
+    embla: EmblaCarouselType,
   ): { targetIndex: number; dir: 1 | -1 } | null {
-    const count = slides.length;
+    const count = this.slides.length;
 
     if (count === 0) {
       return null;
@@ -307,6 +423,16 @@ export class Slideshow extends CarouselBase {
     if (target === 'next' || target === 'previous') {
       const step = target === 'next' ? 1 : -1;
 
+      if (this.finite) {
+        if (step > 0 && !embla.canScrollNext()) {
+          return null;
+        }
+
+        if (step < 0 && !embla.canScrollPrev()) {
+          return null;
+        }
+      }
+
       return {
         targetIndex: this.clampIndex(current + step, count),
         dir: step,
@@ -320,7 +446,7 @@ export class Slideshow extends CarouselBase {
         resolved = target;
       }
     } else {
-      resolved = this.resolveCommandToIndex(target, slides);
+      resolved = this.resolveCommandToIndex(target, this.slides);
     }
 
     if (resolved === null) {
@@ -335,427 +461,274 @@ export class Slideshow extends CarouselBase {
     };
   }
 
-  private syncStaticState(list: HTMLElement, slides: CarouselSlideEntry[]): void {
-    const activeSet = new Set<number>(this.currentIndex >= 0 ? [this.currentIndex] : []);
+  private syncStaticState(): void {
+    const embla = this.embla;
+    const list = this.boundList;
+
+    if (!embla || !list) {
+      return;
+    }
+
+    const slides = this.slides;
+    const activeIndex =
+      this.currentIndex >= 0 && this.currentIndex < slides.length
+        ? this.currentIndex
+        : embla.selectedScrollSnap();
+    const activeSet = new Set<number>(activeIndex >= 0 ? [activeIndex] : []);
 
     for (const slide of slides) {
       const isActive = activeSet.has(slide.index);
-
-      this.clearSlideInlineStyles(slide.el);
 
       if (isActive) {
         this.unwrapSlideTemplate(slide.el, slide.index);
       }
 
       this.toggleClasses(slide.el, this.$cls.active, isActive);
-      slide.el.classList.toggle('z-transition-active', isActive);
+      slide.el.classList.toggle('z-transition-active', isActive && !this.isTransitioning);
       slide.el.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+      slide.el.inert = !isActive;
     }
 
     this.syncSlideMedia(slides, activeSet);
-    this.syncAriaAndControls(list, slides, this.currentIndex, Math.max(0, slides.length - 1), null);
-  }
 
-  private clearSlideInlineStyles(el: HTMLElement): void {
-    clearDeckSlideStyles(el);
-  }
+    const canScroll =
+      slides.length > 1 && (embla.canScrollPrev() || embla.canScrollNext());
 
-  private applyDeckFrame(
-    prevEl: HTMLElement | null,
-    nextEl: HTMLElement,
-    percent: number,
-    effectiveDir: number,
-  ): void {
-    applyDeckSlideFrame(prevEl, nextEl, percent, effectiveDir, this.animation);
-  }
-
-  private finalizeActiveTransition(): void {
-    this.deckTransition.finalize();
-  }
-
-  private runTransition(
-    list: HTMLElement,
-    slides: CarouselSlideEntry[],
-    prevSlide: CarouselSlideEntry | null,
-    nextSlide: CarouselSlideEntry,
-    dir: 1 | -1,
-    startPercent: number,
-    animate: boolean,
-    detail: Record<string, unknown>,
-  ): Promise<boolean> {
-    this.currentIndex = nextSlide.index;
-    this._active = nextSlide.index;
-
-    this.unwrapSlideTemplate(nextSlide.el, nextSlide.index);
-    this.toggleClasses(nextSlide.el, this.$cls.active, true);
-    nextSlide.el.classList.remove('z-transition-active');
-    nextSlide.el.setAttribute('aria-hidden', 'false');
-
-    if (prevSlide) {
-      prevSlide.el.classList.remove('z-transition-active');
-    }
-
-    this.syncAriaAndControls(list, slides, nextSlide.index, Math.max(0, slides.length - 1), null);
-
-    if (prevSlide) {
-      this.emit('hide', detail);
-    }
-
-    this.emit('show', detail);
-    this.emit('change', detail);
-
-    const totalDuration = animate ? this.resolveEffectiveDuration() : 0;
-    const clampedStart = clampNumber(startPercent, 0, 1);
-    const remainingDuration = Math.round(totalDuration * (1 - clampedStart));
-    const effectiveDir = dir * (this.isRtl() ? -1 : 1);
-
-    const finalizeState = () => {
-      if (prevSlide) {
-        this.clearSlideInlineStyles(prevSlide.el);
-        this.toggleClasses(prevSlide.el, this.$cls.active, false);
-        prevSlide.el.classList.remove('z-transition-active');
-        prevSlide.el.setAttribute('aria-hidden', 'true');
-      }
-
-      this.clearSlideInlineStyles(nextSlide.el);
-      this.toggleClasses(nextSlide.el, this.$cls.active, true);
-      nextSlide.el.classList.add('z-transition-active');
-      nextSlide.el.setAttribute('aria-hidden', 'false');
-
-      this.syncSlideMedia(slides, new Set([nextSlide.index]));
-
-      if (prevSlide) {
-        this.emit('hidden', detail);
-      }
-
-      this.emit('shown', detail);
-    };
-
-    if (!animate || remainingDuration <= 0 || !prevSlide || typeof window === 'undefined') {
-      finalizeState();
-
-      return Promise.resolve(true);
-    }
-
-    this.applyDeckFrame(prevSlide.el, nextSlide.el, clampedStart, effectiveDir);
-
-    return this.deckTransition.animate({
-      durationMs: remainingDuration,
-      easing: this.resolveEffectiveEasing(),
-      isConnected: () => this.isConnected,
-      onFrame: eased =>
-        this.applyDeckFrame(
-          prevSlide.el,
-          nextSlide.el,
-          clampedStart + (1 - clampedStart) * eased,
-          effectiveDir,
-        ),
-      onFinish: finalizeState,
+    this.syncAriaAndControls(list, slides, activeIndex, Math.max(0, slides.length - 1), null, {
+      canPrev: embla.canScrollPrev(),
+      canNext: embla.canScrollNext(),
+      canScroll,
     });
   }
 
-  private snapBackDraggedTransition(
-    prevSlide: CarouselSlideEntry,
-    nextSlide: CarouselSlideEntry,
-    dir: 1 | -1,
-    startPercent: number,
-  ): void {
-    const effectiveDir = dir * (this.isRtl() ? -1 : 1);
-    const clampedStart = clampNumber(startPercent, 0, 1);
-    const durationMs = this.resolveEffectiveDuration(220);
-
-    const finalizeSnapBack = () => {
-      this.clearSlideInlineStyles(prevSlide.el);
-      this.clearSlideInlineStyles(nextSlide.el);
-      this.toggleClasses(nextSlide.el, this.$cls.active, false);
-      nextSlide.el.classList.remove('z-transition-active');
-      nextSlide.el.setAttribute('aria-hidden', 'true');
-      this.toggleClasses(prevSlide.el, this.$cls.active, true);
-      prevSlide.el.classList.add('z-transition-active');
-      prevSlide.el.setAttribute('aria-hidden', 'false');
-    };
-
-    if (durationMs <= 0 || clampedStart <= 0 || typeof window === 'undefined') {
-      finalizeSnapBack();
-
-      return;
+  private clearTweenStyles(): void {
+    for (const slide of this.slides) {
+      slide.el.style.removeProperty('scale');
+      slide.el.style.removeProperty('translate');
+      slide.el.style.removeProperty('z-index');
+      cleanEmptyStyle(slide.el);
     }
-
-    void this.deckTransition.animate({
-      durationMs,
-      easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-      isConnected: () => this.isConnected,
-      onFrame: eased =>
-        this.applyDeckFrame(prevSlide.el, nextSlide.el, clampedStart * (1 - eased), effectiveDir),
-      onFinish: finalizeSnapBack,
-    });
   }
 
-  private bindListListeners(list: HTMLElement): void {
-    if (this.boundList === list) {
+  private applyScrollTweens(): void {
+    const embla = this.embla;
+
+    if (!embla || this.slides.length <= 1) {
       return;
     }
 
-    this.detachListListeners();
-    this.boundList = list;
-    list.addEventListener('pointerdown', this.handlePointerDown);
-  }
-
-  private detachListListeners(): void {
-    if (!this.boundList) {
+    if (this.animation === 'slide' || this.animation === 'fade') {
       return;
     }
 
-    this.boundList.removeEventListener('pointerdown', this.handlePointerDown);
-    this.boundList = null;
-  }
+    if (this.animation === 'scale') {
+      for (const slide of this.slides) {
+        const opacity = Number.parseFloat(slide.el.style.opacity || '1');
 
-  private handlePointerDown = (event: PointerEvent): void => {
-    if (
-      !this.isDragEnabled() ||
-      (event.pointerType === 'mouse' && event.button !== 0) ||
-      event.defaultPrevented
-    ) {
-      return;
-    }
-
-    const list = this.boundList ?? this.resolveList();
-    const target = event.target instanceof Element ? event.target : null;
-
-    if (!list || !target || this.isInteractiveDragBlocker(target)) {
-      return;
-    }
-
-    const slides = this.resolveSlides(list);
-
-    if (slides.length < 2) {
-      return;
-    }
-
-    this.finalizeActiveTransition();
-    this.isDragging = false;
-    this.startX = event.clientX;
-    this.startY = event.clientY;
-    this.dragNextIndex = -1;
-    this.dragPercent = 0;
-    this.dragSamples = [];
-    this.stopPointerTrack?.();
-    this.stopPointerTrack = startPointerTrack(event.pointerId, {
-      onMove: this.handlePointerMove,
-      onUp: this.handlePointerUp,
-      onCancel: this.handlePointerCancel,
-    });
-  };
-
-  private handlePointerMove = (event: PointerEvent): void => {
-    if (!this.boundList) {
-      return;
-    }
-
-    const list = this.boundList;
-    const dx = event.clientX - this.startX;
-    const dy = event.clientY - this.startY;
-
-    if (!this.isDragging) {
-      if (Math.abs(dx) < DRAG_THRESHOLD_PX && Math.abs(dy) < DRAG_THRESHOLD_PX) {
-        return;
-      }
-
-      if (Math.abs(dy) > Math.abs(dx)) {
-        this.resetDragVisuals();
-
-        return;
-      }
-
-      this.isDragging = true;
-      this.toggleClasses(list, this.$cls.dragging, true);
-      recordVelocitySample(this.dragSamples, event.clientX);
-    }
-
-    if (event.cancelable) {
-      event.preventDefault();
-    }
-
-    const slides = this.resolveSlides(list);
-    const prevIndex = this.currentIndex >= 0 ? this.currentIndex : 0;
-    const prevSlide = slides[prevIndex];
-
-    if (!prevSlide) {
-      return;
-    }
-
-    const rtl = this.isRtl();
-    const logicalDx = dx * (rtl ? -1 : 1);
-    const dir: 1 | -1 = logicalDx <= 0 ? 1 : -1;
-    const candidateNext = this.clampIndex(prevIndex + dir, slides.length);
-
-    if (this.dragNextIndex !== -1 && this.dragNextIndex !== candidateNext) {
-      const oldNext = slides[this.dragNextIndex];
-
-      if (oldNext && oldNext !== prevSlide) {
-        this.clearSlideInlineStyles(oldNext.el);
-        this.toggleClasses(oldNext.el, this.$cls.active, false);
-        oldNext.el.classList.remove('z-transition-active');
-        oldNext.el.setAttribute('aria-hidden', 'true');
-      }
-    }
-
-    this.dragDir = dir;
-    this.dragNextIndex = candidateNext;
-
-    if (candidateNext === prevIndex) {
-      this.dragPercent = 0;
-      const rubber = Math.sign(dx) * Math.min(28, Math.abs(dx) * 0.2);
-
-      prevSlide.el.style.transform = `translate3d(${rubber}px, 0, 0)`;
-      recordVelocitySample(this.dragSamples, event.clientX);
-
-      return;
-    }
-
-    const nextSlide = slides[candidateNext];
-
-    if (!nextSlide) {
-      return;
-    }
-
-    this.unwrapSlideTemplate(nextSlide.el, nextSlide.index);
-    prevSlide.el.classList.remove('z-transition-active');
-    this.toggleClasses(nextSlide.el, this.$cls.active, true);
-    nextSlide.el.classList.remove('z-transition-active');
-    nextSlide.el.setAttribute('aria-hidden', 'false');
-
-    const width = Math.max(1, list.clientWidth);
-
-    this.dragPercent = clampNumber(Math.abs(dx) / width, 0, 1);
-    this.applyDeckFrame(prevSlide.el, nextSlide.el, this.dragPercent, dir * (rtl ? -1 : 1));
-    recordVelocitySample(this.dragSamples, event.clientX);
-  };
-
-  private handlePointerUp = (event: PointerEvent): void => {
-    const wasDragging = this.isDragging;
-    const list = this.boundList;
-    const dx = event.clientX - this.startX;
-    const dragDir = this.dragDir;
-    const dragNextIndex = this.dragNextIndex;
-    const dragPercent = this.dragPercent;
-    const rawVelocity = computeVelocity(this.dragSamples);
-
-    this.stopPointerTrack?.();
-    this.stopPointerTrack = null;
-    this.isDragging = false;
-    this.dragNextIndex = -1;
-    this.dragPercent = 0;
-    this.dragSamples = [];
-
-    if (list) {
-      this.toggleClasses(list, this.$cls.dragging, false);
-    }
-
-    if (!wasDragging || !list) {
-      return;
-    }
-
-    this.scheduleSuppressClick();
-
-    const slides = this.resolveSlides(list);
-    const prevIndex = this.currentIndex >= 0 ? this.currentIndex : 0;
-    const prevSlide = slides[prevIndex] ?? null;
-
-    if (!prevSlide) {
-      return;
-    }
-
-    if (dragNextIndex === -1 || dragNextIndex === prevIndex || dragPercent <= 0) {
-      this.clearSlideInlineStyles(prevSlide.el);
-
-      return;
-    }
-
-    const nextSlide = slides[dragNextIndex] ?? null;
-
-    if (!nextSlide) {
-      this.clearSlideInlineStyles(prevSlide.el);
-
-      return;
-    }
-
-    const rtl = this.isRtl();
-    const logicalVelocity = rawVelocity * (rtl ? -1 : 1);
-    const flickTowardCommit =
-      -logicalVelocity * dragDir >= FLICK_VELOCITY_THRESHOLD &&
-      Math.abs(dx) >= MIN_FLICK_DISTANCE_PX;
-    const shouldCommit = dragPercent >= 0.2 || flickTowardCommit;
-
-    if (!shouldCommit) {
-      this.snapBackDraggedTransition(prevSlide, nextSlide, dragDir, dragPercent);
-
-      return;
-    }
-
-    const detail = this.createSlideDetail(nextSlide.index, prevIndex, nextSlide.el, {
-      previousSlide: prevSlide.el,
-      value: nextSlide.value,
-      dir: dragDir,
-    });
-
-    if (
-      !this.emit('before-change', detail, true) ||
-      !this.emit('before-hide', detail, true) ||
-      !this.emit('before-show', detail, true)
-    ) {
-      this.snapBackDraggedTransition(prevSlide, nextSlide, dragDir, dragPercent);
-
-      return;
-    }
-
-    void this.runTransition(list, slides, prevSlide, nextSlide, dragDir, dragPercent, true, detail);
-  };
-
-  private handlePointerCancel = (): void => {
-    this.resetDragVisuals();
-  };
-
-  private resetDragVisuals(): void {
-    this.stopPointerTrack?.();
-    this.stopPointerTrack = null;
-    this.isDragging = false;
-
-    const list = this.boundList ?? this.resolveList();
-
-    if (list) {
-      this.toggleClasses(list, this.$cls.dragging, false);
-
-      const slides = this.resolveSlides(list);
-      const prevSlide = this.currentIndex >= 0 ? (slides[this.currentIndex] ?? null) : null;
-
-      if (prevSlide) {
-        this.clearSlideInlineStyles(prevSlide.el);
-        this.toggleClasses(prevSlide.el, this.$cls.active, true);
-        prevSlide.el.classList.add('z-transition-active');
-        prevSlide.el.setAttribute('aria-hidden', 'false');
-      }
-
-      if (this.dragNextIndex >= 0 && this.dragNextIndex !== this.currentIndex) {
-        const nextSlide = slides[this.dragNextIndex];
-
-        if (nextSlide) {
-          this.clearSlideInlineStyles(nextSlide.el);
-          this.toggleClasses(nextSlide.el, this.$cls.active, false);
-          nextSlide.el.classList.remove('z-transition-active');
-          nextSlide.el.setAttribute('aria-hidden', 'true');
+        if (Number.isFinite(opacity) && opacity > 0.001 && opacity < 0.999) {
+          slide.el.style.scale = String(1 + 0.35 * (1 - opacity));
+        } else {
+          slide.el.style.removeProperty('scale');
+          cleanEmptyStyle(slide.el);
         }
       }
+
+      return;
     }
 
-    this.dragNextIndex = -1;
-    this.dragPercent = 0;
-    this.dragSamples = [];
-  }
-}
+    const count = this.slides.length;
+    const engine = embla.internalEngine();
+    const progress = embla.scrollProgress();
+    const snaps = embla.scrollSnapList();
+    const isLoop = engine.slideLooper.canLoop();
+    const loopPoints = isLoop ? engine.slideLooper.loopPoints : [];
+    const span = isLoop ? count : count - 1;
+    const rtlSign = this.isRtl() ? -1 : 1;
 
-declare global {
-  interface HTMLElementTagNameMap {
-    'z-slideshow': Slideshow;
+    snaps.forEach((snap, snapIdx) => {
+      const slide = this.slides[snapIdx];
+
+      if (!slide) {
+        return;
+      }
+
+      let diffToTarget = snap - progress;
+
+      if (isLoop) {
+        for (const loopItem of loopPoints) {
+          if (snapIdx !== loopItem.index) {
+            continue;
+          }
+
+          const target = loopItem.target();
+
+          if (target === 0) {
+            continue;
+          }
+
+          const sign = Math.sign(target);
+
+          if (sign === -1) {
+            diffToTarget = snap - (1 + progress);
+          } else if (sign === 1) {
+            diffToTarget = snap + (1 - progress);
+          }
+        }
+      }
+
+      const d = diffToTarget * span;
+
+      if (this.animation === 'push') {
+        if (d > -1 && d < 0) {
+          slide.el.style.translate = `${-d * 70 * rtlSign}% 0`;
+          slide.el.style.zIndex = '1';
+        } else if (d >= 0 && d < 1) {
+          slide.el.style.removeProperty('translate');
+          slide.el.style.zIndex = '2';
+        } else {
+          slide.el.style.removeProperty('translate');
+          slide.el.style.removeProperty('z-index');
+          cleanEmptyStyle(slide.el);
+        }
+
+        return;
+      }
+
+      if (this.animation === 'pull') {
+        if (d > 0 && d < 1) {
+          slide.el.style.translate = `${-d * 70 * rtlSign}% 0`;
+          slide.el.style.zIndex = '1';
+        } else if (d > -1 && d <= 0) {
+          slide.el.style.removeProperty('translate');
+          slide.el.style.zIndex = '2';
+        } else {
+          slide.el.style.removeProperty('translate');
+          slide.el.style.removeProperty('z-index');
+          cleanEmptyStyle(slide.el);
+        }
+      }
+    });
   }
+
+  private emitSettled(prevSlide: CarouselSlideEntry | null, detail: Record<string, unknown>): void {
+    if (prevSlide) {
+      this.emit('hidden', detail);
+    }
+
+    this.emit('shown', detail);
+  }
+
+  private cancelPendingTransition(result: boolean): void {
+    const pending = this.pendingTransition;
+
+    if (!pending) {
+      return;
+    }
+
+    this.pendingTransition = null;
+    pending.resolve?.(result);
+  }
+
+  private handlePointerDown = (): void => {
+    this.setDraggingState(this.boundList, true);
+  };
+
+  private handlePointerUp = (): void => {
+    this.setDraggingState(this.boundList, false);
+  };
+
+  private handleEmblaScroll = (): void => {
+    this.applyScrollTweens();
+
+    const embla = this.embla;
+
+    if (!embla || !this.isTransitioning) {
+      return;
+    }
+
+    const activeSlide = this.currentIndex >= 0 ? (this.slides[this.currentIndex] ?? null) : null;
+    const isOpacityMode = this.animation === 'fade' || this.animation === 'scale';
+
+    if (this.isEmblaVisuallySettled(embla, activeSlide?.el, isOpacityMode)) {
+      this.isTransitioning = false;
+      this.syncStaticState();
+    }
+  };
+
+  private handleEmblaSelect = (): void => {
+    const embla = this.embla;
+
+    if (!embla) {
+      return;
+    }
+
+    const selectedIndex = embla.selectedScrollSnap();
+
+    if (this.programmaticTargetIndex === selectedIndex) {
+      this.syncStaticState();
+
+      return;
+    }
+
+    if (selectedIndex !== this.currentIndex) {
+      const previousIndex = this.currentIndex;
+      const prevSlide = previousIndex >= 0 ? (this.slides[previousIndex] ?? null) : null;
+      const nextSlide = this.slides[selectedIndex] ?? null;
+
+      if (nextSlide) {
+        const dir: 1 | -1 = selectedIndex >= previousIndex ? 1 : -1;
+        const detail = this.createSlideDetail(selectedIndex, previousIndex, nextSlide.el, {
+          previousSlide: prevSlide?.el ?? null,
+          value: nextSlide.value,
+          dir,
+        });
+
+        this.currentIndex = selectedIndex;
+        this._active = selectedIndex;
+        this.unwrapSlideTemplate(nextSlide.el, nextSlide.index);
+        this.isTransitioning = true;
+
+        if (prevSlide) {
+          this.emit('hide', detail);
+        }
+
+        this.emit('show', detail);
+        this.emit('change', detail);
+
+        this.cancelPendingTransition(true);
+        this.pendingTransition = { prevSlide, detail };
+      }
+    }
+
+    this.syncStaticState();
+  };
+
+  private handleEmblaSettle = (): void => {
+    this.isTransitioning = false;
+    this.clearTweenStyles();
+    this.syncStaticState();
+
+    const pending = this.pendingTransition;
+
+    if (pending) {
+      this.pendingTransition = null;
+      this.emitSettled(pending.prevSlide, pending.detail);
+      pending.resolve?.(true);
+    }
+  };
+
+  private handleEmblaReInit = (): void => {
+    const embla = this.embla;
+
+    if (!embla) {
+      return;
+    }
+
+    this.currentIndex = embla.selectedScrollSnap();
+    this._active = this.currentIndex;
+    this.isTransitioning = false;
+    this.clearTweenStyles();
+    this.applyScrollTweens();
+    this.syncStaticState();
+  };
 }

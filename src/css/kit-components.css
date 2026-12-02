@@ -6238,6 +6238,11 @@
     display: block;
     position: relative;
   }
+  z-slider:has(> .z-slider-items),
+  z-slider:has(> [data-part='items']),
+  z-slider:has(> [data-part='list']) {
+    overflow: clip;
+  }
   .z-slider-container {
     overflow: clip;
   }
@@ -6248,20 +6253,12 @@
     touch-action: pan-y;
   }
   z-slider .z-slider-items {
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-    touch-action: pan-x pan-y;
-    will-change: scroll-position;
-  }
-  z-slider .z-slider-items::-webkit-scrollbar {
-    display: none;
+    position: static;
+    will-change: auto;
+    backface-visibility: hidden;
+    touch-action: pan-y pinch-zoom;
   }
   z-slider .z-slider-items.z-dragging {
-    scroll-snap-type: none;
-    scroll-behavior: auto;
     cursor: grabbing;
     user-select: none;
   }
@@ -6272,10 +6269,7 @@
     position: relative;
   }
   z-slider .z-slider-items > * {
-    scroll-snap-align: start;
-  }
-  z-slider[center] .z-slider-items > * {
-    scroll-snap-align: center;
+    min-width: 0;
   }
   .z-slidenav {
     --z-slidenav-height: 2.25rem;
@@ -6388,10 +6382,31 @@
     -webkit-touch-callout: none;
     touch-action: pan-y;
   }
+  .z-slideshow-viewport {
+    position: relative;
+    width: 100%;
+    overflow: clip;
+    aspect-ratio: var(--z-slideshow-ratio, 16 / 9);
+  }
   z-slideshow .z-slideshow-items {
     width: 100%;
     aspect-ratio: var(--z-slideshow-ratio, 16 / 9);
   }
+  z-slideshow .z-slideshow-viewport > .z-slideshow-items {
+    position: static;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    aspect-ratio: auto;
+    min-height: 0;
+    max-height: none;
+    will-change: auto;
+    backface-visibility: hidden;
+    touch-action: pan-y pinch-zoom;
+  }
+  z-slideshow[ratio='false'] .z-slideshow-viewport,
+  z-slideshow[ratio='none'] .z-slideshow-viewport,
   z-slideshow[ratio='false'] .z-slideshow-items,
   z-slideshow[ratio='none'] .z-slideshow-items {
     aspect-ratio: auto;
@@ -6414,6 +6429,17 @@
   }
   z-slideshow .z-slideshow-items:not(:has(> .z-active)) > :first-child {
     display: block;
+  }
+  z-slideshow .z-slideshow-viewport > .z-slideshow-items > * {
+    display: block;
+    position: relative;
+    inset: auto;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+    will-change: transform, opacity;
   }
   z-sortable {
     display: block;

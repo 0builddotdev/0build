@@ -206,6 +206,12 @@
       "class": ".z-slideshow-items",
       "description": "The deck container holding the slides; sized by `ratio`/`min-height`/`max-height`.",
       "role": "element"
+    },
+    {
+      "appliesTo": ".z-slideshow",
+      "class": ".z-slideshow-viewport",
+      "description": "Overflow-clipping viewport wrapper around `.z-slideshow-items`; auto-created if omitted and sized by `ratio`/`min-height`/`max-height`.",
+      "role": "element"
     }
   ],
   "cssVars": [
@@ -218,7 +224,7 @@
       "file": "src/css/kit-components/slideshow.css",
       "kind": "hook",
       "name": "--z-slideshow-ratio",
-      "scope": "z-slideshow .z-slideshow-items",
+      "scope": ".z-slideshow-viewport",
       "syntax": "<ratio>"
     }
   ],

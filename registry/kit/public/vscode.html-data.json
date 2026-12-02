@@ -594,7 +594,7 @@
           "name": "stl"
         }
       ],
-      "description": "Scroll-snap carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.",
+      "description": "Transform-driven carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.",
       "name": "z-slider"
     },
     {

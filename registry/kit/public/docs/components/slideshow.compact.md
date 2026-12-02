@@ -53,7 +53,7 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 ## Reference inventories
 
 - [CSS Variables (1)](https://next.0build.dev/docs/components/slideshow/css-vars.md)
-- [CSS Classes (4)](https://next.0build.dev/docs/components/slideshow/css-classes.md)
+- [CSS Classes (5)](https://next.0build.dev/docs/components/slideshow/css-classes.md)
 
 ## Events
 

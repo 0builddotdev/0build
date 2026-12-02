@@ -214,7 +214,7 @@
       "path": "/docs/components/slider",
       "status": "experimental",
       "statusNote": "Under active stabilization; API and layout behavior may change before graduating to stable.",
-      "summary": "Scroll-snap carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.",
+      "summary": "Transform-driven carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.",
       "tag": "z-slider",
       "title": "Slider"
     },
@@ -1993,7 +1993,7 @@
     {
       "component": "slideshow",
       "name": "--z-slideshow-ratio",
-      "scope": "z-slideshow .z-slideshow-items"
+      "scope": ".z-slideshow-viewport"
     },
     {
       "component": "sortable",
@@ -3491,7 +3491,7 @@
       "scope": ".z-tag"
     }
   ],
-  "generatedAt": "2026-12-02T10:14:11+08:00",
+  "generatedAt": "2026-12-02T10:24:39+08:00",
   "icons": [
     {
       "key": "arrow-down",
@@ -3581,5 +3581,5 @@
   ],
   "package": "0build",
   "schemaVersion": 1,
-  "version": "0.8.5"
+  "version": "0.8.6"
 }

@@ -201,6 +201,12 @@
       "class": ".z-slideshow-items",
       "description": "",
       "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-slideshow",
+      "class": ".z-slideshow-viewport",
+      "description": "",
+      "role": "element"
     }
   ],
   "cssVars": [
@@ -213,7 +219,7 @@
       "file": "src/css/kit-components/slideshow.css",
       "kind": "hook",
       "name": "--z-slideshow-ratio",
-      "scope": "z-slideshow .z-slideshow-items",
+      "scope": ".z-slideshow-viewport",
       "syntax": ""
     }
   ],

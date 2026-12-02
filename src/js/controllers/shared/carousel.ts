@@ -1,8 +1,16 @@
+import { type EmblaCarouselType, type EmblaOptionsType } from 'embla-carousel';
 import { type PropertyValues } from 'lit';
 import { property } from 'lit/decorators.js';
+import { clampNumber } from '$js/shared/helpers/animation';
 import { ensureButtonAccessibility, isDisabledElement, isLayoutChild } from '$js/shared/base';
 import { Controller } from '$js/controllers/controller';
 import { createClickSuppressor } from '$js/shared/helpers/gesture';
+
+export interface CarouselBoundaryState {
+  canPrev: boolean;
+  canNext: boolean;
+  canScroll: boolean;
+}
 
 export interface CarouselSlideEntry {
   index: number;
@@ -260,6 +268,58 @@ export abstract class CarouselBase extends Controller {
     return this.easing.trim() || this.defaultEasing;
   }
 
+  protected resolveEmblaDuration(fallbackMs?: number): number {
+    const ms = this.resolveEffectiveDuration(fallbackMs);
+
+    if (ms <= 0) {
+      return 0;
+    }
+
+    return Math.round(clampNumber(ms / 20, 10, 50));
+  }
+
+  protected isEmblaVisuallySettled(
+    embla: EmblaCarouselType,
+    activeEl?: HTMLElement | null,
+    isOpacityMode: boolean = false,
+  ): boolean {
+    if (this.isDragging) {
+      return false;
+    }
+
+    if (isOpacityMode && activeEl) {
+      const opacity = Number.parseFloat(activeEl.style.opacity || '1');
+
+      return Number.isFinite(opacity) && opacity >= 0.85;
+    }
+
+    const engine = embla.internalEngine();
+    const viewSize = engine.axis.measureSize(engine.containerRect);
+    const threshold = Math.max(4, viewSize * 0.02);
+
+    return Math.abs(engine.target.get() - engine.offsetLocation.get()) <= threshold;
+  }
+
+  protected createEmblaWatchDrag(): EmblaOptionsType['watchDrag'] {
+    if (!this.isDragEnabled()) {
+      return false;
+    }
+
+    return (_api, evt) => {
+      const target = evt.target instanceof Element ? evt.target : null;
+
+      return !target || !this.isInteractiveDragBlocker(target);
+    };
+  }
+
+  protected setDraggingState(list: HTMLElement | null, dragging: boolean): void {
+    this.isDragging = dragging;
+
+    if (list) {
+      this.toggleClasses(list, this.$cls.dragging, dragging);
+    }
+  }
+
   protected scheduleSuppressClick(): void {
     this.clickSuppressor.arm();
   }
@@ -413,7 +473,10 @@ export abstract class CarouselBase extends Controller {
     activeIndex: number,
     maxIndex: number,
     allowedNavIndices: Set<number> | null,
+    boundaryOverrides?: CarouselBoundaryState,
   ): void {
+    const canScroll = boundaryOverrides ? boundaryOverrides.canScroll : maxIndex > 0;
+
     if (!this.hasAttribute('role')) {
       this.setAttribute('role', 'region');
     }
@@ -471,9 +534,13 @@ export abstract class CarouselBase extends Controller {
           );
         }
 
-        el.hidden = maxIndex <= 0;
+        el.hidden = !canScroll;
 
-        const atBoundary = this.isAtBoundary(command, activeIndex, maxIndex);
+        const atBoundary = boundaryOverrides
+          ? command === 'previous'
+            ? !boundaryOverrides.canPrev
+            : !boundaryOverrides.canNext
+          : this.isAtBoundary(command, activeIndex, maxIndex);
 
         el.classList.toggle('z-invisible', atBoundary);
 
@@ -498,7 +565,7 @@ export abstract class CarouselBase extends Controller {
       const isActive = resolvedIdx === activeIndex;
       const targetSlide = slides[resolvedIdx];
       const isHidden =
-        maxIndex <= 0 ||
+        !canScroll ||
         resolvedIdx > maxIndex ||
         (allowedNavIndices !== null && !allowedNavIndices.has(resolvedIdx));
 
@@ -542,7 +609,7 @@ export abstract class CarouselBase extends Controller {
     }
 
     for (const nav of navLists) {
-      nav.hidden = maxIndex <= 0;
+      nav.hidden = !canScroll;
     }
   }
 
