@@ -3471,6 +3471,8 @@
   .z-toast[data-mounted='true'][data-expanded='true'] {
     --z-toast-base-y: calc(var(--z-toast-dir) * var(--z-toast-offset));
     --z-toast-scale: 1;
+  }
+  .z-toast[data-mounted='true'][data-expanded='true'][data-front='false'] {
     height: var(--z-toast-initial-height, auto);
   }
   .z-toast[data-mounted='true'][data-expanded='true'] > * {
@@ -3599,6 +3601,7 @@
     padding: 0.25rem 0.625rem;
     font-size: calc(var(--z-global-font-size) / 1.25);
     line-height: 1.25;
+    text-decoration: none;
   }
   .z-toast-close {
     display: inline-flex;

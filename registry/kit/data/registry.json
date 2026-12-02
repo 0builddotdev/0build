@@ -1843,7 +1843,7 @@
     {
       "component": "toast",
       "name": "--z-toast-initial-height",
-      "scope": ".z-toast[data-mounted='true'][data-expanded='true']"
+      "scope": ".z-toast[data-mounted='true'][data-expanded='true'][data-front='false']"
     },
     {
       "component": "toast",
@@ -3491,7 +3491,7 @@
       "scope": ".z-tag"
     }
   ],
-  "generatedAt": "2026-12-02T07:30:31+08:00",
+  "generatedAt": "2026-12-02T09:11:02+08:00",
   "icons": [
     {
       "key": "arrow-down",

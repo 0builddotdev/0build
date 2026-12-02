@@ -211,7 +211,7 @@
       "file": "src/css/kit-components/toaster.css",
       "kind": "hook",
       "name": "--z-toast-initial-height",
-      "scope": ".z-toast[data-mounted='true'][data-expanded='true']",
+      "scope": ".z-toast[data-mounted='true'][data-expanded='true'][data-front='false']",
       "syntax": ""
     },
     {

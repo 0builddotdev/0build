@@ -4,7 +4,7 @@
     "aria": [],
     "notes": [
       "The toaster group is a `role=\"region\"` list with a localized `aria-label` (`Notifications` by default); each toast is a `role=\"status\"` listitem with `aria-live=\"polite\"` (`assertive` for danger and warning).",
-      "Close, action, and cancel buttons are real buttons with localized labels and visible focus outlines."
+      "Close, action, and cancel controls are native `<button>` elements (or `<a href>` links when `href` is set on `action`/`cancel`) with localized labels and visible focus outlines."
     ]
   },
   "attributes": [],
@@ -20,13 +20,13 @@
     {
       "appliesTo": ".z-toaster",
       "class": ".z-toast-action",
-      "description": "Primary action button of the toast.",
+      "description": "Primary action button or link (`a[href]`) of the toast.",
       "role": "element"
     },
     {
       "appliesTo": ".z-toaster",
       "class": ".z-toast-actions",
-      "description": "Row holding the action and cancel buttons.",
+      "description": "Row holding the action and cancel controls.",
       "role": "element"
     },
     {
@@ -38,7 +38,7 @@
     {
       "appliesTo": ".z-toaster",
       "class": ".z-toast-cancel",
-      "description": "Cancel button of the toast.",
+      "description": "Cancel button or link (`a[href]`) of the toast.",
       "role": "element"
     },
     {
@@ -216,7 +216,7 @@
       "file": "src/css/kit-components/toaster.css",
       "kind": "hook",
       "name": "--z-toast-initial-height",
-      "scope": ".z-toast[data-mounted='true'][data-expanded='true']",
+      "scope": ".z-toast[data-mounted='true'][data-expanded='true'][data-front='false']",
       "syntax": "<length>"
     },
     {
@@ -735,6 +735,7 @@
   ],
   "notes": [
     "Toasts are created imperatively (`zToast.success('Saved')`); the toaster group is created on demand and appended to `body`, so no markup is required. The toast pack exposes `window.zToast`.",
+    "Setting `href` on `action` or `cancel` renders a native `<a>` link (supporting `target` and `rel`, defaulting `rel` to `noopener noreferrer` for `target=\"_blank\"`) while still running `onClick` and dismissing unless prevented.",
     "Collapsed stacks peek by `--z-toaster-peek` per item and scale down by 5% per depth; hovering or focusing the group expands it.",
     "Auto-dismiss timers pause while the group is expanded or hovered, or the page is hidden; `loading` toasts never auto-dismiss. Default duration is 4000 ms (danger 6000 ms).",
     "Toasts can be swiped away along the group's edge direction; `dismissible: false` or interactive content under the pointer blocks the swipe.",

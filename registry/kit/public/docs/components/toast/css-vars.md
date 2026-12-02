@@ -14,7 +14,7 @@
 | `--z-toast-dir` | `-1` | `.z-toast` | `transform` | Stacking direction: `-1` for bottom groups, `1` for top groups. |
 | `--z-toast-front-height` | `auto` | `.z-toast[data-mounted='true'][data-expanded='false'][data-front='false']` | `height` | Set by the singleton: measured height of the front toast, used to clip stacked toasts behind it. |
 | `--z-toast-index` | `0` | `.z-toast` | `transform`, `z-index` | Set by the singleton: depth of the toast in the stack (0 = front); drives stacking order, peek offset, and scale. |
-| `--z-toast-initial-height` | `auto` | `.z-toast[data-mounted='true'][data-expanded='true']` | `height` | Set by the singleton: measured natural height of the toast, restored when the stack expands. |
+| `--z-toast-initial-height` | `auto` | `.z-toast[data-mounted='true'][data-expanded='true'][data-front='false']` | `height` | Set by the singleton: measured natural height of the toast, restored when the stack expands. |
 | `--z-toast-offset` | `0px` | `.z-toast` | `transform` | Set by the singleton: expanded-stack offset of the toast from the group edge. |
 | `--z-toast-padding` | `0.875rem 1rem` | `.z-toast` | `padding` | Inner padding of a toast. |
 | `--z-toast-radius` | `var(--z-global-radius)` | `.z-toast` | `border-radius` | Corner radius of a toast. |

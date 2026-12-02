@@ -38,6 +38,9 @@ export type ZToastPart =
 
 export interface ZToastAction {
   label: string;
+  href?: string;
+  target?: string;
+  rel?: string;
   onClick?: (event: MouseEvent, id: string) => void | boolean;
   cls?: string;
   stl?: string;
@@ -144,6 +147,7 @@ interface ToastRecord {
   options: ZToastOptions;
   el: HTMLLIElement;
   measuredHeight: number;
+  measuredWidth: number;
   duration: number;
   remainingMs: number;
   startedAt: number | null;
@@ -577,18 +581,30 @@ function getOrCreateGroup(position: ZToastPosition): ToasterGroup {
           continue;
         }
 
-        const isExpanded = target.getAttribute('data-expanded') === 'true';
         const isFront = target.getAttribute('data-front') === 'true';
+        const boxSize = Array.isArray(entry.borderBoxSize) ? entry.borderBoxSize[0] : undefined;
+        const width =
+          boxSize && boxSize.inlineSize > 0 ? boxSize.inlineSize : getUntransformedWidth(target);
+        const height =
+          boxSize && boxSize.blockSize > 0 ? boxSize.blockSize : getUntransformedHeight(target);
 
-        if (!isExpanded && !isFront) {
-          continue;
-        }
+        if (isFront) {
+          if (width > 0) {
+            record.measuredWidth = width;
+          }
 
-        const height = target.getBoundingClientRect().height;
+          if (height > 0 && Math.abs(height - record.measuredHeight) > 0.5) {
+            record.measuredHeight = height;
+            changed = true;
+          }
+        } else if (width > 0 && Math.abs(width - record.measuredWidth) > 0.5) {
+          record.measuredWidth = width;
+          const nextHeight = measureRecordHeight(record);
 
-        if (height > 0 && Math.abs(height - record.measuredHeight) > 0.5) {
-          record.measuredHeight = height;
-          changed = true;
+          if (Math.abs(nextHeight - record.measuredHeight) > 0.5) {
+            record.measuredHeight = nextHeight;
+            changed = true;
+          }
         }
       }
 
@@ -839,16 +855,39 @@ function createActionButton(
   record: ToastRecord,
   clsMap: Partial<Record<ZToastPart, string>>,
   stlMap: Partial<Record<ZToastPart, string>>,
-): HTMLButtonElement {
-  const btn = document.createElement('button');
+): HTMLButtonElement | HTMLAnchorElement {
+  const href = typeof action.href === 'string' ? action.href.trim() : '';
+  let el: HTMLButtonElement | HTMLAnchorElement;
 
-  btn.type = 'button';
-  btn.className = joinClasses(DEFAULT_CLS[kind], globalConfig.cls[kind], clsMap[kind], action.cls);
-  btn.style.cssText = joinStyles(globalConfig.stl[kind], stlMap[kind], action.stl);
-  btn.setAttribute('data-part', kind);
-  btn.textContent = action.label;
+  if (href) {
+    const link = document.createElement('a');
 
-  btn.addEventListener('click', event => {
+    link.href = href;
+
+    if (action.target) {
+      link.target = action.target;
+    }
+
+    const rel = action.rel ?? (action.target === '_blank' ? 'noopener noreferrer' : undefined);
+
+    if (rel) {
+      link.rel = rel;
+    }
+
+    el = link;
+  } else {
+    const btn = document.createElement('button');
+
+    btn.type = 'button';
+    el = btn;
+  }
+
+  el.className = joinClasses(DEFAULT_CLS[kind], globalConfig.cls[kind], clsMap[kind], action.cls);
+  el.style.cssText = joinStyles(globalConfig.stl[kind], stlMap[kind], action.stl);
+  el.setAttribute('data-part', kind);
+  el.textContent = action.label;
+
+  (el as HTMLElement).addEventListener('click', event => {
     const result = action.onClick?.(event, record.id);
 
     if (result !== false && !event.defaultPrevented && record.dismissible) {
@@ -856,7 +895,7 @@ function createActionButton(
     }
   });
 
-  return btn;
+  return el;
 }
 
 function attachSwipeHandlers(record: ToastRecord): void {
@@ -1022,8 +1061,52 @@ function attachSwipeHandlers(record: ToastRecord): void {
   el.addEventListener('pointercancel', event => finishSwipe(event, true));
 }
 
+function getUntransformedHeight(el: HTMLElement): number {
+  const style = window.getComputedStyle(el);
+
+  if (style.boxSizing === 'border-box') {
+    const computedHeight = parseFloat(style.height);
+
+    if (Number.isFinite(computedHeight) && computedHeight > 0) {
+      return computedHeight;
+    }
+  }
+
+  return el.offsetHeight;
+}
+
+function getUntransformedWidth(el: HTMLElement): number {
+  const style = window.getComputedStyle(el);
+
+  if (style.boxSizing === 'border-box') {
+    const computedWidth = parseFloat(style.width);
+
+    if (Number.isFinite(computedWidth) && computedWidth > 0) {
+      return computedWidth;
+    }
+  }
+
+  return el.offsetWidth;
+}
+
 function measureRecordHeight(record: ToastRecord): number {
-  const height = record.el.getBoundingClientRect().height;
+  const el = record.el;
+  const isConstrained =
+    el.getAttribute('data-front') === 'false' || el.getAttribute('data-expanded') === 'true';
+  let height: number;
+
+  if (isConstrained) {
+    const prevHeight = el.style.height;
+    const prevTransition = el.style.transition;
+
+    el.style.transition = 'none';
+    el.style.height = 'auto';
+    height = getUntransformedHeight(el);
+    el.style.height = prevHeight;
+    el.style.transition = prevTransition;
+  } else {
+    height = getUntransformedHeight(el);
+  }
 
   return height > 0 ? height : record.measuredHeight;
 }
@@ -1077,6 +1160,7 @@ function mountOrUpdateToast(id: string, options: ZToastOptions, forceUpdate: boo
 
     renderToastContents(existing);
     existing.measuredHeight = measureRecordHeight(existing);
+    existing.measuredWidth = getUntransformedWidth(existing.el);
     recalculateGroupLayout(activeGroup);
     startItemTimer(existing, activeGroup);
 
@@ -1098,6 +1182,7 @@ function mountOrUpdateToast(id: string, options: ZToastOptions, forceUpdate: boo
     options: { ...options, id },
     el,
     measuredHeight: 0,
+    measuredWidth: 0,
     duration,
     remainingMs: duration,
     startedAt: null,
@@ -1122,6 +1207,7 @@ function mountOrUpdateToast(id: string, options: ZToastOptions, forceUpdate: boo
   }
 
   record.measuredHeight = measureRecordHeight(record);
+  record.measuredWidth = getUntransformedWidth(record.el);
   recalculateGroupLayout(group);
 
   window.requestAnimationFrame(() => {

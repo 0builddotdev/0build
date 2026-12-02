@@ -1940,7 +1940,7 @@ Default `cls` target: `default`. Default `stl` target: `host-inner`.
 | `--z-toast-dir` | `-1` | `.z-toast` | `transform` | Stacking direction: `-1` for bottom groups, `1` for top groups. |
 | `--z-toast-front-height` | `auto` | `.z-toast[data-mounted='true'][data-expanded='false'][data-front='false']` | `height` | Set by the singleton: measured height of the front toast, used to clip stacked toasts behind it. |
 | `--z-toast-index` | `0` | `.z-toast` | `transform`, `z-index` | Set by the singleton: depth of the toast in the stack (0 = front); drives stacking order, peek offset, and scale. |
-| `--z-toast-initial-height` | `auto` | `.z-toast[data-mounted='true'][data-expanded='true']` | `height` | Set by the singleton: measured natural height of the toast, restored when the stack expands. |
+| `--z-toast-initial-height` | `auto` | `.z-toast[data-mounted='true'][data-expanded='true'][data-front='false']` | `height` | Set by the singleton: measured natural height of the toast, restored when the stack expands. |
 | `--z-toast-offset` | `0px` | `.z-toast` | `transform` | Set by the singleton: expanded-stack offset of the toast from the group edge. |
 | `--z-toast-padding` | `0.875rem 1rem` | `.z-toast` | `padding` | Inner padding of a toast. |
 | `--z-toast-radius` | `var(--z-global-radius)` | `.z-toast` | `border-radius` | Corner radius of a toast. |
@@ -1998,10 +1998,10 @@ Default `cls` target: `default`. Default `stl` target: `host-inner`.
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |
 | `.z-toast` | `root` | `.z-toaster` | Root class of a single toast (`li`); absolutely positioned in the stack with enter/leave transitions. |
-| `.z-toast-action` | `element` | `.z-toaster` | Primary action button of the toast. |
-| `.z-toast-actions` | `element` | `.z-toaster` | Row holding the action and cancel buttons. |
+| `.z-toast-action` | `element` | `.z-toaster` | Primary action button or link (`a[href]`) of the toast. |
+| `.z-toast-actions` | `element` | `.z-toaster` | Row holding the action and cancel controls. |
 | `.z-toast-blur` | `modifier` | `.z-toaster` | Applies a backdrop blur and a slightly translucent background to one toast. |
-| `.z-toast-cancel` | `element` | `.z-toaster` | Cancel button of the toast. |
+| `.z-toast-cancel` | `element` | `.z-toaster` | Cancel button or link (`a[href]`) of the toast. |
 | `.z-toast-close` | `element` | `.z-toaster` | Close button in the top inline-end corner, shown when `closeButton` is enabled. |
 | `.z-toast-content` | `element` | `.z-toaster` | Column holding the title and description. |
 | `.z-toast-description` | `element` | `.z-toaster` | Muted secondary line under the title. |
@@ -2014,11 +2014,12 @@ Default `cls` target: `default`. Default `stl` target: `host-inner`.
 
 > The toaster group is a `role="region"` list with a localized `aria-label` (`Notifications` by default); each toast is a `role="status"` listitem with `aria-live="polite"` (`assertive` for danger and warning).
 
-> Close, action, and cancel buttons are real buttons with localized labels and visible focus outlines.
+> Close, action, and cancel controls are native `<button>` elements (or `<a href>` links when `href` is set on `action`/`cancel`) with localized labels and visible focus outlines.
 
 ## Notes
 
 - Toasts are created imperatively (`zToast.success('Saved')`); the toaster group is created on demand and appended to `body`, so no markup is required. The toast pack exposes `window.zToast`.
+- Setting `href` on `action` or `cancel` renders a native `<a>` link (supporting `target` and `rel`, defaulting `rel` to `noopener noreferrer` for `target="_blank"`) while still running `onClick` and dismissing unless prevented.
 - Collapsed stacks peek by `--z-toaster-peek` per item and scale down by 5% per depth; hovering or focusing the group expands it.
 - Auto-dismiss timers pause while the group is expanded or hovered, or the page is hidden; `loading` toasts never auto-dismiss. Default duration is 4000 ms (danger 6000 ms).
 - Toasts can be swiped away along the group's edge direction; `dismissible: false` or interactive content under the pointer blocks the swipe.
