@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  0build 0.8.6 boilerplate
+  0build 0.8.8 boilerplate
   ========================
 
   LOAD ORDER / DEPENDENCIES
@@ -47,19 +47,19 @@
     <!-- REQUIRED: Base stylesheet -->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/css/kit.min.css"
+      href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.8/dist/css/kit.min.css"
     />
 
     <!-- OPTIONAL: Charts stylesheet. Only needed if you load the `chart` pack below (z-chart). -->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/css/chart.min.css"
+      href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.8/dist/css/chart.min.css"
     />
 
     <!-- OPTIONAL: Rich Text Editor stylesheet. Only needed if you load the `rte` pack below (z-rte). -->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/css/rte.min.css"
+      href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.8/dist/css/rte.min.css"
     />
 
     <!-- Theme bootstrap (inline, runs before first paint) -->
@@ -85,13 +85,13 @@
 
     <!-- REQUIRED: Core. Load first, in <head>. Contains Lit, FloatingUI, and the shared building blocks (Base, Hwc, Controller, InputMixin, DropdownMixin, randomString, parseOptions) that essentials and every pack import via window.z* globals. -->
     <script
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/core.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.8/dist/js/core.iife.js"
       type="module"
     ></script>
 
     <!-- REQUIRED (in practice): Essentials. Must load AFTER core. Includes z-dialog, z-drawer, z-drop, z-accordion, z-switcher, z-lsh, tooltips, [data-toggle] and [data-dismiss] handling. Also exposes zDialog, zAnimation, zCss, zGesture and zSvg, which most packs below depend on. Skipping it will break those packs. -->
     <script
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/essentials.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.8/dist/js/essentials.iife.js"
       type="module"
     ></script>
   </head>
@@ -111,7 +111,7 @@
 
     <!-- OPTIONAL: Runtime (JIT CSS). Separate track from the JS bundles: it has no dependencies on core or essentials, and nothing depends on it. -->
     <script
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/runtime.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.8/dist/js/runtime.iife.js"
       type="module"
     ></script>
 
@@ -123,73 +123,73 @@
 
     <!-- Toast notifications: window.zToast -->
     <script
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/toast.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.8/dist/js/pack/toast.iife.js"
       type="module"
     ></script>
 
     <!-- Select dropdown: z-select -->
     <script
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/select.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.8/dist/js/pack/select.iife.js"
       type="module"
     ></script>
 
     <!-- Command palette: z-cmd (self-contained, doesn't need the select pack) -->
     <script
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/cmd.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.8/dist/js/pack/cmd.iife.js"
       type="module"
     ></script>
 
     <!-- Date & time: z-calendar, z-input-date, z-input-time -->
     <script
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/date.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.8/dist/js/pack/date.iife.js"
       type="module"
     ></script>
 
     <!-- Specialty inputs: z-input-pin, z-input-range, z-input-tag, z-kv -->
     <script
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/inputs.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.8/dist/js/pack/inputs.iife.js"
       type="module"
     ></script>
 
     <!-- Carousels: z-slider, z-slideshow -->
     <script
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/carousel.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.8/dist/js/pack/carousel.iife.js"
       type="module"
     ></script>
 
     <!-- Lightbox: z-lightbox -->
     <script
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/lightbox.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.8/dist/js/pack/lightbox.iife.js"
       type="module"
     ></script>
 
     <!-- Scroll helpers: z-sticky, z-scrollspy -->
     <script
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/scroll.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.8/dist/js/pack/scroll.iife.js"
       type="module"
     ></script>
 
     <!-- List tools: z-filter, z-sortable -->
     <script
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/lists.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.8/dist/js/pack/lists.iife.js"
       type="module"
     ></script>
 
     <!-- Icons: z-icon + Lucide (window.zLucide). Core-only dependency. -->
     <script
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/icon.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.8/dist/js/pack/icon.iife.js"
       type="module"
     ></script>
 
     <!-- Charts: z-chart + ApexCharts (window.zApexCharts). Pair with chart.min.css above. -->
     <script
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/chart.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.8/dist/js/pack/chart.iife.js"
       type="module"
     ></script>
 
     <!-- Rich text editor: z-rte (TipTap). Pair with rte.min.css above. -->
     <script
-      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.6/dist/js/pack/rte.iife.js"
+      src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.8/dist/js/pack/rte.iife.js"
       type="module"
     ></script>
   </body>
