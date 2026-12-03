@@ -13,12 +13,10 @@
 The Input Date component is a web component built from scratch to allow users to easily select date and time. To get started, simply use the `<z-input-date>` markup in your HTML code.
 
 ```html
-<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
-  <z-input-date
-    cls="z-input-fake justify-between"
-    stl="dropdown: z-index\: 1020"
-  ></z-input-date>
-</div>
+<z-input-date
+  cls="z-input-fake justify-between"
+  stl="dropdown: z-index\: 1020"
+></z-input-date>
 ```
 
 ### Capturing values
@@ -38,16 +36,14 @@ There are several ways to capture values from the `<z-input-date>` component. Th
 To prepopulate the Input Date component with an existing value, simply pass the `value` attribute with a `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM` format. To prepopulate with current date and time, just use the `today` attribute and it will automatically set the current date and time as the default value.
 
 ```html
-<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
-  <z-input-date
-    cls="z-input-fake justify-between"
-    stl="dropdown: z-index\: 1020"
-    value="2023-06-30T20:00"
-    with-time
-  ></z-input-date>
-</div>
+<z-input-date
+  cls="z-input-fake justify-between"
+  stl="dropdown: z-index\: 1020"
+  value="2023-06-30T20:00"
+  with-time
+></z-input-date>
 
-<div class="[h] mt" style="--h: calc(var(--z-global-font-size) * 2.5); --mt: 4">
+<div class="mt" style="--mt: 4">
   <z-input-date
     cls="z-input-fake justify-between"
     stl="dropdown: z-index\: 1020"
@@ -70,34 +66,26 @@ To customize the display format, you can use the following parsing tokens and pa
 There are several size modifiers available. Just add one of the following classes to the `cls` attribute to make the input smaller or larger.
 
 ```html
-<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2)">
-  <z-input-date
-    cls="z-input-fake z-form-xsmall justify-between"
-    stl="dropdown: z-index\: 1020"
-  ></z-input-date>
-</div>
+<z-input-date
+  cls="z-input-fake z-form-xsmall justify-between"
+  stl="dropdown: z-index\: 1020"
+></z-input-date>
 
-<div
-  class="mt [h]"
-  style="--mt: 4; --h: calc(var(--z-global-font-size) * 2.25)"
->
+<div class="mt" style="--mt: 4">
   <z-input-date
     cls="z-input-fake z-form-small justify-between"
     stl="dropdown: z-index\: 1020"
   ></z-input-date>
 </div>
 
-<div
-  class="mt [h]"
-  style="--mt: 4; --h: calc(var(--z-global-font-size) * 2.75)"
->
+<div class="mt" style="--mt: 4">
   <z-input-date
     cls="z-input-fake z-form-medium justify-between"
     stl="dropdown: z-index\: 1020"
   ></z-input-date>
 </div>
 
-<div class="mt [h]" style="--mt: 4; --h: calc(var(--z-global-font-size) * 3)">
+<div class="mt" style="--mt: 4">
   <z-input-date
     cls="z-input-fake z-form-large justify-between"
     stl="dropdown: z-index\: 1020"
@@ -110,13 +98,11 @@ There are several size modifiers available. Just add one of the following classe
 To prevent user input, add the `disabled` attribute to the `<z-input-date>` element. This will disable the component, making it impossible for users to enter or modify its value.
 
 ```html
-<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
-  <z-input-date
-    cls="z-input-fake justify-between"
-    stl="dropdown: z-index\: 1020"
-    disabled
-  ></z-input-date>
-</div>
+<z-input-date
+  cls="z-input-fake justify-between"
+  stl="dropdown: z-index\: 1020"
+  disabled
+></z-input-date>
 ```
 
 ### Error state
@@ -131,25 +117,13 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
   >
     Date
   </label>
-  <div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
     <z-input-date
-      cls="z-input-fake z-form-danger justify-between"
-      stl="dropdown: z-index\: 1020"
-    ></z-input-date>
-  </div>
+    cls="z-input-fake z-form-danger justify-between"
+    stl="dropdown: z-index\: 1020"
+  ></z-input-date>
   <p class="z-form-help color" style="--color: var(--z-danger)">
     This field is required.
   </p>
-</div>
-```
-
-### Preventing layout shift
-
-When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.
-
-```html
-<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
-  <z-input-date>...</z-input-date>
 </div>
 ```
 
@@ -352,6 +326,7 @@ Default `cls` target: `button`. Default `stl` target: `button`.
 
 - Calendar attributes (`min`, `max`, `disabled-dates`, `marked-dates`, `jumpable`, `lang`, …) apply here through the shared calendar base.
 - The dropdown positions with Floating UI; `floating` tunes offset/shift.
+- Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed.
 
 ## Guides
 

@@ -938,7 +938,8 @@
   "methods": [],
   "notes": [
     "The dropdown teleports and positions with Floating UI; `floating` tunes offset/shift.",
-    "Insert flow: with `send-url`, the term is POSTed and the response must validate as an option item; on any failure a local option is created from the term."
+    "Insert flow: with `send-url`, the term is POSTed and the response must validate as an option item; on any failure a local option is created from the term.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed."
   ],
   "parts": {
     "defaultClsTarget": "button",

@@ -66,11 +66,16 @@
   },
   "keyboard": [
     {
-      "keys": ["ArrowLeft", "ArrowRight"],
+      "keys": [
+        "ArrowLeft",
+        "ArrowRight"
+      ],
       "action": "Move between fields."
     },
     {
-      "keys": ["Backspace"],
+      "keys": [
+        "Backspace"
+      ],
       "action": "Clears the current field and steps back."
     }
   ],
@@ -80,7 +85,11 @@
   ],
   "notes": [
     "Typing auto-advances to the next field; the joined value submits through the hidden form input and fires `change` plus `complete`.",
-    "Add `.z-input-pin-separated` for boxed, spaced fields."
+    "Add `.z-input-pin-separated` for boxed, spaced fields.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed."
   ],
-  "related": ["input-tag", "input-time"]
+  "related": [
+    "input-tag",
+    "input-time"
+  ]
 }

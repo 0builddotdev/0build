@@ -13,9 +13,7 @@
 The Input Time component is a web component built from scratch to allow users to easily select time in a 12-hour format, while outputting the selected time in a 24-hour format. To get started, simply use the `<z-input-time>` markup in your HTML code.
 
 ```html
-<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
-  <z-input-time></z-input-time>
-</div>
+<z-input-time></z-input-time>
 ```
 
 ### Capturing values
@@ -35,11 +33,9 @@ There are several ways to capture values from the `<z-input-time>` component. Th
 To prepopulate the Input Time component with an existing value, simply pass the `value` attribute with a 24-hour time format. To prepopulate with current time, just use the `now` attribute and it will automatically set the current time as the default value.
 
 ```html
-<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
-  <z-input-time value="20:00"></z-input-time>
-</div>
+<z-input-time value="20:00"></z-input-time>
 
-<div class="[h] mt" style="--h: calc(var(--z-global-font-size) * 2.5); --mt: 4">
+<div class="mt" style="--mt: 4">
   <z-input-time now></z-input-time>
 </div>
 ```
@@ -49,25 +45,17 @@ To prepopulate the Input Time component with an existing value, simply pass the 
 There are several size modifiers available. Just add one of the following classes to the `cls` attribute to make the input smaller or larger.
 
 ```html
-<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2)">
-  <z-input-time cls="z-input-time z-form-xsmall"></z-input-time>
-</div>
+<z-input-time cls="z-input-time z-form-xsmall"></z-input-time>
 
-<div
-  class="mt [h]"
-  style="--mt: 4; --h: calc(var(--z-global-font-size) * 2.25)"
->
+<div class="mt" style="--mt: 4">
   <z-input-time cls="z-input-time z-form-small"></z-input-time>
 </div>
 
-<div
-  class="mt [h]"
-  style="--mt: 4; --h: calc(var(--z-global-font-size) * 2.75)"
->
+<div class="mt" style="--mt: 4">
   <z-input-time cls="z-input-time z-form-medium"></z-input-time>
 </div>
 
-<div class="mt [h]" style="--mt: 4; --h: calc(var(--z-global-font-size) * 3)">
+<div class="mt" style="--mt: 4">
   <z-input-time cls="z-input-time z-form-large"></z-input-time>
 </div>
 ```
@@ -77,9 +65,7 @@ There are several size modifiers available. Just add one of the following classe
 To prevent user input, add the `disabled` attribute to the `<z-input-time>` element. This will disable all input fields, making it impossible for users to enter or modify time.
 
 ```html
-<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
-  <z-input-time disabled></z-input-time>
-</div>
+<z-input-time disabled></z-input-time>
 ```
 
 ### Error state
@@ -94,10 +80,7 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
   >
     Time
   </label>
-  <div
-    class="z-form-controls [h]"
-    style="--h: calc(var(--z-global-font-size) * 2.5)"
-  >
+  <div class="z-form-controls">
     <z-input-time
       cls="container: z-input-time; input: z-input z-form-danger; meridiem-button: z-input-fake z-form-danger"
     ></z-input-time>
@@ -105,16 +88,6 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
   <p class="z-form-help color" style="--color: var(--z-danger)">
     This field is required.
   </p>
-</div>
-```
-
-### Preventing layout shift
-
-When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.
-
-```html
-<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
-  <z-input-time>...</z-input-time>
 </div>
 ```
 
@@ -282,6 +255,7 @@ Default `cls` target: `container`. Default `stl` target: `container`.
 
 - Typing two digits auto-advances to the next segment; the meridiem toggle cycles AM/PM in 12h mode.
 - Times outside `min`/`max` mark the field invalid and show the `invalid-time` message.
+- Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed.
 
 ## Guides
 

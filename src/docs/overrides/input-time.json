@@ -60,15 +60,25 @@
   },
   "keyboard": [
     {
-      "keys": ["ArrowUp", "ArrowDown"],
+      "keys": [
+        "ArrowUp",
+        "ArrowDown"
+      ],
       "action": "Increments/decrements the focused hour or minute (wrapping)."
     },
     {
-      "keys": ["PageUp", "PageDown"],
+      "keys": [
+        "PageUp",
+        "PageDown"
+      ],
       "action": "Larger steps: ±1 hour, ±15 minutes."
     },
     {
-      "keys": ["ArrowUp", "ArrowDown", "Space"],
+      "keys": [
+        "ArrowUp",
+        "ArrowDown",
+        "Space"
+      ],
       "action": "Toggles AM/PM.",
       "when": "The meridiem button is focused (12h clock)."
     }
@@ -79,7 +89,11 @@
   ],
   "notes": [
     "Typing two digits auto-advances to the next segment; the meridiem toggle cycles AM/PM in 12h mode.",
-    "Times outside `min`/`max` mark the field invalid and show the `invalid-time` message."
+    "Times outside `min`/`max` mark the field invalid and show the `invalid-time` message.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed."
   ],
-  "related": ["input-date", "input-pin"]
+  "related": [
+    "input-date",
+    "input-pin"
+  ]
 }

@@ -865,7 +865,8 @@
   "methods": [],
   "notes": [
     "Clicking the track moves the nearest knob; dragging suppresses the follow-up click.",
-    "In range mode the knobs cannot cross; the fill spans between them."
+    "In range mode the knobs cannot cross; the fill spans between them.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed."
   ],
   "parts": {
     "defaultClsTarget": "host-inner",
@@ -962,7 +963,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"h\" style=\"--h: 10\">\n  <z-input-range></z-input-range>\n</div>\n",
+          "code": "<z-input-range></z-input-range>\n",
           "lang": "html",
           "type": "code"
         }
@@ -979,7 +980,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"h\" style=\"--h: 10\">\n  <z-input-range multiple></z-input-range>\n</div>\n",
+          "code": "<z-input-range multiple></z-input-range>\n",
           "lang": "html",
           "type": "code"
         }
@@ -1013,7 +1014,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"h\" style=\"--h: 10\">\n  <z-input-range value=\"75\"></z-input-range>\n</div>\n\n<div class=\"h mt\" style=\"--h: 10; --mt: 10\">\n  <z-input-range multiple value=\"20,80\"></z-input-range>\n</div>\n",
+          "code": "<z-input-range value=\"75\"></z-input-range>\n\n<div class=\"mt\" style=\"--mt: 10\">\n  <z-input-range multiple value=\"20,80\"></z-input-range>\n</div>\n",
           "lang": "html",
           "type": "code"
         }
@@ -1030,12 +1031,12 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"h\" style=\"--h: 10\">\n  <z-input-range label></z-input-range>\n</div>\n\n<div class=\"h mt\" style=\"--h: 10; --mt: 10\">\n  <z-input-range label=\"kg\"></z-input-range>\n</div>\n",
+          "code": "<z-input-range label></z-input-range>\n\n<div class=\"mt\" style=\"--mt: 10\">\n  <z-input-range label=\"kg\"></z-input-range>\n</div>\n",
           "lang": "html",
           "type": "code"
         },
         {
-          "code": "<div class=\"h\" style=\"--h: 10\">\n  <z-input-range label=\"kg\"></z-input-range>\n</div>\n\n<div class=\"h mt\" style=\"--h: 10; --mt: 10\">\n  <z-input-range label=\"kg\" label-position=\"bottom\"></z-input-range>\n</div>\n",
+          "code": "<z-input-range label=\"kg\"></z-input-range>\n\n<div class=\"mt\" style=\"--mt: 10\">\n  <z-input-range label=\"kg\" label-position=\"bottom\"></z-input-range>\n</div>\n",
           "lang": "html",
           "type": "code"
         }
@@ -1052,7 +1053,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"h\" style=\"--h: 10\">\n  <z-input-range min=\"50\" max=\"75\" label></z-input-range>\n</div>\n",
+          "code": "<z-input-range min=\"50\" max=\"75\" label></z-input-range>\n",
           "lang": "html",
           "type": "code"
         }
@@ -1069,7 +1070,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"h\" style=\"--h: 10\">\n  <z-input-range label step=\"0.5\"></z-input-range>\n</div>\n\n<div class=\"h mt\" style=\"--h: 10; --mt: 10\">\n  <z-input-range label multiple step=\"0.5\"></z-input-range>\n</div>\n",
+          "code": "<z-input-range label step=\"0.5\"></z-input-range>\n\n<div class=\"mt\" style=\"--mt: 10\">\n  <z-input-range label multiple step=\"0.5\"></z-input-range>\n</div>\n",
           "lang": "html",
           "type": "code"
         }
@@ -1086,7 +1087,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"h\" style=\"--h: 10\">\n  <z-input-range disabled value=\"50\"></z-input-range>\n</div>\n",
+          "code": "<z-input-range disabled value=\"50\"></z-input-range>\n",
           "lang": "html",
           "type": "code"
         }
@@ -1095,23 +1096,6 @@
       "id": "08-disable-input",
       "order": 8,
       "title": "Disable input"
-    },
-    {
-      "blocks": [
-        {
-          "md": "When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.",
-          "type": "text"
-        },
-        {
-          "code": "<div class=\"h\" style=\"--h: 10\">\n    <z-input-range name=\"range\"></z-input-range>\n</div>\n",
-          "lang": "html",
-          "type": "code"
-        }
-      ],
-      "description": "When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.",
-      "id": "09-preventing-layout-shift",
-      "order": 9,
-      "title": "Preventing layout shift"
     }
   ],
   "related": [

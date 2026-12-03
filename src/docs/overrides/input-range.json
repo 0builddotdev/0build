@@ -94,15 +94,26 @@
   },
   "keyboard": [
     {
-      "keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"],
+      "keys": [
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown"
+      ],
       "action": "Adjusts the focused knob by one step."
     },
     {
-      "keys": ["PageUp", "PageDown"],
+      "keys": [
+        "PageUp",
+        "PageDown"
+      ],
       "action": "Adjusts the focused knob by ten steps."
     },
     {
-      "keys": ["Home", "End"],
+      "keys": [
+        "Home",
+        "End"
+      ],
       "action": "Jumps to the minimum (low knob: its own minimum) or maximum."
     }
   ],
@@ -112,7 +123,11 @@
   ],
   "notes": [
     "Clicking the track moves the nearest knob; dragging suppresses the follow-up click.",
-    "In range mode the knobs cannot cross; the fill spans between them."
+    "In range mode the knobs cannot cross; the fill spans between them.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed."
   ],
-  "related": ["input-pin", "input-time"]
+  "related": [
+    "input-pin",
+    "input-time"
+  ]
 }

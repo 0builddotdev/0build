@@ -680,7 +680,8 @@
   "methods": [],
   "notes": [
     "Typing auto-advances to the next field; the joined value submits through the hidden form input and fires `change` plus `complete`.",
-    "Add `.z-input-pin-separated` for boxed, spaced fields."
+    "Add `.z-input-pin-separated` for boxed, spaced fields.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed."
   ],
   "parts": {
     "defaultClsTarget": "wrapper",
@@ -749,7 +750,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2.5)\">\n  <z-input-pin></z-input-pin>\n</div>\n",
+          "code": "<z-input-pin></z-input-pin>\n",
           "lang": "html",
           "type": "code"
         }
@@ -783,7 +784,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2.5)\">\n  <z-input-pin length=\"4\"></z-input-pin>\n</div>\n",
+          "code": "<z-input-pin length=\"4\"></z-input-pin>\n",
           "lang": "html",
           "type": "code"
         }
@@ -800,7 +801,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2.5)\">\n  <z-input-pin cls=\"z-input-pin z-input-pin-separated\"></z-input-pin>\n</div>\n",
+          "code": "<z-input-pin cls=\"z-input-pin z-input-pin-separated\"></z-input-pin>\n",
           "lang": "html",
           "type": "code"
         }
@@ -817,7 +818,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2)\">\n  <z-input-pin cls=\"z-input-pin z-form-xsmall\"></z-input-pin>\n</div>\n\n<div\n  class=\"mt [h]\"\n  style=\"--mt: 4; --h: calc(var(--z-global-font-size) * 2.25)\"\n>\n  <z-input-pin cls=\"z-input-pin z-form-small\"></z-input-pin>\n</div>\n\n<div\n  class=\"mt [h]\"\n  style=\"--mt: 4; --h: calc(var(--z-global-font-size) * 2.75)\"\n>\n  <z-input-pin cls=\"z-input-pin z-form-medium\"></z-input-pin>\n</div>\n\n<div class=\"mt [h]\" style=\"--mt: 4; --h: calc(var(--z-global-font-size) * 3)\">\n  <z-input-pin cls=\"z-input-pin z-form-large\"></z-input-pin>\n</div>\n",
+          "code": "<z-input-pin cls=\"z-input-pin z-form-xsmall\"></z-input-pin>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-pin cls=\"z-input-pin z-form-small\"></z-input-pin>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-pin cls=\"z-input-pin z-form-medium\"></z-input-pin>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-pin cls=\"z-input-pin z-form-large\"></z-input-pin>\n</div>\n",
           "lang": "html",
           "type": "code"
         }
@@ -834,7 +835,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2.5)\">\n  <z-input-pin disabled></z-input-pin>\n</div>\n",
+          "code": "<z-input-pin disabled></z-input-pin>\n",
           "lang": "html",
           "type": "code"
         }
@@ -851,7 +852,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"space-y\" style=\"--space-y: 2\">\n  <label\n    class=\"z-form-label color display-block\"\n    style=\"--color: var(--z-danger)\"\n  >\n    OTP\n  </label>\n  <div\n    class=\"z-form-controls [h]\"\n    style=\"--h: calc(var(--z-global-font-size) * 2.5)\"\n  >\n    <z-input-pin cls=\"z-input-pin z-form-danger\"></z-input-pin>\n  </div>\n  <p class=\"z-form-help color\" style=\"--color: var(--z-danger)\">\n    This field is required.\n  </p>\n</div>\n",
+          "code": "<div class=\"space-y\" style=\"--space-y: 2\">\n  <label\n    class=\"z-form-label color display-block\"\n    style=\"--color: var(--z-danger)\"\n  >\n    OTP\n  </label>\n  <div class=\"z-form-controls\">\n    <z-input-pin cls=\"z-input-pin z-form-danger\"></z-input-pin>\n  </div>\n  <p class=\"z-form-help color\" style=\"--color: var(--z-danger)\">\n    This field is required.\n  </p>\n</div>\n",
           "lang": "html",
           "type": "code"
         }
@@ -860,23 +861,6 @@
       "id": "07-error-state",
       "order": 7,
       "title": "Error state"
-    },
-    {
-      "blocks": [
-        {
-          "md": "When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.",
-          "type": "text"
-        },
-        {
-          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2.5)\">\n  <z-input-pin>...</z-input-pin>\n</div>\n",
-          "lang": "html",
-          "type": "snippet"
-        }
-      ],
-      "description": "When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.",
-      "id": "08-preventing-layout-shift",
-      "order": 8,
-      "title": "Preventing layout shift"
     }
   ],
   "related": [

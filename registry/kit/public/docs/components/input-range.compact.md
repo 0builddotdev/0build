@@ -13,9 +13,7 @@
 Input Range is a web component built from scratch to enable users to easily integrate customizable range sliders. With built-in support for keyboard navigation, ARIA attributes for accessibility, and a minimalist design.
 
 ```html
-<div class="h" style="--h: 10">
-  <z-input-range></z-input-range>
-</div>
+<z-input-range></z-input-range>
 ```
 
 ### Dual range
@@ -23,9 +21,7 @@ Input Range is a web component built from scratch to enable users to easily inte
 To enable dual range functionality (allowing you to select a range with both a minimum and maximum value), simply add the `multiple` attribute to your `<z-input-range>` element. When this attribute is present, the component renders two knobs: one for the minimum value and one for the maximum value.
 
 ```html
-<div class="h" style="--h: 10">
-  <z-input-range multiple></z-input-range>
-</div>
+<z-input-range multiple></z-input-range>
 ```
 
 ### Capturing values
@@ -45,11 +41,9 @@ There are several ways to capture values from the `<z-input-range>` component. T
 Prepopulating the Input Range component is straightforward. Simply pass a value (or values) via the `value` attribute when declaring the component in your HTML.
 
 ```html
-<div class="h" style="--h: 10">
-  <z-input-range value="75"></z-input-range>
-</div>
+<z-input-range value="75"></z-input-range>
 
-<div class="h mt" style="--h: 10; --mt: 10">
+<div class="mt" style="--mt: 10">
   <z-input-range multiple value="20,80"></z-input-range>
 </div>
 ```
@@ -59,21 +53,17 @@ Prepopulating the Input Range component is straightforward. Simply pass a value 
 The `label` attribute allows you to display a label on each knob of the slider. This label can be used to show the current numeric value, or a custom text concatenated with the value.
 
 ```html
-<div class="h" style="--h: 10">
-  <z-input-range label></z-input-range>
-</div>
+<z-input-range label></z-input-range>
 
-<div class="h mt" style="--h: 10; --mt: 10">
+<div class="mt" style="--mt: 10">
   <z-input-range label="kg"></z-input-range>
 </div>
 ```
 
 ```html
-<div class="h" style="--h: 10">
-  <z-input-range label="kg"></z-input-range>
-</div>
+<z-input-range label="kg"></z-input-range>
 
-<div class="h mt" style="--h: 10; --mt: 10">
+<div class="mt" style="--mt: 10">
   <z-input-range label="kg" label-position="bottom"></z-input-range>
 </div>
 ```
@@ -83,9 +73,7 @@ The `label` attribute allows you to display a label on each knob of the slider. 
 The `min` and `max` attributes define the range boundaries of the slider. They determine the lowest and highest possible values that can be selected.
 
 ```html
-<div class="h" style="--h: 10">
-  <z-input-range min="50" max="75" label></z-input-range>
-</div>
+<z-input-range min="50" max="75" label></z-input-range>
 ```
 
 ### Step
@@ -93,11 +81,9 @@ The `min` and `max` attributes define the range boundaries of the slider. They d
 The step attribute determines the interval at which the slider's value increments or decrements. This attribute mimics the behavior of the native HTML `<input type="range">`, ensuring that as you drag or use keyboard navigation, the value snaps to defined increments.
 
 ```html
-<div class="h" style="--h: 10">
-  <z-input-range label step="0.5"></z-input-range>
-</div>
+<z-input-range label step="0.5"></z-input-range>
 
-<div class="h mt" style="--h: 10; --mt: 10">
+<div class="mt" style="--mt: 10">
   <z-input-range label multiple step="0.5"></z-input-range>
 </div>
 ```
@@ -107,19 +93,7 @@ The step attribute determines the interval at which the slider's value increment
 To prevent user input, add the `disabled` attribute to the `<z-input-range>` element. This will disable the component, making it impossible for users to enter or modify value.
 
 ```html
-<div class="h" style="--h: 10">
-  <z-input-range disabled value="50"></z-input-range>
-</div>
-```
-
-### Preventing layout shift
-
-When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.
-
-```html
-<div class="h" style="--h: 10">
-    <z-input-range name="range"></z-input-range>
-</div>
+<z-input-range disabled value="50"></z-input-range>
 ```
 
 ## Attributes
@@ -286,6 +260,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 - Clicking the track moves the nearest knob; dragging suppresses the follow-up click.
 - In range mode the knobs cannot cross; the fill spans between them.
+- Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed.
 
 ## Guides
 

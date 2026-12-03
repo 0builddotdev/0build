@@ -625,7 +625,8 @@
   "methods": [],
   "notes": [
     "Typing two digits auto-advances to the next segment; the meridiem toggle cycles AM/PM in 12h mode.",
-    "Times outside `min`/`max` mark the field invalid and show the `invalid-time` message."
+    "Times outside `min`/`max` mark the field invalid and show the `invalid-time` message.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed."
   ],
   "parts": {
     "defaultClsTarget": "container",

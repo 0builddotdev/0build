@@ -116,12 +116,19 @@
   },
   "keyboard": [
     {
-      "keys": ["ArrowDown", "ArrowUp", "Home", "End"],
+      "keys": [
+        "ArrowDown",
+        "ArrowUp",
+        "Home",
+        "End"
+      ],
       "action": "Move the focused option; Enter/Space selects it.",
       "when": "The dropdown is open."
     },
     {
-      "keys": ["Escape"],
+      "keys": [
+        "Escape"
+      ],
       "action": "Closes the dropdown."
     }
   ],
@@ -131,7 +138,11 @@
   ],
   "notes": [
     "The dropdown teleports and positions with Floating UI; `floating` tunes offset/shift.",
-    "Insert flow: with `send-url`, the term is POSTed and the response must validate as an option item; on any failure a local option is created from the term."
+    "Insert flow: with `send-url`, the term is POSTed and the response must validate as an option item; on any failure a local option is created from the term.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed."
   ],
-  "related": ["input-tag", "command"]
+  "related": [
+    "input-tag",
+    "command"
+  ]
 }

@@ -865,7 +865,8 @@
   "methods": [],
   "notes": [
     "Clicking the track moves the nearest knob; dragging suppresses the follow-up click.",
-    "In range mode the knobs cannot cross; the fill spans between them."
+    "In range mode the knobs cannot cross; the fill spans between them.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed."
   ],
   "parts": {
     "defaultClsTarget": "host-inner",

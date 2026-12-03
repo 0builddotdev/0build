@@ -625,7 +625,8 @@
   "methods": [],
   "notes": [
     "Typing two digits auto-advances to the next segment; the meridiem toggle cycles AM/PM in 12h mode.",
-    "Times outside `min`/`max` mark the field invalid and show the `invalid-time` message."
+    "Times outside `min`/`max` mark the field invalid and show the `invalid-time` message.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed."
   ],
   "parts": {
     "defaultClsTarget": "container",
@@ -714,7 +715,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2.5)\">\n  <z-input-time></z-input-time>\n</div>\n",
+          "code": "<z-input-time></z-input-time>\n",
           "lang": "html",
           "type": "code"
         }
@@ -748,7 +749,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2.5)\">\n  <z-input-time value=\"20:00\"></z-input-time>\n</div>\n\n<div class=\"[h] mt\" style=\"--h: calc(var(--z-global-font-size) * 2.5); --mt: 4\">\n  <z-input-time now></z-input-time>\n</div>\n",
+          "code": "<z-input-time value=\"20:00\"></z-input-time>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-time now></z-input-time>\n</div>\n",
           "lang": "html",
           "type": "code"
         }
@@ -765,7 +766,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2)\">\n  <z-input-time cls=\"z-input-time z-form-xsmall\"></z-input-time>\n</div>\n\n<div\n  class=\"mt [h]\"\n  style=\"--mt: 4; --h: calc(var(--z-global-font-size) * 2.25)\"\n>\n  <z-input-time cls=\"z-input-time z-form-small\"></z-input-time>\n</div>\n\n<div\n  class=\"mt [h]\"\n  style=\"--mt: 4; --h: calc(var(--z-global-font-size) * 2.75)\"\n>\n  <z-input-time cls=\"z-input-time z-form-medium\"></z-input-time>\n</div>\n\n<div class=\"mt [h]\" style=\"--mt: 4; --h: calc(var(--z-global-font-size) * 3)\">\n  <z-input-time cls=\"z-input-time z-form-large\"></z-input-time>\n</div>\n",
+          "code": "<z-input-time cls=\"z-input-time z-form-xsmall\"></z-input-time>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-time cls=\"z-input-time z-form-small\"></z-input-time>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-time cls=\"z-input-time z-form-medium\"></z-input-time>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-time cls=\"z-input-time z-form-large\"></z-input-time>\n</div>\n",
           "lang": "html",
           "type": "code"
         }
@@ -782,7 +783,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2.5)\">\n  <z-input-time disabled></z-input-time>\n</div>\n",
+          "code": "<z-input-time disabled></z-input-time>\n",
           "lang": "html",
           "type": "code"
         }
@@ -799,7 +800,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"space-y\" style=\"--space-y: 2\">\n  <label\n    class=\"z-form-label color display-block\"\n    style=\"--color: var(--z-danger)\"\n  >\n    Time\n  </label>\n  <div\n    class=\"z-form-controls [h]\"\n    style=\"--h: calc(var(--z-global-font-size) * 2.5)\"\n  >\n    <z-input-time\n      cls=\"container: z-input-time; input: z-input z-form-danger; meridiem-button: z-input-fake z-form-danger\"\n    ></z-input-time>\n  </div>\n  <p class=\"z-form-help color\" style=\"--color: var(--z-danger)\">\n    This field is required.\n  </p>\n</div>\n",
+          "code": "<div class=\"space-y\" style=\"--space-y: 2\">\n  <label\n    class=\"z-form-label color display-block\"\n    style=\"--color: var(--z-danger)\"\n  >\n    Time\n  </label>\n  <div class=\"z-form-controls\">\n    <z-input-time\n      cls=\"container: z-input-time; input: z-input z-form-danger; meridiem-button: z-input-fake z-form-danger\"\n    ></z-input-time>\n  </div>\n  <p class=\"z-form-help color\" style=\"--color: var(--z-danger)\">\n    This field is required.\n  </p>\n</div>\n",
           "lang": "html",
           "type": "code"
         }
@@ -808,23 +809,6 @@
       "id": "06-error-state",
       "order": 6,
       "title": "Error state"
-    },
-    {
-      "blocks": [
-        {
-          "md": "When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.",
-          "type": "text"
-        },
-        {
-          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2.5)\">\n  <z-input-time>...</z-input-time>\n</div>\n",
-          "lang": "html",
-          "type": "snippet"
-        }
-      ],
-      "description": "When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.",
-      "id": "07-preventing-layout-shift",
-      "order": 7,
-      "title": "Preventing layout shift"
     }
   ],
   "related": [

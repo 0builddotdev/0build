@@ -716,7 +716,8 @@
   "methods": [],
   "notes": [
     "Calendar attributes (`min`, `max`, `disabled-dates`, `marked-dates`, `jumpable`, `lang`, …) apply here through the shared calendar base.",
-    "The dropdown positions with Floating UI; `floating` tunes offset/shift."
+    "The dropdown positions with Floating UI; `floating` tunes offset/shift.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed."
   ],
   "parts": {
     "defaultClsTarget": "button",
