@@ -425,33 +425,6 @@
     },
     {
       "category": "content",
-      "id": "leader",
-      "kind": "css",
-      "path": "/docs/components/leader",
-      "summary": "Dot-leader fill between a label and a value, as in tables of contents.",
-      "tag": null,
-      "title": "Leader"
-    },
-    {
-      "category": "content",
-      "id": "placeholder",
-      "kind": "css",
-      "path": "/docs/components/placeholder",
-      "summary": "Dashed empty-state box for content that is not yet available.",
-      "tag": null,
-      "title": "Placeholder"
-    },
-    {
-      "category": "feedback",
-      "id": "spinner",
-      "kind": "css",
-      "path": "/docs/components/spinner",
-      "summary": "Animated loading indicator drawn with pure CSS.",
-      "tag": null,
-      "title": "Spinner"
-    },
-    {
-      "category": "content",
       "id": "tag",
       "kind": "css",
       "path": "/docs/components/tag",
@@ -3402,31 +3375,6 @@
       "scope": ".z-comment-title"
     },
     {
-      "component": "leader",
-      "name": "--z-leader-spacing",
-      "scope": ".z-leader-fill::after"
-    },
-    {
-      "component": "placeholder",
-      "name": "--z-placeholder-border-color",
-      "scope": ".z-placeholder"
-    },
-    {
-      "component": "placeholder",
-      "name": "--z-placeholder-border-color-o",
-      "scope": ".z-placeholder"
-    },
-    {
-      "component": "placeholder",
-      "name": "--z-placeholder-margin-bottom",
-      "scope": ".z-placeholder"
-    },
-    {
-      "component": "placeholder",
-      "name": "--z-placeholder-padding",
-      "scope": ".z-placeholder"
-    },
-    {
       "component": "tag",
       "name": "--z-tag-bg",
       "scope": ".z-tag"
@@ -3487,7 +3435,7 @@
       "scope": ".z-tag"
     }
   ],
-  "generatedAt": "2026-12-02T23:00:57+08:00",
+  "generatedAt": "2026-12-02T23:05:07+08:00",
   "icons": [
     {
       "key": "arrow-down",

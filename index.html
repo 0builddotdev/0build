@@ -15,7 +15,113 @@
     <script type="module" src="./dist/js/essentials.iife.js"></script>
   </head>
   <body>
-    <z-calendar jumpable></z-calendar>
+    <main
+      style="
+        max-width: 48rem;
+        margin: 2rem auto;
+        padding: 1.5rem;
+        font-family: system-ui, -apple-system, sans-serif;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      "
+    >
+      <div>
+        <h1 style="margin: 0 0 0.25rem; font-size: 1.25rem">zToast / Toaster Test</h1>
+        <p style="margin: 0; opacity: 0.75; font-size: 0.875rem">
+          Spawn toasts below and hover over them to check for vertical text drift and stack
+          expansion.
+        </p>
+      </div>
+
+      <section style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center">
+        <label style="display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.875rem">
+          Position
+          <select id="toast-position" style="padding: 0.25rem 0.5rem; border-radius: 0.375rem">
+            <option value="bottom-right" selected>bottom-right</option>
+            <option value="bottom-center">bottom-center</option>
+            <option value="bottom-left">bottom-left</option>
+            <option value="top-right">top-right</option>
+            <option value="top-center">top-center</option>
+            <option value="top-left">top-left</option>
+          </select>
+        </label>
+
+        <label style="display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.875rem">
+          <input id="toast-rich" type="checkbox" />
+          Rich Colors
+        </label>
+
+        <label style="display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.875rem">
+          <input id="toast-blur" type="checkbox" />
+          Blur
+        </label>
+
+        <label style="display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.875rem">
+          <input id="toast-sticky" type="checkbox" checked />
+          Sticky (no auto-close)
+        </label>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 0.5rem">
+        <strong style="font-size: 0.8125rem; opacity: 0.75">Hover-Drift &amp; Stack Tests</strong>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem">
+          <button id="btn-short" type="button" class="z-button z-button-default">
+            Single (Short)
+          </button>
+          <button id="btn-tall" type="button" class="z-button z-button-primary">
+            Single (Tall / Multi-line)
+          </button>
+          <button id="btn-stack" type="button" class="z-button z-button-default">
+            Mixed-Height Stack (3)
+          </button>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 0.5rem">
+        <strong style="font-size: 0.8125rem; opacity: 0.75">Update &amp; Promise Tests</strong>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem">
+          <button id="btn-promise" type="button" class="z-button z-button-default">
+            Promise (Loading &rarr; Tall Success)
+          </button>
+          <button id="btn-update-back" type="button" class="z-button z-button-default">
+            Update Back Toast
+          </button>
+          <button id="btn-action-link" type="button" class="z-button z-button-default">
+            Action Link (href)
+          </button>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 0.5rem">
+        <strong style="font-size: 0.8125rem; opacity: 0.75">Statuses &amp; Controls</strong>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem">
+          <button id="btn-success" type="button" class="z-button z-button-default">Success</button>
+          <button id="btn-info" type="button" class="z-button z-button-default">Info</button>
+          <button id="btn-warning" type="button" class="z-button z-button-default">Warning</button>
+          <button id="btn-danger" type="button" class="z-button z-button-default">Danger</button>
+          <button id="btn-dismiss" type="button" class="z-button z-button-default">
+            Dismiss All
+          </button>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 0.375rem">
+        <strong style="font-size: 0.8125rem; opacity: 0.75">Live Hover-Shift Monitor</strong>
+        <pre
+          id="hover-monitor"
+          style="
+            margin: 0;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(128, 128, 128, 0.25);
+            font-size: 0.8125rem;
+            line-height: 1.45;
+            white-space: pre-wrap;
+          "
+        >Spawn a toast and hover over it to measure title top deltaY...</pre>
+      </section>
+    </main>
 
     <script type="module" src="./dist/js/pack/toast.iife.js"></script>
     <script type="module" src="./dist/js/pack/select.iife.js"></script>
@@ -29,5 +135,210 @@
     <script type="module" src="./dist/js/pack/icon.iife.js"></script>
     <script type="module" src="./dist/js/pack/chart.iife.js"></script>
     <script type="module" src="./dist/js/pack/rte.iife.js"></script>
+
+    <script type="module">
+      const toast = window.zToast;
+      const positionEl = document.getElementById('toast-position');
+      const richEl = document.getElementById('toast-rich');
+      const blurEl = document.getElementById('toast-blur');
+      const stickyEl = document.getElementById('toast-sticky');
+      const monitorEl = document.getElementById('hover-monitor');
+
+      const syncConfig = () => {
+        toast.config({
+          position: positionEl.value,
+          richColors: richEl.checked,
+          blur: blurEl.checked,
+          duration: stickyEl.checked ? Number.POSITIVE_INFINITY : 4000,
+        });
+      };
+
+      syncConfig();
+      positionEl.addEventListener('change', syncConfig);
+      richEl.addEventListener('change', syncConfig);
+      blurEl.addEventListener('change', syncConfig);
+      stickyEl.addEventListener('change', syncConfig);
+
+      let counter = 0;
+
+      document.getElementById('btn-short').addEventListener('click', () => {
+        counter += 1;
+        toast(`Short toast #${counter}`);
+      });
+
+      document.getElementById('btn-tall').addEventListener('click', () => {
+        counter += 1;
+        toast.info({
+          title: `Tall multi-line toast #${counter}`,
+          description:
+            'Hover over this toast and watch the title and description text carefully. Before the fix, height shrank by ~4% on hover and pulled the text downward.',
+          action: {
+            label: 'Undo',
+            onClick: () => false,
+          },
+        });
+      });
+
+      document.getElementById('btn-stack').addEventListener('click', () => {
+        counter += 1;
+        toast('First (short)', { description: `Stack item #${counter}` });
+        toast.warning({
+          title: 'Second (tall multi-line)',
+          description:
+            'When hovered, all stacked toasts should expand smoothly to their full natural heights without clipping.',
+          action: {
+            label: 'Inspect',
+            onClick: () => false,
+          },
+        });
+        toast.success({
+          title: 'Third (front toast)',
+          description: 'Front toast stays at height: auto and should have 0px vertical drift.',
+        });
+      });
+
+      document.getElementById('btn-promise').addEventListener('click', () => {
+        toast.promise(
+          new Promise(resolve => {
+            setTimeout(() => resolve({ count: 42 }), 1200);
+          }),
+          {
+            loading: 'Syncing records...',
+            success: data => ({
+              title: `Synced ${data.count} records`,
+              description:
+                'Transitioned from a 1-line loading toast to a taller multi-line success toast. Hover to verify no drift.',
+            }),
+            error: 'Sync failed',
+          },
+        );
+      });
+
+      document.getElementById('btn-update-back').addEventListener('click', () => {
+        const backId = toast.info({
+          title: 'Background toast (will grow)',
+          description: 'Short initial text.',
+        });
+
+        toast.success({
+          title: 'Front toast',
+          description: 'Wait ~400ms, then hover the stack to see the updated back toast height.',
+        });
+
+        setTimeout(() => {
+          toast.update(backId, {
+            title: 'Background toast (updated & taller)',
+            description:
+              'This back toast was updated while collapsed behind the front toast. Expanding on hover should show all three lines cleanly.',
+          });
+        }, 400);
+      });
+
+      document.getElementById('btn-action-link').addEventListener('click', () => {
+        toast.info({
+          title: 'Report exported',
+          description: 'Your CSV is ready to open via a native anchor action.',
+          action: {
+            label: 'Open link',
+            href: '#link-test',
+            target: '_blank',
+          },
+          cancel: {
+            label: 'Dismiss',
+          },
+        });
+      });
+
+      document.getElementById('btn-success').addEventListener('click', () => {
+        toast.success('Saved changes', { description: 'Your preferences were updated.' });
+      });
+
+      document.getElementById('btn-info').addEventListener('click', () => {
+        toast.info('Heads up', { description: 'A new build is available.' });
+      });
+
+      document.getElementById('btn-warning').addEventListener('click', () => {
+        toast.warning('Unsaved draft', { description: 'Save before leaving this page.' });
+      });
+
+      document.getElementById('btn-danger').addEventListener('click', () => {
+        toast.danger('Request failed', { description: 'Server responded with status 500.' });
+      });
+
+      document.getElementById('btn-dismiss').addEventListener('click', () => {
+        toast.dismiss();
+      });
+
+      // Live hover-shift monitor for the front toast
+      const observedToasters = new WeakSet();
+      let baselineMetrics = null;
+      let sampleTimer = null;
+
+      const readFrontMetrics = toaster => {
+        const front = toaster.querySelector('.z-toast[data-front="true"]');
+        if (!front) {
+          return null;
+        }
+        const title = front.querySelector('.z-toast-title') || front;
+        return {
+          expanded: front.getAttribute('data-expanded'),
+          offsetHeight: front.offsetHeight,
+          initialHeightVar: front.style.getPropertyValue('--z-toast-initial-height') || 'unset',
+          titleTop: title.getBoundingClientRect().top,
+        };
+      };
+
+      const attachMonitor = toaster => {
+        if (observedToasters.has(toaster)) {
+          return;
+        }
+        observedToasters.add(toaster);
+
+        toaster.addEventListener('pointerenter', () => {
+          clearTimeout(sampleTimer);
+          const before = readFrontMetrics(toaster);
+          if (!before) {
+            return;
+          }
+          baselineMetrics = before;
+          sampleTimer = setTimeout(() => {
+            const after = readFrontMetrics(toaster);
+            if (!after) {
+              return;
+            }
+            const deltaY = after.titleTop - baselineMetrics.titleTop;
+            monitorEl.textContent = [
+              `State: hovered (data-expanded="${after.expanded}")`,
+              `Front offsetHeight: ${baselineMetrics.offsetHeight}px -> ${after.offsetHeight}px`,
+              `--z-toast-initial-height: ${after.initialHeightVar}`,
+              `Title top: ${baselineMetrics.titleTop.toFixed(2)}px -> ${after.titleTop.toFixed(2)}px (deltaY: ${deltaY.toFixed(2)}px)`,
+            ].join('\n');
+          }, 250);
+        });
+
+        toaster.addEventListener('pointerleave', () => {
+          clearTimeout(sampleTimer);
+          sampleTimer = setTimeout(() => {
+            const after = readFrontMetrics(toaster);
+            if (!after) {
+              return;
+            }
+            const deltaY = baselineMetrics ? after.titleTop - baselineMetrics.titleTop : 0;
+            monitorEl.textContent = [
+              `State: collapsed (data-expanded="${after.expanded}")`,
+              `Front offsetHeight: ${after.offsetHeight}px`,
+              `--z-toast-initial-height: ${after.initialHeightVar}`,
+              `Title top: ${after.titleTop.toFixed(2)}px (deltaY vs pre-hover: ${deltaY.toFixed(2)}px)`,
+            ].join('\n');
+          }, 250);
+        });
+      };
+
+      const bodyObserver = new MutationObserver(() => {
+        document.querySelectorAll('.z-toaster').forEach(attachMonitor);
+      });
+      bodyObserver.observe(document.body, { childList: true });
+      document.querySelectorAll('.z-toaster').forEach(attachMonitor);
+    </script>
   </body>
 </html>

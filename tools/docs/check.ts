@@ -51,7 +51,14 @@ function checkDocs(): void {
 
     const record = buildRecord(source.id, facts, config);
     const dataPath = `${registryDir}/data/components/${source.id}.json`;
-    if (!matchesCommitted(dataPath, record)) drifted.push(dataPath);
+
+    if (record.status === 'deprecated') {
+      if (existsSync(join(repoRoot, dataPath))) {
+        drifted.push(dataPath);
+      }
+    } else if (!matchesCommitted(dataPath, record)) {
+      drifted.push(dataPath);
+    }
   }
 
   const utilities = extractUtilities(config);

@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -107,4 +107,16 @@ export function writeTextFile(relPath: string, text: string): void {
 
 export function readJsonFile<T>(relPath: string): T {
   return JSON.parse(readFileSync(join(repoRoot, relPath), 'utf8')) as T;
+}
+
+export function isDeprecatedComponent(id: string): boolean {
+  const relPath = `${docsDir}/overrides/${id}.json`;
+
+  if (!existsSync(join(repoRoot, relPath))) {
+    return false;
+  }
+
+  const override = readJsonFile<{ status?: string }>(relPath);
+
+  return override.status === 'deprecated';
 }

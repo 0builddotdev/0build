@@ -3,6 +3,8 @@
   "id": "placeholder",
   "title": "Placeholder",
   "category": "content",
+  "status": "deprecated",
+  "statusNote": "Deprecated; kept in CSS for backwards compatibility only.",
   "summary": "Dashed empty-state box for content that is not yet available.",
   "descriptions": {
     "cssClasses": {

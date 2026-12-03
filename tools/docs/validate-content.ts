@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { GuideSchema, RecipeSchema, type Block } from '../../src/docs/schema/index.ts';
 import { components } from './components.ts';
 import type { Facts } from './resolve.ts';
-import { docsDir, readJsonFile, registryDir, repoRoot } from './util.ts';
+import { docsDir, isDeprecatedComponent, readJsonFile, registryDir, repoRoot } from './util.ts';
 import type { Issue } from './validate.ts';
 
 const VOID_ELEMENTS = new Set([
@@ -451,6 +451,10 @@ export function validateContent(): Issue[] {
   }
 
   for (const c of components) {
+    if (isDeprecatedComponent(c.id)) {
+      continue;
+    }
+
     const dir = join(repoRoot, docsDir, 'recipes', c.id);
     const folders = existsSync(dir)
       ? readdirSync(dir, { withFileTypes: true })

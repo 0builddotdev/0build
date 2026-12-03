@@ -7,7 +7,7 @@ import { createServer } from 'vite';
 import { RecipeSchema } from '../../src/docs/schema/index.ts';
 import { normalizeEol } from './build-bundle.ts';
 import { components } from './components.ts';
-import { docsDir, readJsonFile, repoRoot, writeJsonFile } from './util.ts';
+import { docsDir, isDeprecatedComponent, readJsonFile, repoRoot, writeJsonFile } from './util.ts';
 import { validateContent } from './validate-content.ts';
 
 export interface VerifyDemo {
@@ -35,6 +35,10 @@ export function collectRecipes(): VerifyRecipe[] {
   const recipes: VerifyRecipe[] = [];
 
   for (const c of components) {
+    if (isDeprecatedComponent(c.id)) {
+      continue;
+    }
+
     const dir = join(repoRoot, docsDir, 'recipes', c.id);
 
     if (!existsSync(dir)) continue;

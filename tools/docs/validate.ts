@@ -27,6 +27,7 @@ import {
 } from './resolve.ts';
 import {
   docsDir,
+  isDeprecatedComponent,
   parseDocsCli,
   readJsonFile,
   registryDir,
@@ -49,6 +50,7 @@ export interface ValidateInput {
   override: Override | null;
   shared: SharedOverride[];
   allIds: string[];
+  deprecatedIds?: string[];
   scopedRuleCount: number;
   sourceText?: string;
 }
@@ -68,7 +70,9 @@ const SECTIONS: DescriptionSection[] = [
 ];
 
 export function validateComponent(input: ValidateInput): Issue[] {
-  const { id, facts, override, shared, allIds, scopedRuleCount, sourceText } = input;
+  const { id, facts, override, shared, allIds, deprecatedIds = [], scopedRuleCount, sourceText } = input;
+  const deprecatedSet = new Set(deprecatedIds);
+  const isSelfDeprecated = override?.status === 'deprecated';
   const issues: Issue[] = [];
   const add = (level: Issue['level'], rule: string, message: string) =>
     issues.push({ level, component: id, rule, message });
@@ -146,6 +150,12 @@ export function validateComponent(input: ValidateInput): Issue[] {
   for (const related of override?.related ?? []) {
     if (!allIds.includes(related)) {
       add('error', 'unknown-related', `related id "${related}" does not exist`);
+    } else if (!isSelfDeprecated && deprecatedSet.has(related)) {
+      add(
+        'error',
+        'deprecated-related',
+        `related id "${related}" is deprecated and excluded from docs`,
+      );
     }
   }
 
@@ -322,6 +332,7 @@ export function validateAssets(): Issue[] {
 export function validateAll(): Issue[] {
   const issues: Issue[] = [];
   const allIds = components.map(c => c.id);
+  const deprecatedIds = components.filter(c => isDeprecatedComponent(c.id)).map(c => c.id);
 
   for (const source of components) {
     const extractedPath = `${registryDir}/extracted/${source.id}.json`;
@@ -351,6 +362,7 @@ export function validateAll(): Issue[] {
         override,
         shared,
         allIds,
+        deprecatedIds,
         scopedRuleCount: matchScopedRules(source, facts.tag).length,
         sourceText,
       }),

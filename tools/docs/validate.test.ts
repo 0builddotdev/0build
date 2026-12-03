@@ -74,6 +74,29 @@ test('unknown related id is an error', () => {
   assert.ok(rules(issues).includes('unknown-related'));
 });
 
+test('deprecated related id is an error for active components but allowed on deprecated components', () => {
+  const activeOverride: Override = { id: 'accordion', descriptions: {}, related: ['button'] };
+  const activeIssues = validateComponent({
+    ...baseInput,
+    override: activeOverride,
+    deprecatedIds: ['button'],
+  });
+  assert.ok(rules(activeIssues).includes('deprecated-related'));
+
+  const selfDeprecatedOverride: Override = {
+    id: 'accordion',
+    status: 'deprecated',
+    descriptions: {},
+    related: ['button'],
+  };
+  const selfIssues = validateComponent({
+    ...baseInput,
+    override: selfDeprecatedOverride,
+    deprecatedIds: ['accordion', 'button'],
+  });
+  assert.ok(!rules(selfIssues).includes('deprecated-related'));
+});
+
 test('description repeating the name is a warning', () => {
   const override: Override = {
     id: 'accordion',

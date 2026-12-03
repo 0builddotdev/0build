@@ -51,9 +51,6 @@
 - [Thumb Nav](https://next.0build.dev/docs/components/thumbnav.md): Thumbnail navigation for lightboxes and galleries, with an overlay highlight on hover/active.
 - [Pagination](https://next.0build.dev/docs/components/pagination.md): Page navigation list with size and color variants, active/disabled states, and icon-friendly items.
 - [Comment](https://next.0build.dev/docs/components/comment.md): Comment threads with avatar, header, meta, and body sections, nested replies, and a highlighted primary comment.
-- [Leader](https://next.0build.dev/docs/components/leader.md): Dot-leader fill between a label and a value, as in tables of contents.
-- [Placeholder](https://next.0build.dev/docs/components/placeholder.md): Dashed empty-state box for content that is not yet available.
-- [Spinner](https://next.0build.dev/docs/components/spinner.md): Animated loading indicator drawn with pure CSS.
 - [Tag](https://next.0build.dev/docs/components/tag.md): Compact label chips with status color variants, used standalone or inside the tag input.
 
 ## Compact variants
@@ -105,9 +102,6 @@
 - [Thumb Nav (compact)](https://next.0build.dev/docs/components/thumbnav.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 - [Pagination (compact)](https://next.0build.dev/docs/components/pagination.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 - [Comment (compact)](https://next.0build.dev/docs/components/comment.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Leader (compact)](https://next.0build.dev/docs/components/leader.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Placeholder (compact)](https://next.0build.dev/docs/components/placeholder.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Spinner (compact)](https://next.0build.dev/docs/components/spinner.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 - [Tag (compact)](https://next.0build.dev/docs/components/tag.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 
 ## Utilities
@@ -208,9 +202,6 @@
 - [Thumb Nav JSON](https://next.0build.dev/registry/thumbnav.json)
 - [Pagination JSON](https://next.0build.dev/registry/pagination.json)
 - [Comment JSON](https://next.0build.dev/registry/comment.json)
-- [Leader JSON](https://next.0build.dev/registry/leader.json)
-- [Placeholder JSON](https://next.0build.dev/registry/placeholder.json)
-- [Spinner JSON](https://next.0build.dev/registry/spinner.json)
 - [Tag JSON](https://next.0build.dev/registry/tag.json)
 
 ## Bundles

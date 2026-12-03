@@ -3,6 +3,8 @@
   "id": "leader",
   "title": "Leader",
   "category": "content",
+  "status": "deprecated",
+  "statusNote": "Deprecated; kept in CSS for backwards compatibility only.",
   "summary": "Dot-leader fill between a label and a value, as in tables of contents.",
   "descriptions": {
     "cssClasses": {

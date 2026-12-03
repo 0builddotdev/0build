@@ -1,6 +1,6 @@
 @layer components {
   /* ============================================
-     Leader Component
+     Leader Component (@deprecated — backwards compat only)
      ============================================ */
   .z-leader {
     overflow: hidden;

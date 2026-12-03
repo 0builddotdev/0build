@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -61,7 +61,13 @@ function syncDocs(): void {
 
     writeJsonFile(`${registryDir}/extracted/${source.id}.json`, facts);
     const record = buildRecord(source.id, facts, config);
-    writeJsonFile(`${registryDir}/data/components/${source.id}.json`, record);
+    const dataPath = `${registryDir}/data/components/${source.id}.json`;
+
+    if (record.status === 'deprecated') {
+      rmSync(join(repoRoot, dataPath), { force: true });
+    } else {
+      writeJsonFile(dataPath, record);
+    }
   }
 
   if (runUtilities) {

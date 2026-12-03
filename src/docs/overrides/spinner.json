@@ -3,6 +3,8 @@
   "id": "spinner",
   "title": "Spinner",
   "category": "feedback",
+  "status": "deprecated",
+  "statusNote": "Deprecated; kept in CSS for backwards compatibility only.",
   "summary": "Animated loading indicator drawn with pure CSS.",
   "descriptions": {
     "cssClasses": {
@@ -15,5 +17,5 @@
   "notes": [
     "Spinner is a CSS layer: an empty element (e.g. `div` or `span`) with `.z-spinner`; size it via font-size or width/height."
   ],
-  "related": ["placeholder", "chart"]
+  "related": ["chart"]
 }

@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -162,9 +162,22 @@ if (isMain) {
     cli.ids.length > 0 ? components.filter(c => cli.ids.includes(c.id)) : components;
   for (const source of selected) {
     const record = buildRecord(source.id, undefined, config);
-    writeJsonFile(`${registryDir}/data/components/${source.id}.json`, record);
+    const relPath = `${registryDir}/data/components/${source.id}.json`;
+
+    if (record.status === 'deprecated') {
+      rmSync(join(repoRoot, relPath), { force: true });
+
+      if (!cli.quiet) {
+        console.log(`${relPath} (omitted: deprecated)`);
+      }
+
+      continue;
+    }
+
+    writeJsonFile(relPath, record);
+
     if (!cli.quiet) {
-      console.log(`${registryDir}/data/components/${source.id}.json`);
+      console.log(relPath);
     }
   }
   if (cli.quiet) {

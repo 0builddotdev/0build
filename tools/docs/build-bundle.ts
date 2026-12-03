@@ -47,6 +47,7 @@ import {
 } from './render-utilities-markdown.ts';
 import {
   docsDir,
+  isDeprecatedComponent,
   loadDocsConfig,
   parseDocsCli,
   readJsonFile,
@@ -174,16 +175,24 @@ export function buildBundle(
 ): void {
   const pkg = readJsonFile<{ name: string; version: string }>('package.json');
   const kitDir = join(repoRoot, registryDir);
+  const deprecatedComponents = components.filter(c => isDeprecatedComponent(c.id));
+  const publishedComponents = components.filter(c => !isDeprecatedComponent(c.id));
 
-  const records: ComponentRecord[] = components.map(c => {
-    const p = `${registryDir}/data/components/${c.id}.json`;
+  for (const c of deprecatedComponents) {
+    rmSync(join(kitDir, 'data/components', `${c.id}.json`), { force: true });
+  }
 
-    if (!existsSync(join(repoRoot, p))) {
-      throw new Error(`${p} missing — run npm run docs:registry first`);
-    }
+  const records: ComponentRecord[] = publishedComponents
+    .map(c => {
+      const p = `${registryDir}/data/components/${c.id}.json`;
 
-    return readJsonFile<ComponentRecord>(p);
-  });
+      if (!existsSync(join(repoRoot, p))) {
+        throw new Error(`${p} missing — run npm run docs:registry first`);
+      }
+
+      return readJsonFile<ComponentRecord>(p);
+    })
+    .filter(r => r.status !== 'deprecated');
 
   const utilitiesPath = `${registryDir}/data/utilities.json`;
   const runtimePath = `${registryDir}/data/runtime.json`;
@@ -205,7 +214,7 @@ export function buildBundle(
     $schema: `${config.siteUrl}/schema/runtime.v1.json`,
   });
 
-  const recipesById = new Map(components.map(c => [c.id, compileRecipes(c.id)]));
+  const recipesById = new Map(publishedComponents.map(c => [c.id, compileRecipes(c.id)]));
   const guides = compileGuides();
   const recordsById = new Map(records.map(r => [r.id, r]));
   const git = gitMeta();
@@ -214,7 +223,7 @@ export function buildBundle(
   rmSync(join(kitDir, 'data/recipes'), { recursive: true, force: true });
   rmSync(join(kitDir, 'data/guides'), { recursive: true, force: true });
 
-  for (const c of components) {
+  for (const c of publishedComponents) {
     const srcDir = join(repoRoot, docsDir, 'recipes', c.id);
 
     if (!existsSync(srcDir)) continue;

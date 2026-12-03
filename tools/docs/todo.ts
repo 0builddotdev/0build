@@ -13,7 +13,7 @@ import {
   type DescriptionSection,
   type Facts,
 } from './resolve.ts';
-import { docsDir, readJsonFile, registryDir, repoRoot } from './util.ts';
+import { docsDir, isDeprecatedComponent, readJsonFile, registryDir, repoRoot } from './util.ts';
 
 export interface ComponentTodo {
   id: string;
@@ -121,6 +121,10 @@ export function todoForComponent(
 export function todoAll(): ComponentTodo[] {
   const out: ComponentTodo[] = [];
   for (const source of components) {
+    if (isDeprecatedComponent(source.id)) {
+      continue;
+    }
+
     const extractedPath = `${registryDir}/extracted/${source.id}.json`;
     if (!existsSync(join(repoRoot, extractedPath))) continue;
     const facts = readJsonFile<Facts>(extractedPath);

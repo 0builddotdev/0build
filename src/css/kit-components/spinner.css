@@ -1,6 +1,6 @@
 @layer components {
   /* ============================================
-     Spinner Component
+     Spinner Component (@deprecated — backwards compat only)
      ============================================ */
   .z-spinner > * {
     animation: z-spinner-rotate 1.4s linear infinite;
