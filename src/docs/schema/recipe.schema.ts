@@ -5,6 +5,12 @@ export const TextBlockSchema = z.object({
   md: z.string(),
 });
 
+export const HeadingBlockSchema = z.object({
+  type: z.literal('heading'),
+  level: z.union([z.literal(2), z.literal(3)]).default(2),
+  text: z.string(),
+});
+
 export const NoteBlockSchema = z.object({
   type: z.literal('note'),
   variant: z.enum(['note', 'tip', 'warning']),
@@ -14,6 +20,7 @@ export const NoteBlockSchema = z.object({
 export const CodeBlockSchema = z.object({
   type: z.literal('code'),
   file: z.string().default('code.html'),
+  preview: z.string().optional(),
 });
 
 export const SnippetBlockSchema = z.object({
@@ -35,6 +42,7 @@ export const ListBlockSchema = z.object({
 
 export const BlockSchema = z.discriminatedUnion('type', [
   TextBlockSchema,
+  HeadingBlockSchema,
   NoteBlockSchema,
   CodeBlockSchema,
   SnippetBlockSchema,
@@ -65,6 +73,7 @@ export const CompiledCodeBlockSchema = z.object({
   type: z.literal('code'),
   lang: z.string(),
   code: z.string(),
+  preview: z.string().optional(),
 });
 
 export const CompiledSnippetBlockSchema = z.object({
@@ -75,6 +84,7 @@ export const CompiledSnippetBlockSchema = z.object({
 
 export const CompiledBlockSchema = z.discriminatedUnion('type', [
   TextBlockSchema,
+  HeadingBlockSchema,
   NoteBlockSchema,
   CompiledCodeBlockSchema,
   CompiledSnippetBlockSchema,
@@ -83,6 +93,7 @@ export const CompiledBlockSchema = z.discriminatedUnion('type', [
 ]);
 
 export type TextBlock = z.infer<typeof TextBlockSchema>;
+export type HeadingBlock = z.infer<typeof HeadingBlockSchema>;
 export type NoteBlock = z.infer<typeof NoteBlockSchema>;
 export type CodeBlock = z.infer<typeof CodeBlockSchema>;
 export type SnippetBlock = z.infer<typeof SnippetBlockSchema>;

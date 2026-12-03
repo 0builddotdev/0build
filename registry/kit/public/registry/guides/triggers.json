@@ -1,0 +1,31 @@
+{
+  "blocks": [
+    {
+      "md": "Put `data-toggle=\"#id\"` on any element to toggle the component with that id, or `data-open=\"#id\"` to only open it. `data-close` closes the nearest enclosing dialog, or the one matched by its selector. The element that opened a dialog receives focus back when it closes.",
+      "type": "text"
+    },
+    {
+      "code": "<button type=\"button\" class=\"z-button z-button-primary\" data-toggle=\"#cmd-triggers\">Toggle</button>\n<button type=\"button\" class=\"z-button z-button-secondary\" data-open=\"#cmd-triggers\">Open</button>\n\n<z-cmd id=\"cmd-triggers\">\n  <select data-fn=\"data-source\" hidden>\n    <optgroup label=\"Actions\">\n      <option value=\"ok\">OK</option>\n    </optgroup>\n  </select>\n</z-cmd>",
+      "lang": "html",
+      "type": "code"
+    },
+    {
+      "md": "The same actions are available as methods:",
+      "type": "text"
+    },
+    {
+      "code": "const palette = document.querySelector('#cmd-triggers');\n\nawait palette.show(); // open, remembering the current focus for restore\nawait palette.hide(); // close and restore focus\nawait palette.toggle(); // flip the open state",
+      "lang": "js",
+      "type": "snippet"
+    },
+    {
+      "md": "Triggers are handled by a single document-level listener; they work for dynamically added elements too.",
+      "type": "note",
+      "variant": "note"
+    }
+  ],
+  "id": "triggers",
+  "order": 5,
+  "summary": "data-toggle, data-open, and data-close wire any element to a component without JavaScript.",
+  "title": "Openers & Triggers"
+}

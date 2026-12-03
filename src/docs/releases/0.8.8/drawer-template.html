@@ -1,0 +1,34 @@
+<button class="z-button z-button-default" type="button" data-toggle="#release-sidebar">
+  Open Sidebar Drawer
+</button>
+
+<z-drawer id="release-sidebar" placement="left" template="#release-sidebar-tpl"></z-drawer>
+
+<template id="release-sidebar-tpl">
+  <div class="z-modal-header">
+    <h2 class="z-modal-title">Navigation</h2>
+    <button class="z-drawer-close" type="button" data-close aria-label="Close">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </button>
+  </div>
+  <div class="z-modal-body">
+    <ul class="z-nav z-nav-default">
+      <li class="z-active"><a href="#overview">Overview</a></li>
+      <li><a href="#guides">Guides</a></li>
+      <li><a href="#releases">Releases</a></li>
+    </ul>
+  </div>
+</template>

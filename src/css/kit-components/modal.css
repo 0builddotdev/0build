@@ -1,4 +1,8 @@
 @layer components {
+  z-dialog {
+    display: contents;
+  }
+
   /* ============================================
      Modal Component
      ============================================ */

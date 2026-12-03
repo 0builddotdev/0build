@@ -4,7 +4,10 @@ import type {
   ChildElement,
   ComponentRecord,
   CompiledBlock,
+  CompiledGuide,
   CompiledRecipe,
+  CompiledRelease,
+  ReleasesIndex,
   RuntimeRegistry,
   UtilitiesRegistry,
 } from '../../src/docs/schema/index.ts';
@@ -16,15 +19,7 @@ import {
 import { utilitiesShardUrl, utilitiesUrl } from './render-utilities-markdown.ts';
 import type { DocsConfig } from './util.ts';
 
-export type { DocsConfig };
-
-export interface CompiledGuide {
-  id: string;
-  title: string;
-  order: number;
-  summary: string;
-  blocks: CompiledBlock[];
-}
+export type { CompiledGuide, DocsConfig };
 
 export type MdProfile = 'full' | 'compact';
 
@@ -37,6 +32,14 @@ export function componentUrl(config: DocsConfig, id: string): string {
 
 export function guideUrl(config: DocsConfig, slug: string): string {
   return `${config.siteUrl}${config.guidesPath}/${slug}`;
+}
+
+export function releasesUrl(config: DocsConfig): string {
+  return `${config.siteUrl}${config.releasesPath}`;
+}
+
+export function releaseMdUrl(config: DocsConfig, version: string): string {
+  return `${releasesUrl(config)}/${version}.md`;
 }
 
 export function registryUrl(config: DocsConfig, id: string): string {
@@ -321,7 +324,9 @@ function renderBlockList(blocks: CompiledBlock[]): string[] {
   const lines: string[] = [];
 
   for (const block of blocks) {
-    if (block.type === 'text') {
+    if (block.type === 'heading') {
+      lines.push(`${'#'.repeat(block.level)} ${block.text}`, '');
+    } else if (block.type === 'text') {
       lines.push(block.md, '');
     } else if (block.type === 'note') {
       const label = block.variant.charAt(0).toUpperCase() + block.variant.slice(1);
@@ -493,6 +498,84 @@ export function renderGuideMarkdown(guide: CompiledGuide): string {
   return lines.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
 }
 
+function renderReleaseBody(release: CompiledRelease): string[] {
+  const lines = [
+    `> ${release.summary}`,
+    '',
+    `- **Version:** ${tick(`v${release.version}`)}`,
+    `- **Date:** ${release.date}`,
+  ];
+
+  if (release.breaking) {
+    lines.push('- **Breaking changes:** yes');
+  }
+
+  lines.push('');
+
+  if (release.highlights.length > 0) {
+    lines.push('## Highlights', '', ...release.highlights.map(h => `- ${h}`), '');
+  }
+
+  lines.push(...renderBlockList(release.blocks));
+
+  return lines;
+}
+
+export function renderReleaseMarkdown(release: CompiledRelease, config: DocsConfig): string {
+  const lines = [
+    `# ${release.title}`,
+    '',
+    `> Part of the [Release Notes](${releasesUrl(config)}.compact.md) index.`,
+    '',
+    ...renderReleaseBody(release),
+  ];
+
+  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
+}
+
+export function renderReleasesCompactMarkdown(index: ReleasesIndex, config: DocsConfig): string {
+  const base = releasesUrl(config);
+  const lines = [
+    '# Release Notes',
+    '',
+    `> Token-efficient changelog index for ${index.package} (latest: ${tick(`v${index.latest}`)}).`,
+    '',
+    `- [Full changelog (${index.releases.length})](${base}.md)`,
+    `- [Releases JSON](${config.siteUrl}/registry/releases.json)`,
+    '',
+    '## Versions',
+    '',
+  ];
+
+  for (const r of index.releases) {
+    const tag = r.breaking ? ' *(breaking)*' : '';
+    lines.push(`- [v${r.version} — ${r.title}](${releaseMdUrl(config, r.version)}) (${r.date})${tag}: ${r.summary}`);
+
+    for (const h of r.highlights) {
+      lines.push(`  - ${h}`);
+    }
+  }
+
+  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
+}
+
+export function renderReleasesFullMarkdown(index: ReleasesIndex): string {
+  const lines = [
+    '# Release Notes',
+    '',
+    `> Release notes and migration examples for ${index.package} (latest: ${tick(`v${index.latest}`)}).`,
+    '',
+  ];
+
+  const entries = index.releases.map(r => [`## v${r.version} — ${r.title}`, '', ...renderReleaseBody(r)].join('\n').trimEnd());
+
+  if (entries.length > 0) {
+    lines.push(entries.join('\n\n---\n\n'));
+  }
+
+  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
+}
+
 export function renderLlmsIndex(
   config: DocsConfig,
   records: ComponentRecord[],
@@ -501,6 +584,7 @@ export function renderLlmsIndex(
   utilities?: UtilitiesRegistry,
   runtime?: RuntimeRegistry,
   assets?: AssetsManifest,
+  releases?: ReleasesIndex,
 ): string {
   const statusTag = (r: ComponentRecord) =>
     r.status && r.status !== 'stable' ? ` *(${r.status})*` : '';
@@ -564,7 +648,21 @@ export function renderLlmsIndex(
     '',
     '## Guides',
     '',
+    `- [Guides JSON](${config.siteUrl}/registry/guides.json): structured guide data for tooling and UI.`,
     ...guides.map(g => `- [${g.title}](${guideUrl(config, g.id)}.md)`),
+    ...(releases && releases.releases.length > 0
+      ? [
+          '',
+          '## Releases',
+          '',
+          `- [Release Notes (compact)](${releasesUrl(config)}.compact.md): token-efficient version index and highlights (latest v${releases.latest}).`,
+          `- [Release Notes (full)](${releasesUrl(config)}.md): complete changelog and migration examples.`,
+          `- [Releases JSON](${config.siteUrl}/registry/releases.json): structured release notes for Astro and tooling.`,
+          ...releases.releases.map(
+            r => `- [v${r.version}](${releaseMdUrl(config, r.version)}) (${r.date}): ${r.summary}`,
+          ),
+        ]
+      : []),
     '',
     '## Registry',
     '',
@@ -579,6 +677,7 @@ export function renderLlmsIndex(
     `- [llms-hwc.txt](${config.siteUrl}/llms-hwc.txt)`,
     ...(utilities ? [`- [llms-utilities.txt](${config.siteUrl}/llms-utilities.txt)`] : []),
     ...(runtime ? [`- [llms-runtime.txt](${config.siteUrl}/llms-runtime.txt)`] : []),
+    ...(releases && releases.releases.length > 0 ? [`- [llms-releases.txt](${config.siteUrl}/llms-releases.txt)`] : []),
   );
 
   return lines.join('\n') + '\n';

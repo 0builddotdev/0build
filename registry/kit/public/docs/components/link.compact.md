@@ -84,3 +84,4 @@ To use an anchor as a parent element and apply the link style on one of its chil
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)

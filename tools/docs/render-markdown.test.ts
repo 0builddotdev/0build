@@ -3,13 +3,15 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 
-import { compileGuides, compileRecipes } from './build-bundle.ts';
+import { compileGuides, compileRecipes, compileReleases } from './build-bundle.ts';
 import { buildRecord } from './build-registry.ts';
 import { CANARY_IDS, components } from './components.ts';
 import {
   renderComponentMarkdown,
   renderGuideMarkdown,
   renderLlmsIndex,
+  renderReleaseMarkdown,
+  renderReleasesCompactMarkdown,
   stripDocsOnly,
 } from './render-markdown.ts';
 import type { Facts } from './resolve.ts';
@@ -129,4 +131,42 @@ test('guide markdown renders prose, fences, and tables', () => {
   assert.ok(out.startsWith('# Styling with cls and stl'));
   assert.ok(out.includes('```html'));
   assert.ok(out.includes('| Syntax | Meaning |'));
+});
+
+test('gradients guide renders headings cleanly and omits preview-only SVG markup from markdown', () => {
+  const gradients = guides.find(g => g.id === 'gradients');
+
+  assert.ok(gradients);
+  const codeBlock = gradients.blocks.find(b => b.type === 'code' && b.preview);
+  assert.ok(codeBlock && codeBlock.type === 'code');
+  assert.ok(codeBlock.preview?.includes('<div class="space-y" style="--space-y: 4">'));
+  assert.ok(!codeBlock.preview?.includes('<!-- @code -->'));
+
+  const out = renderGuideMarkdown(gradients);
+  assert.ok(out.includes('## Adding a linear gradient'));
+  assert.ok(out.includes('## Setting gradient stop positions'));
+  assert.ok(!out.includes('<symbol'));
+  assert.ok(!out.includes('<!-- @code -->'));
+});
+
+test('release notes render token-efficient compact index, shards, and llms links', () => {
+  const releases = compileReleases();
+  assert.ok(releases.length > 0);
+  const index = {
+    schemaVersion: 1 as const,
+    package: '0build',
+    latest: releases[0].version,
+    releases,
+  };
+
+  const compact = renderReleasesCompactMarkdown(index, config);
+  const shard = renderReleaseMarkdown(releases[0], config);
+  const llms = renderLlmsIndex(config, records, guides, '0build', undefined, undefined, undefined, index);
+
+  assert.ok(compact.includes(`${config.siteUrl}${config.releasesPath}/${releases[0].version}.md`));
+  assert.ok(shard.includes(`Part of the [Release Notes](${config.siteUrl}${config.releasesPath}.compact.md)`));
+  assert.ok(llms.includes('## Releases'));
+  assert.ok(llms.includes(`${config.siteUrl}/registry/releases.json`));
+  assert.ok(llms.includes(`${config.siteUrl}/registry/guides.json`));
+  assert.ok(llms.includes(`${config.siteUrl}/llms-releases.txt`));
 });

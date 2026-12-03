@@ -1,4 +1,8 @@
 @layer components {
+  z-cmd {
+    display: contents;
+  }
+
   /* ============================================
      Command Palette Component
      ============================================ */

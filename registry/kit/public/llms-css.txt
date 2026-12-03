@@ -295,6 +295,7 @@ Combine `.z-button` with a spinning icon or inline SVG using `.animate-spin` to 
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ---
 
@@ -582,6 +583,7 @@ Stack multiple avatars together to represent a group or team. Use flex utilities
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ---
 
@@ -671,6 +673,7 @@ You can use CSS variables to customize this component in any way you prefer.
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ---
 
@@ -731,6 +734,7 @@ The Breadcrumb component consists of links, which are aligned side by side and s
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ---
 
@@ -921,6 +925,7 @@ You can also divide a card into header and footer — around the default body. J
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ---
 
@@ -1013,6 +1018,7 @@ You can use CSS variables to customize this component in any way you prefer.
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ---
 
@@ -1090,6 +1096,7 @@ Add `.z-divider-vertical` to draw a vertical divider (`100px` tall by default).
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ---
 
@@ -1194,6 +1201,7 @@ To use an anchor as a parent element and apply the link style on one of its chil
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ---
 
@@ -1352,6 +1360,7 @@ Add zebra-striping to a list using the `.z-list-striped` class.
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ---
 
@@ -1425,6 +1434,7 @@ To apply this component, add the `.z-progress` class to a `<progress>` element.
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ---
 
@@ -2025,6 +2035,7 @@ To optimize the display of table cells and their specific content, you can add o
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ---
 
@@ -2250,6 +2261,7 @@ Combine `.z-tab` with `<z-drop dropdown>` to trigger a dropdown menu from a tab 
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ## Related
 
@@ -2949,6 +2961,7 @@ Toggle field pairs labels, descriptions, and controls inside clickable bordered 
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ---
 
@@ -3157,6 +3170,7 @@ Add a color modifier class such as `.z-alert-danger`, `.z-alert-warning`, `.z-al
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ## Related
 
@@ -3444,6 +3458,7 @@ Use `zToast.promise()` to show a loading toast immediately and transition in pla
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ## Related
 
@@ -3616,6 +3631,7 @@ Pass the `delay` option in milliseconds inside `data-tooltip` to wait before sho
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ---
 
@@ -4264,6 +4280,7 @@ Place a `.z-nav` inside a `<z-drawer>` panel with no extra drawer-specific nav m
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ## Related
 
@@ -4350,6 +4367,7 @@ The dotnav can also be displayed vertically. Just add the `.z-dotnav-vertical` m
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ## Related
 
@@ -4509,6 +4527,7 @@ Combine `.z-slidenav` with `.z-position-*` utilities inside a positioned contain
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ## Related
 
@@ -4663,6 +4682,7 @@ To position the thumbnav on top of an element or the Slideshow component for exa
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ## Related
 
@@ -5115,6 +5135,7 @@ The Pagination component utilizes flexbox, so navigations can easily be aligned 
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ## Related
 
@@ -5389,6 +5410,7 @@ Add the `.z-comment-list` class to a `<ul>` element to create a list of comments
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ## Related
 
@@ -5477,6 +5499,7 @@ Combine `.z-tag` with a semantic color modifier to distinguish categories or sta
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ## Related
 

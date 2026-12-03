@@ -1,0 +1,81 @@
+{
+  "blocks": [
+    {
+      "level": 2,
+      "text": "Adding a linear gradient",
+      "type": "heading"
+    },
+    {
+      "md": "Use the `linear` utility together with a direction modifier like `linear-to-r`, `linear-to-t`, or `linear-to-bl`, and the color stop utilities, to add a linear gradient to an element. Use the `--linear` custom property to set a custom angle and interpolation mode (e.g., `65deg in oklab`):",
+      "type": "text"
+    },
+    {
+      "code": "<div\n  class=\"h rounded-lg linear linear-to-r from to\"\n  style=\"\n    --h: 14;\n    --from: var(--color-cyan-500);\n    --to: var(--color-blue-500);\n  \"\n></div>\n<div\n  class=\"h rounded-lg linear linear-to-t from to\"\n  style=\"\n    --h: 14;\n    --from: var(--color-sky-500);\n    --to: var(--color-indigo-500);\n  \"\n></div>\n<div\n  class=\"h rounded-lg linear linear-to-bl from to\"\n  style=\"\n    --h: 14;\n    --from: var(--color-violet-500);\n    --to: var(--color-fuchsia-500);\n  \"\n></div>\n<div\n  class=\"h rounded-lg linear from to\"\n  style=\"\n    --h: 14;\n    --linear: 65deg in oklab;\n    --from: var(--color-purple-500);\n    --to: var(--color-pink-500);\n  \"\n></div>\n",
+      "lang": "html",
+      "preview": "<div class=\"space-y\" style=\"--space-y: 4\">\n  <div\n  class=\"h rounded-lg linear linear-to-r from to\"\n  style=\"\n    --h: 14;\n    --from: var(--color-cyan-500);\n    --to: var(--color-blue-500);\n  \"\n></div>\n<div\n  class=\"h rounded-lg linear linear-to-t from to\"\n  style=\"\n    --h: 14;\n    --from: var(--color-sky-500);\n    --to: var(--color-indigo-500);\n  \"\n></div>\n<div\n  class=\"h rounded-lg linear linear-to-bl from to\"\n  style=\"\n    --h: 14;\n    --from: var(--color-violet-500);\n    --to: var(--color-fuchsia-500);\n  \"\n></div>\n<div\n  class=\"h rounded-lg linear from to\"\n  style=\"\n    --h: 14;\n    --linear: 65deg in oklab;\n    --from: var(--color-purple-500);\n    --to: var(--color-pink-500);\n  \"\n></div>\n</div>\n",
+      "type": "code"
+    },
+    {
+      "level": 2,
+      "text": "Adding a radial gradient",
+      "type": "heading"
+    },
+    {
+      "md": "Use the `radial` utility with the color stop utilities to add a radial gradient to an element. Use the `--radial` custom property to set a custom position (e.g., `at 50% 75%`):",
+      "type": "text"
+    },
+    {
+      "code": "<div\n  class=\"display-flex justify-around p sm:p\"\n  style=\"\n    --p: 8;\n    --sm-p: 12;\n  \"\n>\n  <div\n    class=\"size rounded-full radial from to from-position sm:size\"\n    style=\"\n      --size: 18;\n      --from: var(--color-pink-400);\n      --to: var(--color-fuchsia-700);\n      --from-position: 40%;\n      --sm-size: 24;\n    \"\n  ></div>\n  <div\n    class=\"size rounded-full radial from via to to-position sm:size\"\n    style=\"\n      --size: 18;\n      --radial: at 50% 75%;\n      --from: var(--color-sky-200);\n      --via: var(--color-blue-400);\n      --to: var(--color-indigo-900);\n      --to-position: 90%;\n      --sm-size: 24;\n    \"\n  ></div>\n  <div\n    class=\"size rounded-full radial from to to-position sm:size\"\n    style=\"\n      --size: 18;\n      --radial: at 25% 25%;\n      --from: var(--color-white);\n      --to: var(--color-zinc-900);\n      --to-position: 75%;\n      --sm-size: 24;\n    \"\n  ></div>\n</div>\n",
+      "lang": "html",
+      "type": "code"
+    },
+    {
+      "level": 2,
+      "text": "Adding a conic gradient",
+      "type": "heading"
+    },
+    {
+      "md": "Use the `conic` utility with the color stop utilities to add a conic gradient to an element. Use the `--conic` custom property to set a custom starting angle or interpolation mode (e.g., `from 180deg in oklab`, or `in oklch decreasing hue`):",
+      "type": "text"
+    },
+    {
+      "code": "<div\n  class=\"display-flex justify-around p sm:p\"\n  style=\"\n    --p: 8;\n    --sm-p: 12;\n  \"\n>\n  <div\n    class=\"size rounded-full conic from to to-position sm:size\"\n    style=\"\n      --size: 18;\n      --from: var(--color-blue-600);\n      --to: var(--color-sky-400);\n      --to-position: 50%;\n      --sm-size: 24;\n    \"\n  ></div>\n  <div\n    class=\"size rounded-full conic from via to sm:size\"\n    style=\"\n      --size: 18;\n      --conic: from 180deg in oklab;\n      --from: var(--color-indigo-600);\n      --via: var(--color-indigo-50);\n      --to: var(--color-indigo-600);\n      --sm-size: 24;\n    \"\n  ></div>\n  <div\n    class=\"size rounded-full conic from via to sm:size\"\n    style=\"\n      --size: 18;\n      --conic: in oklch decreasing hue;\n      --from: var(--color-violet-700);\n      --via: var(--color-lime-300);\n      --to: var(--color-violet-700);\n      --sm-size: 24;\n    \"\n  ></div>\n</div>\n",
+      "lang": "html",
+      "type": "code"
+    },
+    {
+      "level": 2,
+      "text": "Setting gradient color stops",
+      "type": "heading"
+    },
+    {
+      "md": "Use the `from`, `via`, and `to` utilities together with the `--from`, `--via`, and `--to` custom properties to set the colors of the gradient stops:",
+      "type": "text"
+    },
+    {
+      "code": "<div\n  class=\"rounded-lg linear linear-to-r h from via to\"\n  style=\"\n    --h: 10;\n    --from: var(--color-indigo-500);\n    --via: var(--color-purple-500);\n    --to: var(--color-pink-500);\n  \"\n></div>\n",
+      "lang": "html",
+      "preview": "<div class=\"mx\" style=\"--mx: 5\">\n  <div class=\"relative h\" style=\"--h: 14.5\">\n    <div\n      class=\"absolute display-flex flex-col items-center top [left] ml h\"\n      style=\"--top: 0; --left: 1px; --ml: -4; --h: 12\"\n    >\n      <svg\n        viewBox=\"0 0 32 34\"\n        class=\"flex-none drop-shadow w fill\"\n        style=\"--w: 8; --fill: var(--color-indigo-500)\"\n      >\n        <symbol id=\"gradient-color-stop\" viewBox=\"0 0 32 34\">\n          <path\n            d=\"M1 4a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v19.6a4 4 0 0 1-2.118 3.53L16 34 3.118 27.13A4 4 0 0 1 1 23.6V4Z\"\n          ></path>\n          <path\n            fill=\"none\"\n            stroke=\"#000\"\n            stroke-opacity=\".05\"\n            d=\"M5 .5h22A3.5 3.5 0 0 1 30.5 4v19.6a3.5 3.5 0 0 1-1.853 3.088L16 33.433 3.353 26.688A3.5 3.5 0 0 1 1.5 23.6V4A3.5 3.5 0 0 1 5 .5Z\"\n          ></path>\n        </symbol>\n        <use href=\"#gradient-color-stop\"></use>\n      </svg>\n      <div\n        class=\"mt h w bg/o dark:bg/o\"\n        style=\"--mt: 2; --h: 2; --w: 0.5; --bg: var(--color-gray-900); --bg-o: 30%; --dark-bg: white; --dark-bg-o: 30%\"\n      ></div>\n    </div>\n    <div\n      class=\"absolute ml display-flex flex-col items-center top [left] h\"\n      style=\"--top: 0; --left: 50%; --ml: -4; --h: 12\"\n    >\n      <svg\n        viewBox=\"0 0 32 34\"\n        class=\"flex-none drop-shadow w fill\"\n        style=\"--w: 8; --fill: var(--color-purple-500)\"\n      >\n        <use href=\"#gradient-color-stop\"></use>\n      </svg>\n      <div\n        class=\"mt h w bg/o dark:bg/o\"\n        style=\"--mt: 2; --h: 2; --w: 0.5; --bg: var(--color-gray-900); --bg-o: 30%; --dark-bg: white; --dark-bg-o: 30%\"\n      ></div>\n    </div>\n    <div\n      class=\"absolute display-flex flex-col items-center top [right] mr h\"\n      style=\"--top: 0; --right: 1px; --mr: -4; --h: 12\"\n    >\n      <svg\n        viewBox=\"0 0 32 34\"\n        class=\"flex-none drop-shadow w fill\"\n        style=\"--w: 8; --fill: var(--color-pink-500)\"\n      >\n        <use href=\"#gradient-color-stop\"></use>\n      </svg>\n      <div\n        class=\"mt h w bg/o dark:bg/o\"\n        style=\"--mt: 2; --h: 2; --w: 0.5; --bg: var(--color-gray-900); --bg-o: 30%; --dark-bg: white; --dark-bg-o: 30%\"\n      ></div>\n    </div>\n  </div>\n  <div\n  class=\"rounded-lg linear linear-to-r h from via to\"\n  style=\"\n    --h: 10;\n    --from: var(--color-indigo-500);\n    --via: var(--color-purple-500);\n    --to: var(--color-pink-500);\n  \"\n></div>\n</div>\n",
+      "type": "code"
+    },
+    {
+      "level": 2,
+      "text": "Setting gradient stop positions",
+      "type": "heading"
+    },
+    {
+      "md": "Use the `from-position`, `via-position`, and `to-position` utilities together with the `--from-position`, `--via-position`, and `--to-position` custom properties to set more precise positions for the gradient color stops:",
+      "type": "text"
+    },
+    {
+      "code": "<div\n  class=\"rounded-lg linear linear-to-r h from from-position via via-position to to-position\"\n  style=\"\n    --h: 10;\n    --from: var(--color-indigo-500);\n    --from-position: 10%;\n    --via: var(--color-sky-500);\n    --via-position: 30%;\n    --to: var(--color-emerald-500);\n    --to-position: 90%;\n  \"\n></div>\n",
+      "lang": "html",
+      "preview": "<div class=\"mx\" style=\"--mx: 5\">\n  <div class=\"relative h\" style=\"--h: 14.5\">\n    <div\n      class=\"absolute display-flex flex-col items-center top [left] ml h\"\n      style=\"--top: 0; --left: 10%; --ml: -4; --h: 12\"\n    >\n      <svg\n        viewBox=\"0 0 32 34\"\n        class=\"flex-none drop-shadow w fill\"\n        style=\"--w: 8; --fill: var(--color-indigo-500)\"\n      >\n        <symbol id=\"gradient-color-stop-pos\" viewBox=\"0 0 32 34\">\n          <path\n            d=\"M1 4a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v19.6a4 4 0 0 1-2.118 3.53L16 34 3.118 27.13A4 4 0 0 1 1 23.6V4Z\"\n          ></path>\n          <path\n            fill=\"none\"\n            stroke=\"#000\"\n            stroke-opacity=\".05\"\n            d=\"M5 .5h22A3.5 3.5 0 0 1 30.5 4v19.6a3.5 3.5 0 0 1-1.853 3.088L16 33.433 3.353 26.688A3.5 3.5 0 0 1 1.5 23.6V4A3.5 3.5 0 0 1 5 .5Z\"\n          ></path>\n        </symbol>\n        <use href=\"#gradient-color-stop-pos\"></use>\n      </svg>\n      <div\n        class=\"mt h w bg/o dark:bg/o\"\n        style=\"--mt: 2; --h: 2; --w: 0.5; --bg: var(--color-gray-900); --bg-o: 30%; --dark-bg: white; --dark-bg-o: 30%\"\n      ></div>\n      <div\n        class=\"absolute display-flex w-full items-center justify-center font-mono font-semibold tracking-wider top left h font-size color\"\n        style=\"--top: 0; --left: 0; --h: 8; --font-size: 0.6875rem; --color: white\"\n      >\n        10%\n      </div>\n    </div>\n    <div\n      class=\"absolute display-flex flex-col items-center top [left] ml h\"\n      style=\"--top: 0; --left: 30%; --ml: -4; --h: 12\"\n    >\n      <svg\n        viewBox=\"0 0 32 34\"\n        class=\"flex-none drop-shadow w fill\"\n        style=\"--w: 8; --fill: var(--color-sky-500)\"\n      >\n        <use href=\"#gradient-color-stop-pos\"></use>\n      </svg>\n      <div\n        class=\"mt h w bg/o dark:bg/o\"\n        style=\"--mt: 2; --h: 2; --w: 0.5; --bg: var(--color-gray-900); --bg-o: 30%; --dark-bg: white; --dark-bg-o: 30%\"\n      ></div>\n      <div\n        class=\"absolute display-flex w-full items-center justify-center font-mono font-semibold tracking-wider top left h font-size color\"\n        style=\"--top: 0; --left: 0; --h: 8; --font-size: 0.6875rem; --color: white\"\n      >\n        30%\n      </div>\n    </div>\n    <div\n      class=\"absolute display-flex flex-col items-center top [right] mr h\"\n      style=\"--top: 0; --right: 10%; --mr: -4; --h: 12\"\n    >\n      <svg\n        viewBox=\"0 0 32 34\"\n        class=\"flex-none drop-shadow w fill\"\n        style=\"--w: 8; --fill: var(--color-emerald-500)\"\n      >\n        <use href=\"#gradient-color-stop-pos\"></use>\n      </svg>\n      <div\n        class=\"mt h w bg/o dark:bg/o\"\n        style=\"--mt: 2; --h: 2; --w: 0.5; --bg: var(--color-gray-900); --bg-o: 30%; --dark-bg: white; --dark-bg-o: 30%\"\n      ></div>\n      <div\n        class=\"absolute display-flex w-full items-center justify-center font-mono font-semibold tracking-wider top left h font-size color\"\n        style=\"--top: 0; --left: 0; --h: 8; --font-size: 0.6875rem; --color: white\"\n      >\n        90%\n      </div>\n    </div>\n  </div>\n  <div\n  class=\"rounded-lg linear linear-to-r h from from-position via via-position to to-position\"\n  style=\"\n    --h: 10;\n    --from: var(--color-indigo-500);\n    --from-position: 10%;\n    --via: var(--color-sky-500);\n    --via-position: 30%;\n    --to: var(--color-emerald-500);\n    --to-position: 90%;\n  \"\n></div>\n</div>\n",
+      "type": "code"
+    }
+  ],
+  "id": "gradients",
+  "order": 9,
+  "summary": "Linear, radial, and conic CSS gradients using 0build gradient utilities, custom properties, and color stops.",
+  "title": "Gradients"
+}

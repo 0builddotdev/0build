@@ -1,4 +1,8 @@
 @layer components {
+  z-drawer {
+    display: contents;
+  }
+
   /* ============================================
      Drawer Component
      ============================================ */

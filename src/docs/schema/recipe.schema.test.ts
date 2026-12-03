@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { BlockSchema, RecipeSchema } from './recipe.schema.ts';
+import { BlockSchema, CompiledBlockSchema, RecipeSchema } from './recipe.schema.ts';
 
 // §4.13 recipe.json
 const recipe = {
@@ -41,8 +41,9 @@ test('§4.13 recipe', () => {
 test('every block type validates', () => {
   const blocks = [
     { type: 'text', md: 'Paragraph with `code` and <kbd>Esc</kbd>.' },
+    { type: 'heading', level: 2, text: 'Section title' },
     { type: 'note', variant: 'warning', md: 'Careful.' },
-    { type: 'code', file: 'code.html' },
+    { type: 'code', file: 'code.html', preview: 'preview.html' },
     { type: 'snippet', file: 'snippet-events.js' },
     { type: 'table', columns: ['Syntax', 'Meaning'], rows: [['`cls="part: a b"`', 'Add classes.']] },
     { type: 'list', ordered: false, items: ['One', 'Two'] },
@@ -51,6 +52,14 @@ test('every block type validates', () => {
     const result = BlockSchema.safeParse(block);
     assert.ok(result.success, JSON.stringify(result.error?.issues));
   }
+
+  const compiled = CompiledBlockSchema.safeParse({
+    type: 'code',
+    lang: 'html',
+    code: '<div>Hi</div>',
+    preview: '<div class="wrapper"><div>Hi</div></div>',
+  });
+  assert.ok(compiled.success, JSON.stringify(compiled.error?.issues));
 });
 
 test('code block file defaults to code.html', () => {

@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema/release.v1.json",
+  "version": "0.8.8",
+  "date": "2026-12-03",
+  "title": "Documentation Registry, 250 Component Recipes & External Templates",
+  "summary": "Introduces the full 48-component recipe registry, external template selection on HWC overlays, native action link support on zToast, and the deprecation of legacy CSS-only placeholders and spinners.",
+  "breaking": false,
+  "highlights": [
+    "Added runnable 0.8 recipes across all 48 active components alongside guides and structured release notes JSON.",
+    "Added `template` selector support across `Hwc` components so overlays like `<z-drawer>` can reuse an external `<template>` element.",
+    "Added `href`, `target`, and `rel` support on `zToast` action and cancel buttons, plus toast height fixes.",
+    "Deprecated `.z-spinner`, `.z-placeholder`, and `.z-leader` as backwards-compatible only, removed from public registries and bundles."
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "External `template` attribute on `<z-drawer>`"
+    },
+    {
+      "type": "text",
+      "md": "HWC components now accept a `template` attribute pointing to an external `<template>` or element selector instead of nesting `<template data-fn=\"template\">` inside every overlay instance:"
+    },
+    {
+      "type": "code",
+      "file": "drawer-template.html"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Toast action links"
+    },
+    {
+      "type": "text",
+      "md": "`zToast` action and cancel controls now render native `<a>` elements whenever `href` is set, with optional `target` and `rel` attributes:"
+    },
+    {
+      "type": "code",
+      "file": "toast-href.html"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Deprecated utilities & CSS components"
+    },
+    {
+      "type": "text",
+      "md": "`.z-spinner`, `.z-placeholder`, and `.z-leader` remain available in `kit-components` stylesheets for backwards compatibility, but have been retired from new component docs and public registries."
+    },
+    {
+      "type": "table",
+      "columns": ["Deprecated", "Replacement in 0.8.8"],
+      "rows": [
+        ["`.z-spinner` / `data-z-spinner`", "`.animate-spin` utility on `<z-icon>` or an inline `<svg>`"],
+        ["`.z-placeholder`", "Bordered container utilities (`border-dashed`, padding, background tokens)"],
+        ["`.z-leader`", "Flex layout with bordered/dotted spacer utilities (`flex-1`, `border-b`, `border-dotted`)"]
+      ]
+    },
+    {
+      "type": "snippet",
+      "file": "migration-deprecated.html"
+    },
+    {
+      "type": "note",
+      "variant": "note",
+      "md": "Release notes ship both structured JSON (`/registry/releases.json`) for Astro rendering and compact/full LLM markdown (`/docs/releases.compact.md` and `/llms-releases.txt`)."
+    }
+  ]
+}

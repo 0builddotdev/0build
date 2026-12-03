@@ -1,0 +1,40 @@
+<div
+  class="display-flex justify-around p sm:p"
+  style="
+    --p: 8;
+    --sm-p: 12;
+  "
+>
+  <div
+    class="size rounded-full conic from to to-position sm:size"
+    style="
+      --size: 18;
+      --from: var(--color-blue-600);
+      --to: var(--color-sky-400);
+      --to-position: 50%;
+      --sm-size: 24;
+    "
+  ></div>
+  <div
+    class="size rounded-full conic from via to sm:size"
+    style="
+      --size: 18;
+      --conic: from 180deg in oklab;
+      --from: var(--color-indigo-600);
+      --via: var(--color-indigo-50);
+      --to: var(--color-indigo-600);
+      --sm-size: 24;
+    "
+  ></div>
+  <div
+    class="size rounded-full conic from via to sm:size"
+    style="
+      --size: 18;
+      --conic: in oklch decreasing hue;
+      --from: var(--color-violet-700);
+      --via: var(--color-lime-300);
+      --to: var(--color-violet-700);
+      --sm-size: 24;
+    "
+  ></div>
+</div>

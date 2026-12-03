@@ -1,0 +1,488 @@
+{
+  "$schema": "https://next.0build.dev/schema/guides.v1.json",
+  "guides": [
+    {
+      "blocks": [
+        {
+          "md": "Every component exposes named parts. `cls` adds classes to a part and `stl` adds inline styles; both take `key: value` pairs separated by `;`. A plain value without a key applies to the component's default part.",
+          "type": "text"
+        },
+        {
+          "columns": [
+            "Syntax",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "`cls=\"part: a b\"`",
+              "Add classes `a b` to `part`."
+            ],
+            [
+              "`stl=\"part: color: red\"`",
+              "Set inline styles on `part`."
+            ],
+            [
+              "`cls=\"a b\"`",
+              "Apply to the default part when no key is given."
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "code": "<z-calendar\n  cls=\"host-inner: z-cal shadow-lg; day-button: rounded-full\"\n  stl=\"header: margin-block-end: 1rem\"\n  value=\"2026-11-29\"\n></z-calendar>",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "md": "Default parts differ per component: `host-inner` for the calendar, `dialog` for the command palette, and `open` for the accordion's `cls`. Each component page lists its part keys and whether they support `cls`, `stl`, or both.",
+          "type": "note",
+          "variant": "note"
+        }
+      ],
+      "id": "styling",
+      "order": 1,
+      "summary": "How the cls and stl attributes target internal parts of every component.",
+      "title": "Styling with cls and stl"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Every component with text ships built-in English defaults. Override them per instance with `i18n=\"key: text; key: text\"`, using the keys listed on the component page.",
+          "type": "text"
+        },
+        {
+          "code": "<z-calendar\n  lang=\"fr\"\n  i18n=\"prev-month: Mois précédent; next-month: Mois suivant; select-month: Choisir le mois\"\n  value=\"2026-11-29\"\n></z-calendar>",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "md": "For site-wide translations, declare a global JSON script once. Keys can be flat or grouped under a component name.",
+          "type": "text"
+        },
+        {
+          "code": "<script id=\"z-i18n\" type=\"application/json\">\n  {\n    \"prev-month\": \"Mois précédent\",\n    \"next-month\": \"Mois suivant\",\n    \"z-cmd\": {\n      \"search-placeholder\": \"Rechercher…\",\n      \"empty-message\": \"Aucun résultat.\"\n    }\n  }\n</script>",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "md": "Resolution order: instance `i18n` attribute, then the global `z-i18n` script, then the built-in defaults.",
+          "type": "note",
+          "variant": "note"
+        }
+      ],
+      "id": "i18n",
+      "order": 2,
+      "summary": "Override built-in strings per instance or globally with the i18n attribute and the z-i18n script.",
+      "title": "Translating Components"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Components render icons by key. Provide your own SVGs in a `<template data-fn=\"icons\">` inside the component, keyed with `data-key`. Options reference them with `data-icon`.",
+          "type": "text"
+        },
+        {
+          "code": "<button type=\"button\" class=\"z-button z-button-secondary\" data-toggle=\"#cmd-icons-guide\">Open palette</button>\n\n<z-cmd id=\"cmd-icons-guide\">\n  <select data-fn=\"data-source\" hidden>\n    <optgroup label=\"Actions\">\n      <option value=\"run\" data-icon=\"play\">Run</option>\n    </optgroup>\n  </select>\n  <template data-fn=\"icons\">\n    <svg data-key=\"play\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n      <path d=\"M8 5v14l11-7z\"></path>\n    </svg>\n  </template>\n</z-cmd>",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "md": "A page-level repository serves every component on the page:",
+          "type": "text"
+        },
+        {
+          "code": "<template id=\"z-icons\">\n  <svg data-key=\"play\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n    <path d=\"M8 5v14l11-7z\"></path>\n  </svg>\n</template>",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "md": "Resolution order: page-level `<template id=\"z-icons\">`, then the instance `<template data-fn=\"icons\">`, then the component's built-in icons.",
+          "type": "note",
+          "variant": "note"
+        }
+      ],
+      "id": "icons",
+      "order": 3,
+      "summary": "How $icons resolves keys through page-level and instance-level repositories before built-ins.",
+      "title": "Icon Resolution"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Data-driven components read a hidden `<select data-fn=\"data-source\">` placed inside them. Optgroups become groups, options become items, and `data-*` attributes on options carry extra configuration.",
+          "type": "text"
+        },
+        {
+          "code": "<button type=\"button\" class=\"z-button z-button-secondary\" data-toggle=\"#cmd-data-source\">Open palette</button>\n\n<z-cmd id=\"cmd-data-source\">\n  <select data-fn=\"data-source\" hidden>\n    <optgroup label=\"Documents\">\n      <option value=\"report\" data-keywords=\"quarterly, finance\" data-description=\"Q4 summary\" data-kbd=\"⌘+R\">\n        Report\n      </option>\n      <option value=\"invoice\" data-icon=\"book\">Invoice</option>\n    </optgroup>\n    <option value=\"scratch\">Scratch pad</option>\n  </select>\n</z-cmd>",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "columns": [
+            "Option attribute",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "`value`",
+              "Identifier emitted in select events."
+            ],
+            [
+              "`disabled`",
+              "Non-selectable; skipped by keyboard navigation."
+            ],
+            [
+              "`selected`",
+              "Initially selected."
+            ],
+            [
+              "`data-keywords`",
+              "Extra comma-separated search terms."
+            ],
+            [
+              "`data-description`",
+              "Secondary line under the label; also searched."
+            ],
+            [
+              "`data-icon`",
+              "Icon key resolved through the icon repositories."
+            ],
+            [
+              "`data-kbd`",
+              "Keycap hint: `+` joins keys, spaces separate them."
+            ],
+            [
+              "`data-shortcut`",
+              "Alternative keycap hint when `data-kbd` is absent."
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "md": "Add `data-reactive` to the select to re-parse it automatically when its DOM changes.",
+          "type": "note",
+          "variant": "tip"
+        }
+      ],
+      "id": "data-source",
+      "order": 4,
+      "summary": "Components read options from a hidden select: groups, values, and data-* configuration.",
+      "title": "The data-source Convention"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Put `data-toggle=\"#id\"` on any element to toggle the component with that id, or `data-open=\"#id\"` to only open it. `data-close` closes the nearest enclosing dialog, or the one matched by its selector. The element that opened a dialog receives focus back when it closes.",
+          "type": "text"
+        },
+        {
+          "code": "<button type=\"button\" class=\"z-button z-button-primary\" data-toggle=\"#cmd-triggers\">Toggle</button>\n<button type=\"button\" class=\"z-button z-button-secondary\" data-open=\"#cmd-triggers\">Open</button>\n\n<z-cmd id=\"cmd-triggers\">\n  <select data-fn=\"data-source\" hidden>\n    <optgroup label=\"Actions\">\n      <option value=\"ok\">OK</option>\n    </optgroup>\n  </select>\n</z-cmd>",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "md": "The same actions are available as methods:",
+          "type": "text"
+        },
+        {
+          "code": "const palette = document.querySelector('#cmd-triggers');\n\nawait palette.show(); // open, remembering the current focus for restore\nawait palette.hide(); // close and restore focus\nawait palette.toggle(); // flip the open state",
+          "lang": "js",
+          "type": "snippet"
+        },
+        {
+          "md": "Triggers are handled by a single document-level listener; they work for dynamically added elements too.",
+          "type": "note",
+          "variant": "note"
+        }
+      ],
+      "id": "triggers",
+      "order": 5,
+      "summary": "data-toggle, data-open, and data-close wire any element to a component without JavaScript.",
+      "title": "Openers & Triggers"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Dialog-based components share one behavior set: lazy mount on first open, teleport to `document.body` (unless `inline`), page scroll lock, a focus trap, Esc to close, and focus restore to the opener.",
+          "type": "text"
+        },
+        {
+          "columns": [
+            "Attribute",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "`open`",
+              "Open on first render; stays in sync with show/hide."
+            ],
+            [
+              "`center`",
+              "Vertically center the panel."
+            ],
+            [
+              "`container`",
+              "Contained overlay presentation."
+            ],
+            [
+              "`full`",
+              "Full-screen overlay presentation."
+            ],
+            [
+              "`stack`",
+              "Allow stacked dialogs instead of hiding the others."
+            ],
+            [
+              "`inline`",
+              "Keep the component in its original DOM position."
+            ],
+            [
+              "`no-bg-close`",
+              "Ignore clicks on the overlay background."
+            ],
+            [
+              "`no-esc-close`",
+              "Ignore the Esc key."
+            ],
+            [
+              "`unmount`",
+              "Remove the rendered DOM after closing."
+            ],
+            [
+              "`dialog-role`",
+              "Panel role: `dialog` or `alertdialog`."
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "code": "<button type=\"button\" class=\"z-button z-button-primary\" data-toggle=\"#cmd-dialog\">Open centered</button>\n\n<z-cmd id=\"cmd-dialog\" center no-esc-close>\n  <select data-fn=\"data-source\" hidden>\n    <optgroup label=\"Actions\">\n      <option value=\"confirm\">Confirm</option>\n    </optgroup>\n  </select>\n</z-cmd>",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "md": "Esc always acts on the topmost dialog. With `stack`, opening a dialog no longer closes the ones beneath it.",
+          "type": "note",
+          "variant": "warning"
+        }
+      ],
+      "id": "dialogs",
+      "order": 6,
+      "summary": "Shared attributes and focus/Esc behavior inherited by every dialog-based component.",
+      "title": "Dialog Behavior"
+    },
+    {
+      "blocks": [
+        {
+          "md": "0build utilities pair one generic class per property with a CSS custom property so the stylesheet stays compact without a build step. Scaled utilities (such as `.m` and `.p`) multiply by `var(--spacing)`; bracketed utilities (such as `.[m]` and `.[p]`) accept raw CSS values.",
+          "type": "text"
+        },
+        {
+          "columns": [
+            "Class token",
+            "CSS variable",
+            "Behavior"
+          ],
+          "rows": [
+            [
+              "`m`",
+              "`--m`",
+              "Scaled by `var(--spacing)`"
+            ],
+            [
+              "`[m]`",
+              "`--m`",
+              "Raw CSS value (no spacing scale)"
+            ],
+            [
+              "`sm:m`",
+              "`--sm-m`",
+              "Wrapped in `@media (min-width: 40rem)`"
+            ],
+            [
+              "`dark:bg`",
+              "`--dark-bg`",
+              "Scoped under `.dark` ancestor"
+            ],
+            [
+              "`bg/o`",
+              "`--bg`, `--bg-o`",
+              "`color-mix` with opacity percentage"
+            ],
+            [
+              "`dark:sm:bg:hover`",
+              "`--dark-sm-bg-hover`",
+              "Generated on demand by `zRuntime`"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "md": "Token order is fixed: optional `dark:` first, then breakpoint prefix (`sm:`, `md:`, `lg:`, `xl:`, `2xl:`), then the base class, then state (`:hover`, `:focus-visible`, etc.) and pseudo-element (`::before`, `::after`).",
+          "type": "text"
+        },
+        {
+          "code": "<!-- Standard paired class + CSS variable -->\n<div class=\"m sm:m md:m\" style=\"--m: 4; --sm-m: 8; --md-m: 16\"></div>\n\n<!-- Raw value escape hatch -->\n<div class=\"[m]\" style=\"--m: 4px\"></div>\n\n<!-- Shorthand (=) syntax with scale auto-redirect, color, and /o opacity -->\n<div class=\"p=4 m=4px bg=pink-500 bg/o=var(--color-blue-800)/80 dark:bg/o=var(--color-green-800)/80\"></div>\n",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "md": "Any token containing `=` is expanded by the `inline-vars` runtime plugin into its class and inline variable: color tokens such as `bg=pink-500` resolve to `var(--color-pink-500)`, `/o` splits `color/opacity`, and non-numeric values on scaled keys (like `m=4px`) automatically redirect to `.[m]`. One-off CSS properties not in the built-in utility set can use `[property]={value}`.",
+          "type": "text"
+        },
+        {
+          "code": "<!-- Interactive states & pseudo-elements -->\n<button\n  class=\"bg=blue-600 bg:hover=blue-800 dark:bg=pink-600 dark:bg:hover=pink-700 px=5 py=2.5\"\n>\n  Action\n</button>\n\n<div\n  class=\"content-before bg::before color::before\"\n  style=\"--content-before: '0build'; --bg-before: var(--color-blue-600); --color-before: var(--color-white)\"\n></div>\n\n<!-- Arbitrary CSS property ([property]={value}) -->\n<div class=\"[writing-mode]={vertical-lr} md:[writing-mode]={horizontal-tb}\"></div>\n",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "md": "Pseudo-elements require a paired `content-before` or `content-after` class so the browser generates the pseudo-box. Include `z-not-ready` on `<html>` when using pseudo-elements or `=` shorthands to avoid layout shift before `zRuntime` injects styles.",
+          "type": "note",
+          "variant": "note"
+        }
+      ],
+      "id": "utilities",
+      "order": 7,
+      "summary": "Value-driven CSS utilities, bracketed raw values, shorthand syntax, dark mode, opacity mixes, and runtime states.",
+      "title": "Utilities"
+    },
+    {
+      "blocks": [
+        {
+          "md": "`zRuntime` is the client-side plugin engine that expands shorthand tokens, generates interactive CSS rules (`:hover`, `:focus-visible`, `::before`, `::after`, arbitrary `[property]={value}`), and injects `@layer` blocks into `<style id=\"z-interactive-styles\">`.",
+          "type": "text"
+        },
+        {
+          "columns": [
+            "Hook / Method",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "`window.zRuntime.debug = true`",
+              "Enables per-plugin diagnostics (`[zRuntime:<plugin>]`) for missing variables or paired classes."
+            ],
+            [
+              "`window.zRuntime.safelist`",
+              "Pre-compiles dynamic classes from strings or `{ class, states, prefixes, dark }` objects."
+            ],
+            [
+              "`window.zRuntime.customRules`",
+              "Adds new `Rule` definitions or replaces built-ins by matching `selector`."
+            ],
+            [
+              "`zRuntime.refresh()`",
+              "Clears the internal rule cache and re-generates all styles."
+            ],
+            [
+              "`zRuntime.regenerate()`",
+              "Re-scans and injects styles without clearing the rule cache."
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "code": "window.zRuntime = window.zRuntime || {};\n\n// Enable per-plugin console diagnostics during development\nwindow.zRuntime.debug = true;\n\n// Pre-generate classes that are not in the initial DOM\nwindow.zRuntime.safelist = [\n  'opacity:hover',\n  {\n    class: 'bg',\n    states: [':hover', ':focus-visible'],\n    prefixes: ['md', 'lg'],\n    dark: true,\n  },\n];\n\n// Add or override utility rules (applied via @layer)\nwindow.zRuntime.customRules = [\n  {\n    selector: 'shadow-box',\n    properties: 'box-shadow',\n    values: ['0 0 0 __size__ __color__'],\n    placeholders: {\n      __size__: 'shadow-size',\n      __color__: 'shadow-color',\n    },\n    layer: 'utilities',\n  },\n];\n",
+          "lang": "js",
+          "type": "snippet"
+        },
+        {
+          "md": "Execution runs through six built-in plugins in order: `cls-prevention`, `custom-rules`, `inline-vars`, `dom-extractor`, `safelist`, and `arbitrary-properties`. After injection, `cls-prevention` swaps `z-not-ready` to `z-ready` on `document.documentElement` and dispatches `z-runtime:ready`.",
+          "type": "text"
+        },
+        {
+          "md": "Inspect compiled CSS rules and the active rule list in DevTools with `zRuntime.getCache()` and `zRuntime.getRules()`.",
+          "type": "note",
+          "variant": "tip"
+        }
+      ],
+      "id": "runtime",
+      "order": 8,
+      "summary": "How zRuntime scans the DOM, expands shorthands, compiles interactive utilities on demand, and prevents layout shift.",
+      "title": "Runtime"
+    },
+    {
+      "blocks": [
+        {
+          "level": 2,
+          "text": "Adding a linear gradient",
+          "type": "heading"
+        },
+        {
+          "md": "Use the `linear` utility together with a direction modifier like `linear-to-r`, `linear-to-t`, or `linear-to-bl`, and the color stop utilities, to add a linear gradient to an element. Use the `--linear` custom property to set a custom angle and interpolation mode (e.g., `65deg in oklab`):",
+          "type": "text"
+        },
+        {
+          "code": "<div\n  class=\"h rounded-lg linear linear-to-r from to\"\n  style=\"\n    --h: 14;\n    --from: var(--color-cyan-500);\n    --to: var(--color-blue-500);\n  \"\n></div>\n<div\n  class=\"h rounded-lg linear linear-to-t from to\"\n  style=\"\n    --h: 14;\n    --from: var(--color-sky-500);\n    --to: var(--color-indigo-500);\n  \"\n></div>\n<div\n  class=\"h rounded-lg linear linear-to-bl from to\"\n  style=\"\n    --h: 14;\n    --from: var(--color-violet-500);\n    --to: var(--color-fuchsia-500);\n  \"\n></div>\n<div\n  class=\"h rounded-lg linear from to\"\n  style=\"\n    --h: 14;\n    --linear: 65deg in oklab;\n    --from: var(--color-purple-500);\n    --to: var(--color-pink-500);\n  \"\n></div>\n",
+          "lang": "html",
+          "preview": "<div class=\"space-y\" style=\"--space-y: 4\">\n  <div\n  class=\"h rounded-lg linear linear-to-r from to\"\n  style=\"\n    --h: 14;\n    --from: var(--color-cyan-500);\n    --to: var(--color-blue-500);\n  \"\n></div>\n<div\n  class=\"h rounded-lg linear linear-to-t from to\"\n  style=\"\n    --h: 14;\n    --from: var(--color-sky-500);\n    --to: var(--color-indigo-500);\n  \"\n></div>\n<div\n  class=\"h rounded-lg linear linear-to-bl from to\"\n  style=\"\n    --h: 14;\n    --from: var(--color-violet-500);\n    --to: var(--color-fuchsia-500);\n  \"\n></div>\n<div\n  class=\"h rounded-lg linear from to\"\n  style=\"\n    --h: 14;\n    --linear: 65deg in oklab;\n    --from: var(--color-purple-500);\n    --to: var(--color-pink-500);\n  \"\n></div>\n</div>\n",
+          "type": "code"
+        },
+        {
+          "level": 2,
+          "text": "Adding a radial gradient",
+          "type": "heading"
+        },
+        {
+          "md": "Use the `radial` utility with the color stop utilities to add a radial gradient to an element. Use the `--radial` custom property to set a custom position (e.g., `at 50% 75%`):",
+          "type": "text"
+        },
+        {
+          "code": "<div\n  class=\"display-flex justify-around p sm:p\"\n  style=\"\n    --p: 8;\n    --sm-p: 12;\n  \"\n>\n  <div\n    class=\"size rounded-full radial from to from-position sm:size\"\n    style=\"\n      --size: 18;\n      --from: var(--color-pink-400);\n      --to: var(--color-fuchsia-700);\n      --from-position: 40%;\n      --sm-size: 24;\n    \"\n  ></div>\n  <div\n    class=\"size rounded-full radial from via to to-position sm:size\"\n    style=\"\n      --size: 18;\n      --radial: at 50% 75%;\n      --from: var(--color-sky-200);\n      --via: var(--color-blue-400);\n      --to: var(--color-indigo-900);\n      --to-position: 90%;\n      --sm-size: 24;\n    \"\n  ></div>\n  <div\n    class=\"size rounded-full radial from to to-position sm:size\"\n    style=\"\n      --size: 18;\n      --radial: at 25% 25%;\n      --from: var(--color-white);\n      --to: var(--color-zinc-900);\n      --to-position: 75%;\n      --sm-size: 24;\n    \"\n  ></div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "level": 2,
+          "text": "Adding a conic gradient",
+          "type": "heading"
+        },
+        {
+          "md": "Use the `conic` utility with the color stop utilities to add a conic gradient to an element. Use the `--conic` custom property to set a custom starting angle or interpolation mode (e.g., `from 180deg in oklab`, or `in oklch decreasing hue`):",
+          "type": "text"
+        },
+        {
+          "code": "<div\n  class=\"display-flex justify-around p sm:p\"\n  style=\"\n    --p: 8;\n    --sm-p: 12;\n  \"\n>\n  <div\n    class=\"size rounded-full conic from to to-position sm:size\"\n    style=\"\n      --size: 18;\n      --from: var(--color-blue-600);\n      --to: var(--color-sky-400);\n      --to-position: 50%;\n      --sm-size: 24;\n    \"\n  ></div>\n  <div\n    class=\"size rounded-full conic from via to sm:size\"\n    style=\"\n      --size: 18;\n      --conic: from 180deg in oklab;\n      --from: var(--color-indigo-600);\n      --via: var(--color-indigo-50);\n      --to: var(--color-indigo-600);\n      --sm-size: 24;\n    \"\n  ></div>\n  <div\n    class=\"size rounded-full conic from via to sm:size\"\n    style=\"\n      --size: 18;\n      --conic: in oklch decreasing hue;\n      --from: var(--color-violet-700);\n      --via: var(--color-lime-300);\n      --to: var(--color-violet-700);\n      --sm-size: 24;\n    \"\n  ></div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "level": 2,
+          "text": "Setting gradient color stops",
+          "type": "heading"
+        },
+        {
+          "md": "Use the `from`, `via`, and `to` utilities together with the `--from`, `--via`, and `--to` custom properties to set the colors of the gradient stops:",
+          "type": "text"
+        },
+        {
+          "code": "<div\n  class=\"rounded-lg linear linear-to-r h from via to\"\n  style=\"\n    --h: 10;\n    --from: var(--color-indigo-500);\n    --via: var(--color-purple-500);\n    --to: var(--color-pink-500);\n  \"\n></div>\n",
+          "lang": "html",
+          "preview": "<div class=\"mx\" style=\"--mx: 5\">\n  <div class=\"relative h\" style=\"--h: 14.5\">\n    <div\n      class=\"absolute display-flex flex-col items-center top [left] ml h\"\n      style=\"--top: 0; --left: 1px; --ml: -4; --h: 12\"\n    >\n      <svg\n        viewBox=\"0 0 32 34\"\n        class=\"flex-none drop-shadow w fill\"\n        style=\"--w: 8; --fill: var(--color-indigo-500)\"\n      >\n        <symbol id=\"gradient-color-stop\" viewBox=\"0 0 32 34\">\n          <path\n            d=\"M1 4a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v19.6a4 4 0 0 1-2.118 3.53L16 34 3.118 27.13A4 4 0 0 1 1 23.6V4Z\"\n          ></path>\n          <path\n            fill=\"none\"\n            stroke=\"#000\"\n            stroke-opacity=\".05\"\n            d=\"M5 .5h22A3.5 3.5 0 0 1 30.5 4v19.6a3.5 3.5 0 0 1-1.853 3.088L16 33.433 3.353 26.688A3.5 3.5 0 0 1 1.5 23.6V4A3.5 3.5 0 0 1 5 .5Z\"\n          ></path>\n        </symbol>\n        <use href=\"#gradient-color-stop\"></use>\n      </svg>\n      <div\n        class=\"mt h w bg/o dark:bg/o\"\n        style=\"--mt: 2; --h: 2; --w: 0.5; --bg: var(--color-gray-900); --bg-o: 30%; --dark-bg: white; --dark-bg-o: 30%\"\n      ></div>\n    </div>\n    <div\n      class=\"absolute ml display-flex flex-col items-center top [left] h\"\n      style=\"--top: 0; --left: 50%; --ml: -4; --h: 12\"\n    >\n      <svg\n        viewBox=\"0 0 32 34\"\n        class=\"flex-none drop-shadow w fill\"\n        style=\"--w: 8; --fill: var(--color-purple-500)\"\n      >\n        <use href=\"#gradient-color-stop\"></use>\n      </svg>\n      <div\n        class=\"mt h w bg/o dark:bg/o\"\n        style=\"--mt: 2; --h: 2; --w: 0.5; --bg: var(--color-gray-900); --bg-o: 30%; --dark-bg: white; --dark-bg-o: 30%\"\n      ></div>\n    </div>\n    <div\n      class=\"absolute display-flex flex-col items-center top [right] mr h\"\n      style=\"--top: 0; --right: 1px; --mr: -4; --h: 12\"\n    >\n      <svg\n        viewBox=\"0 0 32 34\"\n        class=\"flex-none drop-shadow w fill\"\n        style=\"--w: 8; --fill: var(--color-pink-500)\"\n      >\n        <use href=\"#gradient-color-stop\"></use>\n      </svg>\n      <div\n        class=\"mt h w bg/o dark:bg/o\"\n        style=\"--mt: 2; --h: 2; --w: 0.5; --bg: var(--color-gray-900); --bg-o: 30%; --dark-bg: white; --dark-bg-o: 30%\"\n      ></div>\n    </div>\n  </div>\n  <div\n  class=\"rounded-lg linear linear-to-r h from via to\"\n  style=\"\n    --h: 10;\n    --from: var(--color-indigo-500);\n    --via: var(--color-purple-500);\n    --to: var(--color-pink-500);\n  \"\n></div>\n</div>\n",
+          "type": "code"
+        },
+        {
+          "level": 2,
+          "text": "Setting gradient stop positions",
+          "type": "heading"
+        },
+        {
+          "md": "Use the `from-position`, `via-position`, and `to-position` utilities together with the `--from-position`, `--via-position`, and `--to-position` custom properties to set more precise positions for the gradient color stops:",
+          "type": "text"
+        },
+        {
+          "code": "<div\n  class=\"rounded-lg linear linear-to-r h from from-position via via-position to to-position\"\n  style=\"\n    --h: 10;\n    --from: var(--color-indigo-500);\n    --from-position: 10%;\n    --via: var(--color-sky-500);\n    --via-position: 30%;\n    --to: var(--color-emerald-500);\n    --to-position: 90%;\n  \"\n></div>\n",
+          "lang": "html",
+          "preview": "<div class=\"mx\" style=\"--mx: 5\">\n  <div class=\"relative h\" style=\"--h: 14.5\">\n    <div\n      class=\"absolute display-flex flex-col items-center top [left] ml h\"\n      style=\"--top: 0; --left: 10%; --ml: -4; --h: 12\"\n    >\n      <svg\n        viewBox=\"0 0 32 34\"\n        class=\"flex-none drop-shadow w fill\"\n        style=\"--w: 8; --fill: var(--color-indigo-500)\"\n      >\n        <symbol id=\"gradient-color-stop-pos\" viewBox=\"0 0 32 34\">\n          <path\n            d=\"M1 4a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v19.6a4 4 0 0 1-2.118 3.53L16 34 3.118 27.13A4 4 0 0 1 1 23.6V4Z\"\n          ></path>\n          <path\n            fill=\"none\"\n            stroke=\"#000\"\n            stroke-opacity=\".05\"\n            d=\"M5 .5h22A3.5 3.5 0 0 1 30.5 4v19.6a3.5 3.5 0 0 1-1.853 3.088L16 33.433 3.353 26.688A3.5 3.5 0 0 1 1.5 23.6V4A3.5 3.5 0 0 1 5 .5Z\"\n          ></path>\n        </symbol>\n        <use href=\"#gradient-color-stop-pos\"></use>\n      </svg>\n      <div\n        class=\"mt h w bg/o dark:bg/o\"\n        style=\"--mt: 2; --h: 2; --w: 0.5; --bg: var(--color-gray-900); --bg-o: 30%; --dark-bg: white; --dark-bg-o: 30%\"\n      ></div>\n      <div\n        class=\"absolute display-flex w-full items-center justify-center font-mono font-semibold tracking-wider top left h font-size color\"\n        style=\"--top: 0; --left: 0; --h: 8; --font-size: 0.6875rem; --color: white\"\n      >\n        10%\n      </div>\n    </div>\n    <div\n      class=\"absolute display-flex flex-col items-center top [left] ml h\"\n      style=\"--top: 0; --left: 30%; --ml: -4; --h: 12\"\n    >\n      <svg\n        viewBox=\"0 0 32 34\"\n        class=\"flex-none drop-shadow w fill\"\n        style=\"--w: 8; --fill: var(--color-sky-500)\"\n      >\n        <use href=\"#gradient-color-stop-pos\"></use>\n      </svg>\n      <div\n        class=\"mt h w bg/o dark:bg/o\"\n        style=\"--mt: 2; --h: 2; --w: 0.5; --bg: var(--color-gray-900); --bg-o: 30%; --dark-bg: white; --dark-bg-o: 30%\"\n      ></div>\n      <div\n        class=\"absolute display-flex w-full items-center justify-center font-mono font-semibold tracking-wider top left h font-size color\"\n        style=\"--top: 0; --left: 0; --h: 8; --font-size: 0.6875rem; --color: white\"\n      >\n        30%\n      </div>\n    </div>\n    <div\n      class=\"absolute display-flex flex-col items-center top [right] mr h\"\n      style=\"--top: 0; --right: 10%; --mr: -4; --h: 12\"\n    >\n      <svg\n        viewBox=\"0 0 32 34\"\n        class=\"flex-none drop-shadow w fill\"\n        style=\"--w: 8; --fill: var(--color-emerald-500)\"\n      >\n        <use href=\"#gradient-color-stop-pos\"></use>\n      </svg>\n      <div\n        class=\"mt h w bg/o dark:bg/o\"\n        style=\"--mt: 2; --h: 2; --w: 0.5; --bg: var(--color-gray-900); --bg-o: 30%; --dark-bg: white; --dark-bg-o: 30%\"\n      ></div>\n      <div\n        class=\"absolute display-flex w-full items-center justify-center font-mono font-semibold tracking-wider top left h font-size color\"\n        style=\"--top: 0; --left: 0; --h: 8; --font-size: 0.6875rem; --color: white\"\n      >\n        90%\n      </div>\n    </div>\n  </div>\n  <div\n  class=\"rounded-lg linear linear-to-r h from from-position via via-position to to-position\"\n  style=\"\n    --h: 10;\n    --from: var(--color-indigo-500);\n    --from-position: 10%;\n    --via: var(--color-sky-500);\n    --via-position: 30%;\n    --to: var(--color-emerald-500);\n    --to-position: 90%;\n  \"\n></div>\n</div>\n",
+          "type": "code"
+        }
+      ],
+      "id": "gradients",
+      "order": 9,
+      "summary": "Linear, radial, and conic CSS gradients using 0build gradient utilities, custom properties, and color stops.",
+      "title": "Gradients"
+    }
+  ],
+  "package": "0build",
+  "schemaVersion": 1
+}

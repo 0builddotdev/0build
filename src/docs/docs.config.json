@@ -3,6 +3,7 @@
   "playgroundUrl": "https://play.0build.dev",
   "componentsPath": "/docs/components",
   "guidesPath": "/docs/guides",
+  "releasesPath": "/docs/releases",
   "utilitiesPath": "/docs/utilities",
   "runtimePath": "/docs/runtime"
 }

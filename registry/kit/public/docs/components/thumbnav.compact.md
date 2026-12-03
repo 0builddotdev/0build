@@ -126,6 +126,7 @@ To position the thumbnav on top of an element or the Slideshow component for exa
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ## Related
 

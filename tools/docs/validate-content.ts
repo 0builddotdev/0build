@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { GuideSchema, RecipeSchema, type Block } from '../../src/docs/schema/index.ts';
+import { GuideSchema, RecipeSchema, ReleaseSchema, type Block } from '../../src/docs/schema/index.ts';
 import { components } from './components.ts';
 import type { Facts } from './resolve.ts';
 import { docsDir, isDeprecatedComponent, readJsonFile, registryDir, repoRoot } from './util.ts';
@@ -398,16 +398,20 @@ function checkBlocks(
   owner: string,
   read: (file: string) => string | null,
   byTag: Map<string, Facts>,
+  options: { allowLegacy?: boolean } = {},
 ): Issue[] {
   const issues: Issue[] = [];
   const add = (rule: string, message: string) =>
     issues.push({ level: 'error', component: owner, rule, message });
+  const { allowLegacy = false } = options;
 
   const mdTexts: { md: string; where: string }[] = [];
 
   for (const [i, block] of blocks.entries()) {
     if (block.type === 'text' || block.type === 'note') {
       mdTexts.push({ md: block.md, where: `blocks[${i}]` });
+    } else if (block.type === 'heading') {
+      mdTexts.push({ md: block.text, where: `blocks[${i}].text` });
     } else if (block.type === 'table') {
       block.columns.forEach((c, j) => mdTexts.push({ md: c, where: `blocks[${i}].columns[${j}]` }));
       block.rows.forEach((row, j) =>
@@ -422,13 +426,38 @@ function checkBlocks(
         add('missing-content-file', `blocks[${i}] references missing file "${block.file}"`);
         continue;
       }
-      issues.push(...checkLegacyEngine(content, owner, block.file));
-      issues.push(...checkHtml(content, byTag, owner));
+
+      if (block.type === 'code' || !allowLegacy) {
+        issues.push(...checkLegacyEngine(content, owner, block.file));
+        issues.push(...checkHtml(content, byTag, owner));
+      }
+
+      if (block.type === 'code' && block.preview) {
+        const previewContent = read(block.preview);
+
+        if (previewContent === null) {
+          add('missing-content-file', `blocks[${i}] references missing preview file "${block.preview}"`);
+          continue;
+        }
+        const markers = previewContent.match(/<!--\s*@code\s*-->/g) ?? [];
+
+        if (markers.length > 1) {
+          add('multiple-code-markers', `${block.preview} contains ${markers.length} <!-- @code --> markers`);
+        }
+        issues.push(...checkLegacyEngine(previewContent, owner, block.preview));
+        const effectivePreview = previewContent.includes('<!-- @code -->')
+          ? previewContent.replace('<!-- @code -->', content.trimEnd())
+          : previewContent;
+
+        issues.push(...checkHtml(effectivePreview, byTag, owner));
+      }
     }
   }
 
   for (const { md, where } of mdTexts) {
-    issues.push(...checkLegacyEngine(md, owner, where));
+    if (!allowLegacy) {
+      issues.push(...checkLegacyEngine(md, owner, where));
+    }
     for (const problem of checkInlineMd(md)) {
       add('invalid-inline-md', `${where}: ${problem}`);
     }
@@ -570,6 +599,66 @@ export function validateContent(): Issue[] {
           return existsSync(abs) ? readFileSync(abs, 'utf8') : null;
         },
         byTag,
+      ),
+    );
+  }
+
+  const releasesDir = join(repoRoot, docsDir, 'releases');
+  const releaseFolders = existsSync(releasesDir)
+    ? readdirSync(releasesDir, { withFileTypes: true })
+        .filter(d => d.isDirectory() && existsSync(join(releasesDir, d.name, 'release.json')))
+        .map(d => d.name)
+        .sort()
+    : [];
+
+  for (const folder of releaseFolders) {
+    const releaseDir = join(releasesDir, folder);
+    const owner = `release:${folder}`;
+    const raw = readJsonFile<unknown>(`${docsDir}/releases/${folder}/release.json`);
+    const parsed = ReleaseSchema.safeParse(raw);
+
+    if (!parsed.success) {
+      issues.push({
+        level: 'error',
+        component: owner,
+        rule: 'release-schema',
+        message: `${folder}/release.json: ${JSON.stringify(parsed.error.issues)}`,
+      });
+      continue;
+    }
+    const release = parsed.data;
+
+    if (release.version !== folder) {
+      issues.push({
+        level: 'error',
+        component: owner,
+        rule: 'release-version-mismatch',
+        message: `release version "${release.version}" does not match folder "${folder}"`,
+      });
+    }
+
+    for (const [i, highlight] of release.highlights.entries()) {
+      for (const problem of checkInlineMd(highlight)) {
+        issues.push({
+          level: 'error',
+          component: owner,
+          rule: 'invalid-inline-md',
+          message: `highlights[${i}]: ${problem}`,
+        });
+      }
+    }
+
+    issues.push(
+      ...checkBlocks(
+        release.blocks,
+        owner,
+        file => {
+          const abs = join(releaseDir, file);
+
+          return existsSync(abs) ? readFileSync(abs, 'utf8') : null;
+        },
+        byTag,
+        { allowLegacy: true },
       ),
     );
   }

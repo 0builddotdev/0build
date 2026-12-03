@@ -1583,6 +1583,9 @@
     width: var(--z-dotnav-dot-size);
     height: var(--z-dotnav-dot-active-length);
   }
+  z-drop {
+    display: contents;
+  }
   .z-drop {
     --z-drop-z-index: 1020;
     --z-drop-width: 18rem;
@@ -2722,6 +2725,9 @@
   }
   .z-list-striped > :nth-child(n + 2) {
     margin-block-start: 0;
+  }
+  z-dialog {
+    display: contents;
   }
   .z-modal {
     --z-modal-padding: 1rem;
@@ -5367,6 +5373,9 @@
     align-items: center;
     width: 100%;
   }
+  z-cmd {
+    display: contents;
+  }
   .z-cmd {
     --z-cmd-width: 34rem;
     --z-cmd-offset-top: 10vh;
@@ -5525,6 +5534,9 @@
     font-size: 0.6875rem;
     line-height: 1;
     color: var(--z-muted-f);
+  }
+  z-drawer {
+    display: contents;
   }
   .z-modal.z-drawer-overlay,
   .z-modal:has(> .z-drawer) {

@@ -143,6 +143,7 @@
 
 ## Guides
 
+- [Guides JSON](https://next.0build.dev/registry/guides.json): structured guide data for tooling and UI.
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -151,6 +152,14 @@
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
+
+## Releases
+
+- [Release Notes (compact)](https://next.0build.dev/docs/releases.compact.md): token-efficient version index and highlights (latest v0.8.8).
+- [Release Notes (full)](https://next.0build.dev/docs/releases.md): complete changelog and migration examples.
+- [Releases JSON](https://next.0build.dev/registry/releases.json): structured release notes for Astro and tooling.
+- [v0.8.8](https://next.0build.dev/docs/releases/0.8.8.md) (2026-12-03): Introduces the full 48-component recipe registry, external template selection on HWC overlays, native action link support on zToast, and the deprecation of legacy CSS-only placeholders and spinners.
 
 ## Registry
 
@@ -212,3 +221,4 @@
 - [llms-hwc.txt](https://next.0build.dev/llms-hwc.txt)
 - [llms-utilities.txt](https://next.0build.dev/llms-utilities.txt)
 - [llms-runtime.txt](https://next.0build.dev/llms-runtime.txt)
+- [llms-releases.txt](https://next.0build.dev/llms-releases.txt)

@@ -2,11 +2,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { ReleasesIndexSchema } from '../../src/docs/schema/index.ts';
 import {
   buildAssetsManifest,
   renderBoilerplate,
   renderBoilerplateMinimal,
 } from './assets.ts';
+import { compileReleases } from './build-bundle.ts';
 import { buildRecord } from './build-registry.ts';
 import { components } from './components.ts';
 import { extractCssFacts } from './extract-css.ts';
@@ -75,6 +77,19 @@ function checkDocs(): void {
   }
   if (!matchesCommitted(`${registryDir}/data/runtime.json`, runtime)) {
     drifted.push(`${registryDir}/data/runtime.json`);
+  }
+
+  const pkg = readJsonFile<{ name: string; version: string }>('package.json');
+  const compiledReleases = compileReleases();
+  const releases = ReleasesIndexSchema.parse({
+    $schema: `${config.siteUrl}/schema/releases.v1.json`,
+    schemaVersion: 1,
+    package: pkg.name,
+    latest: compiledReleases[0]?.version ?? pkg.version,
+    releases: compiledReleases,
+  });
+  if (!matchesCommitted(`${registryDir}/data/releases.json`, releases)) {
+    drifted.push(`${registryDir}/data/releases.json`);
   }
 
   const assets = buildAssetsManifest(config);

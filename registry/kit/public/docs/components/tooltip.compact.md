@@ -134,3 +134,4 @@ Pass the `delay` option in milliseconds inside `data-tooltip` to wait before sho
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)

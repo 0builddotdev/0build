@@ -1,0 +1,31 @@
+{
+  "blocks": [
+    {
+      "md": "Every component with text ships built-in English defaults. Override them per instance with `i18n=\"key: text; key: text\"`, using the keys listed on the component page.",
+      "type": "text"
+    },
+    {
+      "code": "<z-calendar\n  lang=\"fr\"\n  i18n=\"prev-month: Mois précédent; next-month: Mois suivant; select-month: Choisir le mois\"\n  value=\"2026-11-29\"\n></z-calendar>",
+      "lang": "html",
+      "type": "code"
+    },
+    {
+      "md": "For site-wide translations, declare a global JSON script once. Keys can be flat or grouped under a component name.",
+      "type": "text"
+    },
+    {
+      "code": "<script id=\"z-i18n\" type=\"application/json\">\n  {\n    \"prev-month\": \"Mois précédent\",\n    \"next-month\": \"Mois suivant\",\n    \"z-cmd\": {\n      \"search-placeholder\": \"Rechercher…\",\n      \"empty-message\": \"Aucun résultat.\"\n    }\n  }\n</script>",
+      "lang": "html",
+      "type": "snippet"
+    },
+    {
+      "md": "Resolution order: instance `i18n` attribute, then the global `z-i18n` script, then the built-in defaults.",
+      "type": "note",
+      "variant": "note"
+    }
+  ],
+  "id": "i18n",
+  "order": 2,
+  "summary": "Override built-in strings per instance or globally with the i18n attribute and the z-i18n script.",
+  "title": "Translating Components"
+}

@@ -1,0 +1,55 @@
+{
+  "blocks": [
+    {
+      "md": "`zRuntime` is the client-side plugin engine that expands shorthand tokens, generates interactive CSS rules (`:hover`, `:focus-visible`, `::before`, `::after`, arbitrary `[property]={value}`), and injects `@layer` blocks into `<style id=\"z-interactive-styles\">`.",
+      "type": "text"
+    },
+    {
+      "columns": [
+        "Hook / Method",
+        "Purpose"
+      ],
+      "rows": [
+        [
+          "`window.zRuntime.debug = true`",
+          "Enables per-plugin diagnostics (`[zRuntime:<plugin>]`) for missing variables or paired classes."
+        ],
+        [
+          "`window.zRuntime.safelist`",
+          "Pre-compiles dynamic classes from strings or `{ class, states, prefixes, dark }` objects."
+        ],
+        [
+          "`window.zRuntime.customRules`",
+          "Adds new `Rule` definitions or replaces built-ins by matching `selector`."
+        ],
+        [
+          "`zRuntime.refresh()`",
+          "Clears the internal rule cache and re-generates all styles."
+        ],
+        [
+          "`zRuntime.regenerate()`",
+          "Re-scans and injects styles without clearing the rule cache."
+        ]
+      ],
+      "type": "table"
+    },
+    {
+      "code": "window.zRuntime = window.zRuntime || {};\n\n// Enable per-plugin console diagnostics during development\nwindow.zRuntime.debug = true;\n\n// Pre-generate classes that are not in the initial DOM\nwindow.zRuntime.safelist = [\n  'opacity:hover',\n  {\n    class: 'bg',\n    states: [':hover', ':focus-visible'],\n    prefixes: ['md', 'lg'],\n    dark: true,\n  },\n];\n\n// Add or override utility rules (applied via @layer)\nwindow.zRuntime.customRules = [\n  {\n    selector: 'shadow-box',\n    properties: 'box-shadow',\n    values: ['0 0 0 __size__ __color__'],\n    placeholders: {\n      __size__: 'shadow-size',\n      __color__: 'shadow-color',\n    },\n    layer: 'utilities',\n  },\n];\n",
+      "lang": "js",
+      "type": "snippet"
+    },
+    {
+      "md": "Execution runs through six built-in plugins in order: `cls-prevention`, `custom-rules`, `inline-vars`, `dom-extractor`, `safelist`, and `arbitrary-properties`. After injection, `cls-prevention` swaps `z-not-ready` to `z-ready` on `document.documentElement` and dispatches `z-runtime:ready`.",
+      "type": "text"
+    },
+    {
+      "md": "Inspect compiled CSS rules and the active rule list in DevTools with `zRuntime.getCache()` and `zRuntime.getRules()`.",
+      "type": "note",
+      "variant": "tip"
+    }
+  ],
+  "id": "runtime",
+  "order": 8,
+  "summary": "How zRuntime scans the DOM, expands shorthands, compiles interactive utilities on demand, and prevents layout shift.",
+  "title": "Runtime"
+}

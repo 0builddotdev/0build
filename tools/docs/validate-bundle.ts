@@ -49,9 +49,11 @@ export function validateBundle(): Issue[] {
     ...[
       join(kitDir, 'public/docs/utilities.compact.md'),
       join(kitDir, 'public/docs/runtime.compact.md'),
+      join(kitDir, 'public/docs/releases.compact.md'),
     ].filter(f => existsSync(f)),
     ...walkMd(join(kitDir, 'public/docs/utilities')),
     ...walkMd(join(kitDir, 'public/docs/runtime')),
+    ...walkMd(join(kitDir, 'public/docs/releases')),
   ];
 
   for (const file of linkSources) {

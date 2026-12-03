@@ -443,6 +443,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 - [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
 - [Utilities](https://next.0build.dev/docs/guides/utilities.md)
 - [Runtime](https://next.0build.dev/docs/guides/runtime.md)
+- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
 
 ## Related
 

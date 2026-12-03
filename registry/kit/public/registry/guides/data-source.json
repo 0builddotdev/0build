@@ -1,0 +1,63 @@
+{
+  "blocks": [
+    {
+      "md": "Data-driven components read a hidden `<select data-fn=\"data-source\">` placed inside them. Optgroups become groups, options become items, and `data-*` attributes on options carry extra configuration.",
+      "type": "text"
+    },
+    {
+      "code": "<button type=\"button\" class=\"z-button z-button-secondary\" data-toggle=\"#cmd-data-source\">Open palette</button>\n\n<z-cmd id=\"cmd-data-source\">\n  <select data-fn=\"data-source\" hidden>\n    <optgroup label=\"Documents\">\n      <option value=\"report\" data-keywords=\"quarterly, finance\" data-description=\"Q4 summary\" data-kbd=\"⌘+R\">\n        Report\n      </option>\n      <option value=\"invoice\" data-icon=\"book\">Invoice</option>\n    </optgroup>\n    <option value=\"scratch\">Scratch pad</option>\n  </select>\n</z-cmd>",
+      "lang": "html",
+      "type": "code"
+    },
+    {
+      "columns": [
+        "Option attribute",
+        "Meaning"
+      ],
+      "rows": [
+        [
+          "`value`",
+          "Identifier emitted in select events."
+        ],
+        [
+          "`disabled`",
+          "Non-selectable; skipped by keyboard navigation."
+        ],
+        [
+          "`selected`",
+          "Initially selected."
+        ],
+        [
+          "`data-keywords`",
+          "Extra comma-separated search terms."
+        ],
+        [
+          "`data-description`",
+          "Secondary line under the label; also searched."
+        ],
+        [
+          "`data-icon`",
+          "Icon key resolved through the icon repositories."
+        ],
+        [
+          "`data-kbd`",
+          "Keycap hint: `+` joins keys, spaces separate them."
+        ],
+        [
+          "`data-shortcut`",
+          "Alternative keycap hint when `data-kbd` is absent."
+        ]
+      ],
+      "type": "table"
+    },
+    {
+      "md": "Add `data-reactive` to the select to re-parse it automatically when its DOM changes.",
+      "type": "note",
+      "variant": "tip"
+    }
+  ],
+  "id": "data-source",
+  "order": 4,
+  "summary": "Components read options from a hidden select: groups, values, and data-* configuration.",
+  "title": "The data-source Convention"
+}

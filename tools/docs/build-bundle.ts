@@ -6,15 +6,23 @@ import { pathToFileURL } from 'node:url';
 
 import {
   GuideSchema,
+  GuidesIndexSchema,
   PublicRecordSchema,
   RecipeSchema,
+  ReleaseSchema,
+  ReleasesIndexSchema,
   RuntimeRegistrySchema,
   UtilitiesRegistrySchema,
+  type Block,
   type CompiledBlock,
+  type CompiledGuide,
   type CompiledRecipe,
+  type CompiledRelease,
   type ComponentRecord,
+  type GuidesIndex,
   type Manifest,
   type RegistryIndex,
+  type ReleasesIndex,
   type RuntimeRegistry,
   type UtilitiesRegistry,
 } from '../../src/docs/schema/index.ts';
@@ -29,10 +37,12 @@ import {
   renderGuideMarkdown,
   renderLlmsBundle,
   renderLlmsIndex,
+  renderReleaseMarkdown,
+  renderReleasesCompactMarkdown,
+  renderReleasesFullMarkdown,
   renderShardMarkdown,
   stripDocsOnly,
   SHARD_SECTIONS,
-  type CompiledGuide,
 } from './render-markdown.ts';
 import {
   RUNTIME_SHARDS,
@@ -80,18 +90,41 @@ function langOf(file: string): string {
 }
 
 function compileBlocks(
-  blocks: { type: string; file?: string }[],
+  blocks: Block[],
   read: (file: string) => string,
 ): CompiledBlock[] {
   return blocks.map(block => {
-    if (block.type === 'code' || block.type === 'snippet') {
-      const file = block.file as string;
+    if (block.type === 'code') {
+      const rawCode = normalizeEol(read(block.file));
+      const code = stripDocsOnly(rawCode);
+
+      if (!block.preview) {
+        return {
+          type: 'code',
+          lang: langOf(block.file),
+          code,
+        };
+      }
+
+      const rawPreview = normalizeEol(read(block.preview));
+      const preview = rawPreview.includes('<!-- @code -->')
+        ? rawPreview.replace('<!-- @code -->', rawCode.trimEnd())
+        : rawPreview;
 
       return {
-        type: block.type,
-        lang: langOf(file),
-        code: stripDocsOnly(normalizeEol(read(file))),
-      } as CompiledBlock;
+        type: 'code',
+        lang: langOf(block.file),
+        code,
+        preview,
+      };
+    }
+
+    if (block.type === 'snippet') {
+      return {
+        type: 'snippet',
+        lang: langOf(block.file),
+        code: stripDocsOnly(normalizeEol(read(block.file))),
+      };
     }
 
     return block as CompiledBlock;
@@ -144,6 +177,54 @@ export function compileGuides(): CompiledGuide[] {
   }
 
   return guides.sort((a, b) => a.order - b.order);
+}
+
+function compareSemverDesc(a: string, b: string): number {
+  const parse = (v: string) => {
+    const [core, pre] = v.split('-');
+    const [maj, min, pat] = core.split('.').map(Number);
+
+    return { maj, min, pat, pre: pre ?? '' };
+  };
+  const pa = parse(a);
+  const pb = parse(b);
+
+  if (pb.maj !== pa.maj) return pb.maj - pa.maj;
+  if (pb.min !== pa.min) return pb.min - pa.min;
+  if (pb.pat !== pa.pat) return pb.pat - pa.pat;
+  if (pa.pre === pb.pre) return 0;
+  if (!pa.pre) return -1;
+  if (!pb.pre) return 1;
+
+  return pb.pre.localeCompare(pa.pre);
+}
+
+export function compileReleases(): CompiledRelease[] {
+  const dir = join(repoRoot, docsDir, 'releases');
+
+  if (!existsSync(dir)) return [];
+  const folders = readdirSync(dir, { withFileTypes: true })
+    .filter(d => d.isDirectory() && existsSync(join(dir, d.name, 'release.json')))
+    .map(d => d.name)
+    .sort();
+  const releases: CompiledRelease[] = [];
+
+  for (const folder of folders) {
+    const releaseDir = join(dir, folder);
+    const parsed = ReleaseSchema.parse(readJsonFile<unknown>(`${docsDir}/releases/${folder}/release.json`));
+
+    releases.push({
+      version: parsed.version,
+      date: parsed.date,
+      title: parsed.title,
+      summary: parsed.summary,
+      breaking: parsed.breaking,
+      highlights: parsed.highlights,
+      blocks: compileBlocks(parsed.blocks, file => readFileSync(join(releaseDir, file), 'utf8')),
+    });
+  }
+
+  return releases.sort((a, b) => compareSemverDesc(a.version, b.version));
 }
 
 function gitMeta(): { commit: string; dirty: boolean; commitDate: string } {
@@ -216,12 +297,27 @@ export function buildBundle(
 
   const recipesById = new Map(publishedComponents.map(c => [c.id, compileRecipes(c.id)]));
   const guides = compileGuides();
+  const compiledReleases = compileReleases();
+  const releasesIndex: ReleasesIndex = ReleasesIndexSchema.parse({
+    $schema: `${config.siteUrl}/schema/releases.v1.json`,
+    schemaVersion: 1,
+    package: pkg.name,
+    latest: compiledReleases[0]?.version ?? pkg.version,
+    releases: compiledReleases,
+  });
+  const guidesIndex: GuidesIndex = GuidesIndexSchema.parse({
+    $schema: `${config.siteUrl}/schema/guides.v1.json`,
+    schemaVersion: 1,
+    package: pkg.name,
+    guides,
+  });
   const recordsById = new Map(records.map(r => [r.id, r]));
   const git = gitMeta();
 
   rmSync(join(kitDir, 'public'), { recursive: true, force: true });
   rmSync(join(kitDir, 'data/recipes'), { recursive: true, force: true });
   rmSync(join(kitDir, 'data/guides'), { recursive: true, force: true });
+  rmSync(join(kitDir, 'data/releases'), { recursive: true, force: true });
 
   for (const c of publishedComponents) {
     const srcDir = join(repoRoot, docsDir, 'recipes', c.id);
@@ -259,6 +355,22 @@ export function buildBundle(
       writeFileSync(to, normalizeEol(readFileSync(join(guidesSrc, entry.name), 'utf8')));
     }
   }
+
+  const releasesSrc = join(repoRoot, docsDir, 'releases');
+
+  if (existsSync(releasesSrc)) {
+    for (const folder of readdirSync(releasesSrc, { withFileTypes: true }).filter(d => d.isDirectory())) {
+      const from = join(releasesSrc, folder.name);
+      const to = join(kitDir, 'data/releases', folder.name);
+
+      mkdirSync(to, { recursive: true });
+
+      for (const file of readdirSync(from).sort()) {
+        writeFileSync(join(to, file), normalizeEol(readFileSync(join(from, file), 'utf8')));
+      }
+    }
+  }
+  writeJsonFile(`${registryDir}/data/releases.json`, releasesIndex);
 
   const iconMap = new Map<string, Set<string>>();
 
@@ -319,9 +431,25 @@ export function buildBundle(
     }
   }
 
+  writeJsonFile(`${registryDir}/public/registry/guides.json`, guidesIndex);
+
   for (const g of guides) {
     writeTextFile(`${registryDir}/public/docs/guides/${g.id}.md`, renderGuideMarkdown(g));
+    writeJsonFile(`${registryDir}/public/registry/guides/${g.id}.json`, g);
   }
+
+  writeJsonFile(`${registryDir}/public/registry/releases.json`, releasesIndex);
+
+  for (const rel of compiledReleases) {
+    writeJsonFile(`${registryDir}/public/registry/releases/${rel.version}.json`, rel);
+    writeTextFile(`${registryDir}/public/docs/releases/${rel.version}.md`, renderReleaseMarkdown(rel, config));
+  }
+
+  const releasesFull = renderReleasesFullMarkdown(releasesIndex);
+
+  writeTextFile(`${registryDir}/public/docs/releases.md`, releasesFull);
+  writeTextFile(`${registryDir}/public/docs/releases.compact.md`, renderReleasesCompactMarkdown(releasesIndex, config));
+  writeTextFile(`${registryDir}/public/llms-releases.txt`, releasesFull);
 
   // Utilities structured JSON + compact + category shards + full
   writeJsonFile(`${registryDir}/public/registry/utilities.json`, utilities);
@@ -365,7 +493,7 @@ export function buildBundle(
 
   writeTextFile(
     `${registryDir}/public/llms.txt`,
-    renderLlmsIndex(config, records, guides, pkg.name, utilities, runtime, assets),
+    renderLlmsIndex(config, records, guides, pkg.name, utilities, runtime, assets, releasesIndex),
   );
   writeTextFile(`${registryDir}/public/llms-full.txt`, renderLlmsBundle(config, records, recipesById, guides));
 
@@ -417,7 +545,7 @@ export function buildBundle(
 
   if (!options.quiet) {
     console.log(
-      `bundle: ${records.length} components, ${utilities.categories.length} utility categories, ${runtime.plugins.length} runtime plugins, ${[...recipesById.values()].flat().length} recipes, ${guides.length} guides, ${Object.keys(files).length} hashed files`,
+      `bundle: ${records.length} components, ${utilities.categories.length} utility categories, ${runtime.plugins.length} runtime plugins, ${[...recipesById.values()].flat().length} recipes, ${guides.length} guides, ${compiledReleases.length} releases, ${Object.keys(files).length} hashed files`,
     );
   }
 }

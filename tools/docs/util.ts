@@ -12,6 +12,7 @@ export interface DocsConfig {
   playgroundUrl: string;
   componentsPath: string;
   guidesPath: string;
+  releasesPath: string;
   utilitiesPath: string;
   runtimePath: string;
 }
@@ -74,6 +75,7 @@ export function loadDocsConfig(argv: string[] = process.argv.slice(2)): DocsConf
     playgroundUrl,
     componentsPath: raw.componentsPath ?? '/docs/components',
     guidesPath: raw.guidesPath ?? '/docs/guides',
+    releasesPath: raw.releasesPath ?? '/docs/releases',
     utilitiesPath: raw.utilitiesPath ?? '/docs/utilities',
     runtimePath: raw.runtimePath ?? '/docs/runtime',
   };

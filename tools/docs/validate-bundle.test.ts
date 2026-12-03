@@ -20,13 +20,22 @@ test('bundle link mapping resolves every llms.txt URL shape', () => {
   assert.ok(resolves(`${config.siteUrl}${config.componentsPath}/command.compact.md`));
   assert.ok(resolves(`${config.siteUrl}${config.componentsPath}/command/css-vars.md`));
   assert.ok(resolves(`${config.siteUrl}${config.guidesPath}/styling.md`));
+  assert.ok(resolves(`${config.siteUrl}${config.guidesPath}/gradients.md`));
+  assert.ok(resolves(`${config.siteUrl}${config.releasesPath}.compact.md`));
+  assert.ok(resolves(`${config.siteUrl}${config.releasesPath}.md`));
+  assert.ok(resolves(`${config.siteUrl}${config.releasesPath}/0.8.8.md`));
   assert.ok(resolves(`${config.siteUrl}/registry/index.json`));
   assert.ok(resolves(`${config.siteUrl}/registry/command.json`));
+  assert.ok(resolves(`${config.siteUrl}/registry/guides.json`));
+  assert.ok(resolves(`${config.siteUrl}/registry/guides/gradients.json`));
+  assert.ok(resolves(`${config.siteUrl}/registry/releases.json`));
+  assert.ok(resolves(`${config.siteUrl}/registry/releases/0.8.8.json`));
   assert.ok(resolves(`${config.siteUrl}/registry/assets.json`));
   assert.ok(resolves(`${config.siteUrl}/boilerplate.txt`));
   assert.ok(resolves(`${config.siteUrl}/boilerplate-minimal.txt`));
   assert.ok(resolves(`${config.siteUrl}/llms-full.txt`));
   assert.ok(resolves(`${config.siteUrl}/llms-controllers.txt`));
+  assert.ok(resolves(`${config.siteUrl}/llms-releases.txt`));
 });
 
 test('bundle link mapping honors custom siteUrl and rejects external/missing targets', () => {

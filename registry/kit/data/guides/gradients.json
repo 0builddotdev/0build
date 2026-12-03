@@ -1,0 +1,77 @@
+{
+  "$schema": "../schema/guide.v1.json",
+  "id": "gradients",
+  "title": "Gradients",
+  "order": 9,
+  "summary": "Linear, radial, and conic CSS gradients using 0build gradient utilities, custom properties, and color stops.",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Adding a linear gradient"
+    },
+    {
+      "type": "text",
+      "md": "Use the `linear` utility together with a direction modifier like `linear-to-r`, `linear-to-t`, or `linear-to-bl`, and the color stop utilities, to add a linear gradient to an element. Use the `--linear` custom property to set a custom angle and interpolation mode (e.g., `65deg in oklab`):"
+    },
+    {
+      "type": "code",
+      "file": "gradients/01-linear.html",
+      "preview": "gradients/01-linear.preview.html"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Adding a radial gradient"
+    },
+    {
+      "type": "text",
+      "md": "Use the `radial` utility with the color stop utilities to add a radial gradient to an element. Use the `--radial` custom property to set a custom position (e.g., `at 50% 75%`):"
+    },
+    {
+      "type": "code",
+      "file": "gradients/02-radial.html"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Adding a conic gradient"
+    },
+    {
+      "type": "text",
+      "md": "Use the `conic` utility with the color stop utilities to add a conic gradient to an element. Use the `--conic` custom property to set a custom starting angle or interpolation mode (e.g., `from 180deg in oklab`, or `in oklch decreasing hue`):"
+    },
+    {
+      "type": "code",
+      "file": "gradients/03-conic.html"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Setting gradient color stops"
+    },
+    {
+      "type": "text",
+      "md": "Use the `from`, `via`, and `to` utilities together with the `--from`, `--via`, and `--to` custom properties to set the colors of the gradient stops:"
+    },
+    {
+      "type": "code",
+      "file": "gradients/04-color-stops.html",
+      "preview": "gradients/04-color-stops.preview.html"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Setting gradient stop positions"
+    },
+    {
+      "type": "text",
+      "md": "Use the `from-position`, `via-position`, and `to-position` utilities together with the `--from-position`, `--via-position`, and `--to-position` custom properties to set more precise positions for the gradient color stops:"
+    },
+    {
+      "type": "code",
+      "file": "gradients/05-stop-positions.html",
+      "preview": "gradients/05-stop-positions.preview.html"
+    }
+  ]
+}
