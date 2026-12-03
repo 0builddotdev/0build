@@ -5,6 +5,36 @@
 - **Kind:** css
 - **Category:** layout
 
+## Examples
+
+### Usage
+
+Add `.z-hr` to an `<hr>` element to create a full-width horizontal rule between sections.
+
+```html
+<p>First section of content above the divider.</p>
+
+<hr class="z-hr" />
+
+<p>Second section of content separated by a horizontal rule.</p>
+```
+
+### Small divider
+
+Add `.z-divider-small` to draw a short centered horizontal divider (`100px` wide by default).
+
+```html
+<hr class="z-divider-small" />
+```
+
+### Vertical divider
+
+Add `.z-divider-vertical` to draw a vertical divider (`100px` tall by default).
+
+```html
+<hr class="z-divider-vertical" />
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |

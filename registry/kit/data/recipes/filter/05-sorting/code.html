@@ -1,0 +1,35 @@
+<z-filter>
+  <ul class="z-subnav z-subnav-primary flex-wrap gap-y" style="--gap-y: 2">
+    <li class="z-active" data-filter-control="sort: "><a href="#">Default</a></li>
+    <li data-filter-control="sort: data-date"><a href="#">Date (Asc)</a></li>
+    <li data-filter-control="sort: data-date; order: desc">
+      <a href="#">Date (Desc)</a>
+    </li>
+    <li data-filter-control="sort: data-name"><a href="#">Name (A–Z)</a></li>
+  </ul>
+
+  <ul
+    data-filter-target
+    class="display-grid grid-cols gap mt"
+    style="--grid-cols: 3; --gap: 3; --mt: 4"
+  >
+    <li data-date="2025-03-10" data-name="Charlie">
+      <div class="z-card z-card-body">
+        <strong>Charlie</strong>
+        <div class="z-text-sm z-text-muted">2025-03-10</div>
+      </div>
+    </li>
+    <li data-date="2025-01-15" data-name="Alpha">
+      <div class="z-card z-card-body">
+        <strong>Alpha</strong>
+        <div class="z-text-sm z-text-muted">2025-01-15</div>
+      </div>
+    </li>
+    <li data-date="2025-02-22" data-name="Bravo">
+      <div class="z-card z-card-body">
+        <strong>Bravo</strong>
+        <div class="z-text-sm z-text-muted">2025-02-22</div>
+      </div>
+    </li>
+  </ul>
+</z-filter>

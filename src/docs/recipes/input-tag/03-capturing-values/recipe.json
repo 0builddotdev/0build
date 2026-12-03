@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-capturing-values",
+  "component": "input-tag",
+  "title": "Capturing values",
+  "description": "There are several ways to capture values from the <z-input-tag> component. The simplest approach is to add a name attribute to the component.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "There are several ways to capture values from the `<z-input-tag>` component. The simplest approach is to add a `name` attribute to the component."
+    },
+    {
+      "type": "snippet",
+      "file": "snippet.html"
+    }
+  ]
+}

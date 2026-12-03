@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-gap-and-dotnav",
+  "component": "slider",
+  "title": "Gap, container & dotnav",
+  "description": "Add spacing between slides with .z-slider-container, outside arrows, and an auto-populated .z-dotnav.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Wrap `.z-slider-items` in `.z-slider-container` with negative margin and slide padding for gutters, and include an empty `<ul class=\"z-slider-nav z-dotnav\">` to auto-generate dot indicators."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

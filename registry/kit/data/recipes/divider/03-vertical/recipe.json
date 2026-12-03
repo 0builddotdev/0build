@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-vertical",
+  "component": "divider",
+  "title": "Vertical divider",
+  "description": "Add .z-divider-vertical to render a vertical separating rule.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `.z-divider-vertical` to draw a vertical divider (`100px` tall by default)."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

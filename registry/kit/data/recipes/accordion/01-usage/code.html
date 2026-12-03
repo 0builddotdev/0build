@@ -1,0 +1,28 @@
+<z-accordion>
+  <ul class="z-accordion">
+    <li class="z-open">
+      <button class="z-accordion-title" type="button">Overview</button>
+      <div class="z-accordion-content">
+        <p>
+          Rendered open on initial load with <code>.z-open</code>; expanding another item
+          collapses this panel automatically in single mode.
+        </p>
+      </div>
+    </li>
+    <li>
+      <a class="z-accordion-title" href="#details">Details (Anchor Trigger)</a>
+      <div class="z-accordion-content" hidden>
+        <p>
+          Anchor triggers receive <code>role="button"</code> and <code>aria-expanded</code>, and
+          prevent hash jumps on click.
+        </p>
+      </div>
+    </li>
+    <li class="z-disabled">
+      <button class="z-accordion-title" type="button" disabled>Disabled Item</button>
+      <div class="z-accordion-content" hidden>
+        <p>Disabled items are skipped by keyboard arrow navigation and cannot be toggled.</p>
+      </div>
+    </li>
+  </ul>
+</z-accordion>

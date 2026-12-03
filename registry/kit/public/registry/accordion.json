@@ -676,7 +676,76 @@
       }
     ]
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Wrap `<ul class=\"z-accordion\">` inside `<z-accordion>`. Mark an initially expanded item with `.z-open` (and keep closed panels `hidden` for zero layout shift).",
+          "type": "text"
+        },
+        {
+          "code": "<z-accordion>\n  <ul class=\"z-accordion\">\n    <li class=\"z-open\">\n      <button class=\"z-accordion-title\" type=\"button\">Overview</button>\n      <div class=\"z-accordion-content\">\n        <p>\n          Rendered open on initial load with <code>.z-open</code>; expanding another item\n          collapses this panel automatically in single mode.\n        </p>\n      </div>\n    </li>\n    <li>\n      <a class=\"z-accordion-title\" href=\"#details\">Details (Anchor Trigger)</a>\n      <div class=\"z-accordion-content\" hidden>\n        <p>\n          Anchor triggers receive <code>role=\"button\"</code> and <code>aria-expanded</code>, and\n          prevent hash jumps on click.\n        </p>\n      </div>\n    </li>\n    <li class=\"z-disabled\">\n      <button class=\"z-accordion-title\" type=\"button\" disabled>Disabled Item</button>\n      <div class=\"z-accordion-content\" hidden>\n        <p>Disabled items are skipped by keyboard arrow navigation and cannot be toggled.</p>\n      </div>\n    </li>\n  </ul>\n</z-accordion>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Single-mode accordion with initially open, anchor trigger, and disabled items.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add `no-collapsible` to `<z-accordion>` so clicking the sole open item cannot collapse it.",
+          "type": "text"
+        },
+        {
+          "code": "<z-accordion no-collapsible>\n  <ul class=\"z-accordion\">\n    <li class=\"z-open\">\n      <button class=\"z-accordion-title\" type=\"button\">Always One Open (Item 1)</button>\n      <div class=\"z-accordion-content\">\n        <p>Clicking this trigger while it is the only open item is blocked.</p>\n      </div>\n    </li>\n    <li>\n      <button class=\"z-accordion-title\" type=\"button\">Item 2</button>\n      <div class=\"z-accordion-content\" hidden>\n        <p>Opening Item 2 closes Item 1 and keeps Item 2 locked open.</p>\n      </div>\n    </li>\n    <li>\n      <button class=\"z-accordion-title\" type=\"button\">Item 3</button>\n      <div class=\"z-accordion-content\" hidden>\n        <p>Content for Item 3.</p>\n      </div>\n    </li>\n  </ul>\n</z-accordion>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Keep at least one accordion panel open at all times using no-collapsible.",
+      "id": "02-no-collapsible",
+      "order": 2,
+      "title": "No collapsing"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add `multiple` and `active=\"0, 2\"` to open several items at once, and bind buttons with `data-accordion-item=\"open-all\"` or `\"close-all\"`.",
+          "type": "text"
+        },
+        {
+          "code": "<z-accordion multiple active=\"0, 2\">\n  <div class=\"display-flex flex-wrap gap mb\" style=\"--gap: 2; --mb: 4\">\n    <button\n      class=\"z-button z-button-default z-button-sm\"\n      data-accordion-item=\"open-all\"\n      type=\"button\"\n    >\n      Open All\n    </button>\n    <button\n      class=\"z-button z-button-default z-button-sm\"\n      data-accordion-item=\"close-all\"\n      type=\"button\"\n    >\n      Close All\n    </button>\n    <button\n      class=\"z-button z-button-default z-button-sm\"\n      data-accordion-item=\"1\"\n      type=\"button\"\n    >\n      Toggle #2\n    </button>\n  </div>\n\n  <ul class=\"z-accordion\">\n    <li class=\"z-open\">\n      <button class=\"z-accordion-title\" type=\"button\">Section A</button>\n      <div class=\"z-accordion-content\">\n        <p>Section A stays open when other panels expand.</p>\n      </div>\n    </li>\n    <li>\n      <button class=\"z-accordion-title\" type=\"button\">Section B</button>\n      <div class=\"z-accordion-content\" hidden>\n        <p>Section B content.</p>\n      </div>\n    </li>\n    <li class=\"z-open\">\n      <button class=\"z-accordion-title\" type=\"button\">Section C</button>\n      <div class=\"z-accordion-content\">\n        <p>Section C also starts expanded via <code>active=\"0, 2\"</code>.</p>\n      </div>\n    </li>\n  </ul>\n</z-accordion>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Allow multiple panels open simultaneously with initial active indices and declarative open-all/close-all controls.",
+      "id": "03-multiple",
+      "order": 3,
+      "title": "Multiple open items & controls"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Wrap `<ul class=\"z-nav z-nav-default\">` with `<z-accordion>` to make `.z-parent` items expand and collapse their `.z-nav-sub` lists.",
+          "type": "text"
+        },
+        {
+          "code": "<z-accordion multiple>\n  <ul class=\"z-nav z-nav-default\" style=\"max-width: 16rem\">\n    <li class=\"z-parent z-open\">\n      <a href=\"#getting-started\">Getting Started</a>\n      <ul class=\"z-nav-sub\">\n        <li class=\"z-active\"><a href=\"#install\">Installation</a></li>\n        <li><a href=\"#tokens\">Design Tokens</a></li>\n      </ul>\n    </li>\n    <li class=\"z-parent\">\n      <button type=\"button\">Components</button>\n      <ul class=\"z-nav-sub\" hidden>\n        <li><a href=\"#dialog\">Dialog</a></li>\n        <li><a href=\"#drawer\">Drawer</a></li>\n        <li><a href=\"#accordion\">Accordion</a></li>\n      </ul>\n    </li>\n  </ul>\n</z-accordion>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Enhance a .z-nav menu with expandable .z-parent and .z-nav-sub sections.",
+      "id": "04-collapsible-nav",
+      "order": 4,
+      "title": "Collapsible nav"
+    }
+  ],
   "related": [],
   "schemaVersion": 1,
   "sources": {

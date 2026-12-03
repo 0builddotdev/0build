@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-width-modifiers",
+  "component": "button",
+  "title": "Width modifiers",
+  "description": "You can use utility classes alongside button classes and the it will follow its width.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "You can use utility classes alongside button classes and the it will follow its width."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

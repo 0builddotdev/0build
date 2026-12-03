@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-groups",
+  "component": "filter",
+  "title": "Groups",
+  "description": "Combine multiple independent filter groups with AND logic using data-group and show an empty state when no items match.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `data-group` with `data-filter` to combine multiple independent filter groups. Items must satisfy all active groups, or the `data-filter-empty` element is revealed."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

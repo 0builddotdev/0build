@@ -1,0 +1,44 @@
+<z-filter>
+  <ul class="z-subnav z-subnav-primary flex-wrap gap-y" style="--gap-y: 2">
+    <li data-filter-control=""><a href="#">Reset</a></li>
+    <li data-filter-control="[data-color='white']"><a href="#">White</a></li>
+    <li class="z-active" data-filter-control="[data-color='blue']">
+      <a href="#">Blue</a>
+    </li>
+    <li data-filter-control="[data-color='black']"><a href="#">Black</a></li>
+  </ul>
+
+  <ul
+    data-filter-target
+    class="display-grid grid-cols gap mt"
+    style="--grid-cols: 3; --gap: 3; --mt: 4"
+  >
+    <li data-color="white">
+      <div class="z-card z-card-body z-text-center">White Card</div>
+    </li>
+    <li data-color="blue">
+      <div
+        class="z-card z-card-body z-text-center"
+        style="background: color-mix(in srgb, var(--z-primary) 12%, transparent)"
+      >
+        Blue Card 1
+      </div>
+    </li>
+    <li data-color="black">
+      <div
+        class="z-card z-card-body z-text-center"
+        style="background: color-mix(in srgb, var(--z-muted) 40%, transparent)"
+      >
+        Black Card
+      </div>
+    </li>
+    <li data-color="blue">
+      <div
+        class="z-card z-card-body z-text-center"
+        style="background: color-mix(in srgb, var(--z-primary) 12%, transparent)"
+      >
+        Blue Card 2
+      </div>
+    </li>
+  </ul>
+</z-filter>

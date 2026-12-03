@@ -1,0 +1,68 @@
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button class="z-button z-button-default" data-toggle="#drw-pos-bottom" type="button">
+    Bottom
+  </button>
+  <button class="z-button z-button-default" data-toggle="#drw-pos-top" type="button">Top</button>
+  <button class="z-button z-button-default" data-toggle="#drw-pos-left" type="button">Left</button>
+  <button class="z-button z-button-default" data-toggle="#drw-pos-right" type="button">Right</button>
+</div>
+
+<z-drawer id="drw-pos-bottom" placement="bottom">
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Bottom Sheet</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Slides up from the bottom edge.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-primary" data-close type="button">Close</button>
+    </div>
+  </template>
+</z-drawer>
+
+<z-drawer id="drw-pos-top" placement="top">
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Top Sheet</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Slides down from the top edge.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-primary" data-close type="button">Close</button>
+    </div>
+  </template>
+</z-drawer>
+
+<z-drawer id="drw-pos-left" placement="left">
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Left Navigation</h2>
+    </div>
+    <div class="z-modal-body">
+      <ul class="z-nav z-nav-default">
+        <li class="z-active"><a href="#overview" data-close>Overview</a></li>
+        <li><a href="#analytics" data-close>Analytics</a></li>
+        <li><a href="#projects" data-close>Projects</a></li>
+        <li class="z-nav-divider"></li>
+        <li><a href="#settings" data-close>Settings</a></li>
+      </ul>
+    </div>
+  </template>
+</z-drawer>
+
+<z-drawer id="drw-pos-right" placement="right">
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Right Inspector</h2>
+    </div>
+    <div class="z-modal-body space-y" style="--space-y: 3">
+      <p>Slides in from the right edge.</p>
+      <input class="z-input" type="text" value="Inspector field" />
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-primary" data-close type="button">Save</button>
+    </div>
+  </template>
+</z-drawer>

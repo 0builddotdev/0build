@@ -964,10 +964,23 @@ function collectChildren(chain: ChainLink[]): ChildContent[] {
     const dataReads = new Set<string>();
     for (const link of chain) {
       link.cls.forEachDescendant(node => {
-        if (!Node.isPropertyAccessExpression(node)) return;
-        const expr = node.getExpression();
-        if (Node.isPropertyAccessExpression(expr) && expr.getName() === 'data') {
-          dataReads.add(node.getName());
+        if (Node.isPropertyAccessExpression(node)) {
+          const expr = node.getExpression();
+          if (Node.isPropertyAccessExpression(expr) && expr.getName() === 'data') {
+            dataReads.add(node.getName());
+          }
+          return;
+        }
+        if (Node.isCallExpression(node)) {
+          const expr = node.getExpression();
+          if (Node.isPropertyAccessExpression(expr) && expr.getName() === 'getOptionData') {
+            for (const arg of node.getArguments().slice(1)) {
+              const literal = stringLiteralValue(arg);
+              if (literal) {
+                dataReads.add(literal.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase());
+              }
+            }
+          }
         }
       });
     }

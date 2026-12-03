@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "08-nav-in-dropdown",
+  "component": "nav",
+  "title": "Nav in Dropdown",
+  "description": "Add the .z-dropdown-nav class to place a nav inside a <z-drop dropdown> menu.",
+  "order": 8,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add the `.z-dropdown-nav` class to place a nav inside a `<z-drop dropdown>` menu."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

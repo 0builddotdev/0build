@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-initial-content",
+  "component": "rte",
+  "title": "Initial content",
+  "description": "Set initial HTML content strictly using a <template data-fn=\"value\"> element inside the component.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Set initial HTML content strictly using a `<template data-fn=\"value\">` element inside the component."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

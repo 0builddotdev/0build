@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-icon",
+  "component": "button",
+  "title": "Icon",
+  "description": "Use .z-button-icon class to create an icon button, which can be used for social icons or toolbars.",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `.z-button-icon` class to create an icon button, which can be used for social icons or toolbars."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

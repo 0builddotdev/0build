@@ -746,7 +746,93 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Call `zToast.message()` with a string or options object (`title` and `description`). The toaster container is created on demand with no wrapper markup required.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex flex-wrap gap\" style=\"--gap: 2\">\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    onclick=\"window.zToast.message('Event has been created')\"\n  >\n    Show Toast\n  </button>\n  <button\n    class=\"z-button z-button-primary\"\n    type=\"button\"\n    onclick=\"window.zToast.message('Changes saved', { description: 'Your profile has been updated.' })\"\n  >\n    Toast with Description\n  </button>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Trigger Sonner-style stacked toast notifications imperatively using window.zToast.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Use `zToast.success()`, `zToast.info()`, `zToast.warning()`, `zToast.danger()`, or persistent `zToast.loading()`, and enable `richColors: true` to tint the entire surface.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex flex-wrap gap\" style=\"--gap: 2\">\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    onclick=\"window.zToast.success('Saved successfully')\"\n  >\n    Success\n  </button>\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    onclick=\"window.zToast.info('New update available')\"\n  >\n    Info\n  </button>\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    onclick=\"window.zToast.warning('Storage almost full')\"\n  >\n    Warning\n  </button>\n  <button\n    class=\"z-button z-button-danger\"\n    type=\"button\"\n    onclick=\"window.zToast.danger('Failed to save changes')\"\n  >\n    Danger\n  </button>\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    onclick=\"window.zToast.loading('Syncing data...')\"\n  >\n    Loading\n  </button>\n  <button\n    class=\"z-button z-button-primary\"\n    type=\"button\"\n    onclick=\"window.zToast.success('Published', { richColors: true })\"\n  >\n    Rich Colors\n  </button>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Display status-colored and persistent loading toasts using success, info, warning, danger, loading, and richColors.",
+      "id": "02-status",
+      "order": 2,
+      "title": "Status"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Pass `position` (`top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`, or the default `bottom-right`) per toast, or set a default globally with `zToast.config({ position })`.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex flex-wrap gap\" style=\"--gap: 2\">\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    onclick=\"window.zToast.message('Top Left', { position: 'top-left' })\"\n  >\n    Top Left\n  </button>\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    onclick=\"window.zToast.message('Top Center', { position: 'top-center' })\"\n  >\n    Top Center\n  </button>\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    onclick=\"window.zToast.message('Top Right', { position: 'top-right' })\"\n  >\n    Top Right\n  </button>\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    onclick=\"window.zToast.message('Bottom Left', { position: 'bottom-left' })\"\n  >\n    Bottom Left\n  </button>\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    onclick=\"window.zToast.message('Bottom Center', { position: 'bottom-center' })\"\n  >\n    Bottom Center\n  </button>\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    onclick=\"window.zToast.message('Bottom Right', { position: 'bottom-right' })\"\n  >\n    Bottom Right\n  </button>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Group stacked toasts at any of the six top or bottom screen positions.",
+      "id": "03-positions",
+      "order": 3,
+      "title": "Positions"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Provide `action`, `cancel`, and `closeButton: true` in options, or call `zToast.dismiss()` with an id (or no arguments to clear all toasts).",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex flex-wrap gap\" style=\"--gap: 2\">\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    onclick=\"window.zToast.message('Item archived', { description: 'Moved to Archive.', closeButton: true, action: { label: 'Undo', onClick: () => window.zToast.info('Restored item') }, cancel: { label: 'Dismiss' } })\"\n  >\n    Toast with Actions\n  </button>\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    onclick=\"window.zToast.dismiss()\"\n  >\n    Dismiss All\n  </button>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Attach action and cancel buttons or a close button to a toast, and dismiss one or all toasts programmatically.",
+      "id": "04-actions-and-close",
+      "order": 4,
+      "title": "Actions & Dismiss"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Use `zToast.promise()` to show a loading toast immediately and transition in place to `success` or `error` once the promise settles.",
+          "type": "text"
+        },
+        {
+          "code": "<button\n  class=\"z-button z-button-primary\"\n  type=\"button\"\n  onclick=\"window.zToast.promise(() => new Promise(resolve => setTimeout(() => resolve({ count: 3 }), 1200)), { loading: 'Uploading files...', success: data => data.count + ' files uploaded', error: 'Upload failed' })\"\n>\n  Run Async Upload\n</button>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Bind a toast lifecycle directly to an async promise with automatic loading, success, and error states.",
+      "id": "05-promise",
+      "order": 5,
+      "title": "Promise"
+    }
+  ],
   "related": [
     "alert"
   ],

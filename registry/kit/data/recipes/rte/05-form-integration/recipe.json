@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-form-integration",
+  "component": "rte",
+  "title": "Form integration",
+  "description": "When a name attribute is provided, the component automatically renders and syncs a hidden <input type=\"hidden\"> element for form submission.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "When a `name` attribute is provided, the component automatically renders and syncs a hidden `<input type=\"hidden\">` element for form submission."
+    },
+    {
+      "type": "snippet",
+      "file": "snippet.html"
+    },
+    {
+      "type": "snippet",
+      "file": "snippet-2.html"
+    }
+  ]
+}

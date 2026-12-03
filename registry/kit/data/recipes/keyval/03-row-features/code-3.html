@@ -1,0 +1,27 @@
+<z-kv>
+  <select data-fn="data-source" hidden>
+    <!-- Strict key: user can edit the value, but cannot rename or delete the row -->
+    <option
+      data-key="meta-description"
+      value="Default page description"
+      data-key-readonly
+      data-textarea
+      data-removable="false"
+    ></option>
+
+    <!-- Fully locked system row: neither key nor value can be edited or removed -->
+    <option
+      data-key="SYSTEM_ID"
+      value="sys_01HXYZ"
+      data-readonly
+      data-removable="false"
+    ></option>
+
+    <!-- Disabled legacy row -->
+    <option
+      data-key="LEGACY_TOKEN"
+      value="deprecated_val"
+      disabled
+    ></option>
+  </select>
+</z-kv>

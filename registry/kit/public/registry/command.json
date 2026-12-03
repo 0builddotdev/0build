@@ -1703,7 +1703,76 @@
       }
     ]
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Populate `<z-cmd>` with `<select data-fn=\"data-source\" hidden>` and bind a trigger via `data-toggle` or the `shortcut=\"mod+k\"` hotkey.",
+          "type": "text"
+        },
+        {
+          "code": "<button class=\"z-button z-button-primary\" data-toggle=\"#cmd-usage\" type=\"button\">\n  Open Command Palette (<kbd class=\"z-kbd\">Ctrl+K</kbd> / <kbd class=\"z-kbd\">⌘+K</kbd>)\n</button>\n\n<z-cmd id=\"cmd-usage\" shortcut=\"mod+k\" placeholder=\"Type a command or search...\">\n  <template data-fn=\"icons\">\n    <svg\n      data-key=\"globe\"\n      xmlns=\"http://www.w3.org/2000/svg\"\n      width=\"16\"\n      height=\"16\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      stroke-width=\"2\"\n      stroke-linecap=\"round\"\n      stroke-linejoin=\"round\"\n    >\n      <circle cx=\"12\" cy=\"12\" r=\"10\" />\n      <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" />\n      <path d=\"M2 12h20\" />\n    </svg>\n    <svg\n      data-key=\"settings\"\n      xmlns=\"http://www.w3.org/2000/svg\"\n      width=\"16\"\n      height=\"16\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      stroke-width=\"2\"\n      stroke-linecap=\"round\"\n      stroke-linejoin=\"round\"\n    >\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n      <path\n        d=\"M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42\"\n      />\n    </svg>\n  </template>\n  <select data-fn=\"data-source\" hidden>\n    <optgroup label=\"Suggestions\">\n      <option value=\"linear\" data-keywords=\"issues, tasks\" data-kbd=\"⌘+L\">Linear</option>\n      <option value=\"figma\" data-keywords=\"design, ui\" data-kbd=\"⌘+F\">Figma</option>\n      <option value=\"raycast\" data-keywords=\"launcher, spotlight\" data-kbd=\"⌘+R\">Raycast</option>\n    </optgroup>\n    <optgroup label=\"Navigation\">\n      <option\n        value=\"/dns\"\n        data-keywords=\"domain, records\"\n        data-icon=\"globe\"\n        data-description=\"Manage DNS records and zones\"\n        data-kbd=\"G+D\"\n      >\n        DNS\n      </option>\n      <option\n        value=\"/billing\"\n        data-keywords=\"invoices, payments\"\n        data-description=\"View billing history (disabled)\"\n        disabled\n      >\n        Billing (Disabled)\n      </option>\n      <option\n        value=\"/settings\"\n        data-keywords=\"preferences, account\"\n        data-icon=\"settings\"\n        data-description=\"Workspace preferences\"\n        data-kbd=\"G+S\"\n      >\n        Settings\n      </option>\n    </optgroup>\n  </select>\n</z-cmd>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Modal command palette opened by data-toggle or mod+k with grouped commands, descriptions, and keycaps.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set `shortcut=\"/\"` to open the palette with a single keystroke. Bare-key shortcuts are ignored while focus is inside an `<input>`, `<textarea>`, `<select>`, or editable element.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex flex-wrap items-center gap\" style=\"--gap: 3\">\n  <button class=\"z-button z-button-default\" data-toggle=\"#cmd-slash\" type=\"button\">\n    Press <kbd class=\"z-kbd\">/</kbd> or Click\n  </button>\n  <input\n    class=\"z-input\"\n    style=\"max-width: 24rem\"\n    type=\"text\"\n    placeholder=\"Type / here — shortcut ignores focused inputs\"\n  />\n</div>\n\n<z-cmd id=\"cmd-slash\" shortcut=\"/\" placeholder=\"Jump to section...\">\n  <select data-fn=\"data-source\" hidden>\n    <optgroup label=\"Quick Jump\">\n      <option value=\"overview\">Overview</option>\n      <option value=\"installation\">Installation</option>\n      <option value=\"components\">Components</option>\n    </optgroup>\n  </select>\n</z-cmd>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Bind a bare key shortcut like / that automatically ignores focused inputs and textareas.",
+      "id": "02-shortcut",
+      "order": 2,
+      "title": "Single-key shortcut & input guard"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Combine `no-footer`, `center`, and `prevent-close` for a compact centered palette that stays open after selecting an action.",
+          "type": "text"
+        },
+        {
+          "code": "<button class=\"z-button z-button-default\" data-toggle=\"#cmd-compact\" type=\"button\">\n  Open Compact Palette\n</button>\n\n<z-cmd\n  id=\"cmd-compact\"\n  no-footer\n  prevent-close\n  center\n  placeholder=\"Select multiple actions...\"\n>\n  <select data-fn=\"data-source\" hidden>\n    <optgroup label=\"Actions\">\n      <option value=\"copy-url\">Copy page URL</option>\n      <option value=\"toggle-grid\">Toggle grid overlay</option>\n      <option value=\"reset-filters\">Reset filters</option>\n    </optgroup>\n  </select>\n</z-cmd>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Hide the keyboard hint footer, center the dialog, and keep the palette open on item selection.",
+      "id": "03-variants",
+      "order": 3,
+      "title": "Compact, centered & stay open"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set `icon=\"sparkles\"` on `<z-cmd>` and provide `<svg data-key=\"sparkles\">` inside `<template data-fn=\"icons\">`.",
+          "type": "text"
+        },
+        {
+          "code": "<button class=\"z-button z-button-default\" data-toggle=\"#cmd-icon\" type=\"button\">\n  Open Custom Icon Palette\n</button>\n\n<z-cmd id=\"cmd-icon\" icon=\"sparkles\" placeholder=\"Ask AI or run a prompt...\">\n  <template data-fn=\"icons\">\n    <svg\n      data-key=\"sparkles\"\n      xmlns=\"http://www.w3.org/2000/svg\"\n      width=\"16\"\n      height=\"16\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      stroke-width=\"2\"\n      stroke-linecap=\"round\"\n      stroke-linejoin=\"round\"\n    >\n      <path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" />\n    </svg>\n  </template>\n  <select data-fn=\"data-source\" hidden>\n    <optgroup label=\"AI Prompts\">\n      <option value=\"summarize\">Summarize document</option>\n      <option value=\"rewrite\">Improve writing</option>\n      <option value=\"translate\">Translate selection</option>\n    </optgroup>\n  </select>\n</z-cmd>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Override the search field icon key using icon and a local <template data-fn=\"icons\">.",
+      "id": "04-custom-icon",
+      "order": 4,
+      "title": "Custom search icon"
+    }
+  ],
   "related": [],
   "schemaVersion": 1,
   "sources": {

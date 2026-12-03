@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "10-utilities",
+  "component": "table",
+  "title": "Utilities",
+  "description": "To optimize the display of table cells and their specific content, you can add one of the following classes.",
+  "order": 10,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To optimize the display of table cells and their specific content, you can add one of the following classes."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

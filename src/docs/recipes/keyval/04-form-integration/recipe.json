@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-form-integration",
+  "component": "keyval",
+  "title": "Form integration",
+  "description": "Because <z-kv> renders in the Light DOM, every row's value <input> or <textarea> automatically binds its name attribute to that row's key (option.data.key).",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Because `<z-kv>` renders in the Light DOM, every row's value `<input>` or `<textarea>` automatically binds its `name` attribute to that row's key (`option.data.key`)."
+    },
+    {
+      "type": "snippet",
+      "file": "snippet.html"
+    }
+  ]
+}

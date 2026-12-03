@@ -6,6 +6,133 @@
 - **Category:** navigation
 - **Inherits:** `Controller`, `Base`
 
+## Examples
+
+### Usage
+
+Wrap content with `<z-scrollspy>` and specify an `animation` preset (`fade`, `slide-left-small`, `slide-right-small`, etc.). Add `repeat` to replay whenever scrolling back into view.
+
+```html
+<div class="display-grid grid-cols gap" style="--grid-cols: 2; --gap: 4">
+  <z-scrollspy animation="fade" repeat>
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Fade Reveal</h3>
+      <p>Animates opacity in as this card enters the viewport.</p>
+    </div>
+  </z-scrollspy>
+
+  <z-scrollspy animation="slide-right-small" repeat>
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Slide Reveal</h3>
+      <p>Slides subtly from the right and repeats on re-entry.</p>
+    </div>
+  </z-scrollspy>
+</div>
+```
+
+### Groups
+
+Pass a `target` selector to `<z-scrollspy>` with a millisecond `delay` to stagger multiple child elements sequentially as they become visible.
+
+```html
+<z-scrollspy target=".z-card" animation="fade" delay="250" repeat>
+  <div class="display-grid grid-cols gap" style="--grid-cols: 3; --gap: 4">
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Item 1</h3>
+      <p>Reveals first with zero extra wait.</p>
+    </div>
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Item 2</h3>
+      <p>Reveals 250 ms after the previous item.</p>
+    </div>
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Item 3</h3>
+      <p>Staggered queue continues across rows.</p>
+    </div>
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Item 4</h3>
+      <p>Scroll past and back to replay with repeat.</p>
+    </div>
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Item 5</h3>
+      <p>Each target animates independently.</p>
+    </div>
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Item 6</h3>
+      <p>Respects prefers-reduced-motion automatically.</p>
+    </div>
+  </div>
+</z-scrollspy>
+```
+
+### Per-target Animation
+
+Set `data-scrollspy-class` on an individual target to override `<z-scrollspy>`'s default `animation` class for that element.
+
+```html
+<z-scrollspy target=".z-card" animation="fade" delay="200" repeat>
+  <div class="display-grid grid-cols gap" style="--grid-cols: 2; --gap: 4">
+    <div
+      class="z-card z-card-body"
+      data-scrollspy-class="z-animation-slide-left-small"
+    >
+      <h3 class="z-card-title">Left</h3>
+      <p>Overrides default fade with <code>z-animation-slide-left-small</code>.</p>
+    </div>
+    <div
+      class="z-card z-card-body"
+      data-scrollspy-class="z-animation-slide-right-small"
+    >
+      <h3 class="z-card-title">Right</h3>
+      <p>Overrides default fade with <code>z-animation-slide-right-small</code>.</p>
+    </div>
+  </div>
+</z-scrollspy>
+```
+
+### Scrollspy nav
+
+Wrap a navigation list with `<z-scrollspy nav scroll>` to automatically apply `.z-active` to links whose `#id` sections are scrolled into view and enable smooth anchor scrolling.
+
+```html
+<div class="display-grid grid-cols gap" style="--grid-cols: 3; --gap: 4">
+  <div>
+    <z-scrollspy nav scroll>
+      <ul class="z-nav z-nav-default">
+        <li class="z-active"><a href="#spy-overview">Overview</a></li>
+        <li><a href="#spy-details">Details</a></li>
+        <li><a href="#spy-usage">Usage Notes</a></li>
+      </ul>
+    </z-scrollspy>
+  </div>
+
+  <div
+    class="z-card z-card-body"
+    style="grid-column: span 2 / span 2; height: 16rem; overflow-y: auto"
+  >
+    <section id="spy-overview" style="min-height: 11rem">
+      <h4 class="z-card-title">Overview</h4>
+      <p class="mt" style="--mt: 2">
+        Scroll inside this panel or click links on the left to watch <code>.z-active</code>
+        track the visible section.
+      </p>
+    </section>
+    <section id="spy-details" class="mt" style="--mt: 4; min-height: 11rem">
+      <h4 class="z-card-title">Details</h4>
+      <p class="mt" style="--mt: 2">
+        Scrollspy watches the nearest scrollable ancestor of the target sections.
+      </p>
+    </section>
+    <section id="spy-usage" class="mt" style="--mt: 4; min-height: 11rem">
+      <h4 class="z-card-title">Usage Notes</h4>
+      <p class="mt" style="--mt: 2">
+        Reaching the bottom activates the final section automatically.
+      </p>
+    </section>
+  </div>
+</div>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

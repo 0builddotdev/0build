@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "07-setting-the-view-date",
+  "component": "calendar",
+  "title": "Setting the view date",
+  "description": "To customize the initial view date of the calendar, use the view-date attribute. By default, the calendar will display the current date.",
+  "order": 7,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To customize the initial view date of the calendar, use the `view-date` attribute. By default, the calendar will display the current date."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

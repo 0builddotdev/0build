@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-primary-modifier",
+  "component": "comment",
+  "title": "Primary modifier",
+  "description": "To style a comment differently, for example to highlight it as the admin's comment, just add the .z-comment-primary class.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To style a comment differently, for example to highlight it as the admin's comment, just add the `.z-comment-primary` class."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

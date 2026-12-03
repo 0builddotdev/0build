@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-slidenav-container",
+  "component": "slidenav",
+  "title": "Slidenav container",
+  "description": "To display a conjoint slidenav, wrap the slidenav items inside a <div> element and add the .z-slidenav-container class, as well as one of the .z-position-* classes.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To display a conjoint slidenav, wrap the slidenav items inside a `<div>` element and add the `.z-slidenav-container` class, as well as one of the `.z-position-*` classes."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

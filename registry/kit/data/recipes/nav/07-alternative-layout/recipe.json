@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "07-alternative-layout",
+  "component": "nav",
+  "title": "Alternative layout",
+  "description": "Add .z-nav-alt class to give the nav a more distinct styling.",
+  "order": 7,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `.z-nav-alt` class to give the nav a more distinct styling."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "code",
+      "file": "code-2.html"
+    }
+  ]
+}

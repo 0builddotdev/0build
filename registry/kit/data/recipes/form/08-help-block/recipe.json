@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "08-help-block",
+  "component": "form",
+  "title": "Help block",
+  "description": "Form text can be created using .z-form-help and should be explicitly associated with the form control it relates to using the aria-describedby attribute. This will ensure that assistive technologies—such as screen readers—will announce this form text when the user focuses or enters the control.",
+  "order": 8,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Form text can be created using `.z-form-help` and should be explicitly associated with the form control it relates to using the `aria-describedby` attribute. This will ensure that assistive technologies—such as screen readers—will announce this form text when the user focuses or enters the control."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

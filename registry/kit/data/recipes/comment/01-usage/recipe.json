@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "comment",
+  "title": "Usage",
+  "description": "The Comment component consists of the comment itself, a comment header, including an avatar, a title and meta text, and a comment body.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The Comment component consists of the comment itself, a comment header, including an avatar, a title and meta text, and a comment body."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

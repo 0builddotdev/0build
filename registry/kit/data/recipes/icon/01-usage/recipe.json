@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "icon",
+  "title": "Usage",
+  "description": "Once everything is configured, you may now use the <z-icon> tag and place any icon you like, for example.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Once everything is configured, you may now use the `<z-icon>` tag and place any icon you like, for example."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

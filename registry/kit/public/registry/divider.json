@@ -149,7 +149,59 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Add `.z-hr` to an `<hr>` element to create a full-width horizontal rule between sections.",
+          "type": "text"
+        },
+        {
+          "code": "<p>First section of content above the divider.</p>\n\n<hr class=\"z-hr\" />\n\n<p>Second section of content separated by a horizontal rule.</p>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Use .z-hr on an <hr> element to render a full-width horizontal divider.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add `.z-divider-small` to draw a short centered horizontal divider (`100px` wide by default).",
+          "type": "text"
+        },
+        {
+          "code": "<hr class=\"z-divider-small\" />\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add .z-divider-small to render a short horizontal divider.",
+      "id": "02-small",
+      "order": 2,
+      "title": "Small divider"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add `.z-divider-vertical` to draw a vertical divider (`100px` tall by default).",
+          "type": "text"
+        },
+        {
+          "code": "<hr class=\"z-divider-vertical\" />\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add .z-divider-vertical to render a vertical separating rule.",
+      "id": "03-vertical",
+      "order": 3,
+      "title": "Vertical divider"
+    }
+  ],
   "related": [],
   "schemaVersion": 1,
   "sources": {

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "08-button-with-dropdowns",
+  "component": "button",
+  "title": "Button with dropdowns",
+  "description": "Place a <z-drop dropdown> after a button to trigger a dropdown menu.",
+  "order": 8,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Place a `<z-drop dropdown>` after a button to trigger a dropdown menu."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

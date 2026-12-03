@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-handle-and-swipe",
+  "component": "drawer",
+  "title": "Handle & swipe options",
+  "description": "Hide the default handle bar with no-handle or disable swipe dismissal with no-swipe.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `no-handle` to omit the built-in drag handle bar, or `no-swipe` to disable gesture dismissal."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

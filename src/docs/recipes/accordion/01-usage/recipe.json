@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "accordion",
+  "title": "Usage",
+  "description": "Single-mode accordion with initially open, anchor trigger, and disabled items.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Wrap `<ul class=\"z-accordion\">` inside `<z-accordion>`. Mark an initially expanded item with `.z-open` (and keep closed panels `hidden` for zero layout shift)."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

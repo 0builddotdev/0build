@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-accordion",
+  "component": "nav",
+  "title": "Accordion",
+  "description": "By default, child menu items are always visible. Wrap a .z-nav list in <z-accordion> (with optional multiple attribute) to add collapsible accordion behavior.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "By default, child menu items are always visible. Wrap a `.z-nav` list in `<z-accordion>` (with optional `multiple` attribute) to add collapsible accordion behavior."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "code",
+      "file": "code-2.html"
+    },
+    {
+      "type": "code",
+      "file": "code-3.html"
+    }
+  ]
+}

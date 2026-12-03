@@ -1,0 +1,61 @@
+<div class="space-y" style="--space-y: 4">
+  <z-lightbox nav="thumbnav" no-slidenav>
+    <div class="display-grid grid-cols gap" style="--grid-cols: 3; --gap: 3">
+      <a
+        href="https://picsum.photos/id/1018/1200/800"
+        data-thumb="https://picsum.photos/id/1018/200/133"
+        data-caption="Thumbnav 1"
+      >
+        <img
+          src="https://picsum.photos/id/1018/400/267"
+          alt="Mountain vista"
+          class="w-full z-rounded"
+          style="display: block"
+        />
+      </a>
+      <a
+        href="https://picsum.photos/id/1015/1200/800"
+        data-thumb="https://picsum.photos/id/1015/200/133"
+        data-caption="Thumbnav 2"
+      >
+        <img
+          src="https://picsum.photos/id/1015/400/267"
+          alt="Valley stream"
+          class="w-full z-rounded"
+          style="display: block"
+        />
+      </a>
+      <a
+        href="https://picsum.photos/id/1002/1200/800"
+        data-thumb="https://picsum.photos/id/1002/200/133"
+        data-caption="Thumbnav 3"
+      >
+        <img
+          src="https://picsum.photos/id/1002/400/267"
+          alt="Ocean shoreline"
+          class="w-full z-rounded"
+          style="display: block"
+        />
+      </a>
+    </div>
+  </z-lightbox>
+
+  <z-lightbox nav="dotnav" no-counter finite>
+    <div class="display-flex flex-wrap gap" style="--gap: 2">
+      <a
+        class="z-button z-button-default"
+        href="https://picsum.photos/id/1018/1200/800"
+        data-caption="No counter, finite start"
+      >
+        Open Finite Dotnav (1)
+      </a>
+      <a
+        class="z-button z-button-default"
+        href="https://picsum.photos/id/1002/1200/800"
+        data-caption="No counter, finite end"
+      >
+        Open Finite Dotnav (2)
+      </a>
+    </div>
+  </z-lightbox>
+</div>

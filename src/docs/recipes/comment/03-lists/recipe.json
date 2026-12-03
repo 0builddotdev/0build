@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-lists",
+  "component": "comment",
+  "title": "Lists",
+  "description": "Add the .z-comment-list class to a <ul> element to create a list of comments. You can nest any number of <ul> elements inside a comment list.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add the `.z-comment-list` class to a `<ul>` element to create a list of comments. You can nest any number of `<ul>` elements inside a comment list."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-bottom-modifier",
+  "component": "tab",
+  "title": "Bottom modifier",
+  "description": "Add the .z-tab-bottom class to flip tab items to the bottom.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add the `.z-tab-bottom` class to flip tab items to the bottom."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<button class="z-button z-button-danger" data-toggle="#dlg-locked" type="button">
+  Locked AlertDialog
+</button>
+
+<z-dialog id="dlg-locked" center no-bg-close no-esc-close dialog-role="alertdialog">
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Confirm Action</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>
+        Backdrop clicks (<code>no-bg-close</code>) and <kbd class="z-kbd">Esc</kbd>
+        (<code>no-esc-close</code>) are disabled. Use an action button below to dismiss.
+      </p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-default mr" style="--mr: 2" data-close type="button">
+        Cancel
+      </button>
+      <button class="z-button z-button-danger" data-close type="button">Acknowledge</button>
+    </div>
+  </template>
+</z-dialog>

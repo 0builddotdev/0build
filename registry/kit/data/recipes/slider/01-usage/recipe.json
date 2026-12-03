@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "slider",
+  "title": "Usage",
+  "description": "Responsive looping slider with variable-width items and previous/next slidenav arrows.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Wrap `.z-slider-items` inside `<z-slider>` and add `.z-slidenav` controls with `data-slider-item=\"previous\"` and `\"next\"`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "scrollspy",
+  "title": "Usage",
+  "description": "Wrap elements with <z-scrollspy> and set animation and repeat to reveal them as they enter the viewport.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Wrap content with `<z-scrollspy>` and specify an `animation` preset (`fade`, `slide-left-small`, `slide-right-small`, etc.). Add `repeat` to replay whenever scrolling back into view."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

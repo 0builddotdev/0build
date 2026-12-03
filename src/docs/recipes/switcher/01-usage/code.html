@@ -1,0 +1,30 @@
+<z-switcher>
+  <ul class="z-tab">
+    <li class="z-active"><a href="#account">Account</a></li>
+    <li><a href="#security">Security</a></li>
+    <li class="z-disabled"><a href="#billing" tabindex="-1">Billing (Disabled)</a></li>
+    <li><a href="#notifications">Notifications</a></li>
+  </ul>
+
+  <div class="z-switcher mt" style="--mt: 4">
+    <div
+      class="z-active p z-rounded"
+      style="--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+    >
+      <strong>Account Panel</strong> — Rendered active on initial load.
+    </div>
+    <div
+      class="p z-rounded"
+      style="--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+    >
+      <strong>Security Panel</strong> — Use Left/Right arrows, Home, or End to switch tabs.
+    </div>
+    <div class="p z-rounded" style="--p: 4">Billing (Disabled)</div>
+    <div
+      class="p z-rounded"
+      style="--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+    >
+      <strong>Notifications Panel</strong> — Sliding indicator tracks tab width smoothly.
+    </div>
+  </div>
+</z-switcher>

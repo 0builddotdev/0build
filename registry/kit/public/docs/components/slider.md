@@ -6,6 +6,293 @@
 - **Category:** navigation
 - **Inherits:** `CarouselBase`, `Controller`, `Base`
 
+## Examples
+
+### Usage
+
+Wrap `.z-slider-items` inside `<z-slider>` and add `.z-slidenav` controls with `data-slider-item="previous"` and `"next"`.
+
+```html
+<z-slider class="z-visible-toggle z-position-relative" tabindex="-1">
+  <div class="z-slider-items">
+    <div class="[w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%">
+      <img
+        src="https://picsum.photos/id/1018/600/400"
+        alt="Slide 1"
+        style="width: 100%; height: 12rem; object-fit: cover; display: block"
+      />
+    </div>
+    <div class="[w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%">
+      <img
+        src="https://picsum.photos/id/1015/600/400"
+        alt="Slide 2"
+        style="width: 100%; height: 12rem; object-fit: cover; display: block"
+      />
+    </div>
+    <div class="[w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%">
+      <img
+        src="https://picsum.photos/id/1016/600/400"
+        alt="Slide 3"
+        style="width: 100%; height: 12rem; object-fit: cover; display: block"
+      />
+    </div>
+    <div class="[w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%">
+      <img
+        src="https://picsum.photos/id/1019/600/400"
+        alt="Slide 4"
+        style="width: 100%; height: 12rem; object-fit: cover; display: block"
+      />
+    </div>
+    <div class="[w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%">
+      <img
+        src="https://picsum.photos/id/1020/600/400"
+        alt="Slide 5"
+        style="width: 100%; height: 12rem; object-fit: cover; display: block"
+      />
+    </div>
+    <div class="[w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%">
+      <img
+        src="https://picsum.photos/id/1021/600/400"
+        alt="Slide 6"
+        style="width: 100%; height: 12rem; object-fit: cover; display: block"
+      />
+    </div>
+  </div>
+
+  <a
+    class="z-slidenav z-hidden-hover z-position-center-left z-position-small"
+    href="#"
+    data-slider-item="previous"
+    aria-label="Previous slide"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </a>
+  <a
+    class="z-slidenav z-hidden-hover z-position-center-right z-position-small"
+    href="#"
+    data-slider-item="next"
+    aria-label="Next slide"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </a>
+</z-slider>
+```
+
+### Gap, container & dotnav
+
+Wrap `.z-slider-items` in `.z-slider-container` with negative margin and slide padding for gutters, and include an empty `<ul class="z-slider-nav z-dotnav">` to auto-generate dot indicators.
+
+```html
+<z-slider>
+  <div class="z-position-relative" style="margin-inline: 2rem">
+    <div class="z-slider-container">
+      <div class="z-slider-items ml" style="--ml: -4">
+        <div
+          class="[w] sm:[w] md:[w] pl"
+          style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4"
+        >
+          <div class="z-card z-card-body z-text-center">Slide 1</div>
+        </div>
+        <div
+          class="[w] sm:[w] md:[w] pl"
+          style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4"
+        >
+          <div class="z-card z-card-body z-text-center">Slide 2</div>
+        </div>
+        <div
+          class="[w] sm:[w] md:[w] pl"
+          style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4"
+        >
+          <div class="z-card z-card-body z-text-center">Slide 3</div>
+        </div>
+        <div
+          class="[w] sm:[w] md:[w] pl"
+          style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4"
+        >
+          <div class="z-card z-card-body z-text-center">Slide 4</div>
+        </div>
+        <div
+          class="[w] sm:[w] md:[w] pl"
+          style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4"
+        >
+          <div class="z-card z-card-body z-text-center">Slide 5</div>
+        </div>
+      </div>
+    </div>
+
+    <a
+      class="z-slidenav z-position-center-left-out"
+      href="#"
+      data-slider-item="previous"
+      aria-label="Previous slide"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </a>
+    <a
+      class="z-slidenav z-position-center-right-out"
+      href="#"
+      data-slider-item="next"
+      aria-label="Next slide"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </a>
+  </div>
+
+  <ul class="z-slider-nav z-dotnav mt justify-center" style="--mt: 3"></ul>
+</z-slider>
+```
+
+### Center mode
+
+Add `center` to `<z-slider>` to center the active slide inside the track.
+
+```html
+<z-slider center>
+  <div class="z-position-relative">
+    <div class="z-slider-items ml" style="--ml: -4">
+      <div class="[w] md:[w] pl" style="--w: 75%; --md-w: 45%; --pl: 4">
+        <img
+          src="https://picsum.photos/id/1018/600/400"
+          alt="Center slide 1"
+          style="width: 100%; height: 12rem; object-fit: cover; display: block"
+        />
+      </div>
+      <div class="[w] md:[w] pl" style="--w: 75%; --md-w: 45%; --pl: 4">
+        <img
+          src="https://picsum.photos/id/1015/600/400"
+          alt="Center slide 2"
+          style="width: 100%; height: 12rem; object-fit: cover; display: block"
+        />
+      </div>
+      <div class="[w] md:[w] pl" style="--w: 75%; --md-w: 45%; --pl: 4">
+        <img
+          src="https://picsum.photos/id/1016/600/400"
+          alt="Center slide 3"
+          style="width: 100%; height: 12rem; object-fit: cover; display: block"
+        />
+      </div>
+      <div class="[w] md:[w] pl" style="--w: 75%; --md-w: 45%; --pl: 4">
+        <img
+          src="https://picsum.photos/id/1019/600/400"
+          alt="Center slide 4"
+          style="width: 100%; height: 12rem; object-fit: cover; display: block"
+        />
+      </div>
+    </div>
+
+    <a
+      class="z-slidenav z-position-center-left z-position-small"
+      href="#"
+      data-slider-item="previous"
+      aria-label="Previous slide"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </a>
+    <a
+      class="z-slidenav z-position-center-right z-position-small"
+      href="#"
+      data-slider-item="next"
+      aria-label="Next slide"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </a>
+  </div>
+
+  <ul class="z-slider-nav z-dotnav mt justify-center" style="--mt: 3"></ul>
+</z-slider>
+```
+
+### Finite & slide sets
+
+Combine `sets` to scroll by full visible groups and `finite` to disable infinite wrapping at either end.
+
+```html
+<z-slider finite sets>
+  <div class="z-position-relative">
+    <div class="z-slider-items ml" style="--ml: -4">
+      <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+        <div class="z-card z-card-body z-text-center">Set 1 · Item A</div>
+      </div>
+      <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+        <div class="z-card z-card-body z-text-center">Set 1 · Item B</div>
+      </div>
+      <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+        <div class="z-card z-card-body z-text-center">Set 1 · Item C</div>
+      </div>
+      <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+        <div class="z-card z-card-body z-text-center">Set 2 · Item D</div>
+      </div>
+      <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+        <div class="z-card z-card-body z-text-center">Set 2 · Item E</div>
+      </div>
+      <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+        <div class="z-card z-card-body z-text-center">Set 2 · Item F</div>
+      </div>
+    </div>
+
+    <a
+      class="z-slidenav z-position-center-left z-position-small"
+      href="#"
+      data-slider-item="previous"
+      aria-label="Previous set"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </a>
+    <a
+      class="z-slidenav z-position-center-right z-position-small"
+      href="#"
+      data-slider-item="next"
+      aria-label="Next set"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </a>
+  </div>
+
+  <ul class="z-slider-nav z-dotnav mt justify-center" style="--mt: 3"></ul>
+</z-slider>
+```
+
+### Autoplay
+
+Enable `autoplay` and configure the delay in milliseconds with `autoplay-interval`. Ticks pause automatically on hover, focus, or drag.
+
+```html
+<z-slider autoplay autoplay-interval="3000">
+  <div class="z-slider-items ml" style="--ml: -4">
+    <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+      <div class="z-card z-card-body z-text-center">Auto 1</div>
+    </div>
+    <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+      <div class="z-card z-card-body z-text-center">Auto 2</div>
+    </div>
+    <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+      <div class="z-card z-card-body z-text-center">Auto 3</div>
+    </div>
+    <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+      <div class="z-card z-card-body z-text-center">Auto 4</div>
+    </div>
+  </div>
+
+  <ul class="z-slider-nav z-dotnav mt justify-center" style="--mt: 3"></ul>
+</z-slider>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

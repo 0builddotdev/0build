@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-setting-the-starting-day-of-the-week",
+  "component": "calendar",
+  "title": "Setting the starting day of the week",
+  "description": "To customize the starting day of the week in the calendar, use the starts-with attribute. This allows you to specify whether the week should start on Sunday (0) or Monday (1).",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To customize the starting day of the week in the calendar, use the `starts-with` attribute. This allows you to specify whether the week should start on Sunday (0) or Monday (1)."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

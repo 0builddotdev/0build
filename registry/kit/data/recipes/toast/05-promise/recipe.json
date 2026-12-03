@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-promise",
+  "component": "toast",
+  "title": "Promise",
+  "description": "Bind a toast lifecycle directly to an async promise with automatic loading, success, and error states.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `zToast.promise()` to show a loading toast immediately and transition in place to `success` or `error` once the promise settles."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

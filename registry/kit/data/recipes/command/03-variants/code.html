@@ -1,0 +1,19 @@
+<button class="z-button z-button-default" data-toggle="#cmd-compact" type="button">
+  Open Compact Palette
+</button>
+
+<z-cmd
+  id="cmd-compact"
+  no-footer
+  prevent-close
+  center
+  placeholder="Select multiple actions..."
+>
+  <select data-fn="data-source" hidden>
+    <optgroup label="Actions">
+      <option value="copy-url">Copy page URL</option>
+      <option value="toggle-grid">Toggle grid overlay</option>
+      <option value="reset-filters">Reset filters</option>
+    </optgroup>
+  </select>
+</z-cmd>

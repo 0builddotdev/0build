@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-grid",
+  "component": "sortable",
+  "title": "Grid layout",
+  "description": "Reorderable multi-column grid using CSS grid utilities on <z-sortable>.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Apply grid utility classes directly to `<z-sortable>` or a `target` container to reorder 2D card grids."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

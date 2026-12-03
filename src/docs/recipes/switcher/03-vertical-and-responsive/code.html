@@ -1,0 +1,30 @@
+<div class="display-grid md:grid-cols gap" style="--md-grid-cols: 4; --gap: 6">
+  <z-switcher connect="#side-panels" media="md">
+    <ul class="z-tab z-tab-left">
+      <li class="z-active"><a href="#profile">Profile</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#api">API Keys</a></li>
+    </ul>
+  </z-switcher>
+
+  <div id="side-panels" class="z-switcher md:col-span" style="--md-col-span: 3">
+    <div
+      class="z-active p z-rounded"
+      style="--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+    >
+      Profile settings — Collapses to horizontal tabs below <code>md</code>.
+    </div>
+    <div
+      class="p z-rounded"
+      style="--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+    >
+      Team members — Uses Up/Down arrows while vertical and Left/Right when horizontal.
+    </div>
+    <div
+      class="p z-rounded"
+      style="--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+    >
+      API keys — Connected externally via <code>connect="#side-panels"</code>.
+    </div>
+  </div>
+</div>

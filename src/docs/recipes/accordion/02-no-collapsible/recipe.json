@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-no-collapsible",
+  "component": "accordion",
+  "title": "No collapsing",
+  "description": "Keep at least one accordion panel open at all times using no-collapsible.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `no-collapsible` to `<z-accordion>` so clicking the sole open item cannot collapse it."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

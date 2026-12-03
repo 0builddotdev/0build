@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-start-and-end",
+  "component": "sticky",
+  "title": "Start & End Boundaries",
+  "description": "Define scroll thresholds where <z-sticky> starts and stops sticking using lengths, parent bounds, or element selectors.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `start` to delay sticking until scrolling past an offset (such as `150` px) and `end` to stop at the parent box (`true`) or a matching element selector like `#sticky-boundary`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

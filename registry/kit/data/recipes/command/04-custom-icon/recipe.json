@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-custom-icon",
+  "component": "command",
+  "title": "Custom search icon",
+  "description": "Override the search field icon key using icon and a local <template data-fn=\"icons\">.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Set `icon=\"sparkles\"` on `<z-cmd>` and provide `<svg data-key=\"sparkles\">` inside `<template data-fn=\"icons\">`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

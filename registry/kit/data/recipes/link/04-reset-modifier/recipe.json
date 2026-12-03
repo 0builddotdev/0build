@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-reset-modifier",
+  "component": "link",
+  "title": "Reset modifier",
+  "description": "To reset a link's color, so that it inherits the color from its parent, add the .z-link-reset class. There won't be any hover effect at all.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To reset a link's color, so that it inherits the color from its parent, add the `.z-link-reset` class. There won't be any hover effect at all."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

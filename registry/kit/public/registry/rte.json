@@ -796,7 +796,130 @@
       }
     ]
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Use `<z-rte>` for formatted HTML input in content editors, comments, and documentation tools.",
+          "type": "text"
+        },
+        {
+          "code": "<!-- Basic editor -->\n<z-rte name=\"content\" placeholder=\"Start writing...\"></z-rte>\n\n<!-- With form integration -->\n<form>\n  <z-rte name=\"description\" placeholder=\"Enter description...\"></z-rte>\n  <button type=\"submit\">Save</button>\n</form>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Rich text editor (<z-rte>) for formatted HTML input in forms, comments, and content editors.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "RTE is headless by default. This means there is no built-in typography styling inside the content area, and developers are expected to style prose elements (headings, lists, blockquotes, paragraphs) according to their design system.",
+          "type": "text"
+        },
+        {
+          "code": ".z-rte-body .ProseMirror strong {\n  font-weight: 700;\n}\n\n.z-rte-body .ProseMirror u {\n  --z-u-font-weight: 500;\n  --z-u-underline-offset: 4px;\n\n  font-weight: var(--z-u-font-weight);\n  text-decoration-line: underline;\n  text-underline-offset: var(--z-u-underline-offset);\n}\n\n.z-rte-body .ProseMirror ol {\n  list-style-type: decimal;\n}\n\n.z-rte-body .ProseMirror ul {\n  list-style-type: disc;\n}\n\n.z-rte-body .ProseMirror ol,\n.z-rte-body .ProseMirror ul {\n  --z-list-indent: 32px;\n\n  padding-inline-start: var(--z-list-indent);\n}\n\n.z-rte .ProseMirror h1 {\n  font-size: calc(var(--z-global-font-size) * 3.052);\n  font-weight: 800;\n  letter-spacing: -0.025em;\n  line-height: 1.1;\n}\n\n.z-rte .ProseMirror h2 {\n  font-size: calc(var(--z-global-font-size) * 2.441);\n  font-weight: 700;\n  letter-spacing: -0.025em;\n  line-height: 1.15;\n}\n\n.z-rte .ProseMirror h3 {\n  font-size: calc(var(--z-global-font-size) * 1.953);\n  font-weight: 700;\n  letter-spacing: -0.025em;\n  line-height: 1.2;\n}\n\n.z-rte .ProseMirror h4 {\n  font-size: calc(var(--z-global-font-size) * 1.563);\n  font-weight: 600;\n  letter-spacing: -0.025em;\n  line-height: 1.25;\n}\n\n.z-rte .ProseMirror h5 {\n  font-size: calc(var(--z-global-font-size) * 1.25);\n  font-weight: 600;\n  letter-spacing: -0.025em;\n  line-height: 1.3;\n}\n\n.z-rte .ProseMirror h6 {\n  font-size: var(--z-global-font-size);\n  font-weight: 600;\n  letter-spacing: -0.025em;\n  line-height: 1.4;\n}\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "RTE is headless by default. This means there is no built-in typography styling inside the content area, and developers are expected to style prose elements (headings, lists, blockquotes, paragraphs) according to their design system.",
+      "id": "02-css",
+      "order": 2,
+      "title": "CSS"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set initial HTML content strictly using a `<template data-fn=\"value\">` element inside the component.",
+          "type": "text"
+        },
+        {
+          "code": "<z-rte name=\"article\">\n  <template data-fn=\"value\">\n    <h2>Welcome to the Editor</h2>\n    <p>This is some <strong>initial content</strong> with formatting.</p>\n    <ul>\n      <li>Bulleted lists work</li>\n      <li>So do <em>italic</em> and other formatting</li>\n    </ul>\n  </template>\n</z-rte>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Set initial HTML content strictly using a <template data-fn=\"value\"> element inside the component.",
+      "id": "03-initial-content",
+      "order": 3,
+      "title": "Initial content"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Customize which formatting controls appear in the toolbar or set `toolbar=\"none\"` to hide it.",
+          "type": "text"
+        },
+        {
+          "code": "<z-rte toolbar=\"[[bold, italic, underline], [list, list-ordered], [blockquote]]\"></z-rte>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-rte toolbar=\"bold, italic | h1, h2 | list, list-ordered\"></z-rte>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-rte>\n  <script type=\"application/json\" data-fn=\"config\">\n    {\n      \"toolbar\": [\n        [\"bold\", \"italic\"],\n        [\"h1\", \"h2\", \"blockquote\"]\n      ]\n    }\n  </script>\n</z-rte>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-rte toolbar=\"none\" placeholder=\"Write a comment...\"></z-rte>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Customize which formatting tools appear in the <z-rte> toolbar or hide it completely.",
+      "id": "04-toolbar",
+      "order": 4,
+      "title": "Toolbar"
+    },
+    {
+      "blocks": [
+        {
+          "md": "When a `name` attribute is provided, the component automatically renders and syncs a hidden `<input type=\"hidden\">` element for form submission.",
+          "type": "text"
+        },
+        {
+          "code": "<form method=\"POST\" action=\"/save\">\n  <z-rte name=\"blog_content\" placeholder=\"Write your blog post...\"></z-rte>\n  <button type=\"submit\">Publish</button>\n</form>\n",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "code": "<form id=\"my-form\" method=\"POST\" action=\"/save\">\n  <button type=\"submit\">Publish</button>\n</form>\n\n<z-rte name=\"blog_content\" form=\"my-form\" placeholder=\"Write your blog post...\"></z-rte>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "When a name attribute is provided, the component automatically renders and syncs a hidden <input type=\"hidden\"> element for form submission.",
+      "id": "05-form-integration",
+      "order": 5,
+      "title": "Form integration"
+    },
+    {
+      "blocks": [
+        {
+          "md": "When loading Web Components, a brief delay may cause a flash of unstyled content. To mitigate this issue, consider setting a predefined height on the parent element to prevent layout shift and ensure a smooth user experience.",
+          "type": "text"
+        },
+        {
+          "code": "<div style=\"min-height: 250px;\">\n  <z-rte name=\"content\"></z-rte>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "When loading Web Components, a brief delay may cause a flash of unstyled content. To mitigate this issue, consider setting a predefined height on the parent element to prevent layout shift and ensure a smooth user experience.",
+      "id": "06-preventing-layout-shift",
+      "order": 6,
+      "title": "Preventing layout shift"
+    }
+  ],
   "related": [
     "input-tag"
   ],

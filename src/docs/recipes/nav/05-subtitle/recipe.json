@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-subtitle",
+  "component": "nav",
+  "title": "Subtitle",
+  "description": "Add the .z-nav-subtitle class to a div element to create an item subtitled.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

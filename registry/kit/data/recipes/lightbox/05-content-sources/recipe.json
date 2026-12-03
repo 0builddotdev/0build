@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-content-sources",
+  "component": "lightbox",
+  "title": "Content sources",
+  "description": "Display images, videos, YouTube/Vimeo embeds, and iframes inside <z-lightbox> using data-type overrides when needed.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Media types are inferred from each trigger URL, or forced explicitly via `data-type` (`image`, `video`, `youtube`, `vimeo`, or `iframe`). Videos accept `data-poster`, and placeholder links can supply `data-source`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

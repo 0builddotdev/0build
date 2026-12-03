@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-data-source",
+  "component": "keyval",
+  "title": "Data source",
+  "description": "Initial rows and fine-grained per-row behaviors are configured using a hidden <select data-fn=\"data-source\"> element inside <z-kv>. Each <option> represents a single row in the table.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Initial rows and fine-grained per-row behaviors are configured using a hidden `<select data-fn=\"data-source\">` element inside `<z-kv>`. Each `<option>` represents a single row in the table."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "code",
+      "file": "code-2.html"
+    },
+    {
+      "type": "code",
+      "file": "code-3.html"
+    }
+  ]
+}

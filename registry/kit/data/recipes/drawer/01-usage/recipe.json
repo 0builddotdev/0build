@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "drawer",
+  "title": "Usage",
+  "description": "Default bottom-sheet drawer with a centered drag handle, swipe-to-dismiss, and data-close controls.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Wrap drawer markup in `<template data-fn=\"template\">` inside `<z-drawer>` and open it with `data-toggle=\"#id\"`. By default, drawers open from the bottom with a centered drag handle."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

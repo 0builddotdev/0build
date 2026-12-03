@@ -6,6 +6,151 @@
 - **Category:** layout
 - **Inherits:** `Controller`, `Base`
 
+## Examples
+
+### Usage
+
+Wrap `<ul class="z-accordion">` inside `<z-accordion>`. Mark an initially expanded item with `.z-open` (and keep closed panels `hidden` for zero layout shift).
+
+```html
+<z-accordion>
+  <ul class="z-accordion">
+    <li class="z-open">
+      <button class="z-accordion-title" type="button">Overview</button>
+      <div class="z-accordion-content">
+        <p>
+          Rendered open on initial load with <code>.z-open</code>; expanding another item
+          collapses this panel automatically in single mode.
+        </p>
+      </div>
+    </li>
+    <li>
+      <a class="z-accordion-title" href="#details">Details (Anchor Trigger)</a>
+      <div class="z-accordion-content" hidden>
+        <p>
+          Anchor triggers receive <code>role="button"</code> and <code>aria-expanded</code>, and
+          prevent hash jumps on click.
+        </p>
+      </div>
+    </li>
+    <li class="z-disabled">
+      <button class="z-accordion-title" type="button" disabled>Disabled Item</button>
+      <div class="z-accordion-content" hidden>
+        <p>Disabled items are skipped by keyboard arrow navigation and cannot be toggled.</p>
+      </div>
+    </li>
+  </ul>
+</z-accordion>
+```
+
+### No collapsing
+
+Add `no-collapsible` to `<z-accordion>` so clicking the sole open item cannot collapse it.
+
+```html
+<z-accordion no-collapsible>
+  <ul class="z-accordion">
+    <li class="z-open">
+      <button class="z-accordion-title" type="button">Always One Open (Item 1)</button>
+      <div class="z-accordion-content">
+        <p>Clicking this trigger while it is the only open item is blocked.</p>
+      </div>
+    </li>
+    <li>
+      <button class="z-accordion-title" type="button">Item 2</button>
+      <div class="z-accordion-content" hidden>
+        <p>Opening Item 2 closes Item 1 and keeps Item 2 locked open.</p>
+      </div>
+    </li>
+    <li>
+      <button class="z-accordion-title" type="button">Item 3</button>
+      <div class="z-accordion-content" hidden>
+        <p>Content for Item 3.</p>
+      </div>
+    </li>
+  </ul>
+</z-accordion>
+```
+
+### Multiple open items & controls
+
+Add `multiple` and `active="0, 2"` to open several items at once, and bind buttons with `data-accordion-item="open-all"` or `"close-all"`.
+
+```html
+<z-accordion multiple active="0, 2">
+  <div class="display-flex flex-wrap gap mb" style="--gap: 2; --mb: 4">
+    <button
+      class="z-button z-button-default z-button-sm"
+      data-accordion-item="open-all"
+      type="button"
+    >
+      Open All
+    </button>
+    <button
+      class="z-button z-button-default z-button-sm"
+      data-accordion-item="close-all"
+      type="button"
+    >
+      Close All
+    </button>
+    <button
+      class="z-button z-button-default z-button-sm"
+      data-accordion-item="1"
+      type="button"
+    >
+      Toggle #2
+    </button>
+  </div>
+
+  <ul class="z-accordion">
+    <li class="z-open">
+      <button class="z-accordion-title" type="button">Section A</button>
+      <div class="z-accordion-content">
+        <p>Section A stays open when other panels expand.</p>
+      </div>
+    </li>
+    <li>
+      <button class="z-accordion-title" type="button">Section B</button>
+      <div class="z-accordion-content" hidden>
+        <p>Section B content.</p>
+      </div>
+    </li>
+    <li class="z-open">
+      <button class="z-accordion-title" type="button">Section C</button>
+      <div class="z-accordion-content">
+        <p>Section C also starts expanded via <code>active="0, 2"</code>.</p>
+      </div>
+    </li>
+  </ul>
+</z-accordion>
+```
+
+### Collapsible nav
+
+Wrap `<ul class="z-nav z-nav-default">` with `<z-accordion>` to make `.z-parent` items expand and collapse their `.z-nav-sub` lists.
+
+```html
+<z-accordion multiple>
+  <ul class="z-nav z-nav-default" style="max-width: 16rem">
+    <li class="z-parent z-open">
+      <a href="#getting-started">Getting Started</a>
+      <ul class="z-nav-sub">
+        <li class="z-active"><a href="#install">Installation</a></li>
+        <li><a href="#tokens">Design Tokens</a></li>
+      </ul>
+    </li>
+    <li class="z-parent">
+      <button type="button">Components</button>
+      <ul class="z-nav-sub" hidden>
+        <li><a href="#dialog">Dialog</a></li>
+        <li><a href="#drawer">Drawer</a></li>
+        <li><a href="#accordion">Accordion</a></li>
+      </ul>
+    </li>
+  </ul>
+</z-accordion>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

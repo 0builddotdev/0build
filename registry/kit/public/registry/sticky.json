@@ -388,7 +388,93 @@
       }
     ]
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Wrap any element in `<z-sticky>`. By default it pins to the top of the viewport while scrolling inside its parent container and falls back smoothly to native `position: sticky` when possible.",
+          "type": "text"
+        },
+        {
+          "code": "<div\n  class=\"p z-rounded\"\n  style=\"\n    --p: 4;\n    border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);\n    min-height: 18rem;\n  \"\n>\n  <z-sticky>\n    <div class=\"z-card z-card-body\">\n      Sticks to the top while scrolling past this container.\n    </div>\n  </z-sticky>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Wrap an element in <z-sticky> to pin it to the top of the viewport while scrolling within its parent container.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Use `offset` (e.g. `80`, `4rem`, or a navbar selector) to add viewport edge clearance, or set `position=\"bottom\"` to pin to the bottom edge.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-grid grid-cols gap\" style=\"--grid-cols: 2; --gap: 4\">\n  <div\n    class=\"p z-rounded\"\n    style=\"\n      --p: 4;\n      border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);\n      min-height: 18rem;\n    \"\n  >\n    <z-sticky offset=\"80\">\n      <div class=\"z-card z-card-body\">Pinned 80px below the top edge.</div>\n    </z-sticky>\n  </div>\n\n  <div\n    class=\"p z-rounded\"\n    style=\"\n      --p: 4;\n      border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);\n      min-height: 18rem;\n    \"\n  >\n    <z-sticky position=\"bottom\">\n      <div class=\"z-card z-card-body\">Pinned to the bottom edge.</div>\n    </z-sticky>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Pin elements to the top or bottom viewport edge with position and customize clearance with offset.",
+      "id": "02-position-and-offset",
+      "order": 2,
+      "title": "Position & Offset"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Use `start` to delay sticking until scrolling past an offset (such as `150` px) and `end` to stop at the parent box (`true`) or a matching element selector like `#sticky-boundary`.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"space-y\" style=\"--space-y: 4\">\n  <div\n    class=\"p z-rounded\"\n    style=\"\n      --p: 4;\n      border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);\n      min-height: 18rem;\n    \"\n  >\n    <z-sticky start=\"150\" end=\"true\">\n      <div class=\"z-card z-card-body\">\n        Sticks after 150px scroll until parent bottom.\n      </div>\n    </z-sticky>\n  </div>\n\n  <div\n    class=\"p z-rounded\"\n    style=\"\n      --p: 4;\n      border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);\n      min-height: 14rem;\n    \"\n  >\n    <z-sticky end=\"#sticky-boundary\">\n      <div class=\"z-card z-card-body\">\n        Stops sticking once #sticky-boundary is reached.\n      </div>\n    </z-sticky>\n  </div>\n\n  <div\n    id=\"sticky-boundary\"\n    class=\"p z-rounded z-text-center z-text-muted\"\n    style=\"\n      --p: 4;\n      border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);\n    \"\n  >\n    Sticky Boundary\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Define scroll thresholds where <z-sticky> starts and stops sticking using lengths, parent bounds, or element selectors.",
+      "id": "03-start-and-end",
+      "order": 3,
+      "title": "Start & End Boundaries"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Combine `animation` (such as `slide-top` or `fade`) with `show-on-up` and `start` so the sticky element enters only when the user scrolls upward.",
+          "type": "text"
+        },
+        {
+          "code": "<div\n  class=\"p z-rounded\"\n  style=\"\n    --p: 4;\n    border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);\n    min-height: 22rem;\n  \"\n>\n  <z-sticky start=\"150\" animation=\"slide-top\" show-on-up>\n    <div class=\"z-card z-card-body\">\n      Appears with a slide-top animation when scrolling up past 150px.\n    </div>\n  </z-sticky>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Animate sticky transitions and stick only while scrolling upward with show-on-up.",
+      "id": "04-animation-and-show-on-up",
+      "order": 4,
+      "title": "Animation & Show On Up"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set `media` (e.g. `sm`, `md`, `640`, or a media query) to enable sticking only on matching viewports, and add `overflow-flip` so tall sticky panels scroll cleanly without trapping content.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-grid grid-cols gap\" style=\"--grid-cols: 2; --gap: 4\">\n  <div\n    class=\"p z-rounded\"\n    style=\"\n      --p: 4;\n      border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);\n      min-height: 20rem;\n    \"\n  >\n    <z-sticky media=\"sm\">\n      <div class=\"z-card z-card-body\">\n        Sticks only on viewports matching the <code>sm</code> breakpoint and wider.\n      </div>\n    </z-sticky>\n  </div>\n\n  <div\n    class=\"p z-rounded\"\n    style=\"\n      --p: 4;\n      border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);\n      min-height: 28rem;\n    \"\n  >\n    <z-sticky overflow-flip>\n      <div class=\"z-card z-card-body space-y\" style=\"--space-y: 3\">\n        <strong>Tall Sidebar Panel</strong>\n        <p>With <code>overflow-flip</code>, tall sticky containers scroll through their full height before pinning to the opposite edge.</p>\n        <p class=\"z-text-muted z-text-sm\">Useful for multi-section table-of-contents or filter sidebars taller than short viewports.</p>\n      </div>\n    </z-sticky>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Gate sticky behavior by viewport breakpoint with media and keep oversized sticky boxes reachable with overflow-flip.",
+      "id": "05-responsive-and-overflow",
+      "order": 5,
+      "title": "Responsive & Overflow Flip"
+    }
+  ],
   "related": [
     "scrollspy"
   ],

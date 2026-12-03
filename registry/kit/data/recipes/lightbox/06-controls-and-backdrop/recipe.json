@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-controls-and-backdrop",
+  "component": "lightbox",
+  "title": "Controls & Backdrop",
+  "description": "Keep toolbar controls visible with delay-controls=\"0\" and prevent accidental dismissal on backdrop click with no-bg-close.",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Set `delay-controls=\"0\"` to keep the toolbar and navigation arrows visible without auto-hiding, and add `no-bg-close` so users close explicitly via the toolbar button or `Esc`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

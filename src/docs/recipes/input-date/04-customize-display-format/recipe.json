@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-customize-display-format",
+  "component": "input-date",
+  "title": "Customize display format",
+  "description": "To customize the display format, you can use the following parsing tokens and pass them to the display-format attribute.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To customize the display format, you can use the following parsing tokens and pass them to the `display-format` attribute."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

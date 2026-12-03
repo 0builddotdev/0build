@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-bordered",
+  "component": "avatar",
+  "title": "Bordered",
+  "description": "To add a border around your avatar, include the .z-avatar-bordered class along with any other modifiers you like.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To add a border around your avatar, include the `.z-avatar-bordered` class along with any other modifiers you like."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

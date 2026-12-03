@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-prevent-auto-update",
+  "component": "lsh",
+  "title": "Prevent auto-update",
+  "description": "By default, all instances sync when one changes. Use prevent-autoupdate to create standalone buttons.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "By default, all instances sync when one changes. Use `prevent-autoupdate` to create standalone buttons."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

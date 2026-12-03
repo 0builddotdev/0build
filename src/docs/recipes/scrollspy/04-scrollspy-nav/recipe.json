@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-scrollspy-nav",
+  "component": "scrollspy",
+  "title": "Scrollspy nav",
+  "description": "Highlight active navigation items and optionally smooth-scroll to sections using <z-scrollspy nav scroll>.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Wrap a navigation list with `<z-scrollspy nav scroll>` to automatically apply `.z-active` to links whose `#id` sections are scrolled into view and enable smooth anchor scrolling."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

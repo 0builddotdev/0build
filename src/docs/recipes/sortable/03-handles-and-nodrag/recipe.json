@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-handles-and-nodrag",
+  "component": "sortable",
+  "title": "Handles & no-drag exclusion",
+  "description": "Restrict drag initiation to [data-sortable-handle] grips and exclude items with data-sortable-nodrag.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `data-sortable-handle` to grip elements so only handles start a drag, and add `data-sortable-nodrag` to prevent an item or region from being dragged."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

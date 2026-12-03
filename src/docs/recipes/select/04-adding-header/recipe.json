@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-adding-header",
+  "component": "select",
+  "title": "Adding header",
+  "description": "To add a header to your custom select component, use the <optgroup> tag, which will be automatically converted into a dropdown header, providing a seamless developer experience.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To add a header to your custom select component, use the `<optgroup>` tag, which will be automatically converted into a dropdown header, providing a seamless developer experience."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

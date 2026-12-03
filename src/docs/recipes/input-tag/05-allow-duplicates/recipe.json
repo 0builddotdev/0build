@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-allow-duplicates",
+  "component": "input-tag",
+  "title": "Allow duplicates",
+  "description": "By default, duplicate tags are prevented. Add allow-duplicates to permit repeated tag values.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "By default, duplicate tags are prevented. Add the `allow-duplicates` attribute to permit repeated tag values."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

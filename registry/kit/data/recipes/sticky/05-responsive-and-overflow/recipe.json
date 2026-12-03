@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-responsive-and-overflow",
+  "component": "sticky",
+  "title": "Responsive & Overflow Flip",
+  "description": "Gate sticky behavior by viewport breakpoint with media and keep oversized sticky boxes reachable with overflow-flip.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Set `media` (e.g. `sm`, `md`, `640`, or a media query) to enable sticking only on matching viewports, and add `overflow-flip` so tall sticky panels scroll cleanly without trapping content."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

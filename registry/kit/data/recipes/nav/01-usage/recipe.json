@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "nav",
+  "title": "Usage",
+  "description": "To apply this component, use the following classes.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To apply this component, use the following classes."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

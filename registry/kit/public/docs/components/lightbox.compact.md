@@ -6,6 +6,270 @@
 - **Category:** overlays
 - **Inherits:** `DialogMixin`, `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+Wrap trigger links inside `<z-lightbox>`. By default every descendant `a[href]` is collected into the gallery.
+
+```html
+<z-lightbox>
+  <div class="display-grid grid-cols gap" style="--grid-cols: 3; --gap: 3">
+    <a href="https://picsum.photos/id/1018/1200/800">
+      <img
+        src="https://picsum.photos/id/1018/400/267"
+        alt="Mountain landscape"
+        class="w-full z-rounded"
+        style="display: block"
+      />
+    </a>
+    <a href="https://picsum.photos/id/1015/1200/800">
+      <img
+        src="https://picsum.photos/id/1015/400/267"
+        alt="River valley"
+        class="w-full z-rounded"
+        style="display: block"
+      />
+    </a>
+    <a href="https://picsum.photos/id/1002/1200/800">
+      <img
+        src="https://picsum.photos/id/1002/400/267"
+        alt="Coastal rocks"
+        class="w-full z-rounded"
+        style="display: block"
+      />
+    </a>
+  </div>
+</z-lightbox>
+```
+
+### Captions & Alt
+
+Add `data-caption` to show a footer caption below the active slide and `data-alt` to provide accessible image alt text inside the viewer.
+
+```html
+<z-lightbox>
+  <div class="display-grid grid-cols gap" style="--grid-cols: 3; --gap: 3">
+    <a
+      href="https://picsum.photos/id/1018/1200/800"
+      data-caption="Misty alpine peaks at dawn"
+      data-alt="Misty alpine peaks"
+    >
+      <img
+        src="https://picsum.photos/id/1018/400/267"
+        alt="Alpine peaks"
+        class="w-full z-rounded"
+        style="display: block"
+      />
+    </a>
+    <a
+      href="https://picsum.photos/id/1015/1200/800"
+      data-caption="Winding fjord between steep cliffs"
+      data-alt="Winding fjord"
+    >
+      <img
+        src="https://picsum.photos/id/1015/400/267"
+        alt="Fjord valley"
+        class="w-full z-rounded"
+        style="display: block"
+      />
+    </a>
+    <a
+      href="https://picsum.photos/id/1002/1200/800"
+      data-caption="Ocean tide washing over coastal rocks"
+      data-alt="Coastal rocks"
+    >
+      <img
+        src="https://picsum.photos/id/1002/400/267"
+        alt="Coastal rocks"
+        class="w-full z-rounded"
+        style="display: block"
+      />
+    </a>
+  </div>
+</z-lightbox>
+```
+
+### Animations
+
+Set the `animation` attribute to `slide` (default), `fade`, or `scale` to control how items transition inside `<z-lightbox>`.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 3">
+  <z-lightbox animation="slide">
+    <div class="display-flex gap" style="--gap: 2">
+      <a class="z-button z-button-default" href="https://picsum.photos/id/1018/1200/800" data-caption="Slide 1">
+        Slide Gallery
+      </a>
+      <a href="https://picsum.photos/id/1015/1200/800" data-caption="Slide 2" hidden></a>
+    </div>
+  </z-lightbox>
+
+  <z-lightbox animation="fade">
+    <div class="display-flex gap" style="--gap: 2">
+      <a class="z-button z-button-default" href="https://picsum.photos/id/1018/1200/800" data-caption="Fade 1">
+        Fade Gallery
+      </a>
+      <a href="https://picsum.photos/id/1015/1200/800" data-caption="Fade 2" hidden></a>
+    </div>
+  </z-lightbox>
+
+  <z-lightbox animation="scale">
+    <div class="display-flex gap" style="--gap: 2">
+      <a class="z-button z-button-default" href="https://picsum.photos/id/1018/1200/800" data-caption="Scale 1">
+        Scale Gallery
+      </a>
+      <a href="https://picsum.photos/id/1015/1200/800" data-caption="Scale 2" hidden></a>
+    </div>
+  </z-lightbox>
+</div>
+```
+
+### Navigation & Counter
+
+Set `nav="thumbnav"` with `data-thumb` URLs for a thumbnail strip, `no-slidenav` to hide previous/next arrows, `no-counter` to hide the `current / total` indicator, or `finite` to stop wrapping at the ends.
+
+```html
+<div class="space-y" style="--space-y: 4">
+  <z-lightbox nav="thumbnav" no-slidenav>
+    <div class="display-grid grid-cols gap" style="--grid-cols: 3; --gap: 3">
+      <a
+        href="https://picsum.photos/id/1018/1200/800"
+        data-thumb="https://picsum.photos/id/1018/200/133"
+        data-caption="Thumbnav 1"
+      >
+        <img
+          src="https://picsum.photos/id/1018/400/267"
+          alt="Mountain vista"
+          class="w-full z-rounded"
+          style="display: block"
+        />
+      </a>
+      <a
+        href="https://picsum.photos/id/1015/1200/800"
+        data-thumb="https://picsum.photos/id/1015/200/133"
+        data-caption="Thumbnav 2"
+      >
+        <img
+          src="https://picsum.photos/id/1015/400/267"
+          alt="Valley stream"
+          class="w-full z-rounded"
+          style="display: block"
+        />
+      </a>
+      <a
+        href="https://picsum.photos/id/1002/1200/800"
+        data-thumb="https://picsum.photos/id/1002/200/133"
+        data-caption="Thumbnav 3"
+      >
+        <img
+          src="https://picsum.photos/id/1002/400/267"
+          alt="Ocean shoreline"
+          class="w-full z-rounded"
+          style="display: block"
+        />
+      </a>
+    </div>
+  </z-lightbox>
+
+  <z-lightbox nav="dotnav" no-counter finite>
+    <div class="display-flex flex-wrap gap" style="--gap: 2">
+      <a
+        class="z-button z-button-default"
+        href="https://picsum.photos/id/1018/1200/800"
+        data-caption="No counter, finite start"
+      >
+        Open Finite Dotnav (1)
+      </a>
+      <a
+        class="z-button z-button-default"
+        href="https://picsum.photos/id/1002/1200/800"
+        data-caption="No counter, finite end"
+      >
+        Open Finite Dotnav (2)
+      </a>
+    </div>
+  </z-lightbox>
+</div>
+```
+
+### Content sources
+
+Media types are inferred from each trigger URL, or forced explicitly via `data-type` (`image`, `video`, `youtube`, `vimeo`, or `iframe`). Videos accept `data-poster`, and placeholder links can supply `data-source`.
+
+```html
+<z-lightbox>
+  <div class="display-flex flex-wrap gap" style="--gap: 2">
+    <a
+      class="z-button z-button-default"
+      href="https://picsum.photos/id/1018/1200/800"
+      data-type="image"
+      data-caption="Remote image"
+    >
+      Image
+    </a>
+    <a
+      class="z-button z-button-default"
+      href="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+      data-type="video"
+      data-poster="https://picsum.photos/id/1018/800/450"
+      data-caption="MP4 video"
+    >
+      Video
+    </a>
+    <a
+      class="z-button z-button-default"
+      href="https://www.youtube.com/watch?v=c2pz2mlSfXA"
+      data-type="youtube"
+      data-caption="YouTube embed"
+    >
+      YouTube
+    </a>
+    <a
+      class="z-button z-button-default"
+      href="https://vimeo.com/1084537"
+      data-type="vimeo"
+      data-caption="Vimeo embed"
+    >
+      Vimeo
+    </a>
+    <a
+      class="z-button z-button-default"
+      href="https://example.com"
+      data-type="iframe"
+      data-caption="Iframe page"
+    >
+      Iframe
+    </a>
+  </div>
+</z-lightbox>
+```
+
+### Controls & Backdrop
+
+Set `delay-controls="0"` to keep the toolbar and navigation arrows visible without auto-hiding, and add `no-bg-close` so users close explicitly via the toolbar button or `Esc`.
+
+```html
+<z-lightbox delay-controls="0" no-bg-close>
+  <div class="display-flex flex-wrap gap" style="--gap: 2">
+    <a
+      class="z-button z-button-default"
+      href="https://picsum.photos/id/1018/1200/800"
+      data-caption="Always-visible controls; backdrop click disabled"
+    >
+      Persistent Controls (Slide 1)
+    </a>
+    <a
+      class="z-button z-button-default"
+      href="https://picsum.photos/id/1015/1200/800"
+      data-caption="Use Esc or the Close button to exit"
+    >
+      Persistent Controls (Slide 2)
+    </a>
+  </div>
+</z-lightbox>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

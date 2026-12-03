@@ -1,0 +1,10 @@
+<form method="POST" action="/api/config">
+  <z-kv>
+    <select data-fn="data-source" hidden>
+      <option data-key="HOST" value="localhost"></option>
+      <option data-key="PORT" value="8080"></option>
+    </select>
+  </z-kv>
+  <button type="submit">Save Configuration</button>
+</form>
+<!-- Submits: HOST=localhost&PORT=8080 -->

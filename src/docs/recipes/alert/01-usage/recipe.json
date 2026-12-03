@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "alert",
+  "title": "Usage",
+  "description": "Apply the .z-alert class to a block element to display an alert message.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Apply the `.z-alert` class to a block element to display an alert message."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

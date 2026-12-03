@@ -806,7 +806,144 @@
       }
     ]
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "The Input Date component is a web component built from scratch to allow users to easily select date and time. To get started, simply use the `<z-input-date>` markup in your HTML code.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2.5)\">\n  <z-input-date\n    cls=\"z-input-fake justify-between\"\n    stl=\"dropdown: z-index\\: 1020\"\n  ></z-input-date>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The Input Date component is a web component built from scratch to allow users to easily select date and time. To get started, simply use the <z-input-date> markup in your HTML code.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "There are several ways to capture values from the `<z-input-date>` component. The simplest approach is to add a `name` attribute to the component.",
+          "type": "text"
+        },
+        {
+          "code": "<form id=\"my-form\" method=\"POST\" action=\"/submit\">\n  <button type=\"submit\">Submit</button>\n</form>\n\n<z-input-date name=\"date\" form=\"my-form\"></z-input-date>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "There are several ways to capture values from the <z-input-date> component. The simplest approach is to add a name attribute to the component.",
+      "id": "02-capturing-values",
+      "order": 2,
+      "title": "Capturing values"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To prepopulate the Input Date component with an existing value, simply pass the `value` attribute with a `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM` format. To prepopulate with current date and time, just use the `today` attribute and it will automatically set the current date and time as the default value.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2.5)\">\n  <z-input-date\n    cls=\"z-input-fake justify-between\"\n    stl=\"dropdown: z-index\\: 1020\"\n    value=\"2023-06-30T20:00\"\n    with-time\n  ></z-input-date>\n</div>\n\n<div class=\"[h] mt\" style=\"--h: calc(var(--z-global-font-size) * 2.5); --mt: 4\">\n  <z-input-date\n    cls=\"z-input-fake justify-between\"\n    stl=\"dropdown: z-index\\: 1020\"\n    today\n    with-time\n  ></z-input-date>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To prepopulate the Input Date component with an existing value, simply pass the value attribute with a YYYY-MM-DD or YYYY-MM-DDTHH:MM format. To prepopulate with current date and time, just use the today attribute and it will automatically set the current date and time as the default value.",
+      "id": "03-prepopulating-values",
+      "order": 3,
+      "title": "Prepopulating values"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To customize the display format, you can use the following parsing tokens and pass them to the `display-format` attribute.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-date display-format=\"YYYY/MM/DD\"></z-input-date>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To customize the display format, you can use the following parsing tokens and pass them to the display-format attribute.",
+      "id": "04-customize-display-format",
+      "order": 4,
+      "title": "Customize display format"
+    },
+    {
+      "blocks": [
+        {
+          "md": "There are several size modifiers available. Just add one of the following classes to the `cls` attribute to make the input smaller or larger.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2)\">\n  <z-input-date\n    cls=\"z-input-fake z-form-xsmall justify-between\"\n    stl=\"dropdown: z-index\\: 1020\"\n  ></z-input-date>\n</div>\n\n<div\n  class=\"mt [h]\"\n  style=\"--mt: 4; --h: calc(var(--z-global-font-size) * 2.25)\"\n>\n  <z-input-date\n    cls=\"z-input-fake z-form-small justify-between\"\n    stl=\"dropdown: z-index\\: 1020\"\n  ></z-input-date>\n</div>\n\n<div\n  class=\"mt [h]\"\n  style=\"--mt: 4; --h: calc(var(--z-global-font-size) * 2.75)\"\n>\n  <z-input-date\n    cls=\"z-input-fake z-form-medium justify-between\"\n    stl=\"dropdown: z-index\\: 1020\"\n  ></z-input-date>\n</div>\n\n<div class=\"mt [h]\" style=\"--mt: 4; --h: calc(var(--z-global-font-size) * 3)\">\n  <z-input-date\n    cls=\"z-input-fake z-form-large justify-between\"\n    stl=\"dropdown: z-index\\: 1020\"\n  ></z-input-date>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "There are several size modifiers available. Just add one of the following classes to the cls attribute to make the input smaller or larger.",
+      "id": "05-size-modifiers",
+      "order": 5,
+      "title": "Size modifiers"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To prevent user input, add the `disabled` attribute to the `<z-input-date>` element. This will disable the component, making it impossible for users to enter or modify its value.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2.5)\">\n  <z-input-date\n    cls=\"z-input-fake justify-between\"\n    stl=\"dropdown: z-index\\: 1020\"\n    disabled\n  ></z-input-date>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To prevent user input, add the disabled attribute to the <z-input-date> element. This will disable the component, making it impossible for users to enter or modify its value.",
+      "id": "06-disable-input",
+      "order": 6,
+      "title": "Disable input"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To indicate an error state in the form, simply add the `.z-form-danger` class to the `cls` attribute. This will apply a \"danger\" state to the component, providing visual feedback to the user.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"space-y\" style=\"--space-y: 2\">\n  <label\n    class=\"z-form-label color display-block\"\n    style=\"--color: var(--z-danger)\"\n  >\n    Date\n  </label>\n  <div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2.5)\">\n    <z-input-date\n      cls=\"z-input-fake z-form-danger justify-between\"\n      stl=\"dropdown: z-index\\: 1020\"\n    ></z-input-date>\n  </div>\n  <p class=\"z-form-help color\" style=\"--color: var(--z-danger)\">\n    This field is required.\n  </p>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To indicate an error state in the form, simply add the .z-form-danger class to the cls attribute. This will apply a \"danger\" state to the component, providing visual feedback to the user.",
+      "id": "07-error-state",
+      "order": 7,
+      "title": "Error state"
+    },
+    {
+      "blocks": [
+        {
+          "md": "When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2.5)\">\n  <z-input-date>...</z-input-date>\n</div>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.",
+      "id": "08-preventing-layout-shift",
+      "order": 8,
+      "title": "Preventing layout shift"
+    }
+  ],
   "related": [
     "calendar",
     "input-time"

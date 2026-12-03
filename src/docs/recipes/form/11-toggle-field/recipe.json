@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "11-toggle-field",
+  "component": "form",
+  "title": "Toggle field",
+  "description": "Toggle field pairs labels, descriptions, and controls inside clickable bordered rows.",
+  "order": 11,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Toggle field pairs labels, descriptions, and controls inside clickable bordered rows."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "code",
+      "file": "code-2.html"
+    },
+    {
+      "type": "code",
+      "file": "code-3.html"
+    },
+    {
+      "type": "code",
+      "file": "code-4.html"
+    },
+    {
+      "type": "code",
+      "file": "code-5.html"
+    },
+    {
+      "type": "code",
+      "file": "code-6.html"
+    }
+  ]
+}

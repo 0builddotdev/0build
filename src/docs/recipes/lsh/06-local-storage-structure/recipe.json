@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-local-storage-structure",
+  "component": "lsh",
+  "title": "Local storage structure",
+  "description": "The component stores configuration in localStorage under the key __Z_THEME__.",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The component stores configuration in localStorage under the key `__Z_THEME__`."
+    },
+    {
+      "type": "snippet",
+      "file": "snippet.html"
+    }
+  ]
+}

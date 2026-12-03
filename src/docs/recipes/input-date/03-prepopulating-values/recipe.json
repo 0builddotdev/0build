@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-prepopulating-values",
+  "component": "input-date",
+  "title": "Prepopulating values",
+  "description": "To prepopulate the Input Date component with an existing value, simply pass the value attribute with a YYYY-MM-DD or YYYY-MM-DDTHH:MM format. To prepopulate with current date and time, just use the today attribute and it will automatically set the current date and time as the default value.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To prepopulate the Input Date component with an existing value, simply pass the `value` attribute with a `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM` format. To prepopulate with current date and time, just use the `today` attribute and it will automatically set the current date and time as the default value."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

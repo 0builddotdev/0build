@@ -5,6 +5,93 @@
 - **Kind:** css
 - **Category:** overlays
 
+## Examples
+
+### Usage
+
+Add the `data-tooltip` attribute to an element to display a tooltip with that text on hover or focus.
+
+```html
+<button class="z-button z-button-default" type="button" data-tooltip="Hello World">
+  Hover
+</button>
+```
+
+### Alignment
+
+Pass the `pos` option inside `data-tooltip` to control where the tooltip aligns relative to its trigger.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button class="z-button z-button-default" type="button" data-tooltip="Hello World">
+    Top
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    data-tooltip="title: Hello World; pos: top-left"
+  >
+    Top Left
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    data-tooltip="title: Hello World; pos: top-right"
+  >
+    Top Right
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    data-tooltip="title: Hello World; pos: bottom"
+  >
+    Bottom
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    data-tooltip="title: Hello World; pos: bottom-left"
+  >
+    Bottom Left
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    data-tooltip="title: Hello World; pos: bottom-right"
+  >
+    Bottom Right
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    data-tooltip="title: Hello World; pos: left"
+  >
+    Left
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    data-tooltip="title: Hello World; pos: right"
+  >
+    Right
+  </button>
+</div>
+```
+
+### Delay
+
+Pass the `delay` option in milliseconds inside `data-tooltip` to wait before showing the tooltip.
+
+```html
+<button
+  class="z-button z-button-default"
+  type="button"
+  data-tooltip="title: Hello World; delay: 500"
+>
+  Hover
+</button>
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |

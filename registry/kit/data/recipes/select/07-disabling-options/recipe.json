@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "07-disabling-options",
+  "component": "select",
+  "title": "Disabling options",
+  "description": "Similar to the native <select> tag, you can disable specific options in the custom select component by adding the disabled attribute to one or more of your <option> or <optgroup> tags. This allows you to prevent users from selecting certain options.",
+  "order": 7,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Similar to the native `<select>` tag, you can disable specific options in the custom select component by adding the `disabled` attribute to one or more of your `<option>` or `<optgroup>` tags. This allows you to prevent users from selecting certain options."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

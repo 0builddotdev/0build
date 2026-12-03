@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-actions-and-close",
+  "component": "toast",
+  "title": "Actions & Dismiss",
+  "description": "Attach action and cancel buttons or a close button to a toast, and dismiss one or all toasts programmatically.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Provide `action`, `cancel`, and `closeButton: true` in options, or call `zToast.dismiss()` with an id (or no arguments to clear all toasts)."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

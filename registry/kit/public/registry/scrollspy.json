@@ -477,7 +477,76 @@
       }
     ]
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Wrap content with `<z-scrollspy>` and specify an `animation` preset (`fade`, `slide-left-small`, `slide-right-small`, etc.). Add `repeat` to replay whenever scrolling back into view.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-grid grid-cols gap\" style=\"--grid-cols: 2; --gap: 4\">\n  <z-scrollspy animation=\"fade\" repeat>\n    <div class=\"z-card z-card-body\">\n      <h3 class=\"z-card-title\">Fade Reveal</h3>\n      <p>Animates opacity in as this card enters the viewport.</p>\n    </div>\n  </z-scrollspy>\n\n  <z-scrollspy animation=\"slide-right-small\" repeat>\n    <div class=\"z-card z-card-body\">\n      <h3 class=\"z-card-title\">Slide Reveal</h3>\n      <p>Slides subtly from the right and repeats on re-entry.</p>\n    </div>\n  </z-scrollspy>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Wrap elements with <z-scrollspy> and set animation and repeat to reveal them as they enter the viewport.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Pass a `target` selector to `<z-scrollspy>` with a millisecond `delay` to stagger multiple child elements sequentially as they become visible.",
+          "type": "text"
+        },
+        {
+          "code": "<z-scrollspy target=\".z-card\" animation=\"fade\" delay=\"250\" repeat>\n  <div class=\"display-grid grid-cols gap\" style=\"--grid-cols: 3; --gap: 4\">\n    <div class=\"z-card z-card-body\">\n      <h3 class=\"z-card-title\">Item 1</h3>\n      <p>Reveals first with zero extra wait.</p>\n    </div>\n    <div class=\"z-card z-card-body\">\n      <h3 class=\"z-card-title\">Item 2</h3>\n      <p>Reveals 250 ms after the previous item.</p>\n    </div>\n    <div class=\"z-card z-card-body\">\n      <h3 class=\"z-card-title\">Item 3</h3>\n      <p>Staggered queue continues across rows.</p>\n    </div>\n    <div class=\"z-card z-card-body\">\n      <h3 class=\"z-card-title\">Item 4</h3>\n      <p>Scroll past and back to replay with repeat.</p>\n    </div>\n    <div class=\"z-card z-card-body\">\n      <h3 class=\"z-card-title\">Item 5</h3>\n      <p>Each target animates independently.</p>\n    </div>\n    <div class=\"z-card z-card-body\">\n      <h3 class=\"z-card-title\">Item 6</h3>\n      <p>Respects prefers-reduced-motion automatically.</p>\n    </div>\n  </div>\n</z-scrollspy>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Watch multiple descendant targets from one <z-scrollspy> and stagger their reveal using delay.",
+      "id": "02-groups",
+      "order": 2,
+      "title": "Groups"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set `data-scrollspy-class` on an individual target to override `<z-scrollspy>`'s default `animation` class for that element.",
+          "type": "text"
+        },
+        {
+          "code": "<z-scrollspy target=\".z-card\" animation=\"fade\" delay=\"200\" repeat>\n  <div class=\"display-grid grid-cols gap\" style=\"--grid-cols: 2; --gap: 4\">\n    <div\n      class=\"z-card z-card-body\"\n      data-scrollspy-class=\"z-animation-slide-left-small\"\n    >\n      <h3 class=\"z-card-title\">Left</h3>\n      <p>Overrides default fade with <code>z-animation-slide-left-small</code>.</p>\n    </div>\n    <div\n      class=\"z-card z-card-body\"\n      data-scrollspy-class=\"z-animation-slide-right-small\"\n    >\n      <h3 class=\"z-card-title\">Right</h3>\n      <p>Overrides default fade with <code>z-animation-slide-right-small</code>.</p>\n    </div>\n  </div>\n</z-scrollspy>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Override the reveal animation on individual targets with the data-scrollspy-class attribute.",
+      "id": "03-per-target-animation",
+      "order": 3,
+      "title": "Per-target Animation"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Wrap a navigation list with `<z-scrollspy nav scroll>` to automatically apply `.z-active` to links whose `#id` sections are scrolled into view and enable smooth anchor scrolling.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-grid grid-cols gap\" style=\"--grid-cols: 3; --gap: 4\">\n  <div>\n    <z-scrollspy nav scroll>\n      <ul class=\"z-nav z-nav-default\">\n        <li class=\"z-active\"><a href=\"#spy-overview\">Overview</a></li>\n        <li><a href=\"#spy-details\">Details</a></li>\n        <li><a href=\"#spy-usage\">Usage Notes</a></li>\n      </ul>\n    </z-scrollspy>\n  </div>\n\n  <div\n    class=\"z-card z-card-body\"\n    style=\"grid-column: span 2 / span 2; height: 16rem; overflow-y: auto\"\n  >\n    <section id=\"spy-overview\" style=\"min-height: 11rem\">\n      <h4 class=\"z-card-title\">Overview</h4>\n      <p class=\"mt\" style=\"--mt: 2\">\n        Scroll inside this panel or click links on the left to watch <code>.z-active</code>\n        track the visible section.\n      </p>\n    </section>\n    <section id=\"spy-details\" class=\"mt\" style=\"--mt: 4; min-height: 11rem\">\n      <h4 class=\"z-card-title\">Details</h4>\n      <p class=\"mt\" style=\"--mt: 2\">\n        Scrollspy watches the nearest scrollable ancestor of the target sections.\n      </p>\n    </section>\n    <section id=\"spy-usage\" class=\"mt\" style=\"--mt: 4; min-height: 11rem\">\n      <h4 class=\"z-card-title\">Usage Notes</h4>\n      <p class=\"mt\" style=\"--mt: 2\">\n        Reaching the bottom activates the final section automatically.\n      </p>\n    </section>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Highlight active navigation items and optionally smooth-scroll to sections using <z-scrollspy nav scroll>.",
+      "id": "04-scrollspy-nav",
+      "order": 4,
+      "title": "Scrollspy nav"
+    }
+  ],
   "related": [
     "sticky"
   ],

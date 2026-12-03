@@ -6,6 +6,238 @@
 - **Category:** overlays
 - **Inherits:** `DialogMixin`, `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+Wrap drawer markup in `<template data-fn="template">` inside `<z-drawer>` and open it with `data-toggle="#id"`. By default, drawers open from the bottom with a centered drag handle.
+
+```html
+<button class="z-button z-button-primary" data-toggle="#drw-bottom" type="button">
+  Open Bottom Drawer
+</button>
+
+<z-drawer id="drw-bottom">
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <button
+        class="z-drawer-close absolute right top z-focus-visible"
+        style="--right: 4; --top: 4"
+        type="button"
+        data-close
+        aria-label="Close"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+      <h2 class="z-modal-title">Bottom Sheet Drawer</h2>
+    </div>
+    <div class="z-modal-body space-y" style="--space-y: 3">
+      <p>
+        Drag the centered handle bar downward (or flick fast) to dismiss, or press
+        <kbd class="z-kbd">Esc</kbd>.
+      </p>
+      <input class="z-input" type="text" placeholder="Interactive input (focusable)" />
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-default mr" style="--mr: 2" data-close type="button">
+        Cancel
+      </button>
+      <button class="z-button z-button-primary" data-close type="button">Confirm</button>
+    </div>
+  </template>
+</z-drawer>
+```
+
+### Placements
+
+Set `placement` to `bottom` (default), `top`, `left`, or `right` to slide from any viewport edge.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button class="z-button z-button-default" data-toggle="#drw-pos-bottom" type="button">
+    Bottom
+  </button>
+  <button class="z-button z-button-default" data-toggle="#drw-pos-top" type="button">Top</button>
+  <button class="z-button z-button-default" data-toggle="#drw-pos-left" type="button">Left</button>
+  <button class="z-button z-button-default" data-toggle="#drw-pos-right" type="button">Right</button>
+</div>
+
+<z-drawer id="drw-pos-bottom" placement="bottom">
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Bottom Sheet</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Slides up from the bottom edge.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-primary" data-close type="button">Close</button>
+    </div>
+  </template>
+</z-drawer>
+
+<z-drawer id="drw-pos-top" placement="top">
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Top Sheet</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Slides down from the top edge.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-primary" data-close type="button">Close</button>
+    </div>
+  </template>
+</z-drawer>
+
+<z-drawer id="drw-pos-left" placement="left">
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Left Navigation</h2>
+    </div>
+    <div class="z-modal-body">
+      <ul class="z-nav z-nav-default">
+        <li class="z-active"><a href="#overview" data-close>Overview</a></li>
+        <li><a href="#analytics" data-close>Analytics</a></li>
+        <li><a href="#projects" data-close>Projects</a></li>
+        <li class="z-nav-divider"></li>
+        <li><a href="#settings" data-close>Settings</a></li>
+      </ul>
+    </div>
+  </template>
+</z-drawer>
+
+<z-drawer id="drw-pos-right" placement="right">
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Right Inspector</h2>
+    </div>
+    <div class="z-modal-body space-y" style="--space-y: 3">
+      <p>Slides in from the right edge.</p>
+      <input class="z-input" type="text" value="Inspector field" />
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-primary" data-close type="button">Save</button>
+    </div>
+  </template>
+</z-drawer>
+```
+
+### Handle & swipe options
+
+Use `no-handle` to omit the built-in drag handle bar, or `no-swipe` to disable gesture dismissal.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button class="z-button z-button-default" data-toggle="#drw-no-handle" type="button">
+    no-handle
+  </button>
+  <button class="z-button z-button-default" data-toggle="#drw-no-swipe" type="button">
+    no-swipe (Static)
+  </button>
+</div>
+
+<z-drawer id="drw-no-handle" no-handle>
+  <template data-fn="template">
+    <div class="z-modal-body space-y" style="--space-y: 3">
+      <h2 class="z-modal-title">No Handle Bar</h2>
+      <p>
+        Built-in handle bar is omitted via <code>no-handle</code>. Touch swipe, backdrop click,
+        and <kbd class="z-kbd">Esc</kbd> still dismiss the drawer.
+      </p>
+      <div class="z-text-right">
+        <button class="z-button z-button-default" data-close type="button">Close</button>
+      </div>
+    </div>
+  </template>
+</z-drawer>
+
+<z-drawer id="drw-no-swipe" placement="right" no-handle no-swipe>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Static Drawer (no-swipe)</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Both the drag handle and swipe-to-dismiss are disabled.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-primary" data-close type="button">Close</button>
+    </div>
+  </template>
+</z-drawer>
+```
+
+### Container, full & backdrop blur
+
+Add `container` to constrain bottom/top sheets to `1200px`, `full` for full-viewport coverage, or `blur` to blur the backdrop.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button class="z-button z-button-default" data-toggle="#drw-container" type="button">
+    Container
+  </button>
+  <button class="z-button z-button-default" data-toggle="#drw-full" type="button">
+    Full Viewport
+  </button>
+  <button class="z-button z-button-default" data-toggle="#drw-blur" type="button">
+    Backdrop Blur
+  </button>
+</div>
+
+<z-drawer id="drw-container" container>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Container Bottom Sheet</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Centered and constrained to <code>1200px</code> max-width via <code>container</code>.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-primary" data-close type="button">Close</button>
+    </div>
+  </template>
+</z-drawer>
+
+<z-drawer id="drw-full" full>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Full Viewport Drawer</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Covers the entire viewport via the <code>full</code> attribute.</p>
+      <button class="z-button z-button-primary mt" style="--mt: 4" data-close type="button">
+        Exit Fullscreen
+      </button>
+    </div>
+  </template>
+</z-drawer>
+
+<z-drawer id="drw-blur" blur>
+  <template data-fn="template">
+    <div class="z-modal-body space-y" style="--space-y: 3">
+      <h2 class="z-modal-title">Backdrop Blur</h2>
+      <p>Enabled via the <code>blur</code> attribute.</p>
+      <div class="z-text-right">
+        <button class="z-button z-button-default" data-close type="button">Close</button>
+      </div>
+    </div>
+  </template>
+</z-drawer>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

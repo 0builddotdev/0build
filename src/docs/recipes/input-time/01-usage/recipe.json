@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "input-time",
+  "title": "Usage",
+  "description": "The Input Time component is a web component built from scratch to allow users to easily select time in a 12-hour format, while outputting the selected time in a 24-hour format. To get started, simply use the <z-input-time> markup in your HTML code.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The Input Time component is a web component built from scratch to allow users to easily select time in a 12-hour format, while outputting the selected time in a 24-hour format. To get started, simply use the `<z-input-time>` markup in your HTML code."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-variants",
+  "component": "command",
+  "title": "Compact, centered & stay open",
+  "description": "Hide the keyboard hint footer, center the dialog, and keep the palette open on item selection.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Combine `no-footer`, `center`, and `prevent-close` for a compact centered palette that stays open after selecting an action."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "tag",
+  "title": "Usage",
+  "description": "Add .z-tag to an inline element to render a compact label chip.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `.z-tag` to a `<span>` or `<a>` element to render a compact tag chip."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

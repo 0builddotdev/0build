@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-striped-modifier",
+  "component": "list",
+  "title": "Striped modifier",
+  "description": "Add zebra-striping to a list using the .z-list-striped class.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add zebra-striping to a list using the `.z-list-striped` class."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

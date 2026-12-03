@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-reactivity",
+  "component": "chart",
+  "title": "Reactivity",
+  "description": "By default, <z-chart> is not reactive. Add data-reactive to the config script to watch changes with MutationObserver.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn=\"config\" type=\"application/json\" data-reactive>` to watch config changes with `MutationObserver`."
+    },
+    {
+      "type": "snippet",
+      "file": "snippet.html"
+    }
+  ]
+}

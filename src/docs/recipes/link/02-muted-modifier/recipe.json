@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-muted-modifier",
+  "component": "link",
+  "title": "Muted modifier",
+  "description": "If you want the link to apply a muted style instead, just add the .z-link-muted class to the anchor element. You can also add the class to a parent element, and it will be applied to all <a> elements inside it.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "If you want the link to apply a muted style instead, just add the `.z-link-muted` class to the anchor element. You can also add the class to a parent element, and it will be applied to all `<a>` elements inside it."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

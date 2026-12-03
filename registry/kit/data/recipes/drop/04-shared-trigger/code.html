@@ -1,0 +1,21 @@
+<div class="display-flex flex-wrap items-center gap" style="--gap: 2">
+  <button class="z-button z-button-default" data-toggle="#drop-shared" type="button">
+    Anchor A
+  </button>
+  <button class="z-button z-button-default" data-toggle="#drop-shared" type="button">
+    Anchor B
+  </button>
+  <button class="z-button z-button-default" data-toggle="#drop-shared" type="button">
+    Anchor C
+  </button>
+</div>
+
+<z-drop id="drop-shared" dropdown>
+  <template data-fn="template">
+    <ul class="z-nav z-dropdown-nav">
+      <li class="z-nav-header">Shared Dropdown</li>
+      <li><a href="#shared-1" role="menuitem">Re-anchors cleanly</a></li>
+      <li><a href="#shared-2" role="menuitem">Single lazy instance</a></li>
+    </ul>
+  </template>
+</z-drop>

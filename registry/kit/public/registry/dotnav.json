@@ -164,7 +164,42 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "To create a navigation with dots, use the following classes. This component is built with Flexbox.",
+          "type": "text"
+        },
+        {
+          "code": "<ul class=\"z-dotnav\">\n  <li class=\"z-active\"><a>Item 1</a></li>\n  <li><a>Item 2</a></li>\n  <li><a>Item 3</a></li>\n  <li><a>Item 4</a></li>\n  <li><a>Item 5</a></li>\n</ul>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To create a navigation with dots, use the following classes. This component is built with Flexbox.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The dotnav can also be displayed vertically. Just add the `.z-dotnav-vertical` modifier.",
+          "type": "text"
+        },
+        {
+          "code": "<ul class=\"z-dotnav z-dotnav-vertical\">\n  <li class=\"z-active\"><a>Item 1</a></li>\n  <li><a>Item 2</a></li>\n  <li><a>Item 3</a></li>\n  <li><a>Item 4</a></li>\n  <li><a>Item 5</a></li>\n</ul>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The dotnav can also be displayed vertically. Just add the .z-dotnav-vertical modifier.",
+      "id": "02-vertical-alignment",
+      "order": 2,
+      "title": "Vertical alignment"
+    }
+  ],
   "related": [
     "slider",
     "slideshow",

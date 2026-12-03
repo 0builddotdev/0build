@@ -6,6 +6,122 @@
 - **Category:** inputs
 - **Inherits:** `InputMixin`, `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+Use `<z-input-pin>` for segmented one-character alphanumeric inputs such as verification codes, PINs, or OTPs.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-pin></z-input-pin>
+</div>
+```
+
+### Capturing values
+
+There are several ways to capture values from the `<z-input-pin>` component. The simplest approach is to add a `name` attribute to the component.
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-pin name="pin" form="my-form"></z-input-pin>
+```
+
+### Customize length
+
+By default, the Input PIN component is set to accept 6 characters. However, you can easily customize this by adding the `length` attribute to the `<z-input-pin>` element.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-pin length="4"></z-input-pin>
+</div>
+```
+
+### Separated input
+
+By default, the input fields in the Input PIN component are displayed adjacent to each other. To add visual separation between each input, simply add the `.z-input-pin-separated` class to the `cls` attribute.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-pin cls="z-input-pin z-input-pin-separated"></z-input-pin>
+</div>
+```
+
+### Size modifiers
+
+There are several size modifiers available. Just add one of the following classes to the `cls` attribute to make the input smaller or larger.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2)">
+  <z-input-pin cls="z-input-pin z-form-xsmall"></z-input-pin>
+</div>
+
+<div
+  class="mt [h]"
+  style="--mt: 4; --h: calc(var(--z-global-font-size) * 2.25)"
+>
+  <z-input-pin cls="z-input-pin z-form-small"></z-input-pin>
+</div>
+
+<div
+  class="mt [h]"
+  style="--mt: 4; --h: calc(var(--z-global-font-size) * 2.75)"
+>
+  <z-input-pin cls="z-input-pin z-form-medium"></z-input-pin>
+</div>
+
+<div class="mt [h]" style="--mt: 4; --h: calc(var(--z-global-font-size) * 3)">
+  <z-input-pin cls="z-input-pin z-form-large"></z-input-pin>
+</div>
+```
+
+### Disable input
+
+To prevent user input, add the `disabled` attribute to the `<z-input-pin>` element. This will disable all input fields, making it impossible for users to enter or modify the PIN sequence.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-pin disabled></z-input-pin>
+</div>
+```
+
+### Error state
+
+To indicate an error state in the form, simply add the `.z-form-danger` class to the `cls` attribute. This will apply a "danger" state to the component, providing visual feedback to the user.
+
+```html
+<div class="space-y" style="--space-y: 2">
+  <label
+    class="z-form-label color display-block"
+    style="--color: var(--z-danger)"
+  >
+    OTP
+  </label>
+  <div
+    class="z-form-controls [h]"
+    style="--h: calc(var(--z-global-font-size) * 2.5)"
+  >
+    <z-input-pin cls="z-input-pin z-form-danger"></z-input-pin>
+  </div>
+  <p class="z-form-help color" style="--color: var(--z-danger)">
+    This field is required.
+  </p>
+</div>
+```
+
+### Preventing layout shift
+
+When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-pin>...</z-input-pin>
+</div>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

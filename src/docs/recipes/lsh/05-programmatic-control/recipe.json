@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-programmatic-control",
+  "component": "lsh",
+  "title": "Programmatic control",
+  "description": "Listen to events to respond to theme changes.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Listen to events to respond to theme changes."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

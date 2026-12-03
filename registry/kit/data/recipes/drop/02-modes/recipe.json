@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-modes",
+  "component": "drop",
+  "title": "Trigger modes (click & hover)",
+  "description": "Open drops on click, hover with configurable delays, or both.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Set `mode` to `click` (default), `hover`, or `click,hover`, and tune hover responsiveness with `delay-show` and `delay-hide`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

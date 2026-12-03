@@ -1,0 +1,64 @@
+<button class="z-button z-button-default" data-toggle="#nav-drawer" type="button">
+  Open
+</button>
+
+<z-drawer id="nav-drawer" placement="left">
+  <template data-fn="template">
+    <div class="z-modal-body">
+      <z-accordion>
+        <ul class="z-nav z-nav-alt">
+          <li class="z-active"><a href="#">Active</a></li>
+          <li class="z-parent">
+            <a href="#">
+              Parent
+              <span class="z-nav-parent-icon">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </a>
+            <ul class="z-nav-sub" hidden>
+              <li><a href="#">Sub item</a></li>
+              <li><a href="#">Sub item</a></li>
+            </ul>
+          </li>
+          <li class="z-parent">
+            <a href="#">
+              Parent
+              <span class="z-nav-parent-icon">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </a>
+            <ul class="z-nav-sub" hidden>
+              <li><a href="#">Sub item</a></li>
+              <li><a href="#">Sub item</a></li>
+            </ul>
+          </li>
+          <li><a href="#">Item</a></li>
+        </ul>
+      </z-accordion>
+    </div>
+  </template>
+</z-drawer>

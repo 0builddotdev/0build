@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-vertical-alignment",
+  "component": "thumbnav",
+  "title": "Vertical alignment",
+  "description": "The thumbnav can also be displayed vertically. Just add the .z-thumbnav-vertical modifier.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The thumbnav can also be displayed vertically. Just add the `.z-thumbnav-vertical` modifier."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

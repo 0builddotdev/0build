@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "input-pin",
+  "title": "Usage",
+  "description": "Segmented one-character input fields for PINs, verification codes, and OTPs.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `<z-input-pin>` for segmented one-character alphanumeric inputs such as verification codes, PINs, or OTPs."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

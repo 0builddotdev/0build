@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "09-setting-the-current-value",
+  "component": "calendar",
+  "title": "Setting the current value",
+  "description": "To set the current value of the calendar, use the value attribute. g.",
+  "order": 9,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To set the current value of the calendar, use the `value` attribute. g."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

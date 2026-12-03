@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-selecting-multiple-values",
+  "component": "select",
+  "title": "Selecting multiple values",
+  "description": "To enable the selection of multiple values, simply add the multiple attribute to the <z-select> element. This will allow users to choose multiple options from the dropdown list.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To enable the selection of multiple values, simply add the `multiple` attribute to the `<z-select>` element. This will allow users to choose multiple options from the dropdown list."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

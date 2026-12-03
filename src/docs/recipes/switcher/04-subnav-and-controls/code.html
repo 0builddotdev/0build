@@ -1,0 +1,51 @@
+<z-switcher connect="#multi-a, #multi-b" animation="fade">
+  <ul class="z-subnav z-subnav-primary gap mb" style="--gap: 2; --mb: 4">
+    <li class="z-active"><a href="#" data-value="step-1">Step 1</a></li>
+    <li><a href="#" data-value="step-2">Step 2</a></li>
+    <li><a href="#" data-value="step-3">Step 3</a></li>
+  </ul>
+</z-switcher>
+
+<div class="display-grid md:grid-cols gap" style="--md-grid-cols: 2; --gap: 4">
+  <div
+    id="multi-a"
+    class="z-switcher p z-rounded"
+    style="--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+  >
+    <div class="z-active space-y" style="--space-y: 3">
+      <p><strong>Container A — Step 1</strong></p>
+      <button class="z-button z-button-primary z-button-sm" data-switcher-item="next" type="button">
+        Next Step
+      </button>
+    </div>
+    <div class="space-y" style="--space-y: 3">
+      <p><strong>Container A — Step 2</strong></p>
+      <button
+        class="z-button z-button-default z-button-sm"
+        data-switcher-item="previous"
+        type="button"
+      >
+        Previous
+      </button>
+      <button class="z-button z-button-primary z-button-sm" data-switcher-item="next" type="button">
+        Next Step
+      </button>
+    </div>
+    <div class="space-y" style="--space-y: 3">
+      <p><strong>Container A — Step 3</strong></p>
+      <button class="z-button z-button-default z-button-sm" data-switcher-item="0" type="button">
+        Back to Step 1
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="multi-b"
+    class="z-switcher p z-rounded"
+    style="--p: 4; background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent)"
+  >
+    <div class="z-active">Container B synced to Step 1</div>
+    <div>Container B synced to Step 2</div>
+    <div>Container B synced to Step 3</div>
+  </div>
+</div>

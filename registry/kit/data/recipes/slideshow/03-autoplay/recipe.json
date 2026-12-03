@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-autoplay",
+  "component": "slideshow",
+  "title": "Autoplay",
+  "description": "Automatically advance slideshow decks using autoplay and autoplay-interval.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `autoplay` and `autoplay-interval` (in milliseconds) to cycle slides automatically while pausing on hover or focus."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

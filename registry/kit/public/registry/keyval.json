@@ -434,8 +434,122 @@
                   "type": "comma-separated string"
                 },
                 {
+                  "description": "Alias of `data-key-disabled`; disables only the key input for this row.",
+                  "name": "data-disabled-key",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Alias of `data-value-disabled`; disables only the value field for this row.",
+                  "name": "data-disabled-value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
                   "description": "Explicit key for this row; defaults to the option text when it differs from the value.",
                   "name": "data-key",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Disables only the key input for this row.",
+                  "name": "data-key-disabled",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Placeholder text for this row's key input.",
+                  "name": "data-key-placeholder",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Makes only the key input read-only for this row.",
+                  "name": "data-key-readonly",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Fallback placeholder text for this row's value field.",
+                  "name": "data-placeholder",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Alias of `data-key-placeholder`; placeholder text for this row's key input.",
+                  "name": "data-placeholder-key",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Alias of `data-value-placeholder`; placeholder text for this row's value field.",
+                  "name": "data-placeholder-value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Makes both the key and value inputs read-only for this row.",
+                  "name": "data-readonly",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Alias of `data-key-readonly`; makes only the key input read-only for this row.",
+                  "name": "data-readonly-key",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Alias of `data-value-readonly`; makes only the value field read-only for this row.",
+                  "name": "data-readonly-value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Set to `false` to prevent removing this row.",
+                  "name": "data-removable",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Number of visible text rows when the value cell renders as a `<textarea>` (default 3).",
+                  "name": "data-rows",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Masks the value input as a password field with a visibility toggle.",
+                  "name": "data-sensitive",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Renders the value cell as a multiline `<textarea>` instead of a single-line input.",
+                  "name": "data-textarea",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Row value field type override (`password` for sensitive masking or `textarea` for multiline).",
+                  "name": "data-type",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Disables only the value field for this row.",
+                  "name": "data-value-disabled",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Placeholder text for this row's value field.",
+                  "name": "data-value-placeholder",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Makes only the value field read-only for this row.",
+                  "name": "data-value-readonly",
                   "required": false,
                   "type": "string"
                 }
@@ -476,8 +590,122 @@
               "type": "comma-separated string"
             },
             {
+              "description": "Alias of `data-key-disabled`; disables only the key input for this row.",
+              "name": "data-disabled-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Alias of `data-value-disabled`; disables only the value field for this row.",
+              "name": "data-disabled-value",
+              "required": false,
+              "type": "string"
+            },
+            {
               "description": "Explicit key for this row; defaults to the option text when it differs from the value.",
               "name": "data-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Disables only the key input for this row.",
+              "name": "data-key-disabled",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Placeholder text for this row's key input.",
+              "name": "data-key-placeholder",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Makes only the key input read-only for this row.",
+              "name": "data-key-readonly",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Fallback placeholder text for this row's value field.",
+              "name": "data-placeholder",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Alias of `data-key-placeholder`; placeholder text for this row's key input.",
+              "name": "data-placeholder-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Alias of `data-value-placeholder`; placeholder text for this row's value field.",
+              "name": "data-placeholder-value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Makes both the key and value inputs read-only for this row.",
+              "name": "data-readonly",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Alias of `data-key-readonly`; makes only the key input read-only for this row.",
+              "name": "data-readonly-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Alias of `data-value-readonly`; makes only the value field read-only for this row.",
+              "name": "data-readonly-value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Set to `false` to prevent removing this row.",
+              "name": "data-removable",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Number of visible text rows when the value cell renders as a `<textarea>` (default 3).",
+              "name": "data-rows",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Masks the value input as a password field with a visibility toggle.",
+              "name": "data-sensitive",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Renders the value cell as a multiline `<textarea>` instead of a single-line input.",
+              "name": "data-textarea",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Row value field type override (`password` for sensitive masking or `textarea` for multiline).",
+              "name": "data-type",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Disables only the value field for this row.",
+              "name": "data-value-disabled",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Placeholder text for this row's value field.",
+              "name": "data-value-placeholder",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Makes only the value field read-only for this row.",
+              "name": "data-value-readonly",
               "required": false,
               "type": "string"
             }
@@ -1129,7 +1357,135 @@
       }
     ]
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Use `<z-kv>` for structured key-value pair inputs such as configuration panels and metadata editors.",
+          "type": "text"
+        },
+        {
+          "code": "<!-- Basic key-value table (starts with 1 empty row by default) -->\n<z-kv></z-kv>\n\n<!-- With form integration and pre-populated rows -->\n<form method=\"POST\" action=\"/save-settings\">\n  <z-kv aria-label=\"Environment Variables\">\n    <select data-fn=\"data-source\" hidden>\n      <option data-key=\"APP_ENV\" value=\"production\"></option>\n      <option data-key=\"API_SECRET\" value=\"\" data-sensitive></option>\n    </select>\n  </z-kv>\n  <button type=\"submit\">Save</button>\n</form>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Editable key-value table (<z-kv>) for configuration panels, env vars, and metadata editors.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Initial rows and fine-grained per-row behaviors are configured using a hidden `<select data-fn=\"data-source\">` element inside `<z-kv>`. Each `<option>` represents a single row in the table.",
+          "type": "text"
+        },
+        {
+          "code": "<z-kv>\n  <select data-fn=\"data-source\" hidden>\n    <option data-key=\"SITE_NAME\" value=\"Acme Corp\"></option>\n    <option data-key=\"SUPPORT_EMAIL\" value=\"help@acme.com\"></option>\n  </select>\n</z-kv>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-kv>\n  <select data-fn=\"data-source\" hidden>\n    <option value=\"Acme Corp\">SITE_NAME</option>\n  </select>\n</z-kv>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-kv>\n  <select data-fn=\"data-source\" data-reactive hidden>\n    <option data-key=\"FEATURE_FLAG\" value=\"true\"></option>\n  </select>\n</z-kv>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Initial rows and fine-grained per-row behaviors are configured using a hidden <select data-fn=\"data-source\"> element inside <z-kv>. Each <option> represents a single row in the table.",
+      "id": "02-data-source",
+      "order": 2,
+      "title": "Data source"
+    },
+    {
+      "blocks": [
+        {
+          "md": "When an `<option>` has `data-sensitive` (or `data-type=\"password\"`), that specific row masks its value and renders two additional controls.",
+          "type": "text"
+        },
+        {
+          "code": "<z-kv>\n  <select data-fn=\"data-source\" hidden>\n    <!-- Standard plain-text row -->\n    <option data-key=\"PUBLIC_URL\" value=\"https://example.com\"></option>\n\n    <!-- Sensitive row with empty value (wand button enabled) -->\n    <option data-key=\"WEBHOOK_SECRET\" value=\"\" data-sensitive></option>\n\n    <!-- Sensitive row with existing value (masked by default, wand disabled) -->\n    <option data-key=\"STRIPE_KEY\" value=\"sk_live_987654321\" data-sensitive></option>\n  </select>\n</z-kv>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-kv>\n  <select data-fn=\"data-source\" hidden>\n    <option\n      data-key=\"WEBHOOK_PAYLOAD\"\n      value='{\"event\": \"user.created\"}'\n      data-textarea\n      data-rows=\"4\"\n    ></option>\n    <option\n      data-key=\"SSH_PRIVATE_KEY\"\n      value=\"\"\n      data-textarea\n      data-rows=\"5\"\n      data-sensitive\n    ></option>\n  </select>\n</z-kv>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-kv>\n  <select data-fn=\"data-source\" hidden>\n    <!-- Strict key: user can edit the value, but cannot rename or delete the row -->\n    <option\n      data-key=\"meta-description\"\n      value=\"Default page description\"\n      data-key-readonly\n      data-textarea\n      data-removable=\"false\"\n    ></option>\n\n    <!-- Fully locked system row: neither key nor value can be edited or removed -->\n    <option\n      data-key=\"SYSTEM_ID\"\n      value=\"sys_01HXYZ\"\n      data-readonly\n      data-removable=\"false\"\n    ></option>\n\n    <!-- Disabled legacy row -->\n    <option\n      data-key=\"LEGACY_TOKEN\"\n      value=\"deprecated_val\"\n      disabled\n    ></option>\n  </select>\n</z-kv>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<!-- Fixed schema table: cannot add new rows, cannot delete existing rows -->\n<z-kv noninsertable>\n  <select data-fn=\"data-source\" hidden>\n    <option data-key=\"meta-title\" value=\"\" data-key-readonly data-removable=\"false\"></option>\n    <option data-key=\"meta-description\" value=\"\" data-key-readonly data-textarea data-removable=\"false\"></option>\n  </select>\n</z-kv>\n\n<!-- Dynamic table allowing between 2 and 5 rows -->\n<z-kv min=\"2\" max=\"5\"></z-kv>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "When an <option> has data-sensitive (or data-type=\"password\"), that specific row masks its value and renders two additional controls.",
+      "id": "03-row-features",
+      "order": 3,
+      "title": "Row features"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Because `<z-kv>` renders in the Light DOM, every row's value `<input>` or `<textarea>` automatically binds its `name` attribute to that row's key (`option.data.key`).",
+          "type": "text"
+        },
+        {
+          "code": "<form method=\"POST\" action=\"/api/config\">\n  <z-kv>\n    <select data-fn=\"data-source\" hidden>\n      <option data-key=\"HOST\" value=\"localhost\"></option>\n      <option data-key=\"PORT\" value=\"8080\"></option>\n    </select>\n  </z-kv>\n  <button type=\"submit\">Save Configuration</button>\n</form>\n<!-- Submits: HOST=localhost&PORT=8080 -->\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Because <z-kv> renders in the Light DOM, every row's value <input> or <textarea> automatically binds its name attribute to that row's key (option.data.key).",
+      "id": "04-form-integration",
+      "order": 4,
+      "title": "Form integration"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To indicate a validation error state on the component or specific inputs, apply `.z-form-danger` via the `cls` attribute.",
+          "type": "text"
+        },
+        {
+          "code": "<z-kv\n  cls=\"host-inner: z-kv z-form-danger; input: z-input z-form-danger\"\n></z-kv>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To indicate a validation error state on the component or specific inputs, apply .z-form-danger via the cls attribute.",
+      "id": "05-error-state",
+      "order": 5,
+      "title": "Error state"
+    },
+    {
+      "blocks": [
+        {
+          "md": "When loading Web Components, a brief delay before hydration may cause a flash of unstyled content. Reserve vertical space on a wrapper element or use `force-prevent-rerender` when pre-rendering `[data-host-inner]` on the server.",
+          "type": "text"
+        },
+        {
+          "code": "<div style=\"min-height: 140px;\">\n  <z-kv></z-kv>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "When loading Web Components, a brief delay before hydration may cause a flash of unstyled content. Reserve vertical space on a wrapper element or use force-prevent-rerender when pre-rendering [data-host-inner] on the server.",
+      "id": "06-preventing-layout-shift",
+      "order": 6,
+      "title": "Preventing layout shift"
+    }
+  ],
   "related": [
     "input-tag",
     "table"

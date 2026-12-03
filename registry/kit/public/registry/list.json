@@ -323,7 +323,76 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "To apply this component, add the `.z-list` class to an unordered or ordered list. The list will now display without any spacing or list-style.",
+          "type": "text"
+        },
+        {
+          "code": "<ul class=\"z-list\">\n  <li>List item 1</li>\n  <li>List item 2</li>\n  <li>List item 3</li>\n</ul>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To apply this component, add the .z-list class to an unordered or ordered list. The list will now display without any spacing or list-style.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add one of the following classes to set the marker of a list item.",
+          "type": "text"
+        },
+        {
+          "code": "<div\n  class=\"display-grid grid-cols gap sm:grid-cols md:grid-cols\"\n  style=\"--grid-cols: 2; --gap: 4; --sm-grid-cols: 3; --md-grid-cols: 5\"\n>\n  <div>\n    <h4 class=\"z-h4\">Disc</h4>\n    <ul class=\"z-list z-list-disc mt\" style=\"--mt: 4\">\n      <li>List item 1</li>\n      <li>List item 2</li>\n      <li>List item 3</li>\n    </ul>\n  </div>\n\n  <div>\n    <h4 class=\"z-h4\">Circle</h4>\n    <ul class=\"z-list z-list-circle mt\" style=\"--mt: 4\">\n      <li>List item 1</li>\n      <li>List item 2</li>\n      <li>List item 3</li>\n    </ul>\n  </div>\n\n  <div>\n    <h4 class=\"z-h4\">Square</h4>\n    <ul class=\"z-list z-list-square mt\" style=\"--mt: 4\">\n      <li>List item 1</li>\n      <li>List item 2</li>\n      <li>List item 3</li>\n    </ul>\n  </div>\n\n  <div>\n    <h4 class=\"z-h4\">Decimal</h4>\n    <ul class=\"z-list z-list-decimal mt\" style=\"--mt: 4\">\n      <li>List item 1</li>\n      <li>List item 2</li>\n      <li>List item 3</li>\n    </ul>\n  </div>\n\n  <div>\n    <h4 class=\"z-h4\">Hyphen</h4>\n    <ul class=\"z-list z-list-hyphen mt\" style=\"--mt: 4\">\n      <li>List item 1</li>\n      <li>List item 2</li>\n      <li>List item 3</li>\n    </ul>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add one of the following classes to set the marker of a list item.",
+      "id": "02-style-type-modifiers",
+      "order": 2,
+      "title": "Style type modifiers"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add the `.z-list-divider` class to separate list items with lines.",
+          "type": "text"
+        },
+        {
+          "code": "<ul class=\"z-list z-list-divider\">\n  <li>List item 1</li>\n  <li>List item 2</li>\n  <li>List item 3</li>\n</ul>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add the .z-list-divider class to separate list items with lines.",
+      "id": "03-divider-modifier",
+      "order": 3,
+      "title": "Divider modifier"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add zebra-striping to a list using the `.z-list-striped` class.",
+          "type": "text"
+        },
+        {
+          "code": "<ul class=\"z-list z-list-striped\">\n  <li>List item 1</li>\n  <li>List item 2</li>\n  <li>List item 3</li>\n</ul>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add zebra-striping to a list using the .z-list-striped class.",
+      "id": "04-striped-modifier",
+      "order": 4,
+      "title": "Striped modifier"
+    }
+  ],
   "related": [],
   "schemaVersion": 1,
   "sources": {

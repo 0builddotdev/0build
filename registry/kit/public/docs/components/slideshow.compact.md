@@ -6,6 +6,257 @@
 - **Category:** navigation
 - **Inherits:** `CarouselBase`, `Controller`, `Base`
 
+## Examples
+
+### Usage
+
+Place `.z-slideshow-items` inside `<z-slideshow>` with `ratio="16:9"`, `.z-slidenav` controls, and `<ul class="z-slideshow-nav z-dotnav">`.
+
+```html
+<z-slideshow ratio="16:9">
+  <div class="z-slideshow-items">
+    <div>
+      <img
+        src="https://picsum.photos/id/1018/800/450"
+        alt="Mountain landscape"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+    <div>
+      <img
+        src="https://picsum.photos/id/1015/800/450"
+        alt="River valley"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+    <div>
+      <img
+        src="https://picsum.photos/id/1002/800/450"
+        alt="Coastal rocks"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+  </div>
+
+  <a
+    class="z-slidenav z-position-center-left z-position-small"
+    href="#"
+    data-slideshow-item="previous"
+    aria-label="Previous slide"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </a>
+  <a
+    class="z-slidenav z-position-center-right z-position-small"
+    href="#"
+    data-slideshow-item="next"
+    aria-label="Next slide"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </a>
+
+  <ul class="z-slideshow-nav z-dotnav mt justify-center" style="--mt: 3"></ul>
+</z-slideshow>
+```
+
+### Animations (slide, fade, scale, pull, push)
+
+Set `animation` to `slide` (default), `fade`, `scale`, `pull`, or `push`.
+
+```html
+<div class="display-grid md:grid-cols gap" style="--md-grid-cols: 2; --gap: 6">
+  <div>
+    <div class="z-text-small mb" style="--mb: 2"><code>animation="fade"</code></div>
+    <z-slideshow animation="fade" ratio="4:3">
+      <div class="z-slideshow-items">
+        <div>
+          <img
+            src="https://picsum.photos/id/1018/640/480"
+            alt="Fade 1"
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+          />
+        </div>
+        <div>
+          <img
+            src="https://picsum.photos/id/1015/640/480"
+            alt="Fade 2"
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+          />
+        </div>
+        <div>
+          <img
+            src="https://picsum.photos/id/1002/640/480"
+            alt="Fade 3"
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+          />
+        </div>
+      </div>
+      <a
+        class="z-slidenav z-position-center-left z-position-small"
+        href="#"
+        data-slideshow-item="previous"
+        aria-label="Previous slide"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </a>
+      <a
+        class="z-slidenav z-position-center-right z-position-small"
+        href="#"
+        data-slideshow-item="next"
+        aria-label="Next slide"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+      <ul class="z-slideshow-nav z-dotnav mt justify-center" style="--mt: 2"></ul>
+    </z-slideshow>
+  </div>
+
+  <div>
+    <div class="z-text-small mb" style="--mb: 2"><code>animation="scale"</code></div>
+    <z-slideshow animation="scale" ratio="4:3">
+      <div class="z-slideshow-items">
+        <div>
+          <img
+            src="https://picsum.photos/id/1019/640/480"
+            alt="Scale 1"
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+          />
+        </div>
+        <div>
+          <img
+            src="https://picsum.photos/id/1020/640/480"
+            alt="Scale 2"
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+          />
+        </div>
+        <div>
+          <img
+            src="https://picsum.photos/id/1021/640/480"
+            alt="Scale 3"
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+          />
+        </div>
+      </div>
+      <a
+        class="z-slidenav z-position-center-left z-position-small"
+        href="#"
+        data-slideshow-item="previous"
+        aria-label="Previous slide"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </a>
+      <a
+        class="z-slidenav z-position-center-right z-position-small"
+        href="#"
+        data-slideshow-item="next"
+        aria-label="Next slide"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+      <ul class="z-slideshow-nav z-dotnav mt justify-center" style="--mt: 2"></ul>
+    </z-slideshow>
+  </div>
+</div>
+```
+
+### Autoplay
+
+Add `autoplay` and `autoplay-interval` (in milliseconds) to cycle slides automatically while pausing on hover or focus.
+
+```html
+<z-slideshow autoplay autoplay-interval="3500" ratio="16:9">
+  <div class="z-slideshow-items">
+    <div>
+      <img
+        src="https://picsum.photos/id/1018/800/450"
+        alt="Autoplay slide 1"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+    <div>
+      <img
+        src="https://picsum.photos/id/1015/800/450"
+        alt="Autoplay slide 2"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+    <div>
+      <img
+        src="https://picsum.photos/id/1002/800/450"
+        alt="Autoplay slide 3"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+  </div>
+
+  <ul class="z-slideshow-nav z-dotnav mt justify-center" style="--mt: 3"></ul>
+</z-slideshow>
+```
+
+### Thumbnail navigation
+
+Pair `<ul class="z-slideshow-nav z-thumbnav">` with `data-slideshow-item` indices to jump directly to any slide via thumbnail previews.
+
+```html
+<z-slideshow class="z-position-relative" animation="fade" ratio="16:9">
+  <div class="z-slideshow-items">
+    <div>
+      <img
+        src="https://picsum.photos/id/1018/800/450"
+        alt="Mountain landscape"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+    <div>
+      <img
+        src="https://picsum.photos/id/1002/800/450"
+        alt="Coastal rocks"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+    <div>
+      <img
+        src="https://picsum.photos/id/1015/800/450"
+        alt="River valley"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+  </div>
+
+  <div class="z-position-small z-position-bottom-center">
+    <ul class="z-slideshow-nav z-thumbnav">
+      <li data-slideshow-item="0">
+        <a href="#">
+          <img src="https://picsum.photos/id/1018/800/450" width="100" height="56" alt="Slide 1" />
+        </a>
+      </li>
+      <li data-slideshow-item="1">
+        <a href="#">
+          <img src="https://picsum.photos/id/1002/800/450" width="100" height="56" alt="Slide 2" />
+        </a>
+      </li>
+      <li data-slideshow-item="2">
+        <a href="#">
+          <img src="https://picsum.photos/id/1015/800/450" width="100" height="56" alt="Slide 3" />
+        </a>
+      </li>
+    </ul>
+  </div>
+</z-slideshow>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

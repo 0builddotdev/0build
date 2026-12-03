@@ -380,7 +380,93 @@
       }
     ]
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Wrap a tablist (`.z-tab`) and panel container (`.z-switcher`) inside `<z-switcher>`, marking the initial tab and panel with `.z-active`.",
+          "type": "text"
+        },
+        {
+          "code": "<z-switcher>\n  <ul class=\"z-tab\">\n    <li class=\"z-active\"><a href=\"#account\">Account</a></li>\n    <li><a href=\"#security\">Security</a></li>\n    <li class=\"z-disabled\"><a href=\"#billing\" tabindex=\"-1\">Billing (Disabled)</a></li>\n    <li><a href=\"#notifications\">Notifications</a></li>\n  </ul>\n\n  <div class=\"z-switcher mt\" style=\"--mt: 4\">\n    <div\n      class=\"z-active p z-rounded\"\n      style=\"--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)\"\n    >\n      <strong>Account Panel</strong> — Rendered active on initial load.\n    </div>\n    <div\n      class=\"p z-rounded\"\n      style=\"--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)\"\n    >\n      <strong>Security Panel</strong> — Use Left/Right arrows, Home, or End to switch tabs.\n    </div>\n    <div class=\"p z-rounded\" style=\"--p: 4\">Billing (Disabled)</div>\n    <div\n      class=\"p z-rounded\"\n      style=\"--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)\"\n    >\n      <strong>Notifications Panel</strong> — Sliding indicator tracks tab width smoothly.\n    </div>\n  </div>\n</z-switcher>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Tabbed content switcher combining .z-tab triggers with a .z-switcher panel container.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Use `<ul class=\"z-tab-alt\">` with `animation=\"slide\"` and `duration=\"180\"` for segmented pill tabs and directional panel animations.",
+          "type": "text"
+        },
+        {
+          "code": "<z-switcher animation=\"slide\" duration=\"180\">\n  <ul class=\"z-tab-alt\">\n    <li class=\"z-active\"><button type=\"button\">Preview</button></li>\n    <li><button type=\"button\">Code</button></li>\n    <li><button type=\"button\">Tokens</button></li>\n  </ul>\n\n  <div class=\"z-switcher mt\" style=\"--mt: 4\">\n    <div\n      class=\"z-active p z-rounded\"\n      style=\"--p: 4; background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent)\"\n    >\n      Preview view with directional <code>animation=\"slide\"</code>.\n    </div>\n    <div\n      class=\"p z-rounded\"\n      style=\"--p: 4; background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent)\"\n    >\n      Code view — native <code>&lt;button&gt;</code> triggers work identically to links.\n    </div>\n    <div\n      class=\"p z-rounded\"\n      style=\"--p: 4; background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent)\"\n    >\n      Tokens view — customize with <code>--z-tab-alt-active-bg</code>.\n    </div>\n  </div>\n</z-switcher>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Segmented pill tabs (.z-tab-alt) with directional slide panel transitions.",
+      "id": "02-pill-tabs-and-animation",
+      "order": 2,
+      "title": "Pill tabs & slide animation"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Use `connect=\"#id\"` to target an external `.z-switcher` container and add `media=\"md\"` on `.z-tab-left` so vertical tabs collapse horizontally on narrow viewports.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-grid md:grid-cols gap\" style=\"--md-grid-cols: 4; --gap: 6\">\n  <z-switcher connect=\"#side-panels\" media=\"md\">\n    <ul class=\"z-tab z-tab-left\">\n      <li class=\"z-active\"><a href=\"#profile\">Profile</a></li>\n      <li><a href=\"#team\">Team</a></li>\n      <li><a href=\"#api\">API Keys</a></li>\n    </ul>\n  </z-switcher>\n\n  <div id=\"side-panels\" class=\"z-switcher md:col-span\" style=\"--md-col-span: 3\">\n    <div\n      class=\"z-active p z-rounded\"\n      style=\"--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)\"\n    >\n      Profile settings — Collapses to horizontal tabs below <code>md</code>.\n    </div>\n    <div\n      class=\"p z-rounded\"\n      style=\"--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)\"\n    >\n      Team members — Uses Up/Down arrows while vertical and Left/Right when horizontal.\n    </div>\n    <div\n      class=\"p z-rounded\"\n      style=\"--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)\"\n    >\n      API keys — Connected externally via <code>connect=\"#side-panels\"</code>.\n    </div>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Connect vertical .z-tab-left tabs to an external panel container and collapse to horizontal below md.",
+      "id": "03-vertical-and-responsive",
+      "order": 3,
+      "title": "Vertical tabs & external connect"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Pass a comma-separated selector to `connect` to synchronize multiple containers, and use `data-switcher-item=\"next\"`, `\"previous\"`, or an index inside panels.",
+          "type": "text"
+        },
+        {
+          "code": "<z-switcher connect=\"#multi-a, #multi-b\" animation=\"fade\">\n  <ul class=\"z-subnav z-subnav-primary gap mb\" style=\"--gap: 2; --mb: 4\">\n    <li class=\"z-active\"><a href=\"#\" data-value=\"step-1\">Step 1</a></li>\n    <li><a href=\"#\" data-value=\"step-2\">Step 2</a></li>\n    <li><a href=\"#\" data-value=\"step-3\">Step 3</a></li>\n  </ul>\n</z-switcher>\n\n<div class=\"display-grid md:grid-cols gap\" style=\"--md-grid-cols: 2; --gap: 4\">\n  <div\n    id=\"multi-a\"\n    class=\"z-switcher p z-rounded\"\n    style=\"--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)\"\n  >\n    <div class=\"z-active space-y\" style=\"--space-y: 3\">\n      <p><strong>Container A — Step 1</strong></p>\n      <button class=\"z-button z-button-primary z-button-sm\" data-switcher-item=\"next\" type=\"button\">\n        Next Step\n      </button>\n    </div>\n    <div class=\"space-y\" style=\"--space-y: 3\">\n      <p><strong>Container A — Step 2</strong></p>\n      <button\n        class=\"z-button z-button-default z-button-sm\"\n        data-switcher-item=\"previous\"\n        type=\"button\"\n      >\n        Previous\n      </button>\n      <button class=\"z-button z-button-primary z-button-sm\" data-switcher-item=\"next\" type=\"button\">\n        Next Step\n      </button>\n    </div>\n    <div class=\"space-y\" style=\"--space-y: 3\">\n      <p><strong>Container A — Step 3</strong></p>\n      <button class=\"z-button z-button-default z-button-sm\" data-switcher-item=\"0\" type=\"button\">\n        Back to Step 1\n      </button>\n    </div>\n  </div>\n\n  <div\n    id=\"multi-b\"\n    class=\"z-switcher p z-rounded\"\n    style=\"--p: 4; background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent)\"\n  >\n    <div class=\"z-active\">Container B synced to Step 1</div>\n    <div>Container B synced to Step 2</div>\n    <div>Container B synced to Step 3</div>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Drive multiple synchronized panel containers from .z-subnav and navigate from inside panels with data-switcher-item.",
+      "id": "04-subnav-and-controls",
+      "order": 4,
+      "title": "Subnav, multiple targets & item controls"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add `manual` so arrow keys move focus without switching panels, `collapsible` so clicking the active tab hides it, and `<template data-fn=\"template\">` to defer heavy panel DOM.",
+          "type": "text"
+        },
+        {
+          "code": "<z-switcher manual collapsible>\n  <ul class=\"z-tab\">\n    <li class=\"z-active\"><button type=\"button\">Live Tab</button></li>\n    <li><button type=\"button\">Deferred Template</button></li>\n    <li><button type=\"button\">Third Tab</button></li>\n  </ul>\n\n  <div class=\"z-switcher mt\" style=\"--mt: 3\">\n    <div\n      class=\"z-active p z-rounded\"\n      style=\"--p: 3; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)\"\n    >\n      Click \"Live Tab\" again to collapse its panel.\n    </div>\n    <div\n      class=\"p z-rounded\"\n      style=\"--p: 3; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)\"\n    >\n      <template data-fn=\"template\">\n        <p>Unwrapped lazily on first activation (<code>z-switcher:mount</code>).</p>\n      </template>\n    </div>\n    <div\n      class=\"p z-rounded\"\n      style=\"--p: 3; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)\"\n    >\n      Arrow keys move focus only; press <kbd class=\"z-kbd\">Enter</kbd> or <kbd class=\"z-kbd\">Space</kbd> to activate.\n    </div>\n  </div>\n</z-switcher>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Require Enter/Space to activate tabs, allow collapsing the active panel, and lazy-mount panels via <template data-fn=\"template\">.",
+      "id": "05-manual-and-collapsible",
+      "order": 5,
+      "title": "Manual activation, collapsible & deferred panel"
+    }
+  ],
   "related": [
     "tab"
   ],

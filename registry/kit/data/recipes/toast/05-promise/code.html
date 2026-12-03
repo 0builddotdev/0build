@@ -1,0 +1,7 @@
+<button
+  class="z-button z-button-primary"
+  type="button"
+  onclick="window.zToast.promise(() => new Promise(resolve => setTimeout(() => resolve({ count: 3 }), 1200)), { loading: 'Uploading files...', success: data => data.count + ' files uploaded', error: 'Upload failed' })"
+>
+  Run Async Upload
+</button>

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-header-and-divider",
+  "component": "nav",
+  "title": "Header and divider",
+  "description": "Add one of the following classes to a list item to create a header or a divider between items.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add one of the following classes to a list item to create a header or a divider between items."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

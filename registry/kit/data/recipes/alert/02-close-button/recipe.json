@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-close-button",
+  "component": "alert",
+  "title": "Close button",
+  "description": "Add .z-alert-close and data-close to a <button> or <a> element inside the alert box to make it dismissible.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `.z-alert-close` and `data-close` to a `<button>` or `<a>` element inside the alert box to make it dismissible."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<div class="display-grid grid-cols gap" style="--grid-cols: 3; --gap: 4">
+  <div>
+    <z-scrollspy nav scroll>
+      <ul class="z-nav z-nav-default">
+        <li class="z-active"><a href="#spy-overview">Overview</a></li>
+        <li><a href="#spy-details">Details</a></li>
+        <li><a href="#spy-usage">Usage Notes</a></li>
+      </ul>
+    </z-scrollspy>
+  </div>
+
+  <div
+    class="z-card z-card-body"
+    style="grid-column: span 2 / span 2; height: 16rem; overflow-y: auto"
+  >
+    <section id="spy-overview" style="min-height: 11rem">
+      <h4 class="z-card-title">Overview</h4>
+      <p class="mt" style="--mt: 2">
+        Scroll inside this panel or click links on the left to watch <code>.z-active</code>
+        track the visible section.
+      </p>
+    </section>
+    <section id="spy-details" class="mt" style="--mt: 4; min-height: 11rem">
+      <h4 class="z-card-title">Details</h4>
+      <p class="mt" style="--mt: 2">
+        Scrollspy watches the nearest scrollable ancestor of the target sections.
+      </p>
+    </section>
+    <section id="spy-usage" class="mt" style="--mt: 4; min-height: 11rem">
+      <h4 class="z-card-title">Usage Notes</h4>
+      <p class="mt" style="--mt: 2">
+        Reaching the bottom activates the final section automatically.
+      </p>
+    </section>
+  </div>
+</div>

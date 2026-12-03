@@ -6,6 +6,176 @@
 - **Category:** inputs
 - **Inherits:** `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+Use `<z-kv>` for structured key-value pair inputs such as configuration panels and metadata editors.
+
+```html
+<!-- Basic key-value table (starts with 1 empty row by default) -->
+<z-kv></z-kv>
+
+<!-- With form integration and pre-populated rows -->
+<form method="POST" action="/save-settings">
+  <z-kv aria-label="Environment Variables">
+    <select data-fn="data-source" hidden>
+      <option data-key="APP_ENV" value="production"></option>
+      <option data-key="API_SECRET" value="" data-sensitive></option>
+    </select>
+  </z-kv>
+  <button type="submit">Save</button>
+</form>
+```
+
+### Data source
+
+Initial rows and fine-grained per-row behaviors are configured using a hidden `<select data-fn="data-source">` element inside `<z-kv>`. Each `<option>` represents a single row in the table.
+
+```html
+<z-kv>
+  <select data-fn="data-source" hidden>
+    <option data-key="SITE_NAME" value="Acme Corp"></option>
+    <option data-key="SUPPORT_EMAIL" value="help@acme.com"></option>
+  </select>
+</z-kv>
+```
+
+```html
+<z-kv>
+  <select data-fn="data-source" hidden>
+    <option value="Acme Corp">SITE_NAME</option>
+  </select>
+</z-kv>
+```
+
+```html
+<z-kv>
+  <select data-fn="data-source" data-reactive hidden>
+    <option data-key="FEATURE_FLAG" value="true"></option>
+  </select>
+</z-kv>
+```
+
+### Row features
+
+When an `<option>` has `data-sensitive` (or `data-type="password"`), that specific row masks its value and renders two additional controls.
+
+```html
+<z-kv>
+  <select data-fn="data-source" hidden>
+    <!-- Standard plain-text row -->
+    <option data-key="PUBLIC_URL" value="https://example.com"></option>
+
+    <!-- Sensitive row with empty value (wand button enabled) -->
+    <option data-key="WEBHOOK_SECRET" value="" data-sensitive></option>
+
+    <!-- Sensitive row with existing value (masked by default, wand disabled) -->
+    <option data-key="STRIPE_KEY" value="sk_live_987654321" data-sensitive></option>
+  </select>
+</z-kv>
+```
+
+```html
+<z-kv>
+  <select data-fn="data-source" hidden>
+    <option
+      data-key="WEBHOOK_PAYLOAD"
+      value='{"event": "user.created"}'
+      data-textarea
+      data-rows="4"
+    ></option>
+    <option
+      data-key="SSH_PRIVATE_KEY"
+      value=""
+      data-textarea
+      data-rows="5"
+      data-sensitive
+    ></option>
+  </select>
+</z-kv>
+```
+
+```html
+<z-kv>
+  <select data-fn="data-source" hidden>
+    <!-- Strict key: user can edit the value, but cannot rename or delete the row -->
+    <option
+      data-key="meta-description"
+      value="Default page description"
+      data-key-readonly
+      data-textarea
+      data-removable="false"
+    ></option>
+
+    <!-- Fully locked system row: neither key nor value can be edited or removed -->
+    <option
+      data-key="SYSTEM_ID"
+      value="sys_01HXYZ"
+      data-readonly
+      data-removable="false"
+    ></option>
+
+    <!-- Disabled legacy row -->
+    <option
+      data-key="LEGACY_TOKEN"
+      value="deprecated_val"
+      disabled
+    ></option>
+  </select>
+</z-kv>
+```
+
+```html
+<!-- Fixed schema table: cannot add new rows, cannot delete existing rows -->
+<z-kv noninsertable>
+  <select data-fn="data-source" hidden>
+    <option data-key="meta-title" value="" data-key-readonly data-removable="false"></option>
+    <option data-key="meta-description" value="" data-key-readonly data-textarea data-removable="false"></option>
+  </select>
+</z-kv>
+
+<!-- Dynamic table allowing between 2 and 5 rows -->
+<z-kv min="2" max="5"></z-kv>
+```
+
+### Form integration
+
+Because `<z-kv>` renders in the Light DOM, every row's value `<input>` or `<textarea>` automatically binds its `name` attribute to that row's key (`option.data.key`).
+
+```html
+<form method="POST" action="/api/config">
+  <z-kv>
+    <select data-fn="data-source" hidden>
+      <option data-key="HOST" value="localhost"></option>
+      <option data-key="PORT" value="8080"></option>
+    </select>
+  </z-kv>
+  <button type="submit">Save Configuration</button>
+</form>
+<!-- Submits: HOST=localhost&PORT=8080 -->
+```
+
+### Error state
+
+To indicate a validation error state on the component or specific inputs, apply `.z-form-danger` via the `cls` attribute.
+
+```html
+<z-kv
+  cls="host-inner: z-kv z-form-danger; input: z-input z-form-danger"
+></z-kv>
+```
+
+### Preventing layout shift
+
+When loading Web Components, a brief delay before hydration may cause a flash of unstyled content. Reserve vertical space on a wrapper element or use `force-prevent-rerender` when pre-rendering `[data-host-inner]` on the server.
+
+```html
+<div style="min-height: 140px;">
+  <z-kv></z-kv>
+</div>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -141,7 +311,26 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
       | `disabled` | — | `boolean` | Makes the option non-selectable. |
       | `selected` | — | `boolean` | Marks the option as initially selected. |
       | `data-keywords` | — | `comma-separated string` | Extra search terms, comma-separated; searched alongside the label and value. |
+      | `data-disabled-key` | — | `string` | Alias of `data-key-disabled`; disables only the key input for this row. |
+      | `data-disabled-value` | — | `string` | Alias of `data-value-disabled`; disables only the value field for this row. |
       | `data-key` | — | `string` | Explicit key for this row; defaults to the option text when it differs from the value. |
+      | `data-key-disabled` | — | `string` | Disables only the key input for this row. |
+      | `data-key-placeholder` | — | `string` | Placeholder text for this row's key input. |
+      | `data-key-readonly` | — | `string` | Makes only the key input read-only for this row. |
+      | `data-placeholder` | — | `string` | Fallback placeholder text for this row's value field. |
+      | `data-placeholder-key` | — | `string` | Alias of `data-key-placeholder`; placeholder text for this row's key input. |
+      | `data-placeholder-value` | — | `string` | Alias of `data-value-placeholder`; placeholder text for this row's value field. |
+      | `data-readonly` | — | `string` | Makes both the key and value inputs read-only for this row. |
+      | `data-readonly-key` | — | `string` | Alias of `data-key-readonly`; makes only the key input read-only for this row. |
+      | `data-readonly-value` | — | `string` | Alias of `data-value-readonly`; makes only the value field read-only for this row. |
+      | `data-removable` | — | `string` | Set to `false` to prevent removing this row. |
+      | `data-rows` | — | `string` | Number of visible text rows when the value cell renders as a `<textarea>` (default 3). |
+      | `data-sensitive` | — | `string` | Masks the value input as a password field with a visibility toggle. |
+      | `data-textarea` | — | `string` | Renders the value cell as a multiline `<textarea>` instead of a single-line input. |
+      | `data-type` | — | `string` | Row value field type override (`password` for sensitive masking or `textarea` for multiline). |
+      | `data-value-disabled` | — | `string` | Disables only the value field for this row. |
+      | `data-value-placeholder` | — | `string` | Placeholder text for this row's value field. |
+      | `data-value-readonly` | — | `string` | Makes only the value field read-only for this row. |
 
   - `<option>` — One ungrouped option entry.
 
@@ -151,7 +340,26 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
     | `disabled` | — | `boolean` | Makes the option non-selectable. |
     | `selected` | — | `boolean` | Marks the option as initially selected. |
     | `data-keywords` | — | `comma-separated string` | Extra search terms, comma-separated. |
+    | `data-disabled-key` | — | `string` | Alias of `data-key-disabled`; disables only the key input for this row. |
+    | `data-disabled-value` | — | `string` | Alias of `data-value-disabled`; disables only the value field for this row. |
     | `data-key` | — | `string` | Explicit key for this row; defaults to the option text when it differs from the value. |
+    | `data-key-disabled` | — | `string` | Disables only the key input for this row. |
+    | `data-key-placeholder` | — | `string` | Placeholder text for this row's key input. |
+    | `data-key-readonly` | — | `string` | Makes only the key input read-only for this row. |
+    | `data-placeholder` | — | `string` | Fallback placeholder text for this row's value field. |
+    | `data-placeholder-key` | — | `string` | Alias of `data-key-placeholder`; placeholder text for this row's key input. |
+    | `data-placeholder-value` | — | `string` | Alias of `data-value-placeholder`; placeholder text for this row's value field. |
+    | `data-readonly` | — | `string` | Makes both the key and value inputs read-only for this row. |
+    | `data-readonly-key` | — | `string` | Alias of `data-key-readonly`; makes only the key input read-only for this row. |
+    | `data-readonly-value` | — | `string` | Alias of `data-value-readonly`; makes only the value field read-only for this row. |
+    | `data-removable` | — | `string` | Set to `false` to prevent removing this row. |
+    | `data-rows` | — | `string` | Number of visible text rows when the value cell renders as a `<textarea>` (default 3). |
+    | `data-sensitive` | — | `string` | Masks the value input as a password field with a visibility toggle. |
+    | `data-textarea` | — | `string` | Renders the value cell as a multiline `<textarea>` instead of a single-line input. |
+    | `data-type` | — | `string` | Row value field type override (`password` for sensitive masking or `textarea` for multiline). |
+    | `data-value-disabled` | — | `string` | Disables only the value field for this row. |
+    | `data-value-placeholder` | — | `string` | Placeholder text for this row's value field. |
+    | `data-value-readonly` | — | `string` | Makes only the value field read-only for this row. |
 
 - `<template data-fn="icons">` — Instance-level icon repository.
 

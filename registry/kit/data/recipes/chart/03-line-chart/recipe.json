@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-line-chart",
+  "component": "chart",
+  "title": "Line Chart",
+  "description": "Line Chart example for chart.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "code",
+      "file": "code-2.html"
+    },
+    {
+      "type": "code",
+      "file": "code-3.html"
+    },
+    {
+      "type": "code",
+      "file": "code-4.html"
+    }
+  ]
+}

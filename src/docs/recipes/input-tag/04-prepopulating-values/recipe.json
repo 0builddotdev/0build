@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-prepopulating-values",
+  "component": "input-tag",
+  "title": "Prepopulating values",
+  "description": "To prepopulate the Input Tag component with existing values, simply pass the value attribute with a comma-separated list of tag values. This allows you to initialize the component with a set of default tags, making it easier for users to build upon or edit existing data.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To prepopulate the Input Tag component with existing values, simply pass the `value` attribute with a comma-separated list of tag values. This allows you to initialize the component with a set of default tags, making it easier for users to build upon or edit existing data."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

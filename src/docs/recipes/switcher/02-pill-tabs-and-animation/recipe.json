@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-pill-tabs-and-animation",
+  "component": "switcher",
+  "title": "Pill tabs & slide animation",
+  "description": "Segmented pill tabs (.z-tab-alt) with directional slide panel transitions.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `<ul class=\"z-tab-alt\">` with `animation=\"slide\"` and `duration=\"180\"` for segmented pill tabs and directional panel animations."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

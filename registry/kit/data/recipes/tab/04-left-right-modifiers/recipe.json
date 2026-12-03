@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-left-right-modifiers",
+  "component": "tab",
+  "title": "Left/Right modifiers",
+  "description": "Add .z-tab-left or .z-tab-right to align tabs vertically on the left or right, and pass media=\"sm\" to <z-switcher> to switch back to horizontal on narrower viewports.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `.z-tab-left` or `.z-tab-right` to align tabs vertically on the left or right, and pass `media=\"sm\"` to `<z-switcher>` to switch back to horizontal on narrower viewports."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "code",
+      "file": "code-2.html"
+    }
+  ]
+}

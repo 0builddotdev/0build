@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-shortcut",
+  "component": "command",
+  "title": "Single-key shortcut & input guard",
+  "description": "Bind a bare key shortcut like / that automatically ignores focused inputs and textareas.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Set `shortcut=\"/\"` to open the palette with a single keystroke. Bare-key shortcuts are ignored while focus is inside an `<input>`, `<textarea>`, `<select>`, or editable element."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

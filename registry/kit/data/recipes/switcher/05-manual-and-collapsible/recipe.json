@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-manual-and-collapsible",
+  "component": "switcher",
+  "title": "Manual activation, collapsible & deferred panel",
+  "description": "Require Enter/Space to activate tabs, allow collapsing the active panel, and lazy-mount panels via <template data-fn=\"template\">.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `manual` so arrow keys move focus without switching panels, `collapsible` so clicking the active tab hides it, and `<template data-fn=\"template\">` to defer heavy panel DOM."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

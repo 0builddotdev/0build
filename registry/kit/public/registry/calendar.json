@@ -1600,7 +1600,178 @@
       }
     ]
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "You can build your calendar manually using server-side rendering with the following classes, or use our web components that have been built from scratch with the `<z-calendar>` markup.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex justify-center\">\n  <div\n    class=\"z-rounded z-shadow border-w border/o p\"\n    style=\"\n      --border-w: 1px;\n      --border: var(--z-border);\n      --border-o: var(--z-border-o);\n      --p: 3;\n    \"\n  >\n    <z-calendar></z-calendar>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "You can build your calendar manually using server-side rendering with the following classes, or use our web components that have been built from scratch with the <z-calendar> markup.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To automatically set today's date as the active date in the calendar, use the `today` attribute. This will highlight the current day in the calendar, making it easy for users to quickly identify the current date.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex justify-center\">\n  <div\n    class=\"z-rounded z-shadow border-w border/o p\"\n    style=\"\n      --border-w: 1px;\n      --border: var(--z-border);\n      --border-o: var(--z-border-o);\n      --p: 3;\n    \"\n  >\n    <z-calendar today></z-calendar>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To automatically set today's date as the active date in the calendar, use the today attribute. This will highlight the current day in the calendar, making it easy for users to quickly identify the current date.",
+      "id": "02-setting-the-current-day",
+      "order": 2,
+      "title": "Setting the current day"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To allow month and year selection, use the `jumpable` attribute. This will enable a dropdown menu for selecting the month and a text input field for entering the year, allowing users to quickly \"jump\" to a specific date.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex justify-center\">\n  <div\n    class=\"z-rounded z-shadow border-w border/o p\"\n    style=\"\n      --border-w: 1px;\n      --border: var(--z-border);\n      --border-o: var(--z-border-o);\n      --p: 3;\n    \"\n  >\n    <z-calendar jumpable></z-calendar>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To allow month and year selection, use the jumpable attribute. This will enable a dropdown menu for selecting the month and a text input field for entering the year, allowing users to quickly \"jump\" to a specific date.",
+      "id": "03-enabling-month-and-year-selection",
+      "order": 3,
+      "title": "Enabling month and year selection"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To customize the starting day of the week in the calendar, use the `starts-with` attribute. This allows you to specify whether the week should start on Sunday (0) or Monday (1).",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex justify-center\">\n  <div\n    class=\"z-rounded z-shadow border-w border/o p\"\n    style=\"\n      --border-w: 1px;\n      --border: var(--z-border);\n      --border-o: var(--z-border-o);\n      --p: 3;\n    \"\n  >\n    <z-calendar starts-with=\"1\"></z-calendar>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To customize the starting day of the week in the calendar, use the starts-with attribute. This allows you to specify whether the week should start on Sunday (0) or Monday (1).",
+      "id": "04-setting-the-starting-day-of-the-week",
+      "order": 4,
+      "title": "Setting the starting day of the week"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To disable specific dates in the calendar, use the `disabled-dates` attribute. This attribute accepts a comma-separated list of dates.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex justify-center\">\n  <div\n    class=\"z-rounded z-shadow border-w border/o p\"\n    style=\"\n      --border-w: 1px;\n      --border: var(--z-border);\n      --border-o: var(--z-border-o);\n      --p: 3;\n    \"\n  >\n    <z-calendar\n      disabled-dates=\"2022-07-25,2022-08-01,2022-08-15\"\n      view-date=\"2022-07-01\"\n    ></z-calendar>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To disable specific dates in the calendar, use the disabled-dates attribute. This attribute accepts a comma-separated list of dates.",
+      "id": "05-disabling-specific-dates",
+      "order": 5,
+      "title": "Disabling specific dates"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To add an indicator to specific dates in the calendar, use the `marked-dates` attribute. This attribute accepts a comma-separated list of dates.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex justify-center\">\n  <div\n    class=\"z-rounded z-shadow border-w border/o p\"\n    style=\"\n      --border-w: 1px;\n      --border: var(--z-border);\n      --border-o: var(--z-border-o);\n      --p: 3;\n    \"\n  >\n    <z-calendar\n      marked-dates=\"2022-07-25,2022-08-01,2022-08-15\"\n      view-date=\"2022-07-01\"\n    ></z-calendar>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To add an indicator to specific dates in the calendar, use the marked-dates attribute. This attribute accepts a comma-separated list of dates.",
+      "id": "06-marking-specific-dates",
+      "order": 6,
+      "title": "Marking specific dates"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To customize the initial view date of the calendar, use the `view-date` attribute. By default, the calendar will display the current date.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex justify-center\">\n  <div\n    class=\"z-rounded z-shadow border-w border/o p\"\n    style=\"\n      --border-w: 1px;\n      --border: var(--z-border);\n      --border-o: var(--z-border-o);\n      --p: 3;\n    \"\n  >\n    <z-calendar view-date=\"2023-06-30\"></z-calendar>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To customize the initial view date of the calendar, use the view-date attribute. By default, the calendar will display the current date.",
+      "id": "07-setting-the-view-date",
+      "order": 7,
+      "title": "Setting the view date"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To set the minimum and maximum date that can be selected in the calendar, use the `min` and `max` attributes. g.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex justify-center\">\n  <div\n    class=\"z-rounded z-shadow border-w border/o p\"\n    style=\"\n      --border-w: 1px;\n      --border: var(--z-border);\n      --border-o: var(--z-border-o);\n      --p: 3;\n    \"\n  >\n    <z-calendar\n      min=\"2022-01-01\"\n      max=\"2022-12-31\"\n      view-date=\"2022-07-01\"\n    ></z-calendar>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To set the minimum and maximum date that can be selected in the calendar, use the min and max attributes. g.",
+      "id": "08-setting-the-minimum-and-maximum-date",
+      "order": 8,
+      "title": "Setting the minimum and maximum date"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To set the current value of the calendar, use the `value` attribute. g.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex justify-center\">\n  <div\n    class=\"z-rounded z-shadow border-w border/o p\"\n    style=\"\n      --border-w: 1px;\n      --border: var(--z-border);\n      --border-o: var(--z-border-o);\n      --p: 3;\n    \"\n  >\n    <z-calendar value=\"2022-07-01\"></z-calendar>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To set the current value of the calendar, use the value attribute. g.",
+      "id": "09-setting-the-current-value",
+      "order": 9,
+      "title": "Setting the current value"
+    },
+    {
+      "blocks": [
+        {
+          "md": "There are several ways to capture values from the `<z-calendar>` component. The simplest approach is to add a `name` attribute to the component.",
+          "type": "text"
+        },
+        {
+          "code": "<form id=\"my-form\" method=\"POST\" action=\"/submit\">\n  <button type=\"submit\">Submit</button>\n</form>\n\n<z-calendar name=\"calendar\" form=\"my-form\"></z-calendar>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "There are several ways to capture values from the <z-calendar> component. The simplest approach is to add a name attribute to the component.",
+      "id": "10-capturing-values",
+      "order": 10,
+      "title": "Capturing values"
+    }
+  ],
   "related": [],
   "schemaVersion": 1,
   "sources": {

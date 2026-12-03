@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-prepopulating-values",
+  "component": "select",
+  "title": "Prepopulating values",
+  "description": "There are two ways to prepopulate values from the <z-select> component. The simplest approach is to add a selected attribute to one or more of your <option> tags.",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "There are two ways to prepopulate values from the `<z-select>` component. The simplest approach is to add a `selected` attribute to one or more of your `<option>` tags."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "code",
+      "file": "code-2.html"
+    }
+  ]
+}

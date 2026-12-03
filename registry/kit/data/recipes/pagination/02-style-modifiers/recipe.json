@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-style-modifiers",
+  "component": "pagination",
+  "title": "Style modifiers",
+  "description": "Add a color modifier class such as .z-pagination-primary, .z-pagination-secondary, .z-pagination-danger, .z-pagination-info, .z-pagination-success, .z-pagination-warning, or .z-pagination-ghost.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add a color modifier class such as `.z-pagination-primary`, `.z-pagination-secondary`, `.z-pagination-danger`, `.z-pagination-info`, `.z-pagination-success`, `.z-pagination-warning`, or `.z-pagination-ghost`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-animations",
+  "component": "slideshow",
+  "title": "Animations (slide, fade, scale, pull, push)",
+  "description": "Choose between slide, fade, scale, pull, and push deck transitions via the animation attribute.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Set `animation` to `slide` (default), `fade`, `scale`, `pull`, or `push`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

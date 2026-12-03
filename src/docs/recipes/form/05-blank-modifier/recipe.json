@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-blank-modifier",
+  "component": "form",
+  "title": "Blank modifier",
+  "description": "Add the .z-form-blank class to minimize the styling of form controls.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add the `.z-form-blank` class to minimize the styling of form controls."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

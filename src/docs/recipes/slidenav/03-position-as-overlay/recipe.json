@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-position-as-overlay",
+  "component": "slidenav",
+  "title": "Position as overlay",
+  "description": "Combine .z-slidenav with .z-position-* utilities inside a positioned container such as <z-slideshow> to overlay previous and next controls.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Combine `.z-slidenav` with `.z-position-*` utilities inside a positioned container such as `<z-slideshow>` to overlay previous and next controls."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

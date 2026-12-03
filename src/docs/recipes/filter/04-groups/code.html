@@ -1,0 +1,51 @@
+<z-filter>
+  <div class="display-flex flex-wrap items-center gap" style="--gap: 4">
+    <ul class="z-subnav z-subnav-primary">
+      <li class="z-active" data-filter-control="" data-group="color">
+        <a href="#">All Colors</a>
+      </li>
+      <li data-filter-control data-group="color" data-filter="[data-color='blue']">
+        <a href="#">Blue</a>
+      </li>
+      <li data-filter-control data-group="color" data-filter="[data-color='white']">
+        <a href="#">White</a>
+      </li>
+    </ul>
+
+    <ul class="z-subnav z-subnav-primary">
+      <li class="z-active" data-filter-control="" data-group="size">
+        <a href="#">All Sizes</a>
+      </li>
+      <li data-filter-control data-group="size" data-filter="[data-size='sm']">
+        <a href="#">Small</a>
+      </li>
+      <li data-filter-control data-group="size" data-filter="[data-size='lg']">
+        <a href="#">Large</a>
+      </li>
+    </ul>
+
+    <button class="z-button z-button-default z-button-sm" type="button" data-filter-control="">
+      Reset
+    </button>
+  </div>
+
+  <ul
+    data-filter-target
+    class="display-grid grid-cols gap mt"
+    style="--grid-cols: 3; --gap: 3; --mt: 4"
+  >
+    <li data-color="blue" data-size="sm">
+      <div class="z-card z-card-body z-text-center">Blue · Small</div>
+    </li>
+    <li data-color="blue" data-size="lg">
+      <div class="z-card z-card-body z-text-center">Blue · Large</div>
+    </li>
+    <li data-color="white" data-size="sm">
+      <div class="z-card z-card-body z-text-center">White · Small</div>
+    </li>
+  </ul>
+
+  <p class="mt z-text-muted" style="--mt: 4" data-filter-empty hidden>
+    No items match the selected combination (try White + Large).
+  </p>
+</z-filter>

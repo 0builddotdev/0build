@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-hover-modifier",
+  "component": "table",
+  "title": "Hover modifier",
+  "description": "Add the .z-table-hover class to display a hover state on table rows.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add the `.z-table-hover` class to display a hover state on table rows."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-alternative-layout",
+  "component": "tab",
+  "title": "Alternative layout",
+  "description": "Use the .z-tab-alt class for the alternative layout.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use the `.z-tab-alt` class for the alternative layout."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

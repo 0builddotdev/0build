@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "sortable",
+  "title": "Usage",
+  "description": "Drag-and-drop and keyboard-accessible vertical sortable list.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Wrap reorderable elements in `<z-sortable>`. Items can be dragged by pointer or grabbed with <kbd>Space</kbd> / <kbd>Enter</kbd> and moved with arrow keys."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

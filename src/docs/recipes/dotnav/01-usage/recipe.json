@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "dotnav",
+  "title": "Usage",
+  "description": "To create a navigation with dots, use the following classes. This component is built with Flexbox.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To create a navigation with dots, use the following classes. This component is built with Flexbox."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

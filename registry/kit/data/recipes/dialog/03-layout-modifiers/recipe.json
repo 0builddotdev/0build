@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-layout-modifiers",
+  "component": "dialog",
+  "title": "Center, container & full viewport",
+  "description": "Dialog sizing and alignment modifiers: center, container, and full.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `center` to vertically center the modal, `container` to expand to the container width (`1200px`), or `full` to fill the viewport."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

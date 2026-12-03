@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "select",
+  "title": "Usage",
+  "description": "The custom select component is a web component built from scratch to enhance the native <select> tag. To get started, simply use the <z-select> markup in your HTML code with one <select data-fn=\"data-source\" hidden></select> tag as options reference.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The custom select component is a web component built from scratch to enhance the native `<select>` tag. To get started, simply use the `<z-select>` markup in your HTML code with one `<select data-fn=\"data-source\" hidden></select>` tag as options reference."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "09-searchable",
+  "component": "select",
+  "title": "Searchable",
+  "description": "To add a search box, simply add the searchable attribute. This will add an input field within the dropdown menu, enabling users to search for specific options.",
+  "order": 9,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To add a search box, simply add the `searchable` attribute. This will add an input field within the dropdown menu, enabling users to search for specific options."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "code",
+      "file": "code-2.html"
+    }
+  ]
+}

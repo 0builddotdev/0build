@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-small",
+  "component": "divider",
+  "title": "Small divider",
+  "description": "Add .z-divider-small to render a short horizontal divider.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `.z-divider-small` to draw a short centered horizontal divider (`100px` wide by default)."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

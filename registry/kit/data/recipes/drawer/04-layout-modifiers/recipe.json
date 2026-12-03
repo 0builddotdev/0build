@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-layout-modifiers",
+  "component": "drawer",
+  "title": "Container, full & backdrop blur",
+  "description": "Constrain drawer width with container, expand to the viewport with full, or blur the backdrop with blur.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `container` to constrain bottom/top sheets to `1200px`, `full` for full-viewport coverage, or `blur` to blur the backdrop."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

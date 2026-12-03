@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "keyval",
+  "title": "Usage",
+  "description": "Editable key-value table (<z-kv>) for configuration panels, env vars, and metadata editors.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `<z-kv>` for structured key-value pair inputs such as configuration panels and metadata editors."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

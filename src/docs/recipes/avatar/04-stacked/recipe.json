@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-stacked",
+  "component": "avatar",
+  "title": "Stacked",
+  "description": "Stack multiple avatars together to represent a group or team. Use flex utilities and negative spacing to achieve the overlapping effect.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Stack multiple avatars together to represent a group or team. Use flex utilities and negative spacing to achieve the overlapping effect."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

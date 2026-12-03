@@ -434,8 +434,122 @@
                   "type": "comma-separated string"
                 },
                 {
+                  "description": "Alias of `data-key-disabled`; disables only the key input for this row.",
+                  "name": "data-disabled-key",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Alias of `data-value-disabled`; disables only the value field for this row.",
+                  "name": "data-disabled-value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
                   "description": "Explicit key for this row; defaults to the option text when it differs from the value.",
                   "name": "data-key",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Disables only the key input for this row.",
+                  "name": "data-key-disabled",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Placeholder text for this row's key input.",
+                  "name": "data-key-placeholder",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Makes only the key input read-only for this row.",
+                  "name": "data-key-readonly",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Fallback placeholder text for this row's value field.",
+                  "name": "data-placeholder",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Alias of `data-key-placeholder`; placeholder text for this row's key input.",
+                  "name": "data-placeholder-key",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Alias of `data-value-placeholder`; placeholder text for this row's value field.",
+                  "name": "data-placeholder-value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Makes both the key and value inputs read-only for this row.",
+                  "name": "data-readonly",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Alias of `data-key-readonly`; makes only the key input read-only for this row.",
+                  "name": "data-readonly-key",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Alias of `data-value-readonly`; makes only the value field read-only for this row.",
+                  "name": "data-readonly-value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Set to `false` to prevent removing this row.",
+                  "name": "data-removable",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Number of visible text rows when the value cell renders as a `<textarea>` (default 3).",
+                  "name": "data-rows",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Masks the value input as a password field with a visibility toggle.",
+                  "name": "data-sensitive",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Renders the value cell as a multiline `<textarea>` instead of a single-line input.",
+                  "name": "data-textarea",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Row value field type override (`password` for sensitive masking or `textarea` for multiline).",
+                  "name": "data-type",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Disables only the value field for this row.",
+                  "name": "data-value-disabled",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Placeholder text for this row's value field.",
+                  "name": "data-value-placeholder",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Makes only the value field read-only for this row.",
+                  "name": "data-value-readonly",
                   "required": false,
                   "type": "string"
                 }
@@ -476,8 +590,122 @@
               "type": "comma-separated string"
             },
             {
+              "description": "Alias of `data-key-disabled`; disables only the key input for this row.",
+              "name": "data-disabled-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Alias of `data-value-disabled`; disables only the value field for this row.",
+              "name": "data-disabled-value",
+              "required": false,
+              "type": "string"
+            },
+            {
               "description": "Explicit key for this row; defaults to the option text when it differs from the value.",
               "name": "data-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Disables only the key input for this row.",
+              "name": "data-key-disabled",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Placeholder text for this row's key input.",
+              "name": "data-key-placeholder",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Makes only the key input read-only for this row.",
+              "name": "data-key-readonly",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Fallback placeholder text for this row's value field.",
+              "name": "data-placeholder",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Alias of `data-key-placeholder`; placeholder text for this row's key input.",
+              "name": "data-placeholder-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Alias of `data-value-placeholder`; placeholder text for this row's value field.",
+              "name": "data-placeholder-value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Makes both the key and value inputs read-only for this row.",
+              "name": "data-readonly",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Alias of `data-key-readonly`; makes only the key input read-only for this row.",
+              "name": "data-readonly-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Alias of `data-value-readonly`; makes only the value field read-only for this row.",
+              "name": "data-readonly-value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Set to `false` to prevent removing this row.",
+              "name": "data-removable",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Number of visible text rows when the value cell renders as a `<textarea>` (default 3).",
+              "name": "data-rows",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Masks the value input as a password field with a visibility toggle.",
+              "name": "data-sensitive",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Renders the value cell as a multiline `<textarea>` instead of a single-line input.",
+              "name": "data-textarea",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Row value field type override (`password` for sensitive masking or `textarea` for multiline).",
+              "name": "data-type",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Disables only the value field for this row.",
+              "name": "data-value-disabled",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Placeholder text for this row's value field.",
+              "name": "data-value-placeholder",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Makes only the value field read-only for this row.",
+              "name": "data-value-readonly",
               "required": false,
               "type": "string"
             }

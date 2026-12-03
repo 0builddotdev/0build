@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "switcher",
+  "title": "Usage",
+  "description": "Tabbed content switcher combining .z-tab triggers with a .z-switcher panel container.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Wrap a tablist (`.z-tab`) and panel container (`.z-switcher`) inside `<z-switcher>`, marking the initial tab and panel with `.z-active`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

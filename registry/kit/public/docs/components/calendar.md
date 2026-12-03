@@ -6,6 +6,210 @@
 - **Category:** inputs
 - **Inherits:** `BaseCalendarMixin`, `InputMixin`, `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+You can build your calendar manually using server-side rendering with the following classes, or use our web components that have been built from scratch with the `<z-calendar>` markup.
+
+```html
+<div class="display-flex justify-center">
+  <div
+    class="z-rounded z-shadow border-w border/o p"
+    style="
+      --border-w: 1px;
+      --border: var(--z-border);
+      --border-o: var(--z-border-o);
+      --p: 3;
+    "
+  >
+    <z-calendar></z-calendar>
+  </div>
+</div>
+```
+
+### Setting the current day
+
+To automatically set today's date as the active date in the calendar, use the `today` attribute. This will highlight the current day in the calendar, making it easy for users to quickly identify the current date.
+
+```html
+<div class="display-flex justify-center">
+  <div
+    class="z-rounded z-shadow border-w border/o p"
+    style="
+      --border-w: 1px;
+      --border: var(--z-border);
+      --border-o: var(--z-border-o);
+      --p: 3;
+    "
+  >
+    <z-calendar today></z-calendar>
+  </div>
+</div>
+```
+
+### Enabling month and year selection
+
+To allow month and year selection, use the `jumpable` attribute. This will enable a dropdown menu for selecting the month and a text input field for entering the year, allowing users to quickly "jump" to a specific date.
+
+```html
+<div class="display-flex justify-center">
+  <div
+    class="z-rounded z-shadow border-w border/o p"
+    style="
+      --border-w: 1px;
+      --border: var(--z-border);
+      --border-o: var(--z-border-o);
+      --p: 3;
+    "
+  >
+    <z-calendar jumpable></z-calendar>
+  </div>
+</div>
+```
+
+### Setting the starting day of the week
+
+To customize the starting day of the week in the calendar, use the `starts-with` attribute. This allows you to specify whether the week should start on Sunday (0) or Monday (1).
+
+```html
+<div class="display-flex justify-center">
+  <div
+    class="z-rounded z-shadow border-w border/o p"
+    style="
+      --border-w: 1px;
+      --border: var(--z-border);
+      --border-o: var(--z-border-o);
+      --p: 3;
+    "
+  >
+    <z-calendar starts-with="1"></z-calendar>
+  </div>
+</div>
+```
+
+### Disabling specific dates
+
+To disable specific dates in the calendar, use the `disabled-dates` attribute. This attribute accepts a comma-separated list of dates.
+
+```html
+<div class="display-flex justify-center">
+  <div
+    class="z-rounded z-shadow border-w border/o p"
+    style="
+      --border-w: 1px;
+      --border: var(--z-border);
+      --border-o: var(--z-border-o);
+      --p: 3;
+    "
+  >
+    <z-calendar
+      disabled-dates="2022-07-25,2022-08-01,2022-08-15"
+      view-date="2022-07-01"
+    ></z-calendar>
+  </div>
+</div>
+```
+
+### Marking specific dates
+
+To add an indicator to specific dates in the calendar, use the `marked-dates` attribute. This attribute accepts a comma-separated list of dates.
+
+```html
+<div class="display-flex justify-center">
+  <div
+    class="z-rounded z-shadow border-w border/o p"
+    style="
+      --border-w: 1px;
+      --border: var(--z-border);
+      --border-o: var(--z-border-o);
+      --p: 3;
+    "
+  >
+    <z-calendar
+      marked-dates="2022-07-25,2022-08-01,2022-08-15"
+      view-date="2022-07-01"
+    ></z-calendar>
+  </div>
+</div>
+```
+
+### Setting the view date
+
+To customize the initial view date of the calendar, use the `view-date` attribute. By default, the calendar will display the current date.
+
+```html
+<div class="display-flex justify-center">
+  <div
+    class="z-rounded z-shadow border-w border/o p"
+    style="
+      --border-w: 1px;
+      --border: var(--z-border);
+      --border-o: var(--z-border-o);
+      --p: 3;
+    "
+  >
+    <z-calendar view-date="2023-06-30"></z-calendar>
+  </div>
+</div>
+```
+
+### Setting the minimum and maximum date
+
+To set the minimum and maximum date that can be selected in the calendar, use the `min` and `max` attributes. g.
+
+```html
+<div class="display-flex justify-center">
+  <div
+    class="z-rounded z-shadow border-w border/o p"
+    style="
+      --border-w: 1px;
+      --border: var(--z-border);
+      --border-o: var(--z-border-o);
+      --p: 3;
+    "
+  >
+    <z-calendar
+      min="2022-01-01"
+      max="2022-12-31"
+      view-date="2022-07-01"
+    ></z-calendar>
+  </div>
+</div>
+```
+
+### Setting the current value
+
+To set the current value of the calendar, use the `value` attribute. g.
+
+```html
+<div class="display-flex justify-center">
+  <div
+    class="z-rounded z-shadow border-w border/o p"
+    style="
+      --border-w: 1px;
+      --border: var(--z-border);
+      --border-o: var(--z-border-o);
+      --p: 3;
+    "
+  >
+    <z-calendar value="2022-07-01"></z-calendar>
+  </div>
+</div>
+```
+
+### Capturing values
+
+There are several ways to capture values from the `<z-calendar>` component. The simplest approach is to add a `name` attribute to the component.
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-calendar name="calendar" form="my-form"></z-calendar>
+```
+
 ## Attributes
 
 ### Inherited from `BaseCalendarMixin`

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-collapsible-nav",
+  "component": "accordion",
+  "title": "Collapsible nav",
+  "description": "Enhance a .z-nav menu with expandable .z-parent and .z-nav-sub sections.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Wrap `<ul class=\"z-nav z-nav-default\">` with `<z-accordion>` to make `.z-parent` items expand and collapse their `.z-nav-sub` lists."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

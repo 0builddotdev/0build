@@ -1,0 +1,76 @@
+<button class="z-button z-button-primary" data-toggle="#cmd-usage" type="button">
+  Open Command Palette (<kbd class="z-kbd">Ctrl+K</kbd> / <kbd class="z-kbd">⌘+K</kbd>)
+</button>
+
+<z-cmd id="cmd-usage" shortcut="mod+k" placeholder="Type a command or search...">
+  <template data-fn="icons">
+    <svg
+      data-key="globe"
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+      <path d="M2 12h20" />
+    </svg>
+    <svg
+      data-key="settings"
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="12" cy="12" r="3" />
+      <path
+        d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+      />
+    </svg>
+  </template>
+  <select data-fn="data-source" hidden>
+    <optgroup label="Suggestions">
+      <option value="linear" data-keywords="issues, tasks" data-kbd="⌘+L">Linear</option>
+      <option value="figma" data-keywords="design, ui" data-kbd="⌘+F">Figma</option>
+      <option value="raycast" data-keywords="launcher, spotlight" data-kbd="⌘+R">Raycast</option>
+    </optgroup>
+    <optgroup label="Navigation">
+      <option
+        value="/dns"
+        data-keywords="domain, records"
+        data-icon="globe"
+        data-description="Manage DNS records and zones"
+        data-kbd="G+D"
+      >
+        DNS
+      </option>
+      <option
+        value="/billing"
+        data-keywords="invoices, payments"
+        data-description="View billing history (disabled)"
+        disabled
+      >
+        Billing (Disabled)
+      </option>
+      <option
+        value="/settings"
+        data-keywords="preferences, account"
+        data-icon="settings"
+        data-description="Workspace preferences"
+        data-kbd="G+S"
+      >
+        Settings
+      </option>
+    </optgroup>
+  </select>
+</z-cmd>

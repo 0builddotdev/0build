@@ -1,0 +1,28 @@
+<z-switcher animation="slide" duration="180">
+  <ul class="z-tab-alt">
+    <li class="z-active"><button type="button">Preview</button></li>
+    <li><button type="button">Code</button></li>
+    <li><button type="button">Tokens</button></li>
+  </ul>
+
+  <div class="z-switcher mt" style="--mt: 4">
+    <div
+      class="z-active p z-rounded"
+      style="--p: 4; background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent)"
+    >
+      Preview view with directional <code>animation="slide"</code>.
+    </div>
+    <div
+      class="p z-rounded"
+      style="--p: 4; background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent)"
+    >
+      Code view — native <code>&lt;button&gt;</code> triggers work identically to links.
+    </div>
+    <div
+      class="p z-rounded"
+      style="--p: 4; background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent)"
+    >
+      Tokens view — customize with <code>--z-tab-alt-active-bg</code>.
+    </div>
+  </div>
+</z-switcher>

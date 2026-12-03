@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-enabling-month-and-year-selection",
+  "component": "calendar",
+  "title": "Enabling month and year selection",
+  "description": "To allow month and year selection, use the jumpable attribute. This will enable a dropdown menu for selecting the month and a text input field for entering the year, allowing users to quickly \"jump\" to a specific date.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To allow month and year selection, use the `jumpable` attribute. This will enable a dropdown menu for selecting the month and a text input field for entering the year, allowing users to quickly \"jump\" to a specific date."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

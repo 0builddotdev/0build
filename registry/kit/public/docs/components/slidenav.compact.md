@@ -5,6 +5,97 @@
 - **Kind:** css
 - **Category:** navigation
 
+## Examples
+
+### Usage
+
+Add the `.z-slidenav` class to `<a>` or `<button>` elements with previous or next arrow icons to build slide navigation controls.
+
+```html
+<a class="z-slidenav" href="#" aria-label="Previous">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <polyline points="15 18 9 12 15 6"></polyline>
+  </svg>
+</a>
+<a class="z-slidenav" href="#" aria-label="Next">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</a>
+```
+
+### Slidenav container
+
+To display a conjoint slidenav, wrap the slidenav items inside a `<div>` element and add the `.z-slidenav-container` class, as well as one of the `.z-position-*` classes.
+
+```html
+<div class="z-slidenav-container">
+  <a class="z-slidenav" href="#" aria-label="Previous">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </a>
+  <a class="z-slidenav" href="#" aria-label="Next">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </a>
+</div>
+```
+
+### Position as overlay
+
+Combine `.z-slidenav` with `.z-position-*` utilities inside a positioned container such as `<z-slideshow>` to overlay previous and next controls.
+
+```html
+<z-slideshow class="z-position-relative z-visible-toggle" ratio="16:9">
+  <div class="z-slideshow-items">
+    <div>
+      <img
+        src="https://picsum.photos/id/1018/800/450"
+        alt="Mountain landscape"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+    <div>
+      <img
+        src="https://picsum.photos/id/1002/800/450"
+        alt="Coastal rocks"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+    <div>
+      <img
+        src="https://picsum.photos/id/1015/800/450"
+        alt="River valley"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+  </div>
+
+  <a
+    class="z-slidenav z-hidden-hover z-position-center-left z-position-small"
+    href="#"
+    data-slideshow-item="previous"
+    aria-label="Previous slide"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </a>
+  <a
+    class="z-slidenav z-hidden-hover z-position-center-right z-position-small"
+    href="#"
+    data-slideshow-item="next"
+    aria-label="Next slide"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </a>
+</z-slideshow>
+```
+
 ## Reference inventories
 
 - [CSS Variables (20)](https://next.0build.dev/docs/components/slidenav/css-vars.md)

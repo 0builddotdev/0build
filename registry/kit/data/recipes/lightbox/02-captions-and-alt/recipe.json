@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-captions-and-alt",
+  "component": "lightbox",
+  "title": "Captions & Alt",
+  "description": "Attach data-caption and data-alt to lightbox trigger links to display captions and set image alt text.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `data-caption` to show a footer caption below the active slide and `data-alt` to provide accessible image alt text inside the viewer."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

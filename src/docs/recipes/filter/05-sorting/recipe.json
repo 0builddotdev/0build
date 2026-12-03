@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-sorting",
+  "component": "filter",
+  "title": "Sorting",
+  "description": "Sort filtered items ascending or descending by data attributes using sort and order controls.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Pass `sort: data-key` (and optionally `order: desc`) in `data-filter-control`, or set separate `data-sort` / `data-order` attributes. Passing `sort: ` clears sorting back to the original order."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

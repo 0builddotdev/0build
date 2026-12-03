@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-wizard-and-stack",
+  "component": "dialog",
+  "title": "Wizard flow & stacking",
+  "description": "Switch between dialogs sequentially or layer nested dialogs using the stack attribute.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "By default, opening another `<z-dialog>` with `data-open` replaces the active one for wizard steps. Add `stack` to layer dialogs on top of each other."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

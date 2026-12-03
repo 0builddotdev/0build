@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "label",
+  "title": "Usage",
+  "description": "To create a label, just add the .z-label class to an inline element like <a> or <span> element.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To create a label, just add the `.z-label` class to an inline element like `<a>` or `<span>` element."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

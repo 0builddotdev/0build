@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-nested-navs",
+  "component": "nav",
+  "title": "Nested navs",
+  "description": "Add the .z-parent class to an item to turn it into a parent. Add the .z-nav-sub class to a <ul> element inside the item to create the subnav.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add the `.z-parent` class to an item to turn it into a parent. Add the `.z-nav-sub` class to a `<ul>` element inside the item to create the subnav."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

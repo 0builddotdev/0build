@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "tab",
+  "title": "Usage",
+  "description": "Wrap a .z-tab list in <z-switcher no-connect> to render interactive tabs with keyboard navigation and the sliding indicator.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Wrap a `.z-tab` list in `<z-switcher no-connect>` to render interactive tabs with keyboard navigation and the sliding indicator."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

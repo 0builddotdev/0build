@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "button",
+  "title": "Usage",
+  "description": "To apply this component, add the .z-button class and a modifier such as .z-button-default to an <a> or <button> element. Add the disabled attribute to a <button> element to disable the button.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To apply this component, add the `.z-button` class and a modifier such as `.z-button-default` to an `<a>` or `<button>` element. Add the `disabled` attribute to a `<button>` element to disable the button."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

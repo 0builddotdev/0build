@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-finite-and-sets",
+  "component": "slider",
+  "title": "Finite & slide sets",
+  "description": "Group slides into visible sets and stop at the first and last edges instead of looping.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Combine `sets` to scroll by full visible groups and `finite` to disable infinite wrapping at either end."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

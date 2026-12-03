@@ -1,0 +1,27 @@
+<div class="display-grid grid-cols gap" style="--grid-cols: 2; --gap: 4">
+  <div
+    class="p z-rounded"
+    style="
+      --p: 4;
+      border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+      min-height: 18rem;
+    "
+  >
+    <z-sticky offset="80">
+      <div class="z-card z-card-body">Pinned 80px below the top edge.</div>
+    </z-sticky>
+  </div>
+
+  <div
+    class="p z-rounded"
+    style="
+      --p: 4;
+      border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+      min-height: 18rem;
+    "
+  >
+    <z-sticky position="bottom">
+      <div class="z-card z-card-body">Pinned to the bottom edge.</div>
+    </z-sticky>
+  </div>
+</div>

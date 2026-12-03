@@ -954,7 +954,166 @@
       }
     ]
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Input Range is a web component built from scratch to enable users to easily integrate customizable range sliders. With built-in support for keyboard navigation, ARIA attributes for accessibility, and a minimalist design.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"h\" style=\"--h: 10\">\n  <z-input-range></z-input-range>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Input Range is a web component built from scratch to enable users to easily integrate customizable range sliders. With built-in support for keyboard navigation, ARIA attributes for accessibility, and a minimalist design.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To enable dual range functionality (allowing you to select a range with both a minimum and maximum value), simply add the `multiple` attribute to your `<z-input-range>` element. When this attribute is present, the component renders two knobs: one for the minimum value and one for the maximum value.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"h\" style=\"--h: 10\">\n  <z-input-range multiple></z-input-range>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To enable dual range functionality (allowing you to select a range with both a minimum and maximum value), simply add the multiple attribute to your <z-input-range> element. When this attribute is present, the component renders two knobs: one for the minimum value and one for the maximum value.",
+      "id": "02-dual-range",
+      "order": 2,
+      "title": "Dual range"
+    },
+    {
+      "blocks": [
+        {
+          "md": "There are several ways to capture values from the `<z-input-range>` component. The simplest approach is to add a `name` attribute to the component.",
+          "type": "text"
+        },
+        {
+          "code": "<form id=\"my-form\" method=\"POST\" action=\"/submit\">\n  <button type=\"submit\">Submit</button>\n</form>\n\n<z-input-range name=\"range\" form=\"my-form\"></z-input-range>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "There are several ways to capture values from the <z-input-range> component. The simplest approach is to add a name attribute to the component.",
+      "id": "03-capturing-values",
+      "order": 3,
+      "title": "Capturing values"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Prepopulating the Input Range component is straightforward. Simply pass a value (or values) via the `value` attribute when declaring the component in your HTML.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"h\" style=\"--h: 10\">\n  <z-input-range value=\"75\"></z-input-range>\n</div>\n\n<div class=\"h mt\" style=\"--h: 10; --mt: 10\">\n  <z-input-range multiple value=\"20,80\"></z-input-range>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Prepopulating the Input Range component is straightforward. Simply pass a value (or values) via the value attribute when declaring the component in your HTML.",
+      "id": "04-prepopulating-values",
+      "order": 4,
+      "title": "Prepopulating values"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The `label` attribute allows you to display a label on each knob of the slider. This label can be used to show the current numeric value, or a custom text concatenated with the value.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"h\" style=\"--h: 10\">\n  <z-input-range label></z-input-range>\n</div>\n\n<div class=\"h mt\" style=\"--h: 10; --mt: 10\">\n  <z-input-range label=\"kg\"></z-input-range>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<div class=\"h\" style=\"--h: 10\">\n  <z-input-range label=\"kg\"></z-input-range>\n</div>\n\n<div class=\"h mt\" style=\"--h: 10; --mt: 10\">\n  <z-input-range label=\"kg\" label-position=\"bottom\"></z-input-range>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The label attribute allows you to display a label on each knob of the slider. This label can be used to show the current numeric value, or a custom text concatenated with the value.",
+      "id": "05-labeling",
+      "order": 5,
+      "title": "Labeling"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The `min` and `max` attributes define the range boundaries of the slider. They determine the lowest and highest possible values that can be selected.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"h\" style=\"--h: 10\">\n  <z-input-range min=\"50\" max=\"75\" label></z-input-range>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The min and max attributes define the range boundaries of the slider. They determine the lowest and highest possible values that can be selected.",
+      "id": "06-min-and-max",
+      "order": 6,
+      "title": "Min and max"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The step attribute determines the interval at which the slider's value increments or decrements. This attribute mimics the behavior of the native HTML `<input type=\"range\">`, ensuring that as you drag or use keyboard navigation, the value snaps to defined increments.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"h\" style=\"--h: 10\">\n  <z-input-range label step=\"0.5\"></z-input-range>\n</div>\n\n<div class=\"h mt\" style=\"--h: 10; --mt: 10\">\n  <z-input-range label multiple step=\"0.5\"></z-input-range>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The step attribute determines the interval at which the slider's value increments or decrements. This attribute mimics the behavior of the native HTML <input type=\"range\">, ensuring that as you drag or use keyboard navigation, the value snaps to defined increments.",
+      "id": "07-step",
+      "order": 7,
+      "title": "Step"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To prevent user input, add the `disabled` attribute to the `<z-input-range>` element. This will disable the component, making it impossible for users to enter or modify value.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"h\" style=\"--h: 10\">\n  <z-input-range disabled value=\"50\"></z-input-range>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To prevent user input, add the disabled attribute to the <z-input-range> element. This will disable the component, making it impossible for users to enter or modify value.",
+      "id": "08-disable-input",
+      "order": 8,
+      "title": "Disable input"
+    },
+    {
+      "blocks": [
+        {
+          "md": "When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"h\" style=\"--h: 10\">\n    <z-input-range name=\"range\"></z-input-range>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.",
+      "id": "09-preventing-layout-shift",
+      "order": 9,
+      "title": "Preventing layout shift"
+    }
+  ],
   "related": [
     "input-pin",
     "input-time"

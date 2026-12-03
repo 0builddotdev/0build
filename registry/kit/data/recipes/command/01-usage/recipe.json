@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "command",
+  "title": "Usage",
+  "description": "Modal command palette opened by data-toggle or mod+k with grouped commands, descriptions, and keycaps.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Populate `<z-cmd>` with `<select data-fn=\"data-source\" hidden>` and bind a trigger via `data-toggle` or the `shortcut=\"mod+k\"` hotkey."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-size-modifiers",
+  "component": "select",
+  "title": "Size modifiers",
+  "description": "There are several size modifiers available. Just add one of the following classes to make the fake input smaller or larger.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "There are several size modifiers available. Just add one of the following classes to make the fake input smaller or larger."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

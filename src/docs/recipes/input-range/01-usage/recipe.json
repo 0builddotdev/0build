@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "input-range",
+  "title": "Usage",
+  "description": "Input Range is a web component built from scratch to enable users to easily integrate customizable range sliders. With built-in support for keyboard navigation, ARIA attributes for accessibility, and a minimalist design.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Input Range is a web component built from scratch to enable users to easily integrate customizable range sliders. With built-in support for keyboard navigation, ARIA attributes for accessibility, and a minimalist design."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

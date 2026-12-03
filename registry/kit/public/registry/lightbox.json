@@ -1650,7 +1650,110 @@
       }
     ]
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Wrap trigger links inside `<z-lightbox>`. By default every descendant `a[href]` is collected into the gallery.",
+          "type": "text"
+        },
+        {
+          "code": "<z-lightbox>\n  <div class=\"display-grid grid-cols gap\" style=\"--grid-cols: 3; --gap: 3\">\n    <a href=\"https://picsum.photos/id/1018/1200/800\">\n      <img\n        src=\"https://picsum.photos/id/1018/400/267\"\n        alt=\"Mountain landscape\"\n        class=\"w-full z-rounded\"\n        style=\"display: block\"\n      />\n    </a>\n    <a href=\"https://picsum.photos/id/1015/1200/800\">\n      <img\n        src=\"https://picsum.photos/id/1015/400/267\"\n        alt=\"River valley\"\n        class=\"w-full z-rounded\"\n        style=\"display: block\"\n      />\n    </a>\n    <a href=\"https://picsum.photos/id/1002/1200/800\">\n      <img\n        src=\"https://picsum.photos/id/1002/400/267\"\n        alt=\"Coastal rocks\"\n        class=\"w-full z-rounded\"\n        style=\"display: block\"\n      />\n    </a>\n  </div>\n</z-lightbox>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Wrap anchor links with <z-lightbox> to open their targets in an interactive media viewer overlay.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add `data-caption` to show a footer caption below the active slide and `data-alt` to provide accessible image alt text inside the viewer.",
+          "type": "text"
+        },
+        {
+          "code": "<z-lightbox>\n  <div class=\"display-grid grid-cols gap\" style=\"--grid-cols: 3; --gap: 3\">\n    <a\n      href=\"https://picsum.photos/id/1018/1200/800\"\n      data-caption=\"Misty alpine peaks at dawn\"\n      data-alt=\"Misty alpine peaks\"\n    >\n      <img\n        src=\"https://picsum.photos/id/1018/400/267\"\n        alt=\"Alpine peaks\"\n        class=\"w-full z-rounded\"\n        style=\"display: block\"\n      />\n    </a>\n    <a\n      href=\"https://picsum.photos/id/1015/1200/800\"\n      data-caption=\"Winding fjord between steep cliffs\"\n      data-alt=\"Winding fjord\"\n    >\n      <img\n        src=\"https://picsum.photos/id/1015/400/267\"\n        alt=\"Fjord valley\"\n        class=\"w-full z-rounded\"\n        style=\"display: block\"\n      />\n    </a>\n    <a\n      href=\"https://picsum.photos/id/1002/1200/800\"\n      data-caption=\"Ocean tide washing over coastal rocks\"\n      data-alt=\"Coastal rocks\"\n    >\n      <img\n        src=\"https://picsum.photos/id/1002/400/267\"\n        alt=\"Coastal rocks\"\n        class=\"w-full z-rounded\"\n        style=\"display: block\"\n      />\n    </a>\n  </div>\n</z-lightbox>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Attach data-caption and data-alt to lightbox trigger links to display captions and set image alt text.",
+      "id": "02-captions-and-alt",
+      "order": 2,
+      "title": "Captions & Alt"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set the `animation` attribute to `slide` (default), `fade`, or `scale` to control how items transition inside `<z-lightbox>`.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex flex-wrap gap\" style=\"--gap: 3\">\n  <z-lightbox animation=\"slide\">\n    <div class=\"display-flex gap\" style=\"--gap: 2\">\n      <a class=\"z-button z-button-default\" href=\"https://picsum.photos/id/1018/1200/800\" data-caption=\"Slide 1\">\n        Slide Gallery\n      </a>\n      <a href=\"https://picsum.photos/id/1015/1200/800\" data-caption=\"Slide 2\" hidden></a>\n    </div>\n  </z-lightbox>\n\n  <z-lightbox animation=\"fade\">\n    <div class=\"display-flex gap\" style=\"--gap: 2\">\n      <a class=\"z-button z-button-default\" href=\"https://picsum.photos/id/1018/1200/800\" data-caption=\"Fade 1\">\n        Fade Gallery\n      </a>\n      <a href=\"https://picsum.photos/id/1015/1200/800\" data-caption=\"Fade 2\" hidden></a>\n    </div>\n  </z-lightbox>\n\n  <z-lightbox animation=\"scale\">\n    <div class=\"display-flex gap\" style=\"--gap: 2\">\n      <a class=\"z-button z-button-default\" href=\"https://picsum.photos/id/1018/1200/800\" data-caption=\"Scale 1\">\n        Scale Gallery\n      </a>\n      <a href=\"https://picsum.photos/id/1015/1200/800\" data-caption=\"Scale 2\" hidden></a>\n    </div>\n  </z-lightbox>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Switch item transitions on <z-lightbox> between slide, fade, and scale.",
+      "id": "03-animations",
+      "order": 3,
+      "title": "Animations"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set `nav=\"thumbnav\"` with `data-thumb` URLs for a thumbnail strip, `no-slidenav` to hide previous/next arrows, `no-counter` to hide the `current / total` indicator, or `finite` to stop wrapping at the ends.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"space-y\" style=\"--space-y: 4\">\n  <z-lightbox nav=\"thumbnav\" no-slidenav>\n    <div class=\"display-grid grid-cols gap\" style=\"--grid-cols: 3; --gap: 3\">\n      <a\n        href=\"https://picsum.photos/id/1018/1200/800\"\n        data-thumb=\"https://picsum.photos/id/1018/200/133\"\n        data-caption=\"Thumbnav 1\"\n      >\n        <img\n          src=\"https://picsum.photos/id/1018/400/267\"\n          alt=\"Mountain vista\"\n          class=\"w-full z-rounded\"\n          style=\"display: block\"\n        />\n      </a>\n      <a\n        href=\"https://picsum.photos/id/1015/1200/800\"\n        data-thumb=\"https://picsum.photos/id/1015/200/133\"\n        data-caption=\"Thumbnav 2\"\n      >\n        <img\n          src=\"https://picsum.photos/id/1015/400/267\"\n          alt=\"Valley stream\"\n          class=\"w-full z-rounded\"\n          style=\"display: block\"\n        />\n      </a>\n      <a\n        href=\"https://picsum.photos/id/1002/1200/800\"\n        data-thumb=\"https://picsum.photos/id/1002/200/133\"\n        data-caption=\"Thumbnav 3\"\n      >\n        <img\n          src=\"https://picsum.photos/id/1002/400/267\"\n          alt=\"Ocean shoreline\"\n          class=\"w-full z-rounded\"\n          style=\"display: block\"\n        />\n      </a>\n    </div>\n  </z-lightbox>\n\n  <z-lightbox nav=\"dotnav\" no-counter finite>\n    <div class=\"display-flex flex-wrap gap\" style=\"--gap: 2\">\n      <a\n        class=\"z-button z-button-default\"\n        href=\"https://picsum.photos/id/1018/1200/800\"\n        data-caption=\"No counter, finite start\"\n      >\n        Open Finite Dotnav (1)\n      </a>\n      <a\n        class=\"z-button z-button-default\"\n        href=\"https://picsum.photos/id/1002/1200/800\"\n        data-caption=\"No counter, finite end\"\n      >\n        Open Finite Dotnav (2)\n      </a>\n    </div>\n  </z-lightbox>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Customize lightbox navigation with dotnav or thumbnav, hide arrows or the counter, and disable wrapping with finite.",
+      "id": "04-navigation-and-counter",
+      "order": 4,
+      "title": "Navigation & Counter"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Media types are inferred from each trigger URL, or forced explicitly via `data-type` (`image`, `video`, `youtube`, `vimeo`, or `iframe`). Videos accept `data-poster`, and placeholder links can supply `data-source`.",
+          "type": "text"
+        },
+        {
+          "code": "<z-lightbox>\n  <div class=\"display-flex flex-wrap gap\" style=\"--gap: 2\">\n    <a\n      class=\"z-button z-button-default\"\n      href=\"https://picsum.photos/id/1018/1200/800\"\n      data-type=\"image\"\n      data-caption=\"Remote image\"\n    >\n      Image\n    </a>\n    <a\n      class=\"z-button z-button-default\"\n      href=\"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4\"\n      data-type=\"video\"\n      data-poster=\"https://picsum.photos/id/1018/800/450\"\n      data-caption=\"MP4 video\"\n    >\n      Video\n    </a>\n    <a\n      class=\"z-button z-button-default\"\n      href=\"https://www.youtube.com/watch?v=c2pz2mlSfXA\"\n      data-type=\"youtube\"\n      data-caption=\"YouTube embed\"\n    >\n      YouTube\n    </a>\n    <a\n      class=\"z-button z-button-default\"\n      href=\"https://vimeo.com/1084537\"\n      data-type=\"vimeo\"\n      data-caption=\"Vimeo embed\"\n    >\n      Vimeo\n    </a>\n    <a\n      class=\"z-button z-button-default\"\n      href=\"https://example.com\"\n      data-type=\"iframe\"\n      data-caption=\"Iframe page\"\n    >\n      Iframe\n    </a>\n  </div>\n</z-lightbox>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Display images, videos, YouTube/Vimeo embeds, and iframes inside <z-lightbox> using data-type overrides when needed.",
+      "id": "05-content-sources",
+      "order": 5,
+      "title": "Content sources"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set `delay-controls=\"0\"` to keep the toolbar and navigation arrows visible without auto-hiding, and add `no-bg-close` so users close explicitly via the toolbar button or `Esc`.",
+          "type": "text"
+        },
+        {
+          "code": "<z-lightbox delay-controls=\"0\" no-bg-close>\n  <div class=\"display-flex flex-wrap gap\" style=\"--gap: 2\">\n    <a\n      class=\"z-button z-button-default\"\n      href=\"https://picsum.photos/id/1018/1200/800\"\n      data-caption=\"Always-visible controls; backdrop click disabled\"\n    >\n      Persistent Controls (Slide 1)\n    </a>\n    <a\n      class=\"z-button z-button-default\"\n      href=\"https://picsum.photos/id/1015/1200/800\"\n      data-caption=\"Use Esc or the Close button to exit\"\n    >\n      Persistent Controls (Slide 2)\n    </a>\n  </div>\n</z-lightbox>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Keep toolbar controls visible with delay-controls=\"0\" and prevent accidental dismissal on backdrop click with no-bg-close.",
+      "id": "06-controls-and-backdrop",
+      "order": 6,
+      "title": "Controls & Backdrop"
+    }
+  ],
   "related": [
     "dialog",
     "slider"

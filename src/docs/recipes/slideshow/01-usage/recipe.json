@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "slideshow",
+  "title": "Usage",
+  "description": "Full-width aspect-ratio slideshow with slidenav arrows and auto-generated dotnav.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Place `.z-slideshow-items` inside `<z-slideshow>` with `ratio=\"16:9\"`, `.z-slidenav` controls, and `<ul class=\"z-slideshow-nav z-dotnav\">`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

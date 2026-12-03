@@ -6,6 +6,116 @@
 - **Category:** data
 - **Inherits:** `Controller`, `Base`
 
+## Examples
+
+### Usage
+
+Wrap reorderable elements in `<z-sortable>`. Items can be dragged by pointer or grabbed with <kbd>Space</kbd> / <kbd>Enter</kbd> and moved with arrow keys.
+
+```html
+<z-sortable class="space-y" style="--space-y: 2">
+  <div class="z-card z-card-body" data-id="item-1">Item 1</div>
+  <div class="z-card z-card-body" data-id="item-2">Item 2</div>
+  <div class="z-card z-card-body" data-id="item-3">Item 3</div>
+  <div class="z-card z-card-body" data-id="item-4">Item 4</div>
+</z-sortable>
+```
+
+### Grid layout
+
+Apply grid utility classes directly to `<z-sortable>` or a `target` container to reorder 2D card grids.
+
+```html
+<z-sortable class="display-grid sm:grid-cols gap" style="--sm-grid-cols: 3; --gap: 3">
+  <div class="z-card z-card-body z-text-center" data-id="1">Card 1</div>
+  <div class="z-card z-card-body z-text-center" data-id="2">Card 2</div>
+  <div class="z-card z-card-body z-text-center" data-id="3">Card 3</div>
+  <div class="z-card z-card-body z-text-center" data-id="4">Card 4</div>
+  <div class="z-card z-card-body z-text-center" data-id="5">Card 5</div>
+  <div class="z-card z-card-body z-text-center" data-id="6">Card 6</div>
+</z-sortable>
+```
+
+### Handles & no-drag exclusion
+
+Add `data-sortable-handle` to grip elements so only handles start a drag, and add `data-sortable-nodrag` to prevent an item or region from being dragged.
+
+```html
+<z-sortable class="space-y" style="--space-y: 2">
+  <div class="z-card z-card-body display-flex items-center gap" style="--gap: 3" data-id="h-1">
+    <span class="z-sortable-handle" data-sortable-handle aria-label="Reorder">⋮⋮</span>
+    <span>Task 1 (drag by handle)</span>
+  </div>
+  <div class="z-card z-card-body display-flex items-center gap" style="--gap: 3" data-id="h-2">
+    <span class="z-sortable-handle" data-sortable-handle aria-label="Reorder">⋮⋮</span>
+    <span>Task 2 (drag by handle)</span>
+  </div>
+  <div
+    class="z-card z-card-body display-flex items-center justify-between"
+    data-id="h-3"
+    data-sortable-nodrag
+  >
+    <span>Pinned Task (no-drag)</span>
+    <span class="z-badge z-badge-muted">Locked</span>
+  </div>
+</z-sortable>
+```
+
+### Cross-list groups
+
+Assign the same `group` attribute to multiple `<z-sortable>` lists to enable dragging and keyboard transfers (<kbd>PageUp</kbd> / <kbd>PageDown</kbd>) between them.
+
+```html
+<div class="display-grid md:grid-cols gap" style="--md-grid-cols: 2; --gap: 6">
+  <div>
+    <div class="z-text-small mb" style="--mb: 2">To Do</div>
+    <z-sortable class="space-y p z-rounded" style="--space-y: 2; --p: 2; border: 1px dashed var(--z-border)" group="tasks">
+      <div class="z-card z-card-body" data-id="t-1">Draft release notes</div>
+      <div class="z-card z-card-body" data-id="t-2">Review pull requests</div>
+      <div class="z-card z-card-body" data-id="t-3">Publish changelog</div>
+    </z-sortable>
+  </div>
+
+  <div>
+    <div class="z-text-small mb" style="--mb: 2">Done (drop items here)</div>
+    <z-sortable
+      class="space-y p z-rounded"
+      style="--space-y: 2; --p: 2; border: 1px dashed var(--z-border)"
+      group="tasks"
+    ></z-sortable>
+  </div>
+</div>
+```
+
+### Custom drag & placeholder classes
+
+Use `cls` to add custom classes to `custom` (applied to the floating drag clone) and `placeholder` (applied to the drop gap).
+
+```html
+<style>
+  .demo-drag-clone {
+    border: 2px solid #f59e0b !important;
+    box-shadow: 0 18px 36px -10px rgb(245 158 11 / 0.4);
+  }
+
+  .demo-drop-slot {
+    --z-sortable-placeholder-opacity: 1;
+    border: 2px dashed #6366f1 !important;
+    background: color-mix(in srgb, #6366f1 12%, transparent) !important;
+  }
+</style>
+
+<z-sortable
+  class="space-y"
+  style="--space-y: 2"
+  cls="custom: demo-drag-clone; placeholder: z-sortable-placeholder demo-drop-slot"
+>
+  <div class="z-card z-card-body" data-id="c-1">Drag me — amber clone + dashed slot</div>
+  <div class="z-card z-card-body" data-id="c-2">Item 2</div>
+  <div class="z-card z-card-body" data-id="c-3">Item 3</div>
+</z-sortable>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-prepopulating-values",
+  "component": "input-range",
+  "title": "Prepopulating values",
+  "description": "Prepopulating the Input Range component is straightforward. Simply pass a value (or values) via the value attribute when declaring the component in your HTML.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Prepopulating the Input Range component is straightforward. Simply pass a value (or values) via the `value` attribute when declaring the component in your HTML."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

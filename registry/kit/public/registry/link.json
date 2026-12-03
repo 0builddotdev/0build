@@ -116,7 +116,93 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "To apply this component, add the `.z-link` class to an `<a>` element.",
+          "type": "text"
+        },
+        {
+          "code": "<a class=\"z-link\" href=\"#\">Link</a>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To apply this component, add the .z-link class to an <a> element.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "If you want the link to apply a muted style instead, just add the `.z-link-muted` class to the anchor element. You can also add the class to a parent element, and it will be applied to all `<a>` elements inside it.",
+          "type": "text"
+        },
+        {
+          "code": "<a class=\"z-link-muted\" href=\"#\">Link</a>\n\n<p class=\"z-link-muted mt\" style=\"--mt: 4\">\n  Lorem ipsum <a href=\"#\">dolor sit</a> amet, consectetur adipiscing elit, sed\n  do <a href=\"#\">eiusmod</a> tempor incididunt ut\n  <a href=\"#\">labore et</a> dolore magna aliqua.\n</p>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "If you want the link to apply a muted style instead, just add the .z-link-muted class to the anchor element. You can also add the class to a parent element, and it will be applied to all <a> elements inside it.",
+      "id": "02-muted-modifier",
+      "order": 2,
+      "title": "Muted modifier"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To make a link appear like body text and apply a hover effect, add the `.z-link-text` class to the anchor element. You can also add the class to a parent element, and it will be applied to all `<a>` elements inside it.",
+          "type": "text"
+        },
+        {
+          "code": "<ul class=\"z-link-text z-list\">\n  <li><a href=\"#\">Link</a></li>\n  <li><a href=\"#\">Link</a></li>\n  <li><a href=\"#\">Link</a></li>\n</ul>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To make a link appear like body text and apply a hover effect, add the .z-link-text class to the anchor element. You can also add the class to a parent element, and it will be applied to all <a> elements inside it.",
+      "id": "03-text-modifier",
+      "order": 3,
+      "title": "Text modifier"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To reset a link's color, so that it inherits the color from its parent, add the `.z-link-reset` class. There won't be any hover effect at all.",
+          "type": "text"
+        },
+        {
+          "code": "<a class=\"z-link-reset\" href=\"#\">Link</a>\n\n<h3 class=\"z-h3\">\n  <a class=\"z-link-reset\" href=\"#\">Heading</a>\n</h3>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To reset a link's color, so that it inherits the color from its parent, add the .z-link-reset class. There won't be any hover effect at all.",
+      "id": "04-reset-modifier",
+      "order": 4,
+      "title": "Reset modifier"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To use an anchor as a parent element and apply the link style on one of its child elements, just add the `.z-link-toggle` class to the parent element and one of the `.z-link-*` classes to the child element. For instance, you can link the whole card and still have the hover effect on the heading.",
+          "type": "text"
+        },
+        {
+          "code": "<a href class=\"z-card z-card-body z-link-toggle display-block max-w-sm\">\n  <h3 class=\"z-card-title\">\n    <span class=\"z-link-text\">Heading</span>\n  </h3>\n  <p class=\"mt\" style=\"--mt: 4\">\n    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n    tempor incididunt ut labore et dolore magna aliqua.\n  </p>\n</a>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To use an anchor as a parent element and apply the link style on one of its child elements, just add the .z-link-toggle class to the parent element and one of the .z-link-* classes to the child element. For instance, you can link the whole card and still have the hover effect on the heading.",
+      "id": "05-toggle",
+      "order": 5,
+      "title": "Toggle"
+    }
+  ],
   "related": [],
   "schemaVersion": 1,
   "sources": {

@@ -706,7 +706,127 @@
       }
     ]
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "The Input Time component is a web component built from scratch to allow users to easily select time in a 12-hour format, while outputting the selected time in a 24-hour format. To get started, simply use the `<z-input-time>` markup in your HTML code.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2.5)\">\n  <z-input-time></z-input-time>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The Input Time component is a web component built from scratch to allow users to easily select time in a 12-hour format, while outputting the selected time in a 24-hour format. To get started, simply use the <z-input-time> markup in your HTML code.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "There are several ways to capture values from the `<z-input-time>` component. The simplest approach is to add a `name` attribute to the component.",
+          "type": "text"
+        },
+        {
+          "code": "<form id=\"my-form\" method=\"POST\" action=\"/submit\">\n  <button type=\"submit\">Submit</button>\n</form>\n\n<z-input-time name=\"time\" form=\"my-form\"></z-input-time>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "There are several ways to capture values from the <z-input-time> component. The simplest approach is to add a name attribute to the component.",
+      "id": "02-capturing-values",
+      "order": 2,
+      "title": "Capturing values"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To prepopulate the Input Time component with an existing value, simply pass the `value` attribute with a 24-hour time format. To prepopulate with current time, just use the `now` attribute and it will automatically set the current time as the default value.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2.5)\">\n  <z-input-time value=\"20:00\"></z-input-time>\n</div>\n\n<div class=\"[h] mt\" style=\"--h: calc(var(--z-global-font-size) * 2.5); --mt: 4\">\n  <z-input-time now></z-input-time>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To prepopulate the Input Time component with an existing value, simply pass the value attribute with a 24-hour time format. To prepopulate with current time, just use the now attribute and it will automatically set the current time as the default value.",
+      "id": "03-prepopulating-values",
+      "order": 3,
+      "title": "Prepopulating values"
+    },
+    {
+      "blocks": [
+        {
+          "md": "There are several size modifiers available. Just add one of the following classes to the `cls` attribute to make the input smaller or larger.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2)\">\n  <z-input-time cls=\"z-input-time z-form-xsmall\"></z-input-time>\n</div>\n\n<div\n  class=\"mt [h]\"\n  style=\"--mt: 4; --h: calc(var(--z-global-font-size) * 2.25)\"\n>\n  <z-input-time cls=\"z-input-time z-form-small\"></z-input-time>\n</div>\n\n<div\n  class=\"mt [h]\"\n  style=\"--mt: 4; --h: calc(var(--z-global-font-size) * 2.75)\"\n>\n  <z-input-time cls=\"z-input-time z-form-medium\"></z-input-time>\n</div>\n\n<div class=\"mt [h]\" style=\"--mt: 4; --h: calc(var(--z-global-font-size) * 3)\">\n  <z-input-time cls=\"z-input-time z-form-large\"></z-input-time>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "There are several size modifiers available. Just add one of the following classes to the cls attribute to make the input smaller or larger.",
+      "id": "04-size-modifiers",
+      "order": 4,
+      "title": "Size modifiers"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To prevent user input, add the `disabled` attribute to the `<z-input-time>` element. This will disable all input fields, making it impossible for users to enter or modify time.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2.5)\">\n  <z-input-time disabled></z-input-time>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To prevent user input, add the disabled attribute to the <z-input-time> element. This will disable all input fields, making it impossible for users to enter or modify time.",
+      "id": "05-disable-input",
+      "order": 5,
+      "title": "Disable input"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To indicate an error state in the form, simply add the `.z-form-danger` class to the `cls` attribute. This will apply a \"danger\" state to the component, providing visual feedback to the user.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"space-y\" style=\"--space-y: 2\">\n  <label\n    class=\"z-form-label color display-block\"\n    style=\"--color: var(--z-danger)\"\n  >\n    Time\n  </label>\n  <div\n    class=\"z-form-controls [h]\"\n    style=\"--h: calc(var(--z-global-font-size) * 2.5)\"\n  >\n    <z-input-time\n      cls=\"container: z-input-time; input: z-input z-form-danger; meridiem-button: z-input-fake z-form-danger\"\n    ></z-input-time>\n  </div>\n  <p class=\"z-form-help color\" style=\"--color: var(--z-danger)\">\n    This field is required.\n  </p>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To indicate an error state in the form, simply add the .z-form-danger class to the cls attribute. This will apply a \"danger\" state to the component, providing visual feedback to the user.",
+      "id": "06-error-state",
+      "order": 6,
+      "title": "Error state"
+    },
+    {
+      "blocks": [
+        {
+          "md": "When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"[h]\" style=\"--h: calc(var(--z-global-font-size) * 2.5)\">\n  <z-input-time>...</z-input-time>\n</div>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.",
+      "id": "07-preventing-layout-shift",
+      "order": 7,
+      "title": "Preventing layout shift"
+    }
+  ],
   "related": [
     "input-date",
     "input-pin"

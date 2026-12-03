@@ -206,7 +206,59 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Apply the `.z-alert` class to a block element to display an alert message.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"z-alert\">\n  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor\n  incididunt ut labore et dolore magna aliqua.\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Apply the .z-alert class to a block element to display an alert message.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add `.z-alert-close` and `data-close` to a `<button>` or `<a>` element inside the alert box to make it dismissible.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"z-alert\">\n  <button class=\"z-alert-close\" type=\"button\" data-close aria-label=\"Close\">\n    <svg\n      xmlns=\"http://www.w3.org/2000/svg\"\n      width=\"16\"\n      height=\"16\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      stroke-width=\"2\"\n      stroke-linecap=\"round\"\n      stroke-linejoin=\"round\"\n    >\n      <path d=\"M18 6 6 18\" />\n      <path d=\"m6 6 12 12\" />\n    </svg>\n  </button>\n  <div class=\"z-alert-title\">Notice</div>\n  <p>\n    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n    tempor incididunt ut labore et dolore magna aliqua.\n  </p>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add .z-alert-close and data-close to a <button> or <a> element inside the alert box to make it dismissible.",
+      "id": "02-close-button",
+      "order": 2,
+      "title": "Close button"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add a color modifier class such as `.z-alert-danger`, `.z-alert-warning`, `.z-alert-success`, or `.z-alert-info` to customize the alert appearance.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"z-alert z-alert-danger\">\n  <button class=\"z-alert-close\" type=\"button\" data-close aria-label=\"Close\">\n    <svg\n      xmlns=\"http://www.w3.org/2000/svg\"\n      width=\"16\"\n      height=\"16\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      stroke-width=\"2\"\n      stroke-linecap=\"round\"\n      stroke-linejoin=\"round\"\n    >\n      <path d=\"M18 6 6 18\" />\n      <path d=\"m6 6 12 12\" />\n    </svg>\n  </button>\n  <p>\n    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n    tempor incididunt.\n  </p>\n</div>\n\n<div class=\"z-alert z-alert-warning mt\" style=\"--mt: 4\">\n  <button class=\"z-alert-close\" type=\"button\" data-close aria-label=\"Close\">\n    <svg\n      xmlns=\"http://www.w3.org/2000/svg\"\n      width=\"16\"\n      height=\"16\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      stroke-width=\"2\"\n      stroke-linecap=\"round\"\n      stroke-linejoin=\"round\"\n    >\n      <path d=\"M18 6 6 18\" />\n      <path d=\"m6 6 12 12\" />\n    </svg>\n  </button>\n  <p>\n    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n    tempor incididunt.\n  </p>\n</div>\n\n<div class=\"z-alert z-alert-success mt\" style=\"--mt: 4\">\n  <button class=\"z-alert-close\" type=\"button\" data-close aria-label=\"Close\">\n    <svg\n      xmlns=\"http://www.w3.org/2000/svg\"\n      width=\"16\"\n      height=\"16\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      stroke-width=\"2\"\n      stroke-linecap=\"round\"\n      stroke-linejoin=\"round\"\n    >\n      <path d=\"M18 6 6 18\" />\n      <path d=\"m6 6 12 12\" />\n    </svg>\n  </button>\n  <p>\n    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n    tempor incididunt.\n  </p>\n</div>\n\n<div class=\"z-alert z-alert-info mt\" style=\"--mt: 4\">\n  <button class=\"z-alert-close\" type=\"button\" data-close aria-label=\"Close\">\n    <svg\n      xmlns=\"http://www.w3.org/2000/svg\"\n      width=\"16\"\n      height=\"16\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      stroke-width=\"2\"\n      stroke-linecap=\"round\"\n      stroke-linejoin=\"round\"\n    >\n      <path d=\"M18 6 6 18\" />\n      <path d=\"m6 6 12 12\" />\n    </svg>\n  </button>\n  <p>\n    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n    tempor incididunt.\n  </p>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add a color modifier class such as .z-alert-danger, .z-alert-warning, .z-alert-success, or .z-alert-info to customize the alert appearance.",
+      "id": "03-style-modifiers",
+      "order": 3,
+      "title": "Style modifiers"
+    }
+  ],
   "related": [
     "toast"
   ],

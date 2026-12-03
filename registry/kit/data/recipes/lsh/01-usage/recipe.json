@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "lsh",
+  "title": "Usage",
+  "description": "The LSH (Local Storage Head) component provides an easy way to manage theme switching and style preferences. It stores selections in localStorage under the key __Z_THEME__ and applies them as classes to the <html> element.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The LSH (Local Storage Head) component provides an easy way to manage theme switching and style preferences. It stores selections in `localStorage` under the key `__Z_THEME__` and applies them as classes to the `<html>` element."
+    },
+    {
+      "type": "snippet",
+      "file": "snippet.html"
+    },
+    {
+      "type": "snippet",
+      "file": "snippet-2.html"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-justify-modifier",
+  "component": "table",
+  "title": "Justify modifier",
+  "description": "To remove the outer padding of the first and last columns so that they are flush with the table, add the .z-table-justify class.",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To remove the outer padding of the first and last columns so that they are flush with the table, add the `.z-table-justify` class."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

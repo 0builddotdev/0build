@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-positions",
+  "component": "toast",
+  "title": "Positions",
+  "description": "Group stacked toasts at any of the six top or bottom screen positions.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Pass `position` (`top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`, or the default `bottom-right`) per toast, or set a default globally with `zToast.config({ position })`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

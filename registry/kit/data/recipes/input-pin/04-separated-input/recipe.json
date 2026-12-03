@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-separated-input",
+  "component": "input-pin",
+  "title": "Separated input",
+  "description": "By default, the input fields in the Input PIN component are displayed adjacent to each other. To add visual separation between each input, simply add the .z-input-pin-separated class to the cls attribute.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "By default, the input fields in the Input PIN component are displayed adjacent to each other. To add visual separation between each input, simply add the `.z-input-pin-separated` class to the `cls` attribute."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "filter",
+  "title": "Usage",
+  "description": "Wrap filter controls and a data-filter-target list inside <z-filter>, marking clickable controls with data-filter-control.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Wrap filter controls and a `data-filter-target` list inside `<z-filter>`, marking clickable controls with `data-filter-control`. An optional `data-filter-empty` element displays when no items match."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

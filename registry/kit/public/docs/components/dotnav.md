@@ -5,6 +5,36 @@
 - **Kind:** css
 - **Category:** navigation
 
+## Examples
+
+### Usage
+
+To create a navigation with dots, use the following classes. This component is built with Flexbox.
+
+```html
+<ul class="z-dotnav">
+  <li class="z-active"><a>Item 1</a></li>
+  <li><a>Item 2</a></li>
+  <li><a>Item 3</a></li>
+  <li><a>Item 4</a></li>
+  <li><a>Item 5</a></li>
+</ul>
+```
+
+### Vertical alignment
+
+The dotnav can also be displayed vertically. Just add the `.z-dotnav-vertical` modifier.
+
+```html
+<ul class="z-dotnav z-dotnav-vertical">
+  <li class="z-active"><a>Item 1</a></li>
+  <li><a>Item 2</a></li>
+  <li><a>Item 3</a></li>
+  <li><a>Item 4</a></li>
+  <li><a>Item 5</a></li>
+</ul>
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |

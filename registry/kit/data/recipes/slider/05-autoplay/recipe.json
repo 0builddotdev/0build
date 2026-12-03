@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-autoplay",
+  "component": "slider",
+  "title": "Autoplay",
+  "description": "Advance slides automatically at a configurable interval, pausing on hover and focus.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Enable `autoplay` and configure the delay in milliseconds with `autoplay-interval`. Ticks pause automatically on hover, focus, or drag."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

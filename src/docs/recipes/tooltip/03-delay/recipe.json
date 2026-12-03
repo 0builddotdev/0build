@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-delay",
+  "component": "tooltip",
+  "title": "Delay",
+  "description": "Pass the delay option in milliseconds inside data-tooltip to wait before showing the tooltip.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Pass the `delay` option in milliseconds inside `data-tooltip` to wait before showing the tooltip."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

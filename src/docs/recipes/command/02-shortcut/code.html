@@ -1,0 +1,21 @@
+<div class="display-flex flex-wrap items-center gap" style="--gap: 3">
+  <button class="z-button z-button-default" data-toggle="#cmd-slash" type="button">
+    Press <kbd class="z-kbd">/</kbd> or Click
+  </button>
+  <input
+    class="z-input"
+    style="max-width: 24rem"
+    type="text"
+    placeholder="Type / here — shortcut ignores focused inputs"
+  />
+</div>
+
+<z-cmd id="cmd-slash" shortcut="/" placeholder="Jump to section...">
+  <select data-fn="data-source" hidden>
+    <optgroup label="Quick Jump">
+      <option value="overview">Overview</option>
+      <option value="installation">Installation</option>
+      <option value="components">Components</option>
+    </optgroup>
+  </select>
+</z-cmd>

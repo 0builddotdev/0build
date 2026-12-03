@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "drop",
+  "title": "Usage (dropdown menu & popover card)",
+  "description": "Floating dropdown menu and popover card automatically bound to their preceding trigger element.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Place `<z-drop>` directly after a trigger button (or bind via `data-toggle`). Add `dropdown` for menu styling, or omit it for a free-form popover card."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

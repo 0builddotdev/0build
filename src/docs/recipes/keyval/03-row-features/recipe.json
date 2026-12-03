@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-row-features",
+  "component": "keyval",
+  "title": "Row features",
+  "description": "When an <option> has data-sensitive (or data-type=\"password\"), that specific row masks its value and renders two additional controls.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "When an `<option>` has `data-sensitive` (or `data-type=\"password\"`), that specific row masks its value and renders two additional controls."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "code",
+      "file": "code-2.html"
+    },
+    {
+      "type": "code",
+      "file": "code-3.html"
+    },
+    {
+      "type": "code",
+      "file": "code-4.html"
+    }
+  ]
+}

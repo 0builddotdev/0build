@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-error-state",
+  "component": "keyval",
+  "title": "Error state",
+  "description": "To indicate a validation error state on the component or specific inputs, apply .z-form-danger via the cls attribute.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To indicate a validation error state on the component or specific inputs, apply `.z-form-danger` via the `cls` attribute."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+@layer theme {
+  .z-density-compact {
+    --z-interactive-padding-block-multiplier: 0.35;
+    --z-interactive-padding-inline-multiplier: 0.75;
+  }
+  
+  .z-density-comfortable {
+    /* Assumes your default root multipliers are used here */
+  }
+  
+  .z-density-spacious {
+    --z-interactive-padding-block-multiplier: 1;
+    --z-interactive-padding-inline-multiplier: 1.75;
+  }
+}

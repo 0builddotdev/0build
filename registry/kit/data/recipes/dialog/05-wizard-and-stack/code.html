@@ -1,0 +1,77 @@
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button class="z-button z-button-default" data-toggle="#dlg-wizard-1" type="button">
+    Wizard (Step 1 -> Step 2)
+  </button>
+  <button class="z-button z-button-primary" data-toggle="#dlg-stack-1" type="button">
+    Stacked Dialogs
+  </button>
+</div>
+
+<z-dialog id="dlg-wizard-1" center>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Wizard — Step 1 of 2</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Clicking Next closes Step 1 automatically before opening Step 2.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-default mr" style="--mr: 2" data-close type="button">
+        Cancel
+      </button>
+      <button class="z-button z-button-primary" data-open="#dlg-wizard-2" type="button">
+        Next Step
+      </button>
+    </div>
+  </template>
+</z-dialog>
+
+<z-dialog id="dlg-wizard-2" center>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Wizard — Step 2 of 2</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Click Previous to jump back or Finish to close.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-default mr" style="--mr: 2" data-open="#dlg-wizard-1" type="button">
+        Previous
+      </button>
+      <button class="z-button z-button-primary" data-close type="button">Finish</button>
+    </div>
+  </template>
+</z-dialog>
+
+<z-dialog id="dlg-stack-1" center>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Stack Level 1</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Remains open underneath Level 2.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-default mr" style="--mr: 2" data-close type="button">
+        Close
+      </button>
+      <button class="z-button z-button-primary" data-open="#dlg-stack-2" type="button">
+        Open Level 2
+      </button>
+    </div>
+  </template>
+</z-dialog>
+
+<z-dialog id="dlg-stack-2" center stack>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Stack Level 2</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Layered via <code>stack</code>. Press <kbd class="z-kbd">Esc</kbd> to unwind.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-primary" data-close type="button">Close Top</button>
+    </div>
+  </template>
+</z-dialog>

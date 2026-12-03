@@ -5,6 +5,235 @@
 - **Kind:** css
 - **Category:** general
 
+## Examples
+
+### Usage
+
+To apply this component, add the `.z-button` class and a modifier such as `.z-button-default` to an `<a>` or `<button>` element. Add the `disabled` attribute to a `<button>` element to disable the button.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <a class="z-button z-button-default" href="#">Link</a>
+  <button class="z-button z-button-default">Button</button>
+  <button class="z-button z-button-default" disabled>Disabled</button>
+</div>
+```
+
+### Style modifiers
+
+There are several style modifiers available. Just add one of the following classes to apply a different look.
+
+```html
+<div class="display-flex flex-wrap items-center gap" style="--gap: 2">
+  <button class="z-button z-button-default">Default</button>
+  <button class="z-button z-button-ghost">Ghost</button>
+  <button class="z-button z-button-primary">Primary</button>
+  <button class="z-button z-button-secondary">Secondary</button>
+  <button class="z-button z-button-success">Success</button>
+  <button class="z-button z-button-warning">Warning</button>
+  <button class="z-button z-button-info">Info</button>
+  <button class="z-button z-button-danger">Danger</button>
+  <button class="z-button z-button-text">Text</button>
+</div>
+```
+
+### Customization
+
+You can use CSS variables to customize this component in any way you prefer.
+
+```html
+<div class="gap display-flex flex-wrap items-center" style="--gap: 2">
+  <button
+    class="z-button"
+    style="
+      --z-button-bg: var(--color-purple-500);
+      --z-button-color: white;
+      --z-button-border: var(--color-purple-500);
+      --z-button-hover-bg: var(--color-purple-600);
+      --z-button-hover-bg-o: 100%;
+      --z-button-hover-color: white;
+    "
+  >
+    Custom Purple
+  </button>
+  <button
+    class="z-button"
+    style="
+      --z-button-bg: var(--color-teal-500);
+      --z-button-color: white;
+      --z-button-border: var(--color-teal-500);
+      --z-button-hover-bg: var(--color-teal-600);
+      --z-button-hover-bg-o: 100%;
+      --z-button-hover-color: white;
+    "
+  >
+    Custom Teal
+  </button>
+  <button
+    class="z-button"
+    style="
+      --z-button-bg: var(--color-pink-500);
+      --z-button-color: white;
+      --z-button-border: var(--color-pink-500);
+      --z-button-hover-bg: var(--color-pink-600);
+      --z-button-hover-bg-o: 100%;
+      --z-button-hover-color: white;
+    "
+  >
+    Custom Pink
+  </button>
+</div>
+```
+
+### Size modifiers
+
+There are several size modifiers available. Just add one of the following classes to make the button smaller or larger.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button class="z-button z-button-default z-button-xsmall">xs</button>
+  <button class="z-button z-button-primary z-button-xsmall">xs</button>
+  <button class="z-button z-button-secondary z-button-xsmall">xs</button>
+</div>
+
+<div class="mt display-flex flex-wrap gap" style="--mt: 4; --gap: 2">
+  <button class="z-button z-button-default z-button-small">sm</button>
+  <button class="z-button z-button-primary z-button-small">sm</button>
+  <button class="z-button z-button-secondary z-button-small">sm</button>
+</div>
+
+<div class="mt display-flex flex-wrap gap" style="--mt: 4; --gap: 2">
+  <button class="z-button z-button-default">md</button>
+  <button class="z-button z-button-primary">md</button>
+  <button class="z-button z-button-secondary">md</button>
+</div>
+
+<div class="mt display-flex flex-wrap gap" style="--mt: 4; --gap: 2">
+  <button class="z-button z-button-default z-button-large">lg</button>
+  <button class="z-button z-button-primary z-button-large">lg</button>
+  <button class="z-button z-button-secondary z-button-large">lg</button>
+</div>
+```
+
+### Width modifiers
+
+You can use utility classes alongside button classes and the it will follow its width.
+
+```html
+<div class="display-flex flex-col gap" style="--gap: 2">
+  <button class="z-button z-button-default w" style="--w: 40">w-40</button>
+  <button class="z-button z-button-primary w" style="--w: 44">w-44</button>
+  <button class="z-button z-button-secondary w" style="--w: 48">w-48</button>
+  <button class="z-button z-button-danger w" style="--w: 52">w-52</button>
+  <button class="z-button z-button-destructive w-full">w-full</button>
+</div>
+```
+
+### Icon
+
+Use `.z-button-icon` class to create an icon button, which can be used for social icons or toolbars.
+
+```html
+<div class="display-flex gap-x" style="--gap-x: 2">
+  <button class="z-button z-button-default z-button-icon">
+    <z-icon icon="copy"></z-icon>
+  </button>
+  <button class="z-button z-button-default z-button-icon">
+    <z-icon icon="file"></z-icon>
+  </button>
+  <button class="z-button z-button-default z-button-icon">
+    <z-icon icon="trash"></z-icon>
+  </button>
+</div>
+```
+
+### Group
+
+To create a button group, add the `.z-button-group` class to a `<div>` element around the buttons. That's it!
+
+```html
+<div>
+  <div class="z-button-group">
+    <button class="z-button z-button-secondary">Button</button>
+    <button class="z-button z-button-secondary">Button</button>
+    <button class="z-button z-button-secondary">Button</button>
+  </div>
+</div>
+
+<div class="mt" style="--mt: 4">
+  <div class="z-button-group">
+    <button class="z-button z-button-primary">Button</button>
+    <button class="z-button z-button-primary">Button</button>
+    <button class="z-button z-button-primary">Button</button>
+  </div>
+</div>
+
+<div class="mt" style="--mt: 4">
+  <div class="z-button-group">
+    <button class="z-button z-button-destructive">Button</button>
+    <button class="z-button z-button-destructive">Button</button>
+    <button class="z-button z-button-destructive">Button</button>
+  </div>
+</div>
+```
+
+### Button with dropdowns
+
+Place a `<z-drop dropdown>` after a button to trigger a dropdown menu.
+
+```html
+<div class="z-inline">
+  <button class="z-button z-button-default" type="button">Dropdown</button>
+  <z-drop dropdown>
+    <template data-fn="template">
+      <ul class="z-nav z-dropdown-nav">
+        <li class="z-active"><a href="#">Active</a></li>
+        <li><a href="#">Item</a></li>
+        <li class="z-nav-header">Header</li>
+        <li><a href="#">Item</a></li>
+        <li><a href="#">Item</a></li>
+        <li class="z-nav-divider"></li>
+        <li><a href="#">Item</a></li>
+      </ul>
+    </template>
+  </z-drop>
+</div>
+```
+
+### Loading
+
+Combine `.z-button` with a spinning icon or inline SVG using `.animate-spin` to indicate a loading state.
+
+```html
+<div class="gap display-flex flex-wrap items-center" style="--gap: 2">
+  <button class="z-button z-button-primary gap-x" style="--gap-x: 2" type="button">
+    <z-icon class="size animate-spin" style="--size: 4" icon="loader"></z-icon>
+    <span>Loading</span>
+  </button>
+  <button class="z-button gap-x" style="--gap-x: 2" type="button" disabled>
+    <z-icon class="size animate-spin" style="--size: 4" icon="loader"></z-icon>
+    <span>Processing</span>
+  </button>
+  <button class="z-button z-button-info gap-x" style="--gap-x: 2" type="button">
+    <svg
+      class="size animate-spin"
+      style="--size: 4"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+    </svg>
+    <span>Logging in</span>
+  </button>
+</div>
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -76,6 +305,232 @@
 - **Kind:** css
 - **Category:** general
 
+## Examples
+
+### Usage
+
+To get started with the Avatar component, simply wrap your image directly inside the `.z-avatar` class or `.z-avatar-text` if it's just a text or initials.
+
+```html
+<div class="gap-x display-flex items-center" style="--gap-x: 4">
+  <div class="z-avatar">
+    <img src="https://i.pravatar.cc/150?img=1" alt="User 1" />
+  </div>
+  <div class="z-avatar">
+    <div class="z-avatar-text">JD</div>
+  </div>
+  <div class="z-avatar z-avatar-rounded">
+    <img src="https://i.pravatar.cc/150?img=2" alt="User 2" />
+  </div>
+  <div class="z-avatar z-avatar-rounded">
+    <div class="z-avatar-text">AB</div>
+  </div>
+</div>
+```
+
+### Bordered
+
+To add a border around your avatar, include the `.z-avatar-bordered` class along with any other modifiers you like.
+
+```html
+<div class="gap-x display-flex items-center" style="--gap-x: 4">
+  <div class="z-avatar z-avatar-bordered">
+    <img src="https://i.pravatar.cc/150?img=3" alt="User 3" />
+  </div>
+  <div class="z-avatar z-avatar-rounded z-avatar-bordered">
+    <img src="https://i.pravatar.cc/150?img=4" alt="User 4" />
+  </div>
+  <div class="z-avatar z-avatar-bordered">
+    <div class="z-avatar-text">CD</div>
+  </div>
+  <div class="z-avatar z-avatar-rounded z-avatar-bordered">
+    <div class="z-avatar-text">EF</div>
+  </div>
+</div>
+```
+
+### Dot indicator
+
+Add a status dot using `.z-avatar-dot`, reposition it with `.z-avatar-dot-*` modifiers, and customize its color or size.
+
+```html
+<div class="gap-x display-flex flex-wrap items-center" style="--gap-x: 4">
+  <div>
+    <div class="z-avatar z-avatar-dot z-avatar-dot-top-left">
+      <img src="https://i.pravatar.cc/150?img=5" alt="Top Left" />
+    </div>
+  </div>
+  <div>
+    <div class="z-avatar z-avatar-dot z-avatar-dot-top">
+      <img src="https://i.pravatar.cc/150?img=6" alt="Top" />
+    </div>
+  </div>
+  <div>
+    <div class="z-avatar z-avatar-dot z-avatar-dot-top-right">
+      <img src="https://i.pravatar.cc/150?img=7" alt="Top Right" />
+    </div>
+  </div>
+  <div>
+    <div class="z-avatar z-avatar-dot z-avatar-dot-right">
+      <img src="https://i.pravatar.cc/150?img=8" alt="Right" />
+    </div>
+  </div>
+  <div>
+    <div class="z-avatar z-avatar-dot z-avatar-dot-bottom-right">
+      <img src="https://i.pravatar.cc/150?img=9" alt="Bottom Right" />
+    </div>
+  </div>
+  <div>
+    <div class="z-avatar z-avatar-dot z-avatar-dot-bottom">
+      <img src="https://i.pravatar.cc/150?img=10" alt="Bottom" />
+    </div>
+  </div>
+  <div>
+    <div class="z-avatar z-avatar-dot z-avatar-dot-bottom-left">
+      <img src="https://i.pravatar.cc/150?img=11" alt="Bottom Left" />
+    </div>
+  </div>
+  <div>
+    <div class="z-avatar z-avatar-dot z-avatar-dot-left">
+      <img src="https://i.pravatar.cc/150?img=12" alt="Left" />
+    </div>
+  </div>
+</div>
+
+<div
+  class="mt gap-x display-flex flex-wrap items-center"
+  style="--mt: 4; --gap-x: 4"
+>
+  <div>
+    <div class="z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-top-left">
+      <img src="https://i.pravatar.cc/150?img=13" alt="Top Left" />
+    </div>
+  </div>
+  <div>
+    <div class="z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-top">
+      <img src="https://i.pravatar.cc/150?img=14" alt="Top" />
+    </div>
+  </div>
+  <div>
+    <div class="z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-top-right">
+      <img src="https://i.pravatar.cc/150?img=15" alt="Top Right" />
+    </div>
+  </div>
+  <div>
+    <div class="z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-right">
+      <img src="https://i.pravatar.cc/150?img=16" alt="Right" />
+    </div>
+  </div>
+  <div>
+    <div
+      class="z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-bottom-right"
+    >
+      <img src="https://i.pravatar.cc/150?img=17" alt="Bottom Right" />
+    </div>
+  </div>
+  <div>
+    <div class="z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-bottom">
+      <img src="https://i.pravatar.cc/150?img=18" alt="Bottom" />
+    </div>
+  </div>
+  <div>
+    <div
+      class="z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-bottom-left"
+    >
+      <img src="https://i.pravatar.cc/150?img=19" alt="Bottom Left" />
+    </div>
+  </div>
+  <div>
+    <div class="z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-left">
+      <img src="https://i.pravatar.cc/150?img=20" alt="Left" />
+    </div>
+  </div>
+</div>
+```
+
+```html
+<div class="gap-x display-flex flex-wrap items-center" style="--gap-x: 4">
+  <div>
+    <div class="z-avatar z-avatar-dot z-avatar-dot-danger">
+      <img src="https://i.pravatar.cc/150?img=22" alt="Danger" />
+    </div>
+  </div>
+  <div>
+    <div class="z-avatar z-avatar-dot z-avatar-dot-warning">
+      <img src="https://i.pravatar.cc/150?img=23" alt="Warning" />
+    </div>
+  </div>
+  <div>
+    <div class="z-avatar z-avatar-dot z-avatar-dot-success">
+      <img src="https://i.pravatar.cc/150?img=24" alt="Success" />
+    </div>
+  </div>
+  <div>
+    <div class="z-avatar z-avatar-dot z-avatar-dot-info">
+      <img src="https://i.pravatar.cc/150?img=25" alt="Info" />
+    </div>
+  </div>
+  <div>
+    <div class="z-avatar z-avatar-dot z-avatar-dot-muted">
+      <img src="https://i.pravatar.cc/150?img=26" alt="Muted" />
+    </div>
+  </div>
+</div>
+```
+
+```html
+<div class="mt gap-x display-flex items-center" style="--mt: 4; --gap-x: 4">
+  <div class="z-avatar z-avatar-dot" style="--z-avatar-dot-size: 0.75rem">
+    <img src="https://i.pravatar.cc/150?img=33" alt="Small dot" />
+  </div>
+  <div class="z-avatar z-avatar-dot" style="--z-avatar-dot-size: 1.25rem">
+    <img src="https://i.pravatar.cc/150?img=35" alt="Large dot" />
+  </div>
+</div>
+```
+
+### Stacked
+
+Stack multiple avatars together to represent a group or team. Use flex utilities and negative spacing to achieve the overlapping effect.
+
+```html
+<div
+  class="display-flex items-center justify-center space-x"
+  style="--space-x: -4"
+>
+  <div class="z-avatar z-avatar-rounded">
+    <div class="z-avatar-image">
+      <img src="https://i.pravatar.cc/150?img=36" alt="" />
+    </div>
+  </div>
+
+  <div class="z-avatar z-avatar-rounded">
+    <div class="z-avatar-image">
+      <img src="https://i.pravatar.cc/150?img=37" alt="" />
+    </div>
+  </div>
+
+  <div class="z-avatar z-avatar-rounded">
+    <div class="z-avatar-image">
+      <img src="https://i.pravatar.cc/150?img=38" alt="" />
+    </div>
+  </div>
+
+  <div class="z-avatar z-avatar-rounded">
+    <div class="z-avatar-image">
+      <img src="https://i.pravatar.cc/150?img=39" alt="" />
+    </div>
+  </div>
+
+  <div
+    class="z-avatar z-avatar-rounded bg color"
+    style="--bg: var(--z-primary); --color: var(--z-primary-f)"
+  >
+    <div class="z-avatar-text">+99</div>
+  </div>
+</div>
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -137,6 +592,49 @@
 - **Kind:** css
 - **Category:** general
 
+## Examples
+
+### Usage
+
+To create a badge, just add the `.z-badge` class to an inline element like `<a>` or `<span>` element.
+
+```html
+<span class="z-badge">1</span>
+<span class="z-badge">100</span>
+```
+
+### Style modifiers
+
+There are several style modifiers available. Just add one of the following classes to apply a different look.
+
+```html
+<span class="z-badge">1</span>
+<span class="z-badge z-badge-danger">8</span>
+<span class="z-badge z-badge-warning">15</span>
+<span class="z-badge z-badge-success">26</span>
+<span class="z-badge z-badge-info">37</span>
+```
+
+### Customization
+
+You can use CSS variables to customize this component in any way you prefer.
+
+```html
+<span
+  class="z-badge"
+  style="
+    --z-badge-bg: var(--color-purple-500);
+    --z-badge-bg-o: 8%;
+    --z-badge-color: var(--color-purple-800);
+    --z-badge-border: var(--color-purple-500);
+    --z-badge-border-o: 32%;
+    --z-badge-shadow: var(--shadow-xs);
+  "
+>
+  99+
+</span>
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -183,6 +681,25 @@
 - **Kind:** css
 - **Category:** navigation
 
+## Examples
+
+### Usage
+
+The Breadcrumb component consists of links, which are aligned side by side and separated by a divider. Add the `.z-breadcrumb` class to a `<ul>` element to define the component.
+
+```html
+<nav aria-label="Breadcrumb">
+  <ul class="z-breadcrumb">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Linked Category</a></li>
+    <li class="z-disabled"><a>Disabled Category</a></li>
+    <li>
+      <span aria-current="page">0build</span>
+    </li>
+  </ul>
+</nav>
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -223,6 +740,134 @@
 
 - **Kind:** css
 - **Category:** layout
+
+## Examples
+
+### Usage
+
+The Card component consists of the card itself, the card body and an optional card title. Typically, cards are arranged in grid columns.
+
+```html
+<div class="z-card z-card-body max-w-sm">
+  <h3 class="z-card-title">Default</h3>
+  <p class="mt" style="--mt: 4">
+    Lorem ipsum <a href="#">dolor</a> sit amet, consectetur adipiscing elit, sed
+    do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+  </p>
+</div>
+```
+
+### Style modifiers
+
+There are several style modifiers available. Just add one of the following classes to apply a different look.
+
+```html
+<div class="display-grid gap md:grid-cols" style="--gap: 4; --md-grid-cols: 2">
+  <div>
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Default</h3>
+      <p class="mt" style="--mt: 4">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+      </p>
+    </div>
+  </div>
+  <div>
+    <div class="z-card z-card-body z-card-primary">
+      <h3 class="z-card-title">Primary</h3>
+      <p class="mt" style="--mt: 4">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+      </p>
+    </div>
+  </div>
+  <div>
+    <div class="z-card z-card-body z-card-secondary">
+      <h3 class="z-card-title">Secondary</h3>
+      <p class="mt" style="--mt: 4">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+      </p>
+    </div>
+  </div>
+  <div>
+    <div class="z-card z-card-body z-card-success">
+      <h3 class="z-card-title">Success</h3>
+      <p class="mt" style="--mt: 4">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+      </p>
+    </div>
+  </div>
+  <div>
+    <div class="z-card z-card-body z-card-warning">
+      <h3 class="z-card-title">Warnng</h3>
+      <p class="mt" style="--mt: 4">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+      </p>
+    </div>
+  </div>
+  <div>
+    <div class="z-card z-card-body z-card-info">
+      <h3 class="z-card-title">Info</h3>
+      <p class="mt" style="--mt: 4">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+      </p>
+    </div>
+  </div>
+  <div>
+    <div class="z-card z-card-body z-card-danger">
+      <h3 class="z-card-title">Danger</h3>
+      <p class="mt" style="--mt: 4">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+      </p>
+    </div>
+  </div>
+</div>
+```
+
+### Header and footer
+
+You can also divide a card into header and footer — around the default body. Just add the `.z-card-header` or `.z-card-footer` class to a `<div>` element inside the card.
+
+```html
+<div class="z-card max-w-sm">
+  <div class="z-card-header">
+    <h3 class="z-card-title">Create project</h3>
+    <p class="mt color" style="--mt: 2; --color: var(--z-muted-f)">
+      Deploy your new project in one-click.
+    </p>
+  </div>
+  <div class="z-card-body">
+    <div class="">
+      <label class="z-form-label" for="name">Name</label>
+      <div class="z-form-controls mt" style="--mt: 2">
+        <input
+          class="z-input"
+          id="name"
+          type="text"
+          aria-describedby="name-help-block"
+          placeholder="Name"
+        />
+        <div id="name-help-block" class="z-form-help mt" style="--mt: 2">
+          The name of your project.
+        </div>
+      </div>
+    </div>
+
+    <div class="mt" style="--mt: 4">
+      <label class="z-form-label" for="framework">Framework</label>
+      <div class="z-form-controls mt" style="--mt: 2">
+        <select class="z-select" name="framework">
+          <option value="sveltekit">Sveltekit</option>
+          <option value="astro" selected>Astro</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="z-card-footer display-flex justify-between">
+    <button class="z-button z-button-default">Cancel</button>
+    <button class="z-button z-button-primary">Deploy</button>
+  </div>
+</div>
+```
 
 ## CSS Variables
 
@@ -286,6 +931,48 @@
 - **Kind:** css
 - **Category:** general
 
+## Examples
+
+### Usage
+
+To create a label, just add the `.z-label` class to an inline element like `<a>` or `<span>` element.
+
+```html
+<span class="z-label">Default</span>
+```
+
+### Style modifiers
+
+There are several style modifiers available. Just add one of the following classes to apply a different look.
+
+```html
+<span class="z-label">Default</span>
+<span class="z-label z-label-danger">Danger</span>
+<span class="z-label z-label-warning">Warning</span>
+<span class="z-label z-label-success">Success</span>
+<span class="z-label z-label-info">Info</span>
+```
+
+### Customization
+
+You can use CSS variables to customize this component in any way you prefer.
+
+```html
+<span
+  class="z-label"
+  style="
+    --z-label-bg: var(--color-purple-500);
+    --z-label-bg-o: 8%;
+    --z-label-color: var(--color-purple-800);
+    --z-label-border: var(--color-purple-500);
+    --z-label-border-o: 32%;
+    --z-label-shadow: var(--shadow-xs);
+  "
+>
+  Custom
+</span>
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -336,6 +1023,36 @@
 - **Kind:** css
 - **Category:** layout
 
+## Examples
+
+### Usage
+
+Add `.z-hr` to an `<hr>` element to create a full-width horizontal rule between sections.
+
+```html
+<p>First section of content above the divider.</p>
+
+<hr class="z-hr" />
+
+<p>Second section of content separated by a horizontal rule.</p>
+```
+
+### Small divider
+
+Add `.z-divider-small` to draw a short centered horizontal divider (`100px` wide by default).
+
+```html
+<hr class="z-divider-small" />
+```
+
+### Vertical divider
+
+Add `.z-divider-vertical` to draw a vertical divider (`100px` tall by default).
+
+```html
+<hr class="z-divider-vertical" />
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -383,6 +1100,70 @@
 - **Kind:** css
 - **Category:** general
 
+## Examples
+
+### Usage
+
+To apply this component, add the `.z-link` class to an `<a>` element.
+
+```html
+<a class="z-link" href="#">Link</a>
+```
+
+### Muted modifier
+
+If you want the link to apply a muted style instead, just add the `.z-link-muted` class to the anchor element. You can also add the class to a parent element, and it will be applied to all `<a>` elements inside it.
+
+```html
+<a class="z-link-muted" href="#">Link</a>
+
+<p class="z-link-muted mt" style="--mt: 4">
+  Lorem ipsum <a href="#">dolor sit</a> amet, consectetur adipiscing elit, sed
+  do <a href="#">eiusmod</a> tempor incididunt ut
+  <a href="#">labore et</a> dolore magna aliqua.
+</p>
+```
+
+### Text modifier
+
+To make a link appear like body text and apply a hover effect, add the `.z-link-text` class to the anchor element. You can also add the class to a parent element, and it will be applied to all `<a>` elements inside it.
+
+```html
+<ul class="z-link-text z-list">
+  <li><a href="#">Link</a></li>
+  <li><a href="#">Link</a></li>
+  <li><a href="#">Link</a></li>
+</ul>
+```
+
+### Reset modifier
+
+To reset a link's color, so that it inherits the color from its parent, add the `.z-link-reset` class. There won't be any hover effect at all.
+
+```html
+<a class="z-link-reset" href="#">Link</a>
+
+<h3 class="z-h3">
+  <a class="z-link-reset" href="#">Heading</a>
+</h3>
+```
+
+### Toggle
+
+To use an anchor as a parent element and apply the link style on one of its child elements, just add the `.z-link-toggle` class to the parent element and one of the `.z-link-*` classes to the child element. For instance, you can link the whole card and still have the hover effect on the heading.
+
+```html
+<a href class="z-card z-card-body z-link-toggle display-block max-w-sm">
+  <h3 class="z-card-title">
+    <span class="z-link-text">Heading</span>
+  </h3>
+  <p class="mt" style="--mt: 4">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua.
+  </p>
+</a>
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -422,6 +1203,100 @@
 
 - **Kind:** css
 - **Category:** general
+
+## Examples
+
+### Usage
+
+To apply this component, add the `.z-list` class to an unordered or ordered list. The list will now display without any spacing or list-style.
+
+```html
+<ul class="z-list">
+  <li>List item 1</li>
+  <li>List item 2</li>
+  <li>List item 3</li>
+</ul>
+```
+
+### Style type modifiers
+
+Add one of the following classes to set the marker of a list item.
+
+```html
+<div
+  class="display-grid grid-cols gap sm:grid-cols md:grid-cols"
+  style="--grid-cols: 2; --gap: 4; --sm-grid-cols: 3; --md-grid-cols: 5"
+>
+  <div>
+    <h4 class="z-h4">Disc</h4>
+    <ul class="z-list z-list-disc mt" style="--mt: 4">
+      <li>List item 1</li>
+      <li>List item 2</li>
+      <li>List item 3</li>
+    </ul>
+  </div>
+
+  <div>
+    <h4 class="z-h4">Circle</h4>
+    <ul class="z-list z-list-circle mt" style="--mt: 4">
+      <li>List item 1</li>
+      <li>List item 2</li>
+      <li>List item 3</li>
+    </ul>
+  </div>
+
+  <div>
+    <h4 class="z-h4">Square</h4>
+    <ul class="z-list z-list-square mt" style="--mt: 4">
+      <li>List item 1</li>
+      <li>List item 2</li>
+      <li>List item 3</li>
+    </ul>
+  </div>
+
+  <div>
+    <h4 class="z-h4">Decimal</h4>
+    <ul class="z-list z-list-decimal mt" style="--mt: 4">
+      <li>List item 1</li>
+      <li>List item 2</li>
+      <li>List item 3</li>
+    </ul>
+  </div>
+
+  <div>
+    <h4 class="z-h4">Hyphen</h4>
+    <ul class="z-list z-list-hyphen mt" style="--mt: 4">
+      <li>List item 1</li>
+      <li>List item 2</li>
+      <li>List item 3</li>
+    </ul>
+  </div>
+</div>
+```
+
+### Divider modifier
+
+Add the `.z-list-divider` class to separate list items with lines.
+
+```html
+<ul class="z-list z-list-divider">
+  <li>List item 1</li>
+  <li>List item 2</li>
+  <li>List item 3</li>
+</ul>
+```
+
+### Striped modifier
+
+Add zebra-striping to a list using the `.z-list-striped` class.
+
+```html
+<ul class="z-list z-list-striped">
+  <li>List item 1</li>
+  <li>List item 2</li>
+  <li>List item 3</li>
+</ul>
+```
 
 ## CSS Variables
 
@@ -487,6 +1362,35 @@
 - **Kind:** css
 - **Category:** feedback
 
+## Examples
+
+### Usage
+
+To apply this component, add the `.z-progress` class to a `<progress>` element.
+
+```html
+<progress
+  id="js-progressbar"
+  class="z-progress"
+  value="10"
+  max="100"
+></progress>
+
+<script>
+  const bar = document.getElementById('js-progressbar');
+  const animate = setInterval(() => {
+    if (!bar) {
+      clearInterval(animate);
+      return;
+    }
+    bar.value += 10;
+    if (bar.value >= bar.max) {
+      clearInterval(animate);
+    }
+  }, 1000);
+</script>
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -530,6 +1434,533 @@
 
 - **Kind:** css
 - **Category:** data
+
+## Examples
+
+### Usage
+
+To apply this component, add the `.z-table` class to a `<table>` element.
+
+```html
+<table class="z-table">
+  <caption>
+    Table Caption
+  </caption>
+  <thead>
+    <tr>
+      <th>Table Heading</th>
+      <th>Table Heading</th>
+      <th>Table Heading</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td>Table Footer</td>
+      <td>Table Footer</td>
+      <td>Table Footer</td>
+    </tr>
+  </tfoot>
+</table>
+```
+
+### Divider modifier
+
+Add the `.z-table-divider` class to display a divider between table rows.
+
+```html
+<table class="z-table z-table-divider">
+  <thead>
+    <tr>
+      <th>Table Heading</th>
+      <th>Table Heading</th>
+      <th>Table Heading</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+### Striped modifier
+
+Add zebra-striping to a table by adding the `.z-table-striped` class.
+
+```html
+<table class="z-table z-table-striped">
+  <thead>
+    <tr>
+      <th>Table Heading</th>
+      <th>Table Heading</th>
+      <th>Table Heading</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+### Hover modifier
+
+Add the `.z-table-hover` class to display a hover state on table rows.
+
+```html
+<table class="z-table z-table-divider z-table-hover">
+  <thead>
+    <tr>
+      <th>Table Heading</th>
+      <th>Table Heading</th>
+      <th>Table Heading</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+### Size modifiers
+
+Add the `.z-table-small` or `.z-table-large` class to a table to make it smaller or larger.
+
+```html
+<table class="z-table-sm z-table z-table-divider">
+  <thead>
+    <tr>
+      <th>Table Heading</th>
+      <th>Table Heading</th>
+      <th>Table Heading</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="z-table-large z-table z-table-divider mt" style="--mt: 4">
+  <thead>
+    <tr>
+      <th>Table Heading</th>
+      <th>Table Heading</th>
+      <th>Table Heading</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+### Justify modifier
+
+To remove the outer padding of the first and last columns so that they are flush with the table, add the `.z-table-justify` class.
+
+```html
+<table class="z-table z-table-divider z-table-justify">
+  <thead>
+    <tr>
+      <th class="w" style="--w: 40">Table Heading</th>
+      <th>Table Heading</th>
+      <th>Table Heading</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Table Data</td>
+      <td>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+        tempor incididunt ut labore et dolore magna aliqua.
+      </td>
+      <td>
+        <button class="z-button z-button-default" type="button">Button</button>
+      </td>
+    </tr>
+    <tr>
+      <td>Table Data</td>
+      <td>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+        tempor incididunt ut labore et dolore magna aliqua.
+      </td>
+      <td>
+        <button class="z-button z-button-default" type="button">Button</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+```
+
+### Alignment modifier
+
+To vertically center table content, just add the `.z-table-middle` class. You can also apply the class to `<tr>` or `<td>` elements for a more specific selection.
+
+```html
+<table class="z-table z-table-middle z-table-divider">
+  <thead>
+    <tr>
+      <th class="w" style="--w: 40">Table Heading</th>
+      <th>Table Heading</th>
+      <th>Table Heading</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Table Data</td>
+      <td>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+        tempor incididunt ut labore et dolore magna aliqua.
+      </td>
+      <td>
+        <button class="z-button z-button-default" type="button">Button</button>
+      </td>
+    </tr>
+    <tr>
+      <td>Table Data</td>
+      <td>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+        tempor incididunt ut labore et dolore magna aliqua.
+      </td>
+      <td>
+        <button class="z-button z-button-default" type="button">Button</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+```
+
+### Responsive table
+
+If your table happens to be wider than its container element or would eventually get too big on a specific viewport width, just wrap it inside a `<div>` element and add the `.z-overflow-auto` class. This creates a container that provides a horizontal scrollbar whenever the elements inside it are wider than the container itself.
+
+```html
+<div class="z-overflow-auto">
+  <table class="z-table-small z-table z-table-divider">
+    <thead>
+      <tr>
+        <th>Table Heading</th>
+        <th>Table Heading</th>
+        <th>Table Heading</th>
+        <th>Table Heading</th>
+        <th>Table Heading</th>
+        <th>Table Heading</th>
+        <th>Table Heading</th>
+        <th>Table Heading</th>
+        <th>Table Heading</th>
+        <th>Table Heading</th>
+        <th>Table Heading</th>
+        <th>Table Heading</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+      </tr>
+      <tr>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+      </tr>
+      <tr>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+        <td>Table Data</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+```html
+<table
+  class="z-table z-table-divider z-table-responsive z-table-responsive-stack"
+>
+  <thead>
+    <tr>
+      <th>Table Heading</th>
+      <th>Table Heading</th>
+      <th>Table Heading</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Product Name">Table Data</td>
+      <td data-label="Product Name">Table Data</td>
+      <td data-label="Product Name">Table Data</td>
+    </tr>
+    <tr>
+      <td data-label="Product Name">Table Data</td>
+      <td data-label="Product Name">Table Data</td>
+      <td data-label="Product Name">Table Data</td>
+    </tr>
+    <tr>
+      <td data-label="Product Name">Table Data</td>
+      <td data-label="Product Name">Table Data</td>
+      <td data-label="Product Name">Table Data</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+### Column width modifier
+
+To modify the column width or content, you can use one of the following classes. You just need to add this class to one of the column cells.
+
+```html
+<table class="z-table z-table-divider">
+  <thead>
+    <tr>
+      <th class="z-table-shrink">Shrink</th>
+      <th class="z-table-expand">Expand</th>
+      <th class="w" style="--w: 40">Width Small</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+    <tr>
+      <td>Table Data</td>
+      <td>Table Data</td>
+      <td>Table Data</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+### Utilities
+
+To optimize the display of table cells and their specific content, you can add one of the following classes.
+
+```html
+<div class="z-overflow-auto">
+  <table class="z-table z-table-middle z-table-divider z-table-hover">
+    <thead>
+      <tr>
+        <th class="z-table-shrink"></th>
+        <th class="z-table-shrink">Preserve</th>
+        <th class="z-table-expand">Expand + Link</th>
+        <th class="w" style="--w: 40">Truncate</th>
+        <th class="z-table-shrink text-nowrap">Shrink + Nowrap</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <input class="z-checkbox" type="checkbox" aria-label="Checkbox" />
+        </td>
+        <td>
+          <img
+            class="z-preserve-width rounded-full"
+            src="https://i.pravatar.cc/150?img=12"
+            width="40"
+            height="40"
+            alt=""
+          />
+        </td>
+        <td class="z-table-link">
+          <a class="z-link-reset" href=""
+            >Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor.</a
+          >
+        </td>
+        <td class="z-text-truncate">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+          eiusmod tempor.
+        </td>
+        <td class="text-nowrap">Lorem ipsum dolor</td>
+      </tr>
+      <tr>
+        <td>
+          <input class="z-checkbox" type="checkbox" aria-label="Checkbox" />
+        </td>
+        <td>
+          <img
+            class="z-preserve-width rounded-full"
+            src="https://i.pravatar.cc/150?img=12"
+            width="40"
+            height="40"
+            alt=""
+          />
+        </td>
+        <td class="z-table-link">
+          <a class="z-link-reset" href=""
+            >Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor.</a
+          >
+        </td>
+        <td class="z-text-truncate">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+          eiusmod tempor.
+        </td>
+        <td class="text-nowrap">Lorem ipsum dolor</td>
+      </tr>
+      <tr>
+        <td>
+          <input class="z-checkbox" type="checkbox" aria-label="Checkbox" />
+        </td>
+        <td>
+          <img
+            class="z-preserve-width rounded-full"
+            src="https://i.pravatar.cc/150?img=12"
+            width="40"
+            height="40"
+            alt=""
+          />
+        </td>
+        <td class="z-table-link">
+          <a class="z-link-reset" href=""
+            >Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor.</a
+          >
+        </td>
+        <td class="z-text-truncate">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+          eiusmod tempor.
+        </td>
+        <td class="text-nowrap">Lorem ipsum dolor</td>
+      </tr>
+      <tr>
+        <td>
+          <input class="z-checkbox" type="checkbox" aria-label="Checkbox" />
+        </td>
+        <td>
+          <img
+            class="z-preserve-width rounded-full"
+            src="https://i.pravatar.cc/150?img=12"
+            width="40"
+            height="40"
+            alt=""
+          />
+        </td>
+        <td class="z-table-link">
+          <a class="z-link-reset" href=""
+            >Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor.</a
+          >
+        </td>
+        <td class="z-text-truncate">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+          eiusmod tempor.
+        </td>
+        <td class="text-nowrap">Lorem ipsum dolor</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
 
 ## CSS Variables
 
@@ -604,6 +2035,165 @@
 - **Kind:** css
 - **Category:** navigation
 
+## Examples
+
+### Usage
+
+Wrap a `.z-tab` list in `<z-switcher no-connect>` to render interactive tabs with keyboard navigation and the sliding indicator.
+
+```html
+<z-switcher no-connect>
+  <ul class="z-tab">
+    <li class="z-active"><a href="#">Left</a></li>
+    <li><a href="#">Item</a></li>
+    <li><a href="#">Item</a></li>
+    <li class="z-disabled"><a href="#" tabindex="-1">Disabled</a></li>
+  </ul>
+</z-switcher>
+```
+
+### Alternative layout
+
+Use the `.z-tab-alt` class for the alternative layout.
+
+```html
+<z-switcher no-connect>
+  <ul class="z-tab-alt">
+    <li class="z-active"><a href="#">Account</a></li>
+    <li><a href="#">Password</a></li>
+  </ul>
+</z-switcher>
+```
+
+### Bottom modifier
+
+Add the `.z-tab-bottom` class to flip tab items to the bottom.
+
+```html
+<z-switcher no-connect>
+  <ul class="z-tab z-tab-bottom">
+    <li class="z-active"><a href="#">Left</a></li>
+    <li><a href="#">Item</a></li>
+    <li><a href="#">Item</a></li>
+  </ul>
+</z-switcher>
+```
+
+### Left/Right modifiers
+
+Add `.z-tab-left` or `.z-tab-right` to align tabs vertically on the left or right, and pass `media="sm"` to `<z-switcher>` to switch back to horizontal on narrower viewports.
+
+```html
+<div class="display-grid grid-cols gap" style="--grid-cols: 2; --gap: 4">
+  <z-switcher no-connect>
+    <ul class="z-tab z-tab-left flex-col">
+      <li class="z-active"><a class="py" style="--py: 2" href="#">Left</a></li>
+      <li><a class="py" style="--py: 2" href="#">Item</a></li>
+      <li><a class="py" style="--py: 2" href="#">Item</a></li>
+    </ul>
+  </z-switcher>
+
+  <z-switcher no-connect>
+    <ul class="z-tab z-tab-right">
+      <li class="z-active">
+        <a class="px py" style="--px: 4; --py: 2" href="#">Right</a>
+      </li>
+      <li><a class="px py" style="--px: 4; --py: 2" href="#">Item</a></li>
+      <li><a class="px py" style="--px: 4; --py: 2" href="#">Item</a></li>
+    </ul>
+  </z-switcher>
+</div>
+```
+
+```html
+<z-switcher no-connect media="sm">
+  <ul class="z-tab z-tab-left">
+    <li class="z-active"><a href="#">Left</a></li>
+    <li><a href="#">Item</a></li>
+    <li><a href="#">Item</a></li>
+  </ul>
+</z-switcher>
+```
+
+### Alignment
+
+You can combine tabs with the utility classes to modify the alignment of the navigations.
+
+```html
+<div>
+  <z-switcher no-connect>
+    <ul class="z-tab">
+      <li class="z-active"><a href="#">Left</a></li>
+      <li><a href="#">Item</a></li>
+      <li><a href="#">Item</a></li>
+    </ul>
+  </z-switcher>
+</div>
+
+<div class="mt" style="--mt: 4">
+  <z-switcher no-connect>
+    <ul class="z-tab justify-center">
+      <li class="z-active"><a href="#">Center</a></li>
+      <li><a href="#">Item</a></li>
+      <li><a href="#">Item</a></li>
+    </ul>
+  </z-switcher>
+</div>
+
+<div class="mt" style="--mt: 4">
+  <z-switcher no-connect>
+    <ul class="z-tab justify-end">
+      <li class="z-active"><a href="#">Right</a></li>
+      <li><a href="#">Item</a></li>
+      <li><a href="#">Item</a></li>
+    </ul>
+  </z-switcher>
+</div>
+
+<div class="mt" style="--mt: 4">
+  <z-switcher no-connect>
+    <ul class="z-tab justify-between">
+      <li class="z-active"><a href="#">Justify</a></li>
+      <li><a href="#">Item</a></li>
+      <li><a href="#">Item</a></li>
+      <li><a href="#">Item</a></li>
+    </ul>
+  </z-switcher>
+</div>
+```
+
+### Tabs and dropdown
+
+Combine `.z-tab` with `<z-drop dropdown>` to trigger a dropdown menu from a tab item.
+
+```html
+<z-switcher no-connect>
+  <ul class="z-tab">
+    <li class="z-active"><a href="#">Active</a></li>
+    <li><a href="#">Item</a></li>
+    <li data-switcher-ignore>
+      <a href="#">
+        <span class="mr" style="--mr: 2">More</span>
+        <z-icon icon="chevron-down"></z-icon>
+      </a>
+      <z-drop dropdown>
+        <template data-fn="template">
+          <ul class="z-nav z-dropdown-nav">
+            <li class="z-active"><a href="#">Active</a></li>
+            <li><a href="#">Item</a></li>
+            <li class="z-nav-header">Header</li>
+            <li><a href="#">Item</a></li>
+            <li><a href="#">Item</a></li>
+            <li class="z-nav-divider"></li>
+            <li><a href="#">Item</a></li>
+          </ul>
+        </template>
+      </z-drop>
+    </li>
+  </ul>
+</z-switcher>
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -673,6 +2263,572 @@
 
 - **Kind:** css
 - **Category:** inputs
+
+## Examples
+
+### Usage
+
+Add one of the following classes to form controls inside a `<form>` element to define them.
+
+```html
+<form>
+  <fieldset class="z-fieldset space-y" style="--space-y: 4">
+    <div class="">
+      <input
+        class="z-input"
+        type="text"
+        placeholder="Input"
+        aria-label="Input"
+      />
+    </div>
+
+    <div class="">
+      <select class="z-select" aria-label="Select">
+        <option>Option 01</option>
+        <option>Option 02</option>
+      </select>
+    </div>
+
+    <div class="">
+      <textarea
+        class="z-textarea"
+        rows="5"
+        placeholder="Textarea"
+        aria-label="Textarea"
+      ></textarea>
+    </div>
+
+    <div class="">
+      <label class="mr" style="--mr: 2">
+        <input
+          class="z-radio mr"
+          style="--mr: 1"
+          type="radio"
+          name="radio2"
+          checked
+        />
+        Option 1
+      </label>
+      <label>
+        <input class="z-radio mr" style="--mr: 1" type="radio" name="radio2" />
+        Option 2
+      </label>
+    </div>
+
+    <div class="">
+      <label class="mr" style="--mr: 2">
+        <input class="z-checkbox mr" style="--mr: 1" type="checkbox" checked />
+        Option 1
+      </label>
+      <label
+        ><input class="z-checkbox mr" style="--mr: 1" type="checkbox" /> Option
+        2</label
+      >
+    </div>
+
+    <div class="">
+      <input
+        class="z-range"
+        type="range"
+        value="2"
+        min="0"
+        max="10"
+        step="0.1"
+        aria-label="Range"
+      />
+    </div>
+  </fieldset>
+</form>
+```
+
+### Destructive modifier
+
+Add the `.z-form-danger` class to an `<input>`, `<select>` or `<textarea>` element to notify the user that the value is not validated.
+
+```html
+<div>
+  <input
+    class="z-input z-form-danger"
+    type="text"
+    placeholder="form-danger"
+    aria-label="form-danger"
+    value="form-danger"
+  />
+</div>
+
+<div class="mt" style="--mt: 4">
+  <input
+    class="z-input"
+    type="text"
+    placeholder="disabled"
+    aria-label="disabled"
+    value="disabled"
+    disabled
+  />
+</div>
+```
+
+### Size modifiers
+
+There are several size modifiers available. Just add one of the following classes to make the form smaller or larger.
+
+```html
+<form>
+  <div class="">
+    <input
+      class="z-input z-form-xsmall"
+      type="text"
+      placeholder="xs"
+      aria-label="xs"
+    />
+  </div>
+
+  <div class="mt" style="--mt: 4">
+    <input
+      class="z-input z-form-small"
+      type="text"
+      placeholder="sm"
+      aria-label="sm"
+    />
+  </div>
+
+  <div class="mt" style="--mt: 4">
+    <input
+      class="z-input z-form-medium"
+      type="text"
+      placeholder="md"
+      aria-label="md"
+    />
+  </div>
+
+  <div class="mt" style="--mt: 4">
+    <input
+      class="z-input z-form-large"
+      type="text"
+      placeholder="lg"
+      aria-label="lg"
+    />
+  </div>
+</form>
+```
+
+### Width modifiers
+
+You can use utility classes alongside form classes and the it will follow its width.
+
+```html
+<div class="space-y" style="--space-y: 4">
+  <div class="w" style="--w: 40">
+    <input class="z-input" type="text" placeholder="10rem" />
+  </div>
+  <div class="[w]" style="--w: 50%">
+    <input class="z-input" type="text" placeholder="50%" />
+  </div>
+  <div class="w-full">
+    <input class="z-input" type="text" placeholder="100%" />
+  </div>
+</div>
+```
+
+### Blank modifier
+
+Add the `.z-form-blank` class to minimize the styling of form controls.
+
+```html
+<form>
+  <input class="z-input z-form-blank" type="text" placeholder="Form blank" />
+</form>
+```
+
+### Layout
+
+Define labels and controls and apply a stacked layout to form elements. Layout modifiers can be added to any parent element like the `<fieldset>` element.
+
+```html
+<form class="z-form-stacked space-y" style="--space-y: 4">
+  <div class="">
+    <label class="z-form-label z-form-label-required" for="form-stacked-text">
+      Text
+    </label>
+    <div class="z-form-controls">
+      <input
+        class="z-input"
+        id="form-stacked-text"
+        type="text"
+        placeholder="Some text"
+      />
+    </div>
+  </div>
+
+  <div class="">
+    <label class="z-form-label" for="form-stacked-select">Select</label>
+    <div class="z-form-controls">
+      <select class="z-select" id="form-stacked-select">
+        <option>Option 01</option>
+        <option>Option 02</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="">
+    <div class="z-form-label">Radio</div>
+    <div class="z-form-controls">
+      <label class="mr" style="--mr: 2">
+        <input class="z-radio mr" style="--mr: 1" type="radio" name="radio1" />
+        Option 01
+      </label>
+      <label>
+        <input class="z-radio mr" style="--mr: 1" type="radio" name="radio1" />
+        Option 02
+      </label>
+    </div>
+  </div>
+</form>
+```
+
+### Form and icons
+
+You use an icon from the Icon component inside a form. Add the `.z-form-icon` class to a `<span>` element.
+
+```html
+<form class="space-y" style="--space-y: 4">
+  <div class="">
+    <div class="z-inline">
+      <span class="z-form-icon">
+        <z-icon icon="user"></z-icon>
+      </span>
+      <input class="z-input" type="text" aria-label="Not clickable icon" />
+    </div>
+  </div>
+
+  <div class="">
+    <div class="z-inline">
+      <span class="z-form-icon z-form-icon-flip">
+        <z-icon icon="user"></z-icon>
+      </span>
+      <input class="z-input" type="text" aria-label="Not clickable icon" />
+    </div>
+  </div>
+</form>
+```
+
+```html
+<form class="space-y" style="--space-y: 4">
+  <div class="">
+    <div class="z-inline">
+      <a class="z-form-icon" href="#">
+        <z-icon icon="file-pen-line"></z-icon>
+      </a>
+      <input class="z-input" type="text" aria-label="Clickable icon" />
+    </div>
+  </div>
+
+  <div class="">
+    <div class="z-inline">
+      <a class="z-form-icon z-form-icon-flip" href="#">
+        <z-icon icon="link"></z-icon>
+      </a>
+      <input class="z-input" type="text" aria-label="Clickable icon" />
+    </div>
+  </div>
+</form>
+```
+
+### Help block
+
+Form text can be created using `.z-form-help` and should be explicitly associated with the form control it relates to using the `aria-describedby` attribute. This will ensure that assistive technologies—such as screen readers—will announce this form text when the user focuses or enters the control.
+
+```html
+<div class="space-y" style="--space-y: 2">
+  <label for="name" class="z-form-label">Name</label>
+  <input
+    type="text"
+    id="name"
+    class="z-input"
+    aria-describedby="name-help-block"
+    placeholder="Name"
+  />
+  <div class="z-form-help" id="name-help-block">
+    This is your public display name. It can be your real name or a pseudonym.
+    You can only change this once every 30 days.
+  </div>
+</div>
+```
+
+### Toggle Switch
+
+Use the following toggle switch component to ask for a yes or no type of input from your users without the use of JavaScript. You can also add the the `.z-toggle-switch-danger` modifier to apply a danger style.
+
+```html
+<div class="display-flex items-center space-x" style="--space-x: 2">
+  <input
+    class="z-toggle-switch z-toggle-switch-primary"
+    id="toggle-switch"
+    type="checkbox"
+  />
+  <label class="z-form-label" for="toggle-switch">Toggle me</label>
+</div>
+
+<div class="mt display-flex items-center space-x" style="--mt: 4; --space-x: 2">
+  <input
+    class="z-toggle-switch z-toggle-switch-primary"
+    checked
+    id="toggle-checked"
+    type="checkbox"
+  />
+  <label class="z-form-label" for="toggle-checked">Checked toggle</label>
+</div>
+
+<div class="mt display-flex items-center space-x" style="--mt: 4; --space-x: 2">
+  <input
+    class="z-toggle-switch z-toggle-switch-primary"
+    disabled
+    id="toggle-disabled"
+    type="checkbox"
+  />
+  <label class="z-form-label" for="toggle-disabled">Disabled toggle</label>
+</div>
+
+<div class="mt display-flex items-center space-x" style="--mt: 4; --space-x: 2">
+  <input
+    class="z-toggle-switch z-toggle-switch-primary"
+    checked
+    disabled
+    id="toggle-disabled-checked"
+    type="checkbox"
+  />
+  <label class="z-form-label" for="toggle-disabled-checked"
+    >Disabled checked toggle</label
+  >
+</div>
+
+<div class="mt display-flex items-center space-x" style="--mt: 4; --space-x: 2">
+  <input
+    class="z-toggle-switch z-toggle-switch-danger"
+    checked
+    id="toggle-checked"
+    type="checkbox"
+  />
+  <label class="z-form-label" for="toggle-checked">Danger</label>
+</div>
+```
+
+### Radio card
+
+Radio card provides styled selectable card labels for radio button groups.
+
+```html
+<fieldset class="z-fieldset" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; border: 0; padding: 0;">
+  <label class="z-radio-card">
+    <div class="z-radio-card-control">
+      <input type="radio" class="z-radio" name="story-type" value="one-shot" checked />
+    </div>
+    <div class="z-radio-card-body">
+      <div class="z-radio-card-label">One-shot</div>
+      <div class="z-radio-card-description">A single, complete story</div>
+    </div>
+  </label>
+  <label class="z-radio-card">
+    <div class="z-radio-card-control">
+      <input type="radio" class="z-radio" name="story-type" value="series" />
+    </div>
+    <div class="z-radio-card-body">
+      <div class="z-radio-card-label">Series</div>
+      <div class="z-radio-card-description">Written chapter by chapter</div>
+    </div>
+  </label>
+</fieldset>
+```
+
+```html
+<div style="display: grid; gap: 0.5rem;">
+  <label class="z-radio-card z-form-xsmall">
+    <div class="z-radio-card-control">
+      <input type="radio" class="z-radio" name="size-demo" value="xsmall" checked />
+    </div>
+    <div class="z-radio-card-body">
+      <div class="z-radio-card-label">Extra small</div>
+      <div class="z-radio-card-description">Compact card</div>
+    </div>
+  </label>
+  <label class="z-radio-card z-form-large">
+    <div class="z-radio-card-control">
+      <input type="radio" class="z-radio" name="size-demo" value="large" />
+    </div>
+    <div class="z-radio-card-body">
+      <div class="z-radio-card-label">Large</div>
+      <div class="z-radio-card-description">Spacious card</div>
+    </div>
+  </label>
+</div>
+```
+
+```html
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+  <label class="z-radio-card z-form-danger">
+    <div class="z-radio-card-control">
+      <input type="radio" class="z-radio" name="danger-demo" value="one-shot" checked />
+    </div>
+    <div class="z-radio-card-body">
+      <div class="z-radio-card-label">One-shot</div>
+      <div class="z-radio-card-description">A single, complete story</div>
+    </div>
+  </label>
+  <label class="z-radio-card z-form-danger">
+    <div class="z-radio-card-control">
+      <input type="radio" class="z-radio" name="danger-demo" value="series" />
+    </div>
+    <div class="z-radio-card-body">
+      <div class="z-radio-card-label">Series</div>
+      <div class="z-radio-card-description">Written chapter by chapter</div>
+    </div>
+  </label>
+</div>
+```
+
+```html
+<label class="z-radio-card">
+  <div class="z-radio-card-control">
+    <input type="radio" class="z-radio" name="story-type" value="series" disabled />
+  </div>
+  <div class="z-radio-card-body">
+    <div class="z-radio-card-label">Series</div>
+    <div class="z-radio-card-description">Written chapter by chapter</div>
+  </div>
+</label>
+```
+
+```html
+<label class="z-radio-card">
+  <div class="z-radio-card-control">
+    <input type="radio" class="z-radio" name="disabled-demo" value="series" disabled />
+  </div>
+  <div class="z-radio-card-body">
+    <div class="z-radio-card-label">Series</div>
+    <div class="z-radio-card-description">Written chapter by chapter</div>
+  </div>
+</label>
+```
+
+### Toggle field
+
+Toggle field pairs labels, descriptions, and controls inside clickable bordered rows.
+
+```html
+<label class="z-toggle-field">
+  <div class="z-toggle-field-body">
+    <div class="z-toggle-field-label" id="published-label">Publish now</div>
+    <div class="z-toggle-field-description" id="published-help">
+      Make your page live and accessible to everyone.
+    </div>
+  </div>
+  <div class="z-toggle-field-control">
+    <input type="hidden" name="published" value="0" />
+    <input
+      class="z-toggle-switch z-toggle-switch-primary"
+      name="published"
+      type="checkbox"
+      value="1"
+      role="switch"
+      aria-labelledby="published-label"
+      aria-describedby="published-help"
+      checked
+    />
+  </div>
+</label>
+```
+
+```html
+<label class="z-toggle-field">
+  <div class="z-toggle-field-body">
+    <div class="z-toggle-field-label" id="published-label">Publish now</div>
+    <div class="z-toggle-field-description" id="published-help">
+      Make your page live and accessible to everyone.
+    </div>
+  </div>
+  <div class="z-toggle-field-control">
+    <input type="hidden" name="published" value="0" />
+    <input
+      class="z-toggle-switch z-toggle-switch-primary"
+      name="published"
+      type="checkbox"
+      value="1"
+      role="switch"
+      aria-labelledby="published-label"
+      aria-describedby="published-help"
+      checked
+    />
+  </div>
+</label>
+```
+
+```html
+<label class="z-toggle-field">
+  <div class="z-toggle-field-body">
+    <div class="z-toggle-field-label" id="featured-label">Featured</div>
+  </div>
+  <div class="z-toggle-field-control">
+    <input
+      class="z-toggle-switch z-toggle-switch-primary"
+      type="checkbox"
+      role="switch"
+      aria-labelledby="featured-label"
+    />
+  </div>
+</label>
+```
+
+```html
+<label class="z-toggle-field">
+  <div class="z-toggle-field-body">
+    <div class="z-toggle-field-label" id="featured-label">Featured</div>
+  </div>
+  <div class="z-toggle-field-control">
+    <input
+      class="z-toggle-switch z-toggle-switch-primary"
+      type="checkbox"
+      role="switch"
+      aria-labelledby="featured-label"
+    />
+  </div>
+</label>
+```
+
+```html
+<label class="z-toggle-field">
+  <div class="z-toggle-field-body">
+    <div class="z-toggle-field-label" id="locked-label">Publish now</div>
+    <div class="z-toggle-field-description">Publishing is locked for this page.</div>
+  </div>
+  <div class="z-toggle-field-control">
+    <input
+      class="z-toggle-switch z-toggle-switch-primary"
+      type="checkbox"
+      role="switch"
+      aria-labelledby="locked-label"
+      disabled
+    />
+  </div>
+</label>
+```
+
+```html
+<label class="z-toggle-field">
+  <div class="z-toggle-field-body">
+    <div class="z-toggle-field-label" id="locked-label">Publish now</div>
+    <div class="z-toggle-field-description">Publishing is locked for this page.</div>
+  </div>
+  <div class="z-toggle-field-control">
+    <input
+      class="z-toggle-switch z-toggle-switch-primary"
+      type="checkbox"
+      role="switch"
+      aria-labelledby="locked-label"
+      disabled
+    />
+  </div>
+</label>
+```
 
 ## CSS Variables
 
@@ -803,6 +2959,147 @@
 - **Kind:** css
 - **Category:** feedback
 
+## Examples
+
+### Usage
+
+Apply the `.z-alert` class to a block element to display an alert message.
+
+```html
+<div class="z-alert">
+  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+  incididunt ut labore et dolore magna aliqua.
+</div>
+```
+
+### Close button
+
+Add `.z-alert-close` and `data-close` to a `<button>` or `<a>` element inside the alert box to make it dismissible.
+
+```html
+<div class="z-alert">
+  <button class="z-alert-close" type="button" data-close aria-label="Close">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+  </button>
+  <div class="z-alert-title">Notice</div>
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua.
+  </p>
+</div>
+```
+
+### Style modifiers
+
+Add a color modifier class such as `.z-alert-danger`, `.z-alert-warning`, `.z-alert-success`, or `.z-alert-info` to customize the alert appearance.
+
+```html
+<div class="z-alert z-alert-danger">
+  <button class="z-alert-close" type="button" data-close aria-label="Close">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+  </button>
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt.
+  </p>
+</div>
+
+<div class="z-alert z-alert-warning mt" style="--mt: 4">
+  <button class="z-alert-close" type="button" data-close aria-label="Close">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+  </button>
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt.
+  </p>
+</div>
+
+<div class="z-alert z-alert-success mt" style="--mt: 4">
+  <button class="z-alert-close" type="button" data-close aria-label="Close">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+  </button>
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt.
+  </p>
+</div>
+
+<div class="z-alert z-alert-info mt" style="--mt: 4">
+  <button class="z-alert-close" type="button" data-close aria-label="Close">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+  </button>
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt.
+  </p>
+</div>
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -873,6 +3170,170 @@
 
 - **Kind:** css
 - **Category:** feedback
+
+## Examples
+
+### Usage
+
+Call `zToast.message()` with a string or options object (`title` and `description`). The toaster container is created on demand with no wrapper markup required.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.message('Event has been created')"
+  >
+    Show Toast
+  </button>
+  <button
+    class="z-button z-button-primary"
+    type="button"
+    onclick="window.zToast.message('Changes saved', { description: 'Your profile has been updated.' })"
+  >
+    Toast with Description
+  </button>
+</div>
+```
+
+### Status
+
+Use `zToast.success()`, `zToast.info()`, `zToast.warning()`, `zToast.danger()`, or persistent `zToast.loading()`, and enable `richColors: true` to tint the entire surface.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.success('Saved successfully')"
+  >
+    Success
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.info('New update available')"
+  >
+    Info
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.warning('Storage almost full')"
+  >
+    Warning
+  </button>
+  <button
+    class="z-button z-button-danger"
+    type="button"
+    onclick="window.zToast.danger('Failed to save changes')"
+  >
+    Danger
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.loading('Syncing data...')"
+  >
+    Loading
+  </button>
+  <button
+    class="z-button z-button-primary"
+    type="button"
+    onclick="window.zToast.success('Published', { richColors: true })"
+  >
+    Rich Colors
+  </button>
+</div>
+```
+
+### Positions
+
+Pass `position` (`top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`, or the default `bottom-right`) per toast, or set a default globally with `zToast.config({ position })`.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.message('Top Left', { position: 'top-left' })"
+  >
+    Top Left
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.message('Top Center', { position: 'top-center' })"
+  >
+    Top Center
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.message('Top Right', { position: 'top-right' })"
+  >
+    Top Right
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.message('Bottom Left', { position: 'bottom-left' })"
+  >
+    Bottom Left
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.message('Bottom Center', { position: 'bottom-center' })"
+  >
+    Bottom Center
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.message('Bottom Right', { position: 'bottom-right' })"
+  >
+    Bottom Right
+  </button>
+</div>
+```
+
+### Actions & Dismiss
+
+Provide `action`, `cancel`, and `closeButton: true` in options, or call `zToast.dismiss()` with an id (or no arguments to clear all toasts).
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.message('Item archived', { description: 'Moved to Archive.', closeButton: true, action: { label: 'Undo', onClick: () => window.zToast.info('Restored item') }, cancel: { label: 'Dismiss' } })"
+  >
+    Toast with Actions
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.dismiss()"
+  >
+    Dismiss All
+  </button>
+</div>
+```
+
+### Promise
+
+Use `zToast.promise()` to show a loading toast immediately and transition in place to `success` or `error` once the promise settles.
+
+```html
+<button
+  class="z-button z-button-primary"
+  type="button"
+  onclick="window.zToast.promise(() => new Promise(resolve => setTimeout(() => resolve({ count: 3 }), 1200)), { loading: 'Uploading files...', success: data => data.count + ' files uploaded', error: 'Upload failed' })"
+>
+  Run Async Upload
+</button>
+```
 
 ## CSS Variables
 
@@ -997,6 +3458,93 @@
 - **Kind:** css
 - **Category:** overlays
 
+## Examples
+
+### Usage
+
+Add the `data-tooltip` attribute to an element to display a tooltip with that text on hover or focus.
+
+```html
+<button class="z-button z-button-default" type="button" data-tooltip="Hello World">
+  Hover
+</button>
+```
+
+### Alignment
+
+Pass the `pos` option inside `data-tooltip` to control where the tooltip aligns relative to its trigger.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button class="z-button z-button-default" type="button" data-tooltip="Hello World">
+    Top
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    data-tooltip="title: Hello World; pos: top-left"
+  >
+    Top Left
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    data-tooltip="title: Hello World; pos: top-right"
+  >
+    Top Right
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    data-tooltip="title: Hello World; pos: bottom"
+  >
+    Bottom
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    data-tooltip="title: Hello World; pos: bottom-left"
+  >
+    Bottom Left
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    data-tooltip="title: Hello World; pos: bottom-right"
+  >
+    Bottom Right
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    data-tooltip="title: Hello World; pos: left"
+  >
+    Left
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    data-tooltip="title: Hello World; pos: right"
+  >
+    Right
+  </button>
+</div>
+```
+
+### Delay
+
+Pass the `delay` option in milliseconds inside `data-tooltip` to wait before showing the tooltip.
+
+```html
+<button
+  class="z-button z-button-default"
+  type="button"
+  data-tooltip="title: Hello World; delay: 500"
+>
+  Hover
+</button>
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -1077,6 +3625,548 @@
 
 - **Kind:** css
 - **Category:** navigation
+
+## Examples
+
+### Usage
+
+To apply this component, use the following classes.
+
+```html
+<div class="max-w-sm">
+  <ul class="z-nav z-nav-default">
+    <li class="z-active"><a href="#">Active</a></li>
+    <li><a href="#">Item</a></li>
+    <li><a href="#">Item</a></li>
+  </ul>
+</div>
+```
+
+### Nested navs
+
+Add the `.z-parent` class to an item to turn it into a parent. Add the `.z-nav-sub` class to a `<ul>` element inside the item to create the subnav.
+
+```html
+<div class="max-w-sm">
+  <ul class="z-nav z-nav-default">
+    <li class="z-active"><a href="#">Active</a></li>
+    <li class="z-parent">
+      <a href="#">Parent</a>
+      <ul class="z-nav-sub">
+        <li><a href="#">Sub item</a></li>
+        <li>
+          <a href="#">Sub item</a>
+          <ul>
+            <li><a href="#">Sub item</a></li>
+            <li><a href="#">Sub item</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+```
+
+### Accordion
+
+By default, child menu items are always visible. Wrap a `.z-nav` list in `<z-accordion>` (with optional `multiple` attribute) to add collapsible accordion behavior.
+
+```html
+<div class="max-w-sm">
+  <z-accordion>
+    <ul class="z-nav z-nav-default">
+      <li class="z-active"><a href="#">Active</a></li>
+      <li class="z-parent">
+        <a href="#">Parent</a>
+        <ul class="z-nav-sub" hidden>
+          <li><a href="#">Sub item</a></li>
+          <li>
+            <a href="#">Sub item</a>
+            <ul>
+              <li><a href="#">Sub item</a></li>
+              <li><a href="#">Sub item</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li class="z-parent">
+        <a href="#">Parent</a>
+        <ul class="z-nav-sub" hidden>
+          <li><a href="#">Sub item</a></li>
+          <li><a href="#">Sub item</a></li>
+        </ul>
+      </li>
+    </ul>
+  </z-accordion>
+</div>
+```
+
+```html
+<div class="max-w-sm">
+  <z-accordion>
+    <ul class="z-nav z-nav-default">
+      <li class="z-active"><a href="#">Active</a></li>
+      <li class="z-parent">
+        <a href="#">
+          Parent
+          <span class="z-nav-parent-icon">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        </a>
+        <ul class="z-nav-sub" hidden>
+          <li><a href="#">Sub item</a></li>
+          <li>
+            <a href="#">Sub item</a>
+            <ul>
+              <li><a href="#">Sub item</a></li>
+              <li><a href="#">Sub item</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li class="z-parent">
+        <a href="#">
+          Parent
+          <span class="z-nav-parent-icon">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        </a>
+        <ul class="z-nav-sub" hidden>
+          <li><a href="#">Sub item</a></li>
+          <li><a href="#">Sub item</a></li>
+        </ul>
+      </li>
+    </ul>
+  </z-accordion>
+</div>
+```
+
+```html
+<div class="max-w-sm">
+  <z-accordion multiple>
+    <ul class="z-nav z-nav-default">
+      <li class="z-active"><a href="#">Active</a></li>
+      <li class="z-parent">
+        <a href="#">
+          Parent
+          <span class="z-nav-parent-icon">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        </a>
+        <ul class="z-nav-sub" hidden>
+          <li><a href="#">Sub item</a></li>
+          <li>
+            <a href="#">Sub item</a>
+            <ul>
+              <li><a href="#">Sub item</a></li>
+              <li><a href="#">Sub item</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li class="z-parent">
+        <a href="#">
+          Parent
+          <span class="z-nav-parent-icon">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        </a>
+        <ul class="z-nav-sub" hidden>
+          <li><a href="#">Sub item</a></li>
+          <li><a href="#">Sub item</a></li>
+        </ul>
+      </li>
+    </ul>
+  </z-accordion>
+</div>
+```
+
+### Header and divider
+
+Add one of the following classes to a list item to create a header or a divider between items.
+
+```html
+<div class="max-w-sm">
+  <ul class="z-nav z-nav-default">
+    <li class="z-nav-header">Header</li>
+    <li><a href="#">Item</a></li>
+    <li><a href="#">Item</a></li>
+    <li class="z-nav-divider"></li>
+    <li><a href="#">Item</a></li>
+  </ul>
+</div>
+```
+
+### Subtitle
+
+Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled.
+
+```html
+<div class="max-w-sm">
+  <ul class="z-nav z-nav-default">
+    <li class="z-active">
+      <a href="#"
+        ><div>
+          Active
+          <div class="z-nav-subtitle">
+            Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,
+            sed do.
+          </div>
+        </div></a
+      >
+    </li>
+    <li>
+      <a href="#"
+        ><div>
+          Item
+          <div class="z-nav-subtitle">
+            Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,
+            sed do.
+          </div>
+        </div></a
+      >
+    </li>
+    <li>
+      <a href="#"
+        ><div>
+          Item
+          <div class="z-nav-subtitle">
+            Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,
+            sed do.
+          </div>
+        </div></a
+      >
+    </li>
+    <li>
+      <a href="#"
+        ><div>
+          Item
+          <div class="z-nav-subtitle">
+            Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,
+            sed do.
+          </div>
+        </div></a
+      >
+    </li>
+  </ul>
+</div>
+```
+
+### Default modifier
+
+Add the `.z-nav-default` class to give the nav its default style. You can place the nav inside cards or anywhere else in your content.
+
+```html
+<div class="z-card z-card-body max-w-sm">
+  <z-accordion>
+    <ul class="z-nav z-nav-default">
+      <li class="z-active"><a href="#">Active</a></li>
+      <li class="z-parent">
+        <a href="#">
+          Parent
+          <span class="z-nav-parent-icon">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        </a>
+        <ul class="z-nav-sub" hidden>
+          <li><a href="#">Sub item</a></li>
+          <li><a href="#">Sub item</a></li>
+        </ul>
+      </li>
+      <li class="z-parent">
+        <a href="#">
+          Parent
+          <span class="z-nav-parent-icon">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        </a>
+        <ul class="z-nav-sub" hidden>
+          <li><a href="#">Sub item</a></li>
+          <li><a href="#">Sub item</a></li>
+        </ul>
+      </li>
+      <li class="z-nav-header">Header</li>
+      <li>
+        <a href="#">
+          <z-icon class="mr size" style="--mr: 2; --size: 4" icon="table"></z-icon>
+          Item
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <z-icon class="mr size" style="--mr: 2; --size: 4" icon="bell"></z-icon>
+          Item
+        </a>
+      </li>
+      <li class="z-nav-divider"></li>
+      <li>
+        <a href="#">
+          <z-icon class="mr size" style="--mr: 2; --size: 4" icon="trash"></z-icon>
+          Item
+        </a>
+      </li>
+    </ul>
+  </z-accordion>
+</div>
+```
+
+### Alternative layout
+
+Add `.z-nav-alt` class to give the nav a more distinct styling.
+
+```html
+<div class="max-w-sm">
+  <z-accordion>
+    <ul class="z-nav z-nav-alt">
+      <li class="z-active"><a href="#">Active</a></li>
+      <li class="z-parent">
+        <a href="#">
+          Parent
+          <span class="z-nav-parent-icon">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        </a>
+        <ul class="z-nav-sub" hidden>
+          <li><a href="#">Sub item</a></li>
+          <li><a href="#">Sub item</a></li>
+        </ul>
+      </li>
+      <li class="z-parent">
+        <a href="#">
+          Parent
+          <span class="z-nav-parent-icon">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        </a>
+        <ul class="z-nav-sub" hidden>
+          <li><a href="#">Sub item</a></li>
+          <li><a href="#">Sub item</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Item</a></li>
+    </ul>
+  </z-accordion>
+</div>
+```
+
+```html
+<div class="max-w-sm">
+  <ul
+    class="z-nav z-nav-alt"
+    style="
+      --z-nav-item-active-bg: var(--color-purple-500);
+      --z-nav-item-active-bg-o: 100%;
+      --z-nav-item-active-color: var(--color-white);
+
+      --z-nav-item-hover-bg: var(--color-purple-600);
+      --z-nav-item-hover-bg-o: 100%;
+      --z-nav-item-hover-color: var(--color-purple-100);
+    "
+  >
+    <li class="z-active">
+      <a href="#">Custom Purple</a>
+      <ul
+        class="z-nav-sub"
+        style="--z-nav-sub-active-bg: var(--color-green-400)"
+      >
+        <li class="z-active">
+          <a href="#">Active with green indicator</a>
+        </li>
+        <li><a href="#">Another item</a></li>
+      </ul>
+    </li>
+    <li><a href="#">Regular Item</a></li>
+  </ul>
+</div>
+```
+
+### Nav in Dropdown
+
+Add the `.z-dropdown-nav` class to place a nav inside a `<z-drop dropdown>` menu.
+
+```html
+<div class="z-inline">
+  <button class="z-button z-button-default" type="button">Hover</button>
+  <z-drop mode="hover" dropdown>
+    <template data-fn="template">
+      <ul class="z-nav z-dropdown-nav">
+        <li class="z-active"><a href="#">Active</a></li>
+        <li class="z-nav-divider"></li>
+        <li class="z-nav-header">Header</li>
+        <li><a href="#">Item</a></li>
+        <li><a href="#">Item</a></li>
+      </ul>
+    </template>
+  </z-drop>
+</div>
+```
+
+### Nav in drawer
+
+Place a `.z-nav` inside a `<z-drawer>` panel with no extra drawer-specific nav modifier needed.
+
+```html
+<button class="z-button z-button-default" data-toggle="#nav-drawer" type="button">
+  Open
+</button>
+
+<z-drawer id="nav-drawer" placement="left">
+  <template data-fn="template">
+    <div class="z-modal-body">
+      <z-accordion>
+        <ul class="z-nav z-nav-alt">
+          <li class="z-active"><a href="#">Active</a></li>
+          <li class="z-parent">
+            <a href="#">
+              Parent
+              <span class="z-nav-parent-icon">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </a>
+            <ul class="z-nav-sub" hidden>
+              <li><a href="#">Sub item</a></li>
+              <li><a href="#">Sub item</a></li>
+            </ul>
+          </li>
+          <li class="z-parent">
+            <a href="#">
+              Parent
+              <span class="z-nav-parent-icon">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </a>
+            <ul class="z-nav-sub" hidden>
+              <li><a href="#">Sub item</a></li>
+              <li><a href="#">Sub item</a></li>
+            </ul>
+          </li>
+          <li><a href="#">Item</a></li>
+        </ul>
+      </z-accordion>
+    </div>
+  </template>
+</z-drawer>
+```
 
 ## CSS Variables
 
@@ -1190,6 +4280,36 @@
 - **Kind:** css
 - **Category:** navigation
 
+## Examples
+
+### Usage
+
+To create a navigation with dots, use the following classes. This component is built with Flexbox.
+
+```html
+<ul class="z-dotnav">
+  <li class="z-active"><a>Item 1</a></li>
+  <li><a>Item 2</a></li>
+  <li><a>Item 3</a></li>
+  <li><a>Item 4</a></li>
+  <li><a>Item 5</a></li>
+</ul>
+```
+
+### Vertical alignment
+
+The dotnav can also be displayed vertically. Just add the `.z-dotnav-vertical` modifier.
+
+```html
+<ul class="z-dotnav z-dotnav-vertical">
+  <li class="z-active"><a>Item 1</a></li>
+  <li><a>Item 2</a></li>
+  <li><a>Item 3</a></li>
+  <li><a>Item 4</a></li>
+  <li><a>Item 5</a></li>
+</ul>
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -1246,6 +4366,97 @@
 
 - **Kind:** css
 - **Category:** navigation
+
+## Examples
+
+### Usage
+
+Add the `.z-slidenav` class to `<a>` or `<button>` elements with previous or next arrow icons to build slide navigation controls.
+
+```html
+<a class="z-slidenav" href="#" aria-label="Previous">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <polyline points="15 18 9 12 15 6"></polyline>
+  </svg>
+</a>
+<a class="z-slidenav" href="#" aria-label="Next">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</a>
+```
+
+### Slidenav container
+
+To display a conjoint slidenav, wrap the slidenav items inside a `<div>` element and add the `.z-slidenav-container` class, as well as one of the `.z-position-*` classes.
+
+```html
+<div class="z-slidenav-container">
+  <a class="z-slidenav" href="#" aria-label="Previous">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </a>
+  <a class="z-slidenav" href="#" aria-label="Next">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </a>
+</div>
+```
+
+### Position as overlay
+
+Combine `.z-slidenav` with `.z-position-*` utilities inside a positioned container such as `<z-slideshow>` to overlay previous and next controls.
+
+```html
+<z-slideshow class="z-position-relative z-visible-toggle" ratio="16:9">
+  <div class="z-slideshow-items">
+    <div>
+      <img
+        src="https://picsum.photos/id/1018/800/450"
+        alt="Mountain landscape"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+    <div>
+      <img
+        src="https://picsum.photos/id/1002/800/450"
+        alt="Coastal rocks"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+    <div>
+      <img
+        src="https://picsum.photos/id/1015/800/450"
+        alt="River valley"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+  </div>
+
+  <a
+    class="z-slidenav z-hidden-hover z-position-center-left z-position-small"
+    href="#"
+    data-slideshow-item="previous"
+    aria-label="Previous slide"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </a>
+  <a
+    class="z-slidenav z-hidden-hover z-position-center-right z-position-small"
+    href="#"
+    data-slideshow-item="next"
+    aria-label="Next slide"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </a>
+</z-slideshow>
+```
 
 ## CSS Variables
 
@@ -1314,6 +4525,108 @@
 - **Kind:** css
 - **Category:** navigation
 
+## Examples
+
+### Usage
+
+To create a navigation with thumbnails, use the following classes. This component is built with Flexbox.
+
+```html
+<ul class="z-thumbnav">
+  <li class="z-active">
+    <a href="#">
+      <img src="https://picsum.photos/id/1018/800/533" width="100" height="67" alt="" />
+    </a>
+  </li>
+  <li>
+    <a href="#">
+      <img src="https://picsum.photos/id/1002/800/533" width="100" height="67" alt="" />
+    </a>
+  </li>
+  <li>
+    <a href="#">
+      <img src="https://picsum.photos/id/1015/800/533" width="100" height="67" alt="" />
+    </a>
+  </li>
+</ul>
+```
+
+### Vertical alignment
+
+The thumbnav can also be displayed vertically. Just add the `.z-thumbnav-vertical` modifier.
+
+```html
+<ul class="z-thumbnav z-thumbnav-vertical">
+  <li class="z-active">
+    <a href="#">
+      <img src="https://picsum.photos/id/1018/800/533" width="100" height="67" alt="" />
+    </a>
+  </li>
+  <li>
+    <a href="#">
+      <img src="https://picsum.photos/id/1002/800/533" width="100" height="67" alt="" />
+    </a>
+  </li>
+  <li>
+    <a href="#">
+      <img src="https://picsum.photos/id/1015/800/533" width="100" height="67" alt="" />
+    </a>
+  </li>
+</ul>
+```
+
+### Position as overlay
+
+To position the thumbnav on top of an element or the Slideshow component for example, add one of the `.z-position-*` classes from the Position component to a `div` element wrapping the thumbnav. To create a position context on the container, add the `.z-position-relative` class.
+
+```html
+<z-slideshow class="z-position-relative" animation="fade" ratio="16:9">
+  <div class="z-slideshow-items">
+    <div>
+      <img
+        src="https://picsum.photos/id/1018/800/533"
+        alt="Mountain landscape"
+        style="width: 100%; height: 100%; object-fit: cover"
+      />
+    </div>
+    <div>
+      <img
+        src="https://picsum.photos/id/1002/800/533"
+        alt="Coastal rocks"
+        style="width: 100%; height: 100%; object-fit: cover"
+      />
+    </div>
+    <div>
+      <img
+        src="https://picsum.photos/id/1015/800/533"
+        alt="River valley"
+        style="width: 100%; height: 100%; object-fit: cover"
+      />
+    </div>
+  </div>
+
+  <div class="z-position-small z-position-bottom-center">
+    <ul class="z-slideshow-nav z-thumbnav">
+      <li data-slideshow-item="0">
+        <a href="#">
+          <img src="https://picsum.photos/id/1018/800/533" width="100" height="67" alt="Slide 1" />
+        </a>
+      </li>
+      <li data-slideshow-item="1">
+        <a href="#">
+          <img src="https://picsum.photos/id/1002/800/533" width="100" height="67" alt="Slide 2" />
+        </a>
+      </li>
+      <li data-slideshow-item="2">
+        <a href="#">
+          <img src="https://picsum.photos/id/1015/800/533" width="100" height="67" alt="Slide 3" />
+        </a>
+      </li>
+    </ul>
+  </div>
+</z-slideshow>
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -1364,6 +4677,380 @@
 
 - **Kind:** css
 - **Category:** navigation
+
+## Examples
+
+### Usage
+
+The Pagination component consists of button-like styled links, that are aligned side by side in a horizontal list.
+
+```html
+<nav>
+  <ul class="z-pagination z-pagination-default">
+    <li>
+      <a href="#">
+        <span class="mr display-inline-flex" style="--mr: 2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></span>
+        Previous
+      </a>
+    </li>
+    <li>
+      <a href="#">Next <span class="ml display-inline-flex" style="--ml: 2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span></a>
+    </li>
+  </ul>
+</nav>
+
+<nav class="mt" style="--mt: 4" aria-label="Pagination">
+  <ul class="z-pagination z-pagination-default">
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </a>
+    </li>
+    <li><a href="#">1</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">6</a></li>
+    <li class="z-active"><span aria-current="page">7</span></li>
+    <li><a href="#">8</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">20</a></li>
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </a>
+    </li>
+  </ul>
+</nav>
+```
+
+### Style modifiers
+
+Add a color modifier class such as `.z-pagination-primary`, `.z-pagination-secondary`, `.z-pagination-danger`, `.z-pagination-info`, `.z-pagination-success`, `.z-pagination-warning`, or `.z-pagination-ghost`.
+
+```html
+<nav aria-label="Pagination">
+  <ul class="z-pagination z-pagination-default">
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </a>
+    </li>
+    <li><a href="#">1</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">6</a></li>
+    <li class="z-active"><span aria-current="page">7</span></li>
+    <li><a href="#">8</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">20</a></li>
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<nav class="mt" style="--mt: 4" aria-label="Pagination">
+  <ul class="z-pagination z-pagination-primary">
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </a>
+    </li>
+    <li><a href="#">1</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">6</a></li>
+    <li class="z-active"><span aria-current="page">7</span></li>
+    <li><a href="#">8</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">20</a></li>
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<nav class="mt" style="--mt: 4" aria-label="Pagination">
+  <ul class="z-pagination z-pagination-secondary">
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </a>
+    </li>
+    <li><a href="#">1</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">6</a></li>
+    <li class="z-active"><span aria-current="page">7</span></li>
+    <li><a href="#">8</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">20</a></li>
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<nav class="mt" style="--mt: 4" aria-label="Pagination">
+  <ul class="z-pagination z-pagination-danger">
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </a>
+    </li>
+    <li><a href="#">1</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">6</a></li>
+    <li class="z-active"><span aria-current="page">7</span></li>
+    <li><a href="#">8</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">20</a></li>
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<nav class="mt" style="--mt: 4" aria-label="Pagination">
+  <ul class="z-pagination z-pagination-info">
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </a>
+    </li>
+    <li><a href="#">1</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">6</a></li>
+    <li class="z-active"><span aria-current="page">7</span></li>
+    <li><a href="#">8</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">20</a></li>
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<nav class="mt" style="--mt: 4" aria-label="Pagination">
+  <ul class="z-pagination z-pagination-success">
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </a>
+    </li>
+    <li><a href="#">1</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">6</a></li>
+    <li class="z-active"><span aria-current="page">7</span></li>
+    <li><a href="#">8</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">20</a></li>
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<nav class="mt" style="--mt: 4" aria-label="Pagination">
+  <ul class="z-pagination z-pagination-warning">
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </a>
+    </li>
+    <li><a href="#">1</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">6</a></li>
+    <li class="z-active"><span aria-current="page">7</span></li>
+    <li><a href="#">8</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">20</a></li>
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<nav class="mt" style="--mt: 4" aria-label="Pagination">
+  <ul class="z-pagination z-pagination-ghost">
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </a>
+    </li>
+    <li><a href="#">1</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">6</a></li>
+    <li class="z-active"><span aria-current="page">7</span></li>
+    <li><a href="#">8</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">20</a></li>
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </a>
+    </li>
+  </ul>
+</nav>
+```
+
+### Size modifiers
+
+Add a size modifier class such as `.z-pagination-xsmall`, `.z-pagination-small`, `.z-pagination-medium`, or `.z-pagination-large`.
+
+```html
+<nav aria-label="Pagination">
+  <ul class="z-pagination z-pagination-xsmall z-pagination-default">
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </a>
+    </li>
+    <li><a href="#">1</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">6</a></li>
+    <li class="z-active"><span aria-current="page">7</span></li>
+    <li><a href="#">8</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">20</a></li>
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<nav aria-label="Pagination">
+  <ul
+    class="z-pagination z-pagination-small z-pagination-default mt"
+    style="--mt: 4"
+  >
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </a>
+    </li>
+    <li><a href="#">1</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">6</a></li>
+    <li class="z-active"><span aria-current="page">7</span></li>
+    <li><a href="#">8</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">20</a></li>
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<nav aria-label="Pagination">
+  <ul
+    class="z-pagination z-pagination-medium z-pagination-default mt"
+    style="--mt: 4"
+  >
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </a>
+    </li>
+    <li><a href="#">1</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">6</a></li>
+    <li class="z-active"><span aria-current="page">7</span></li>
+    <li><a href="#">8</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">20</a></li>
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<nav aria-label="Pagination">
+  <ul
+    class="z-pagination z-pagination-large z-pagination-default mt"
+    style="--mt: 4"
+  >
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </a>
+    </li>
+    <li><a href="#">1</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">6</a></li>
+    <li class="z-active"><span aria-current="page">7</span></li>
+    <li><a href="#">8</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">20</a></li>
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </a>
+    </li>
+  </ul>
+</nav>
+```
+
+### Alignment
+
+The Pagination component utilizes flexbox, so navigations can easily be aligned with Flex utility classes.
+
+```html
+<nav aria-label="Pagination">
+  <ul class="z-pagination z-pagination-default justify-center">
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </a>
+    </li>
+    <li><a href="#">1</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">6</a></li>
+    <li class="z-active"><span aria-current="page">7</span></li>
+    <li><a href="#">8</a></li>
+    <li class="z-disabled"><span>...</span></li>
+    <li><a href="#">20</a></li>
+    <li>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<nav>
+  <ul
+    class="z-pagination z-pagination-default mt justify-around"
+    style="--mt: 4"
+  >
+    <li>
+      <a href="#">
+        <span class="mr display-inline-flex" style="--mr: 2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></span>
+        Previous
+      </a>
+    </li>
+    <li>
+      <a href="#">Next <span class="ml display-inline-flex" style="--ml: 2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span></a>
+    </li>
+  </ul>
+</nav>
+```
 
 ## CSS Variables
 
@@ -1443,6 +5130,205 @@
 - **Kind:** css
 - **Category:** content
 
+## Examples
+
+### Usage
+
+The Comment component consists of the comment itself, a comment header, including an avatar, a title and meta text, and a comment body.
+
+```html
+<article class="z-comment" tabindex="-1" role="comment">
+  <header class="z-comment-header">
+    <div class="display-flex items-center">
+      <div class="z-comment-avatar mr" style="--mr: 2">
+        <img
+          src="https://api.dicebear.com/9.x/lorelei/svg?seed=Tyler Johnson"
+          alt=""
+        />
+      </div>
+      <div class="flex-1">
+        <div class="z-comment-title"><a href="#">Tyler Johnson</a></div>
+        <p class="z-comment-meta"><a href="#">Just posted</a></p>
+      </div>
+    </div>
+  </header>
+  <div class="z-comment-body">
+    <p>
+      I agree, this was a really insightful article. The historical context
+      provided a great foundation for understanding the current challenges the
+      company is facing.
+    </p>
+  </div>
+</article>
+```
+
+### Primary modifier
+
+To style a comment differently, for example to highlight it as the admin's comment, just add the `.z-comment-primary` class.
+
+```html
+<article class="z-comment z-comment-primary" tabindex="-1" role="comment">
+  <header class="z-comment-header">
+    <div class="display-flex items-center">
+      <div class="z-comment-avatar mr" style="--mr: 2">
+        <img
+          src="https://api.dicebear.com/9.x/lorelei/svg?seed=John Doe"
+          alt=""
+        />
+      </div>
+      <div class="flex-1">
+        <div class="z-comment-title"><a href="#">John Doe</a></div>
+        <p class="z-comment-meta"><a href="#">2 hours ago</a></p>
+      </div>
+    </div>
+  </header>
+  <div class="z-comment-body">
+    <p>
+      This is a great article! I really enjoyed reading about the history of the
+      company and the challenges they faced. The insights provided are valuable
+      for anyone interested in the industry.
+    </p>
+  </div>
+</article>
+```
+
+### Lists
+
+Add the `.z-comment-list` class to a `<ul>` element to create a list of comments. You can nest any number of `<ul>` elements inside a comment list.
+
+```html
+<ul class="z-comment-list">
+  <li>
+    <article class="z-comment" tabindex="-1" role="comment">
+      <header class="z-comment-header">
+        <div class="display-flex items-center">
+          <div class="z-comment-avatar mr" style="--mr: 2">
+            <img
+              src="https://api.dicebear.com/9.x/lorelei/svg?seed=John Doe"
+              alt=""
+            />
+          </div>
+          <div class="flex-1">
+            <div class="z-comment-title"><a href="#">John Doe</a></div>
+            <p class="z-comment-meta"><a href="#">2 hours ago</a></p>
+          </div>
+        </div>
+      </header>
+      <div class="z-comment-body">
+        <p>
+          This is a great article! I really enjoyed reading about the history of
+          the company and the challenges they faced. The insights provided are
+          valuable for anyone interested in the industry.
+        </p>
+      </div>
+    </article>
+    <ul>
+      <li>
+        <article class="z-comment" tabindex="-1" role="comment">
+          <header class="z-comment-header">
+            <div class="display-flex items-center">
+              <div class="z-comment-avatar mr" style="--mr: 2">
+                <img
+                  src="https://api.dicebear.com/9.x/lorelei/svg?seed=Jane Smith"
+                  alt=""
+                />
+              </div>
+              <div class="flex-1">
+                <div class="z-comment-title"><a href="#">Jane Smith</a></div>
+                <p class="z-comment-meta"><a href="#">1 hour ago</a></p>
+              </div>
+            </div>
+          </header>
+          <div class="z-comment-body">
+            <p>
+              I agree, this was a really insightful article. The historical
+              context provided a great foundation for understanding the current
+              challenges the company is facing.
+            </p>
+          </div>
+        </article>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <article class="z-comment" tabindex="-1" role="comment">
+      <header class="z-comment-header">
+        <div class="display-flex items-center">
+          <div class="z-comment-avatar mr" style="--mr: 2">
+            <img
+              src="https://api.dicebear.com/9.x/lorelei/svg?seed=Sarah Johnson"
+              alt=""
+            />
+          </div>
+          <div class="flex-1">
+            <div class="z-comment-title"><a href="#">Sarah Johnson</a></div>
+            <p class="z-comment-meta"><a href="#">4 days ago</a></p>
+          </div>
+        </div>
+      </header>
+      <div class="z-comment-body">
+        <p>
+          I have a few thoughts on this article. While the historical context
+          was interesting, I felt the analysis of the current challenges could
+          have been more in-depth. It would have been helpful to see some
+          concrete recommendations or solutions proposed.
+        </p>
+      </div>
+    </article>
+    <ul>
+      <li>
+        <article class="z-comment" tabindex="-1" role="comment">
+          <header class="z-comment-header">
+            <div class="display-flex items-center">
+              <div class="z-comment-avatar mr" style="--mr: 2">
+                <img
+                  src="https://api.dicebear.com/9.x/lorelei/svg?seed=Alice Cooper"
+                  alt=""
+                />
+              </div>
+              <div class="flex-1">
+                <div class="z-comment-title"><a href="#">Alice Cooper</a></div>
+                <p class="z-comment-meta"><a href="#">1 hour ago</a></p>
+              </div>
+            </div>
+          </header>
+          <div class="z-comment-body">
+            <p>
+              I agree, this is a really useful feature. I can see it being great
+              for managing discussions on my blog.
+            </p>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="z-comment" tabindex="-1" role="comment">
+          <header class="z-comment-header">
+            <div class="display-flex items-center">
+              <div class="z-comment-avatar mr" style="--mr: 2">
+                <img
+                  src="https://api.dicebear.com/9.x/lorelei/svg?seed=Sarah Miller"
+                  alt=""
+                />
+              </div>
+              <div class="flex-1">
+                <div class="z-comment-title"><a href="#">Sarah Miller</a></div>
+                <p class="z-comment-meta"><a href="#">30 minutes ago</a></p>
+              </div>
+            </div>
+          </header>
+          <div class="z-comment-body">
+            <p>
+              I'm really excited to try this out. It looks like it will make
+              managing comments a breeze.
+            </p>
+          </div>
+        </article>
+      </li>
+    </ul>
+  </li>
+</ul>
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
@@ -1517,6 +5403,35 @@
 
 - **Kind:** css
 - **Category:** content
+
+## Examples
+
+### Usage
+
+Add `.z-tag` to a `<span>` or `<a>` element to render a compact tag chip.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <span class="z-tag">Default</span>
+  <span class="z-tag z-tag-secondary">Secondary</span>
+</div>
+```
+
+### Style modifiers
+
+Combine `.z-tag` with a semantic color modifier to distinguish categories or status states.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <span class="z-tag z-tag-primary">Primary</span>
+  <span class="z-tag z-tag-secondary">Secondary</span>
+  <span class="z-tag z-tag-muted">Muted</span>
+  <span class="z-tag z-tag-info">Info</span>
+  <span class="z-tag z-tag-success">Success</span>
+  <span class="z-tag z-tag-warning">Warning</span>
+  <span class="z-tag z-tag-danger">Danger</span>
+</div>
+```
 
 ## CSS Variables
 

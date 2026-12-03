@@ -1,0 +1,46 @@
+<z-accordion multiple active="0, 2">
+  <div class="display-flex flex-wrap gap mb" style="--gap: 2; --mb: 4">
+    <button
+      class="z-button z-button-default z-button-sm"
+      data-accordion-item="open-all"
+      type="button"
+    >
+      Open All
+    </button>
+    <button
+      class="z-button z-button-default z-button-sm"
+      data-accordion-item="close-all"
+      type="button"
+    >
+      Close All
+    </button>
+    <button
+      class="z-button z-button-default z-button-sm"
+      data-accordion-item="1"
+      type="button"
+    >
+      Toggle #2
+    </button>
+  </div>
+
+  <ul class="z-accordion">
+    <li class="z-open">
+      <button class="z-accordion-title" type="button">Section A</button>
+      <div class="z-accordion-content">
+        <p>Section A stays open when other panels expand.</p>
+      </div>
+    </li>
+    <li>
+      <button class="z-accordion-title" type="button">Section B</button>
+      <div class="z-accordion-content" hidden>
+        <p>Section B content.</p>
+      </div>
+    </li>
+    <li class="z-open">
+      <button class="z-accordion-title" type="button">Section C</button>
+      <div class="z-accordion-content">
+        <p>Section C also starts expanded via <code>active="0, 2"</code>.</p>
+      </div>
+    </li>
+  </ul>
+</z-accordion>

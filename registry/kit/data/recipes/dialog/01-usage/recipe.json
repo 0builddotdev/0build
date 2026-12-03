@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "dialog",
+  "title": "Usage",
+  "description": "Lazy-mounted modal dialog triggered with data-toggle and closed with data-close or .z-modal-close.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Place dialog markup inside `<template data-fn=\"template\">` on `<z-dialog>` and trigger it with `data-toggle=\"#id\"`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

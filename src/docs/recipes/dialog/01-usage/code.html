@@ -1,0 +1,21 @@
+<button class="z-button z-button-default" data-toggle="#dlg-basic" type="button">
+  Open Dialog
+</button>
+
+<z-dialog id="dlg-basic">
+  <template data-fn="template">
+    <div class="z-modal-body">
+      <h2 class="z-modal-title">Basic Dialog</h2>
+      <p class="mt" style="--mt: 3">
+        Mounted lazily from <code>&lt;template data-fn="template"&gt;</code>. Dismiss using the
+        backdrop, <kbd class="z-kbd">Esc</kbd>, or the buttons below.
+      </p>
+      <div class="mt z-text-right" style="--mt: 4">
+        <button class="z-button z-button-default mr" style="--mr: 2" data-close type="button">
+          Cancel
+        </button>
+        <button class="z-button z-button-primary z-modal-close" type="button">Done</button>
+      </div>
+    </div>
+  </template>
+</z-dialog>

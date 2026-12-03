@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-toolbar",
+  "component": "rte",
+  "title": "Toolbar",
+  "description": "Customize which formatting tools appear in the <z-rte> toolbar or hide it completely.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Customize which formatting controls appear in the toolbar or set `toolbar=\"none\"` to hide it."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "code",
+      "file": "code-2.html"
+    },
+    {
+      "type": "code",
+      "file": "code-3.html"
+    },
+    {
+      "type": "code",
+      "file": "code-4.html"
+    }
+  ]
+}

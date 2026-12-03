@@ -220,7 +220,42 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Add `.z-tag` to a `<span>` or `<a>` element to render a compact tag chip.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex flex-wrap gap\" style=\"--gap: 2\">\n  <span class=\"z-tag\">Default</span>\n  <span class=\"z-tag z-tag-secondary\">Secondary</span>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add .z-tag to an inline element to render a compact label chip.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Combine `.z-tag` with a semantic color modifier to distinguish categories or status states.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex flex-wrap gap\" style=\"--gap: 2\">\n  <span class=\"z-tag z-tag-primary\">Primary</span>\n  <span class=\"z-tag z-tag-secondary\">Secondary</span>\n  <span class=\"z-tag z-tag-muted\">Muted</span>\n  <span class=\"z-tag z-tag-info\">Info</span>\n  <span class=\"z-tag z-tag-success\">Success</span>\n  <span class=\"z-tag z-tag-warning\">Warning</span>\n  <span class=\"z-tag z-tag-danger\">Danger</span>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Color variants for tags including primary, secondary, muted, info, success, warning, and danger.",
+      "id": "02-style-modifiers",
+      "order": 2,
+      "title": "Style modifiers"
+    }
+  ],
   "related": [
     "input-tag",
     "badge"

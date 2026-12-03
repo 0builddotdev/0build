@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "avatar",
+  "title": "Usage",
+  "description": "To get started with the Avatar component, simply wrap your image directly inside the .z-avatar class or .z-avatar-text if it's just a text or initials.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To get started with the Avatar component, simply wrap your image directly inside the `.z-avatar` class or `.z-avatar-text` if it's just a text or initials."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

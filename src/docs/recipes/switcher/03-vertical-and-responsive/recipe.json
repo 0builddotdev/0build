@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-vertical-and-responsive",
+  "component": "switcher",
+  "title": "Vertical tabs & external connect",
+  "description": "Connect vertical .z-tab-left tabs to an external panel container and collapse to horizontal below md.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `connect=\"#id\"` to target an external `.z-switcher` container and add `media=\"md\"` on `.z-tab-left` so vertical tabs collapse horizontally on narrow viewports."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

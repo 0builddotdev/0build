@@ -6,6 +6,151 @@
 - **Category:** layout
 - **Inherits:** `Controller`, `Base`
 
+## Examples
+
+### Usage
+
+Wrap `<ul class="z-accordion">` inside `<z-accordion>`. Mark an initially expanded item with `.z-open` (and keep closed panels `hidden` for zero layout shift).
+
+```html
+<z-accordion>
+  <ul class="z-accordion">
+    <li class="z-open">
+      <button class="z-accordion-title" type="button">Overview</button>
+      <div class="z-accordion-content">
+        <p>
+          Rendered open on initial load with <code>.z-open</code>; expanding another item
+          collapses this panel automatically in single mode.
+        </p>
+      </div>
+    </li>
+    <li>
+      <a class="z-accordion-title" href="#details">Details (Anchor Trigger)</a>
+      <div class="z-accordion-content" hidden>
+        <p>
+          Anchor triggers receive <code>role="button"</code> and <code>aria-expanded</code>, and
+          prevent hash jumps on click.
+        </p>
+      </div>
+    </li>
+    <li class="z-disabled">
+      <button class="z-accordion-title" type="button" disabled>Disabled Item</button>
+      <div class="z-accordion-content" hidden>
+        <p>Disabled items are skipped by keyboard arrow navigation and cannot be toggled.</p>
+      </div>
+    </li>
+  </ul>
+</z-accordion>
+```
+
+### No collapsing
+
+Add `no-collapsible` to `<z-accordion>` so clicking the sole open item cannot collapse it.
+
+```html
+<z-accordion no-collapsible>
+  <ul class="z-accordion">
+    <li class="z-open">
+      <button class="z-accordion-title" type="button">Always One Open (Item 1)</button>
+      <div class="z-accordion-content">
+        <p>Clicking this trigger while it is the only open item is blocked.</p>
+      </div>
+    </li>
+    <li>
+      <button class="z-accordion-title" type="button">Item 2</button>
+      <div class="z-accordion-content" hidden>
+        <p>Opening Item 2 closes Item 1 and keeps Item 2 locked open.</p>
+      </div>
+    </li>
+    <li>
+      <button class="z-accordion-title" type="button">Item 3</button>
+      <div class="z-accordion-content" hidden>
+        <p>Content for Item 3.</p>
+      </div>
+    </li>
+  </ul>
+</z-accordion>
+```
+
+### Multiple open items & controls
+
+Add `multiple` and `active="0, 2"` to open several items at once, and bind buttons with `data-accordion-item="open-all"` or `"close-all"`.
+
+```html
+<z-accordion multiple active="0, 2">
+  <div class="display-flex flex-wrap gap mb" style="--gap: 2; --mb: 4">
+    <button
+      class="z-button z-button-default z-button-sm"
+      data-accordion-item="open-all"
+      type="button"
+    >
+      Open All
+    </button>
+    <button
+      class="z-button z-button-default z-button-sm"
+      data-accordion-item="close-all"
+      type="button"
+    >
+      Close All
+    </button>
+    <button
+      class="z-button z-button-default z-button-sm"
+      data-accordion-item="1"
+      type="button"
+    >
+      Toggle #2
+    </button>
+  </div>
+
+  <ul class="z-accordion">
+    <li class="z-open">
+      <button class="z-accordion-title" type="button">Section A</button>
+      <div class="z-accordion-content">
+        <p>Section A stays open when other panels expand.</p>
+      </div>
+    </li>
+    <li>
+      <button class="z-accordion-title" type="button">Section B</button>
+      <div class="z-accordion-content" hidden>
+        <p>Section B content.</p>
+      </div>
+    </li>
+    <li class="z-open">
+      <button class="z-accordion-title" type="button">Section C</button>
+      <div class="z-accordion-content">
+        <p>Section C also starts expanded via <code>active="0, 2"</code>.</p>
+      </div>
+    </li>
+  </ul>
+</z-accordion>
+```
+
+### Collapsible nav
+
+Wrap `<ul class="z-nav z-nav-default">` with `<z-accordion>` to make `.z-parent` items expand and collapse their `.z-nav-sub` lists.
+
+```html
+<z-accordion multiple>
+  <ul class="z-nav z-nav-default" style="max-width: 16rem">
+    <li class="z-parent z-open">
+      <a href="#getting-started">Getting Started</a>
+      <ul class="z-nav-sub">
+        <li class="z-active"><a href="#install">Installation</a></li>
+        <li><a href="#tokens">Design Tokens</a></li>
+      </ul>
+    </li>
+    <li class="z-parent">
+      <button type="button">Components</button>
+      <ul class="z-nav-sub" hidden>
+        <li><a href="#dialog">Dialog</a></li>
+        <li><a href="#drawer">Drawer</a></li>
+        <li><a href="#accordion">Accordion</a></li>
+      </ul>
+    </li>
+  </ul>
+</z-accordion>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -131,6 +276,212 @@ Default `cls` target: `open`. Default `stl` target: `host-inner`.
 - **Category:** navigation
 - **Inherits:** `Controller`, `Base`
 
+## Examples
+
+### Usage
+
+Wrap a tablist (`.z-tab`) and panel container (`.z-switcher`) inside `<z-switcher>`, marking the initial tab and panel with `.z-active`.
+
+```html
+<z-switcher>
+  <ul class="z-tab">
+    <li class="z-active"><a href="#account">Account</a></li>
+    <li><a href="#security">Security</a></li>
+    <li class="z-disabled"><a href="#billing" tabindex="-1">Billing (Disabled)</a></li>
+    <li><a href="#notifications">Notifications</a></li>
+  </ul>
+
+  <div class="z-switcher mt" style="--mt: 4">
+    <div
+      class="z-active p z-rounded"
+      style="--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+    >
+      <strong>Account Panel</strong> — Rendered active on initial load.
+    </div>
+    <div
+      class="p z-rounded"
+      style="--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+    >
+      <strong>Security Panel</strong> — Use Left/Right arrows, Home, or End to switch tabs.
+    </div>
+    <div class="p z-rounded" style="--p: 4">Billing (Disabled)</div>
+    <div
+      class="p z-rounded"
+      style="--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+    >
+      <strong>Notifications Panel</strong> — Sliding indicator tracks tab width smoothly.
+    </div>
+  </div>
+</z-switcher>
+```
+
+### Pill tabs & slide animation
+
+Use `<ul class="z-tab-alt">` with `animation="slide"` and `duration="180"` for segmented pill tabs and directional panel animations.
+
+```html
+<z-switcher animation="slide" duration="180">
+  <ul class="z-tab-alt">
+    <li class="z-active"><button type="button">Preview</button></li>
+    <li><button type="button">Code</button></li>
+    <li><button type="button">Tokens</button></li>
+  </ul>
+
+  <div class="z-switcher mt" style="--mt: 4">
+    <div
+      class="z-active p z-rounded"
+      style="--p: 4; background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent)"
+    >
+      Preview view with directional <code>animation="slide"</code>.
+    </div>
+    <div
+      class="p z-rounded"
+      style="--p: 4; background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent)"
+    >
+      Code view — native <code>&lt;button&gt;</code> triggers work identically to links.
+    </div>
+    <div
+      class="p z-rounded"
+      style="--p: 4; background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent)"
+    >
+      Tokens view — customize with <code>--z-tab-alt-active-bg</code>.
+    </div>
+  </div>
+</z-switcher>
+```
+
+### Vertical tabs & external connect
+
+Use `connect="#id"` to target an external `.z-switcher` container and add `media="md"` on `.z-tab-left` so vertical tabs collapse horizontally on narrow viewports.
+
+```html
+<div class="display-grid md:grid-cols gap" style="--md-grid-cols: 4; --gap: 6">
+  <z-switcher connect="#side-panels" media="md">
+    <ul class="z-tab z-tab-left">
+      <li class="z-active"><a href="#profile">Profile</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#api">API Keys</a></li>
+    </ul>
+  </z-switcher>
+
+  <div id="side-panels" class="z-switcher md:col-span" style="--md-col-span: 3">
+    <div
+      class="z-active p z-rounded"
+      style="--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+    >
+      Profile settings — Collapses to horizontal tabs below <code>md</code>.
+    </div>
+    <div
+      class="p z-rounded"
+      style="--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+    >
+      Team members — Uses Up/Down arrows while vertical and Left/Right when horizontal.
+    </div>
+    <div
+      class="p z-rounded"
+      style="--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+    >
+      API keys — Connected externally via <code>connect="#side-panels"</code>.
+    </div>
+  </div>
+</div>
+```
+
+### Subnav, multiple targets & item controls
+
+Pass a comma-separated selector to `connect` to synchronize multiple containers, and use `data-switcher-item="next"`, `"previous"`, or an index inside panels.
+
+```html
+<z-switcher connect="#multi-a, #multi-b" animation="fade">
+  <ul class="z-subnav z-subnav-primary gap mb" style="--gap: 2; --mb: 4">
+    <li class="z-active"><a href="#" data-value="step-1">Step 1</a></li>
+    <li><a href="#" data-value="step-2">Step 2</a></li>
+    <li><a href="#" data-value="step-3">Step 3</a></li>
+  </ul>
+</z-switcher>
+
+<div class="display-grid md:grid-cols gap" style="--md-grid-cols: 2; --gap: 4">
+  <div
+    id="multi-a"
+    class="z-switcher p z-rounded"
+    style="--p: 4; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+  >
+    <div class="z-active space-y" style="--space-y: 3">
+      <p><strong>Container A — Step 1</strong></p>
+      <button class="z-button z-button-primary z-button-sm" data-switcher-item="next" type="button">
+        Next Step
+      </button>
+    </div>
+    <div class="space-y" style="--space-y: 3">
+      <p><strong>Container A — Step 2</strong></p>
+      <button
+        class="z-button z-button-default z-button-sm"
+        data-switcher-item="previous"
+        type="button"
+      >
+        Previous
+      </button>
+      <button class="z-button z-button-primary z-button-sm" data-switcher-item="next" type="button">
+        Next Step
+      </button>
+    </div>
+    <div class="space-y" style="--space-y: 3">
+      <p><strong>Container A — Step 3</strong></p>
+      <button class="z-button z-button-default z-button-sm" data-switcher-item="0" type="button">
+        Back to Step 1
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="multi-b"
+    class="z-switcher p z-rounded"
+    style="--p: 4; background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent)"
+  >
+    <div class="z-active">Container B synced to Step 1</div>
+    <div>Container B synced to Step 2</div>
+    <div>Container B synced to Step 3</div>
+  </div>
+</div>
+```
+
+### Manual activation, collapsible & deferred panel
+
+Add `manual` so arrow keys move focus without switching panels, `collapsible` so clicking the active tab hides it, and `<template data-fn="template">` to defer heavy panel DOM.
+
+```html
+<z-switcher manual collapsible>
+  <ul class="z-tab">
+    <li class="z-active"><button type="button">Live Tab</button></li>
+    <li><button type="button">Deferred Template</button></li>
+    <li><button type="button">Third Tab</button></li>
+  </ul>
+
+  <div class="z-switcher mt" style="--mt: 3">
+    <div
+      class="z-active p z-rounded"
+      style="--p: 3; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+    >
+      Click "Live Tab" again to collapse its panel.
+    </div>
+    <div
+      class="p z-rounded"
+      style="--p: 3; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+    >
+      <template data-fn="template">
+        <p>Unwrapped lazily on first activation (<code>z-switcher:mount</code>).</p>
+      </template>
+    </div>
+    <div
+      class="p z-rounded"
+      style="--p: 3; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+    >
+      Arrow keys move focus only; press <kbd class="z-kbd">Enter</kbd> or <kbd class="z-kbd">Space</kbd> to activate.
+    </div>
+  </div>
+</z-switcher>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -241,6 +592,173 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 - **Category:** layout
 - **Inherits:** `Controller`, `Base`
 
+## Examples
+
+### Usage
+
+Wrap any element in `<z-sticky>`. By default it pins to the top of the viewport while scrolling inside its parent container and falls back smoothly to native `position: sticky` when possible.
+
+```html
+<div
+  class="p z-rounded"
+  style="
+    --p: 4;
+    border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+    min-height: 18rem;
+  "
+>
+  <z-sticky>
+    <div class="z-card z-card-body">
+      Sticks to the top while scrolling past this container.
+    </div>
+  </z-sticky>
+</div>
+```
+
+### Position & Offset
+
+Use `offset` (e.g. `80`, `4rem`, or a navbar selector) to add viewport edge clearance, or set `position="bottom"` to pin to the bottom edge.
+
+```html
+<div class="display-grid grid-cols gap" style="--grid-cols: 2; --gap: 4">
+  <div
+    class="p z-rounded"
+    style="
+      --p: 4;
+      border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+      min-height: 18rem;
+    "
+  >
+    <z-sticky offset="80">
+      <div class="z-card z-card-body">Pinned 80px below the top edge.</div>
+    </z-sticky>
+  </div>
+
+  <div
+    class="p z-rounded"
+    style="
+      --p: 4;
+      border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+      min-height: 18rem;
+    "
+  >
+    <z-sticky position="bottom">
+      <div class="z-card z-card-body">Pinned to the bottom edge.</div>
+    </z-sticky>
+  </div>
+</div>
+```
+
+### Start & End Boundaries
+
+Use `start` to delay sticking until scrolling past an offset (such as `150` px) and `end` to stop at the parent box (`true`) or a matching element selector like `#sticky-boundary`.
+
+```html
+<div class="space-y" style="--space-y: 4">
+  <div
+    class="p z-rounded"
+    style="
+      --p: 4;
+      border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+      min-height: 18rem;
+    "
+  >
+    <z-sticky start="150" end="true">
+      <div class="z-card z-card-body">
+        Sticks after 150px scroll until parent bottom.
+      </div>
+    </z-sticky>
+  </div>
+
+  <div
+    class="p z-rounded"
+    style="
+      --p: 4;
+      border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+      min-height: 14rem;
+    "
+  >
+    <z-sticky end="#sticky-boundary">
+      <div class="z-card z-card-body">
+        Stops sticking once #sticky-boundary is reached.
+      </div>
+    </z-sticky>
+  </div>
+
+  <div
+    id="sticky-boundary"
+    class="p z-rounded z-text-center z-text-muted"
+    style="
+      --p: 4;
+      border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+    "
+  >
+    Sticky Boundary
+  </div>
+</div>
+```
+
+### Animation & Show On Up
+
+Combine `animation` (such as `slide-top` or `fade`) with `show-on-up` and `start` so the sticky element enters only when the user scrolls upward.
+
+```html
+<div
+  class="p z-rounded"
+  style="
+    --p: 4;
+    border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+    min-height: 22rem;
+  "
+>
+  <z-sticky start="150" animation="slide-top" show-on-up>
+    <div class="z-card z-card-body">
+      Appears with a slide-top animation when scrolling up past 150px.
+    </div>
+  </z-sticky>
+</div>
+```
+
+### Responsive & Overflow Flip
+
+Set `media` (e.g. `sm`, `md`, `640`, or a media query) to enable sticking only on matching viewports, and add `overflow-flip` so tall sticky panels scroll cleanly without trapping content.
+
+```html
+<div class="display-grid grid-cols gap" style="--grid-cols: 2; --gap: 4">
+  <div
+    class="p z-rounded"
+    style="
+      --p: 4;
+      border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+      min-height: 20rem;
+    "
+  >
+    <z-sticky media="sm">
+      <div class="z-card z-card-body">
+        Sticks only on viewports matching the <code>sm</code> breakpoint and wider.
+      </div>
+    </z-sticky>
+  </div>
+
+  <div
+    class="p z-rounded"
+    style="
+      --p: 4;
+      border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+      min-height: 28rem;
+    "
+  >
+    <z-sticky overflow-flip>
+      <div class="z-card z-card-body space-y" style="--space-y: 3">
+        <strong>Tall Sidebar Panel</strong>
+        <p>With <code>overflow-flip</code>, tall sticky containers scroll through their full height before pinning to the opposite edge.</p>
+        <p class="z-text-muted z-text-sm">Useful for multi-section table-of-contents or filter sidebars taller than short viewports.</p>
+      </div>
+    </z-sticky>
+  </div>
+</div>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -343,6 +861,133 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 - **Category:** navigation
 - **Inherits:** `Controller`, `Base`
 
+## Examples
+
+### Usage
+
+Wrap content with `<z-scrollspy>` and specify an `animation` preset (`fade`, `slide-left-small`, `slide-right-small`, etc.). Add `repeat` to replay whenever scrolling back into view.
+
+```html
+<div class="display-grid grid-cols gap" style="--grid-cols: 2; --gap: 4">
+  <z-scrollspy animation="fade" repeat>
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Fade Reveal</h3>
+      <p>Animates opacity in as this card enters the viewport.</p>
+    </div>
+  </z-scrollspy>
+
+  <z-scrollspy animation="slide-right-small" repeat>
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Slide Reveal</h3>
+      <p>Slides subtly from the right and repeats on re-entry.</p>
+    </div>
+  </z-scrollspy>
+</div>
+```
+
+### Groups
+
+Pass a `target` selector to `<z-scrollspy>` with a millisecond `delay` to stagger multiple child elements sequentially as they become visible.
+
+```html
+<z-scrollspy target=".z-card" animation="fade" delay="250" repeat>
+  <div class="display-grid grid-cols gap" style="--grid-cols: 3; --gap: 4">
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Item 1</h3>
+      <p>Reveals first with zero extra wait.</p>
+    </div>
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Item 2</h3>
+      <p>Reveals 250 ms after the previous item.</p>
+    </div>
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Item 3</h3>
+      <p>Staggered queue continues across rows.</p>
+    </div>
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Item 4</h3>
+      <p>Scroll past and back to replay with repeat.</p>
+    </div>
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Item 5</h3>
+      <p>Each target animates independently.</p>
+    </div>
+    <div class="z-card z-card-body">
+      <h3 class="z-card-title">Item 6</h3>
+      <p>Respects prefers-reduced-motion automatically.</p>
+    </div>
+  </div>
+</z-scrollspy>
+```
+
+### Per-target Animation
+
+Set `data-scrollspy-class` on an individual target to override `<z-scrollspy>`'s default `animation` class for that element.
+
+```html
+<z-scrollspy target=".z-card" animation="fade" delay="200" repeat>
+  <div class="display-grid grid-cols gap" style="--grid-cols: 2; --gap: 4">
+    <div
+      class="z-card z-card-body"
+      data-scrollspy-class="z-animation-slide-left-small"
+    >
+      <h3 class="z-card-title">Left</h3>
+      <p>Overrides default fade with <code>z-animation-slide-left-small</code>.</p>
+    </div>
+    <div
+      class="z-card z-card-body"
+      data-scrollspy-class="z-animation-slide-right-small"
+    >
+      <h3 class="z-card-title">Right</h3>
+      <p>Overrides default fade with <code>z-animation-slide-right-small</code>.</p>
+    </div>
+  </div>
+</z-scrollspy>
+```
+
+### Scrollspy nav
+
+Wrap a navigation list with `<z-scrollspy nav scroll>` to automatically apply `.z-active` to links whose `#id` sections are scrolled into view and enable smooth anchor scrolling.
+
+```html
+<div class="display-grid grid-cols gap" style="--grid-cols: 3; --gap: 4">
+  <div>
+    <z-scrollspy nav scroll>
+      <ul class="z-nav z-nav-default">
+        <li class="z-active"><a href="#spy-overview">Overview</a></li>
+        <li><a href="#spy-details">Details</a></li>
+        <li><a href="#spy-usage">Usage Notes</a></li>
+      </ul>
+    </z-scrollspy>
+  </div>
+
+  <div
+    class="z-card z-card-body"
+    style="grid-column: span 2 / span 2; height: 16rem; overflow-y: auto"
+  >
+    <section id="spy-overview" style="min-height: 11rem">
+      <h4 class="z-card-title">Overview</h4>
+      <p class="mt" style="--mt: 2">
+        Scroll inside this panel or click links on the left to watch <code>.z-active</code>
+        track the visible section.
+      </p>
+    </section>
+    <section id="spy-details" class="mt" style="--mt: 4; min-height: 11rem">
+      <h4 class="z-card-title">Details</h4>
+      <p class="mt" style="--mt: 2">
+        Scrollspy watches the nearest scrollable ancestor of the target sections.
+      </p>
+    </section>
+    <section id="spy-usage" class="mt" style="--mt: 4; min-height: 11rem">
+      <h4 class="z-card-title">Usage Notes</h4>
+      <p class="mt" style="--mt: 2">
+        Reaching the bottom activates the final section automatically.
+      </p>
+    </section>
+  </div>
+</div>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -441,6 +1086,262 @@ Default `cls` target: `default`. Default `stl` target: `host-inner`.
 - **Kind:** controller
 - **Category:** data
 - **Inherits:** `Controller`, `Base`
+
+## Examples
+
+### Usage
+
+Wrap filter controls and a `data-filter-target` list inside `<z-filter>`, marking clickable controls with `data-filter-control`. An optional `data-filter-empty` element displays when no items match.
+
+```html
+<z-filter>
+  <ul class="z-subnav z-subnav-primary flex-wrap gap-y" style="--gap-y: 2">
+    <li class="z-active" data-filter-control=""><a href="#">All</a></li>
+    <li data-filter-control=".tag-white"><a href="#">White</a></li>
+    <li data-filter-control=".tag-blue"><a href="#">Blue</a></li>
+    <li data-filter-control=".tag-black"><a href="#">Black</a></li>
+  </ul>
+
+  <ul
+    data-filter-target
+    class="display-grid grid-cols gap mt"
+    style="--grid-cols: 3; --gap: 3; --mt: 4"
+  >
+    <li class="tag-white">
+      <div class="z-card z-card-body z-text-center">White Item 1</div>
+    </li>
+    <li class="tag-blue">
+      <div
+        class="z-card z-card-body z-text-center"
+        style="background: color-mix(in srgb, var(--z-primary) 12%, transparent)"
+      >
+        Blue Item 1
+      </div>
+    </li>
+    <li class="tag-black">
+      <div
+        class="z-card z-card-body z-text-center"
+        style="background: color-mix(in srgb, var(--z-muted) 40%, transparent)"
+      >
+        Black Item 1
+      </div>
+    </li>
+    <li class="tag-blue">
+      <div
+        class="z-card z-card-body z-text-center"
+        style="background: color-mix(in srgb, var(--z-primary) 12%, transparent)"
+      >
+        Blue Item 2
+      </div>
+    </li>
+    <li class="tag-white">
+      <div class="z-card z-card-body z-text-center">White Item 2</div>
+    </li>
+    <li class="tag-black">
+      <div
+        class="z-card z-card-body z-text-center"
+        style="background: color-mix(in srgb, var(--z-muted) 40%, transparent)"
+      >
+        Black Item 2
+      </div>
+    </li>
+  </ul>
+
+  <p class="mt z-text-muted" style="--mt: 4" data-filter-empty hidden>
+    No items match this filter.
+  </p>
+</z-filter>
+```
+
+### Animations
+
+Set the `animation` attribute on `<z-filter>` to `slide` (default), `fade`, `delayed-fade`, or `none` (or use `no-animation`) to control item transitions.
+
+```html
+<z-filter animation="fade">
+  <ul class="z-subnav z-subnav-primary flex-wrap gap-y" style="--gap-y: 2">
+    <li class="z-active" data-filter-control=""><a href="#">All</a></li>
+    <li data-filter-control=".cat-design"><a href="#">Design</a></li>
+    <li data-filter-control=".cat-code"><a href="#">Code</a></li>
+  </ul>
+
+  <ul
+    data-filter-target
+    class="display-grid grid-cols gap mt"
+    style="--grid-cols: 3; --gap: 3; --mt: 4"
+  >
+    <li class="cat-design">
+      <div class="z-card z-card-body z-text-center">Typography</div>
+    </li>
+    <li class="cat-code">
+      <div class="z-card z-card-body z-text-center">Components</div>
+    </li>
+    <li class="cat-design">
+      <div class="z-card z-card-body z-text-center">Color Tokens</div>
+    </li>
+    <li class="cat-code">
+      <div class="z-card z-card-body z-text-center">Directives</div>
+    </li>
+    <li class="cat-design">
+      <div class="z-card z-card-body z-text-center">Spacing Scale</div>
+    </li>
+    <li class="cat-code">
+      <div class="z-card z-card-body z-text-center">Events</div>
+    </li>
+  </ul>
+</z-filter>
+```
+
+### Active State & Reset
+
+Add `.z-active` to a control to pre-apply that filter on load, filter against metadata attributes like `data-color`, and add an empty `data-filter-control` to reset the view.
+
+```html
+<z-filter>
+  <ul class="z-subnav z-subnav-primary flex-wrap gap-y" style="--gap-y: 2">
+    <li data-filter-control=""><a href="#">Reset</a></li>
+    <li data-filter-control="[data-color='white']"><a href="#">White</a></li>
+    <li class="z-active" data-filter-control="[data-color='blue']">
+      <a href="#">Blue</a>
+    </li>
+    <li data-filter-control="[data-color='black']"><a href="#">Black</a></li>
+  </ul>
+
+  <ul
+    data-filter-target
+    class="display-grid grid-cols gap mt"
+    style="--grid-cols: 3; --gap: 3; --mt: 4"
+  >
+    <li data-color="white">
+      <div class="z-card z-card-body z-text-center">White Card</div>
+    </li>
+    <li data-color="blue">
+      <div
+        class="z-card z-card-body z-text-center"
+        style="background: color-mix(in srgb, var(--z-primary) 12%, transparent)"
+      >
+        Blue Card 1
+      </div>
+    </li>
+    <li data-color="black">
+      <div
+        class="z-card z-card-body z-text-center"
+        style="background: color-mix(in srgb, var(--z-muted) 40%, transparent)"
+      >
+        Black Card
+      </div>
+    </li>
+    <li data-color="blue">
+      <div
+        class="z-card z-card-body z-text-center"
+        style="background: color-mix(in srgb, var(--z-primary) 12%, transparent)"
+      >
+        Blue Card 2
+      </div>
+    </li>
+  </ul>
+</z-filter>
+```
+
+### Groups
+
+Use `data-group` with `data-filter` to combine multiple independent filter groups. Items must satisfy all active groups, or the `data-filter-empty` element is revealed.
+
+```html
+<z-filter>
+  <div class="display-flex flex-wrap items-center gap" style="--gap: 4">
+    <ul class="z-subnav z-subnav-primary">
+      <li class="z-active" data-filter-control="" data-group="color">
+        <a href="#">All Colors</a>
+      </li>
+      <li data-filter-control data-group="color" data-filter="[data-color='blue']">
+        <a href="#">Blue</a>
+      </li>
+      <li data-filter-control data-group="color" data-filter="[data-color='white']">
+        <a href="#">White</a>
+      </li>
+    </ul>
+
+    <ul class="z-subnav z-subnav-primary">
+      <li class="z-active" data-filter-control="" data-group="size">
+        <a href="#">All Sizes</a>
+      </li>
+      <li data-filter-control data-group="size" data-filter="[data-size='sm']">
+        <a href="#">Small</a>
+      </li>
+      <li data-filter-control data-group="size" data-filter="[data-size='lg']">
+        <a href="#">Large</a>
+      </li>
+    </ul>
+
+    <button class="z-button z-button-default z-button-sm" type="button" data-filter-control="">
+      Reset
+    </button>
+  </div>
+
+  <ul
+    data-filter-target
+    class="display-grid grid-cols gap mt"
+    style="--grid-cols: 3; --gap: 3; --mt: 4"
+  >
+    <li data-color="blue" data-size="sm">
+      <div class="z-card z-card-body z-text-center">Blue · Small</div>
+    </li>
+    <li data-color="blue" data-size="lg">
+      <div class="z-card z-card-body z-text-center">Blue · Large</div>
+    </li>
+    <li data-color="white" data-size="sm">
+      <div class="z-card z-card-body z-text-center">White · Small</div>
+    </li>
+  </ul>
+
+  <p class="mt z-text-muted" style="--mt: 4" data-filter-empty hidden>
+    No items match the selected combination (try White + Large).
+  </p>
+</z-filter>
+```
+
+### Sorting
+
+Pass `sort: data-key` (and optionally `order: desc`) in `data-filter-control`, or set separate `data-sort` / `data-order` attributes. Passing `sort: ` clears sorting back to the original order.
+
+```html
+<z-filter>
+  <ul class="z-subnav z-subnav-primary flex-wrap gap-y" style="--gap-y: 2">
+    <li class="z-active" data-filter-control="sort: "><a href="#">Default</a></li>
+    <li data-filter-control="sort: data-date"><a href="#">Date (Asc)</a></li>
+    <li data-filter-control="sort: data-date; order: desc">
+      <a href="#">Date (Desc)</a>
+    </li>
+    <li data-filter-control="sort: data-name"><a href="#">Name (A–Z)</a></li>
+  </ul>
+
+  <ul
+    data-filter-target
+    class="display-grid grid-cols gap mt"
+    style="--grid-cols: 3; --gap: 3; --mt: 4"
+  >
+    <li data-date="2025-03-10" data-name="Charlie">
+      <div class="z-card z-card-body">
+        <strong>Charlie</strong>
+        <div class="z-text-sm z-text-muted">2025-03-10</div>
+      </div>
+    </li>
+    <li data-date="2025-01-15" data-name="Alpha">
+      <div class="z-card z-card-body">
+        <strong>Alpha</strong>
+        <div class="z-text-sm z-text-muted">2025-01-15</div>
+      </div>
+    </li>
+    <li data-date="2025-02-22" data-name="Bravo">
+      <div class="z-card z-card-body">
+        <strong>Bravo</strong>
+        <div class="z-text-sm z-text-muted">2025-02-22</div>
+      </div>
+    </li>
+  </ul>
+</z-filter>
+```
 
 ## Attributes
 
@@ -541,6 +1442,293 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 - **Kind:** controller
 - **Category:** navigation
 - **Inherits:** `CarouselBase`, `Controller`, `Base`
+
+## Examples
+
+### Usage
+
+Wrap `.z-slider-items` inside `<z-slider>` and add `.z-slidenav` controls with `data-slider-item="previous"` and `"next"`.
+
+```html
+<z-slider class="z-visible-toggle z-position-relative" tabindex="-1">
+  <div class="z-slider-items">
+    <div class="[w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%">
+      <img
+        src="https://picsum.photos/id/1018/600/400"
+        alt="Slide 1"
+        style="width: 100%; height: 12rem; object-fit: cover; display: block"
+      />
+    </div>
+    <div class="[w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%">
+      <img
+        src="https://picsum.photos/id/1015/600/400"
+        alt="Slide 2"
+        style="width: 100%; height: 12rem; object-fit: cover; display: block"
+      />
+    </div>
+    <div class="[w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%">
+      <img
+        src="https://picsum.photos/id/1016/600/400"
+        alt="Slide 3"
+        style="width: 100%; height: 12rem; object-fit: cover; display: block"
+      />
+    </div>
+    <div class="[w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%">
+      <img
+        src="https://picsum.photos/id/1019/600/400"
+        alt="Slide 4"
+        style="width: 100%; height: 12rem; object-fit: cover; display: block"
+      />
+    </div>
+    <div class="[w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%">
+      <img
+        src="https://picsum.photos/id/1020/600/400"
+        alt="Slide 5"
+        style="width: 100%; height: 12rem; object-fit: cover; display: block"
+      />
+    </div>
+    <div class="[w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%">
+      <img
+        src="https://picsum.photos/id/1021/600/400"
+        alt="Slide 6"
+        style="width: 100%; height: 12rem; object-fit: cover; display: block"
+      />
+    </div>
+  </div>
+
+  <a
+    class="z-slidenav z-hidden-hover z-position-center-left z-position-small"
+    href="#"
+    data-slider-item="previous"
+    aria-label="Previous slide"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </a>
+  <a
+    class="z-slidenav z-hidden-hover z-position-center-right z-position-small"
+    href="#"
+    data-slider-item="next"
+    aria-label="Next slide"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </a>
+</z-slider>
+```
+
+### Gap, container & dotnav
+
+Wrap `.z-slider-items` in `.z-slider-container` with negative margin and slide padding for gutters, and include an empty `<ul class="z-slider-nav z-dotnav">` to auto-generate dot indicators.
+
+```html
+<z-slider>
+  <div class="z-position-relative" style="margin-inline: 2rem">
+    <div class="z-slider-container">
+      <div class="z-slider-items ml" style="--ml: -4">
+        <div
+          class="[w] sm:[w] md:[w] pl"
+          style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4"
+        >
+          <div class="z-card z-card-body z-text-center">Slide 1</div>
+        </div>
+        <div
+          class="[w] sm:[w] md:[w] pl"
+          style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4"
+        >
+          <div class="z-card z-card-body z-text-center">Slide 2</div>
+        </div>
+        <div
+          class="[w] sm:[w] md:[w] pl"
+          style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4"
+        >
+          <div class="z-card z-card-body z-text-center">Slide 3</div>
+        </div>
+        <div
+          class="[w] sm:[w] md:[w] pl"
+          style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4"
+        >
+          <div class="z-card z-card-body z-text-center">Slide 4</div>
+        </div>
+        <div
+          class="[w] sm:[w] md:[w] pl"
+          style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%; --pl: 4"
+        >
+          <div class="z-card z-card-body z-text-center">Slide 5</div>
+        </div>
+      </div>
+    </div>
+
+    <a
+      class="z-slidenav z-position-center-left-out"
+      href="#"
+      data-slider-item="previous"
+      aria-label="Previous slide"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </a>
+    <a
+      class="z-slidenav z-position-center-right-out"
+      href="#"
+      data-slider-item="next"
+      aria-label="Next slide"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </a>
+  </div>
+
+  <ul class="z-slider-nav z-dotnav mt justify-center" style="--mt: 3"></ul>
+</z-slider>
+```
+
+### Center mode
+
+Add `center` to `<z-slider>` to center the active slide inside the track.
+
+```html
+<z-slider center>
+  <div class="z-position-relative">
+    <div class="z-slider-items ml" style="--ml: -4">
+      <div class="[w] md:[w] pl" style="--w: 75%; --md-w: 45%; --pl: 4">
+        <img
+          src="https://picsum.photos/id/1018/600/400"
+          alt="Center slide 1"
+          style="width: 100%; height: 12rem; object-fit: cover; display: block"
+        />
+      </div>
+      <div class="[w] md:[w] pl" style="--w: 75%; --md-w: 45%; --pl: 4">
+        <img
+          src="https://picsum.photos/id/1015/600/400"
+          alt="Center slide 2"
+          style="width: 100%; height: 12rem; object-fit: cover; display: block"
+        />
+      </div>
+      <div class="[w] md:[w] pl" style="--w: 75%; --md-w: 45%; --pl: 4">
+        <img
+          src="https://picsum.photos/id/1016/600/400"
+          alt="Center slide 3"
+          style="width: 100%; height: 12rem; object-fit: cover; display: block"
+        />
+      </div>
+      <div class="[w] md:[w] pl" style="--w: 75%; --md-w: 45%; --pl: 4">
+        <img
+          src="https://picsum.photos/id/1019/600/400"
+          alt="Center slide 4"
+          style="width: 100%; height: 12rem; object-fit: cover; display: block"
+        />
+      </div>
+    </div>
+
+    <a
+      class="z-slidenav z-position-center-left z-position-small"
+      href="#"
+      data-slider-item="previous"
+      aria-label="Previous slide"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </a>
+    <a
+      class="z-slidenav z-position-center-right z-position-small"
+      href="#"
+      data-slider-item="next"
+      aria-label="Next slide"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </a>
+  </div>
+
+  <ul class="z-slider-nav z-dotnav mt justify-center" style="--mt: 3"></ul>
+</z-slider>
+```
+
+### Finite & slide sets
+
+Combine `sets` to scroll by full visible groups and `finite` to disable infinite wrapping at either end.
+
+```html
+<z-slider finite sets>
+  <div class="z-position-relative">
+    <div class="z-slider-items ml" style="--ml: -4">
+      <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+        <div class="z-card z-card-body z-text-center">Set 1 · Item A</div>
+      </div>
+      <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+        <div class="z-card z-card-body z-text-center">Set 1 · Item B</div>
+      </div>
+      <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+        <div class="z-card z-card-body z-text-center">Set 1 · Item C</div>
+      </div>
+      <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+        <div class="z-card z-card-body z-text-center">Set 2 · Item D</div>
+      </div>
+      <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+        <div class="z-card z-card-body z-text-center">Set 2 · Item E</div>
+      </div>
+      <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+        <div class="z-card z-card-body z-text-center">Set 2 · Item F</div>
+      </div>
+    </div>
+
+    <a
+      class="z-slidenav z-position-center-left z-position-small"
+      href="#"
+      data-slider-item="previous"
+      aria-label="Previous set"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </a>
+    <a
+      class="z-slidenav z-position-center-right z-position-small"
+      href="#"
+      data-slider-item="next"
+      aria-label="Next set"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </a>
+  </div>
+
+  <ul class="z-slider-nav z-dotnav mt justify-center" style="--mt: 3"></ul>
+</z-slider>
+```
+
+### Autoplay
+
+Enable `autoplay` and configure the delay in milliseconds with `autoplay-interval`. Ticks pause automatically on hover, focus, or drag.
+
+```html
+<z-slider autoplay autoplay-interval="3000">
+  <div class="z-slider-items ml" style="--ml: -4">
+    <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+      <div class="z-card z-card-body z-text-center">Auto 1</div>
+    </div>
+    <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+      <div class="z-card z-card-body z-text-center">Auto 2</div>
+    </div>
+    <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+      <div class="z-card z-card-body z-text-center">Auto 3</div>
+    </div>
+    <div class="[w] sm:[w] pl" style="--w: 50%; --sm-w: 33.3333%; --pl: 4">
+      <div class="z-card z-card-body z-text-center">Auto 4</div>
+    </div>
+  </div>
+
+  <ul class="z-slider-nav z-dotnav mt justify-center" style="--mt: 3"></ul>
+</z-slider>
+```
 
 ## Attributes
 
@@ -677,6 +1865,257 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 - **Kind:** controller
 - **Category:** navigation
 - **Inherits:** `CarouselBase`, `Controller`, `Base`
+
+## Examples
+
+### Usage
+
+Place `.z-slideshow-items` inside `<z-slideshow>` with `ratio="16:9"`, `.z-slidenav` controls, and `<ul class="z-slideshow-nav z-dotnav">`.
+
+```html
+<z-slideshow ratio="16:9">
+  <div class="z-slideshow-items">
+    <div>
+      <img
+        src="https://picsum.photos/id/1018/800/450"
+        alt="Mountain landscape"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+    <div>
+      <img
+        src="https://picsum.photos/id/1015/800/450"
+        alt="River valley"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+    <div>
+      <img
+        src="https://picsum.photos/id/1002/800/450"
+        alt="Coastal rocks"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+  </div>
+
+  <a
+    class="z-slidenav z-position-center-left z-position-small"
+    href="#"
+    data-slideshow-item="previous"
+    aria-label="Previous slide"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </a>
+  <a
+    class="z-slidenav z-position-center-right z-position-small"
+    href="#"
+    data-slideshow-item="next"
+    aria-label="Next slide"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </a>
+
+  <ul class="z-slideshow-nav z-dotnav mt justify-center" style="--mt: 3"></ul>
+</z-slideshow>
+```
+
+### Animations (slide, fade, scale, pull, push)
+
+Set `animation` to `slide` (default), `fade`, `scale`, `pull`, or `push`.
+
+```html
+<div class="display-grid md:grid-cols gap" style="--md-grid-cols: 2; --gap: 6">
+  <div>
+    <div class="z-text-small mb" style="--mb: 2"><code>animation="fade"</code></div>
+    <z-slideshow animation="fade" ratio="4:3">
+      <div class="z-slideshow-items">
+        <div>
+          <img
+            src="https://picsum.photos/id/1018/640/480"
+            alt="Fade 1"
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+          />
+        </div>
+        <div>
+          <img
+            src="https://picsum.photos/id/1015/640/480"
+            alt="Fade 2"
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+          />
+        </div>
+        <div>
+          <img
+            src="https://picsum.photos/id/1002/640/480"
+            alt="Fade 3"
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+          />
+        </div>
+      </div>
+      <a
+        class="z-slidenav z-position-center-left z-position-small"
+        href="#"
+        data-slideshow-item="previous"
+        aria-label="Previous slide"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </a>
+      <a
+        class="z-slidenav z-position-center-right z-position-small"
+        href="#"
+        data-slideshow-item="next"
+        aria-label="Next slide"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+      <ul class="z-slideshow-nav z-dotnav mt justify-center" style="--mt: 2"></ul>
+    </z-slideshow>
+  </div>
+
+  <div>
+    <div class="z-text-small mb" style="--mb: 2"><code>animation="scale"</code></div>
+    <z-slideshow animation="scale" ratio="4:3">
+      <div class="z-slideshow-items">
+        <div>
+          <img
+            src="https://picsum.photos/id/1019/640/480"
+            alt="Scale 1"
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+          />
+        </div>
+        <div>
+          <img
+            src="https://picsum.photos/id/1020/640/480"
+            alt="Scale 2"
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+          />
+        </div>
+        <div>
+          <img
+            src="https://picsum.photos/id/1021/640/480"
+            alt="Scale 3"
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+          />
+        </div>
+      </div>
+      <a
+        class="z-slidenav z-position-center-left z-position-small"
+        href="#"
+        data-slideshow-item="previous"
+        aria-label="Previous slide"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </a>
+      <a
+        class="z-slidenav z-position-center-right z-position-small"
+        href="#"
+        data-slideshow-item="next"
+        aria-label="Next slide"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+      <ul class="z-slideshow-nav z-dotnav mt justify-center" style="--mt: 2"></ul>
+    </z-slideshow>
+  </div>
+</div>
+```
+
+### Autoplay
+
+Add `autoplay` and `autoplay-interval` (in milliseconds) to cycle slides automatically while pausing on hover or focus.
+
+```html
+<z-slideshow autoplay autoplay-interval="3500" ratio="16:9">
+  <div class="z-slideshow-items">
+    <div>
+      <img
+        src="https://picsum.photos/id/1018/800/450"
+        alt="Autoplay slide 1"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+    <div>
+      <img
+        src="https://picsum.photos/id/1015/800/450"
+        alt="Autoplay slide 2"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+    <div>
+      <img
+        src="https://picsum.photos/id/1002/800/450"
+        alt="Autoplay slide 3"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+  </div>
+
+  <ul class="z-slideshow-nav z-dotnav mt justify-center" style="--mt: 3"></ul>
+</z-slideshow>
+```
+
+### Thumbnail navigation
+
+Pair `<ul class="z-slideshow-nav z-thumbnav">` with `data-slideshow-item` indices to jump directly to any slide via thumbnail previews.
+
+```html
+<z-slideshow class="z-position-relative" animation="fade" ratio="16:9">
+  <div class="z-slideshow-items">
+    <div>
+      <img
+        src="https://picsum.photos/id/1018/800/450"
+        alt="Mountain landscape"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+    <div>
+      <img
+        src="https://picsum.photos/id/1002/800/450"
+        alt="Coastal rocks"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+    <div>
+      <img
+        src="https://picsum.photos/id/1015/800/450"
+        alt="River valley"
+        style="width: 100%; height: 100%; object-fit: cover; display: block"
+      />
+    </div>
+  </div>
+
+  <div class="z-position-small z-position-bottom-center">
+    <ul class="z-slideshow-nav z-thumbnav">
+      <li data-slideshow-item="0">
+        <a href="#">
+          <img src="https://picsum.photos/id/1018/800/450" width="100" height="56" alt="Slide 1" />
+        </a>
+      </li>
+      <li data-slideshow-item="1">
+        <a href="#">
+          <img src="https://picsum.photos/id/1002/800/450" width="100" height="56" alt="Slide 2" />
+        </a>
+      </li>
+      <li data-slideshow-item="2">
+        <a href="#">
+          <img src="https://picsum.photos/id/1015/800/450" width="100" height="56" alt="Slide 3" />
+        </a>
+      </li>
+    </ul>
+  </div>
+</z-slideshow>
+```
 
 ## Attributes
 
@@ -818,6 +2257,116 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 - **Kind:** controller
 - **Category:** data
 - **Inherits:** `Controller`, `Base`
+
+## Examples
+
+### Usage
+
+Wrap reorderable elements in `<z-sortable>`. Items can be dragged by pointer or grabbed with <kbd>Space</kbd> / <kbd>Enter</kbd> and moved with arrow keys.
+
+```html
+<z-sortable class="space-y" style="--space-y: 2">
+  <div class="z-card z-card-body" data-id="item-1">Item 1</div>
+  <div class="z-card z-card-body" data-id="item-2">Item 2</div>
+  <div class="z-card z-card-body" data-id="item-3">Item 3</div>
+  <div class="z-card z-card-body" data-id="item-4">Item 4</div>
+</z-sortable>
+```
+
+### Grid layout
+
+Apply grid utility classes directly to `<z-sortable>` or a `target` container to reorder 2D card grids.
+
+```html
+<z-sortable class="display-grid sm:grid-cols gap" style="--sm-grid-cols: 3; --gap: 3">
+  <div class="z-card z-card-body z-text-center" data-id="1">Card 1</div>
+  <div class="z-card z-card-body z-text-center" data-id="2">Card 2</div>
+  <div class="z-card z-card-body z-text-center" data-id="3">Card 3</div>
+  <div class="z-card z-card-body z-text-center" data-id="4">Card 4</div>
+  <div class="z-card z-card-body z-text-center" data-id="5">Card 5</div>
+  <div class="z-card z-card-body z-text-center" data-id="6">Card 6</div>
+</z-sortable>
+```
+
+### Handles & no-drag exclusion
+
+Add `data-sortable-handle` to grip elements so only handles start a drag, and add `data-sortable-nodrag` to prevent an item or region from being dragged.
+
+```html
+<z-sortable class="space-y" style="--space-y: 2">
+  <div class="z-card z-card-body display-flex items-center gap" style="--gap: 3" data-id="h-1">
+    <span class="z-sortable-handle" data-sortable-handle aria-label="Reorder">⋮⋮</span>
+    <span>Task 1 (drag by handle)</span>
+  </div>
+  <div class="z-card z-card-body display-flex items-center gap" style="--gap: 3" data-id="h-2">
+    <span class="z-sortable-handle" data-sortable-handle aria-label="Reorder">⋮⋮</span>
+    <span>Task 2 (drag by handle)</span>
+  </div>
+  <div
+    class="z-card z-card-body display-flex items-center justify-between"
+    data-id="h-3"
+    data-sortable-nodrag
+  >
+    <span>Pinned Task (no-drag)</span>
+    <span class="z-badge z-badge-muted">Locked</span>
+  </div>
+</z-sortable>
+```
+
+### Cross-list groups
+
+Assign the same `group` attribute to multiple `<z-sortable>` lists to enable dragging and keyboard transfers (<kbd>PageUp</kbd> / <kbd>PageDown</kbd>) between them.
+
+```html
+<div class="display-grid md:grid-cols gap" style="--md-grid-cols: 2; --gap: 6">
+  <div>
+    <div class="z-text-small mb" style="--mb: 2">To Do</div>
+    <z-sortable class="space-y p z-rounded" style="--space-y: 2; --p: 2; border: 1px dashed var(--z-border)" group="tasks">
+      <div class="z-card z-card-body" data-id="t-1">Draft release notes</div>
+      <div class="z-card z-card-body" data-id="t-2">Review pull requests</div>
+      <div class="z-card z-card-body" data-id="t-3">Publish changelog</div>
+    </z-sortable>
+  </div>
+
+  <div>
+    <div class="z-text-small mb" style="--mb: 2">Done (drop items here)</div>
+    <z-sortable
+      class="space-y p z-rounded"
+      style="--space-y: 2; --p: 2; border: 1px dashed var(--z-border)"
+      group="tasks"
+    ></z-sortable>
+  </div>
+</div>
+```
+
+### Custom drag & placeholder classes
+
+Use `cls` to add custom classes to `custom` (applied to the floating drag clone) and `placeholder` (applied to the drop gap).
+
+```html
+<style>
+  .demo-drag-clone {
+    border: 2px solid #f59e0b !important;
+    box-shadow: 0 18px 36px -10px rgb(245 158 11 / 0.4);
+  }
+
+  .demo-drop-slot {
+    --z-sortable-placeholder-opacity: 1;
+    border: 2px dashed #6366f1 !important;
+    background: color-mix(in srgb, #6366f1 12%, transparent) !important;
+  }
+</style>
+
+<z-sortable
+  class="space-y"
+  style="--space-y: 2"
+  cls="custom: demo-drag-clone; placeholder: z-sortable-placeholder demo-drop-slot"
+>
+  <div class="z-card z-card-body" data-id="c-1">Drag me — amber clone + dashed slot</div>
+  <div class="z-card z-card-body" data-id="c-2">Item 2</div>
+  <div class="z-card z-card-body" data-id="c-3">Item 3</div>
+</z-sortable>
+```
 
 ## Attributes
 

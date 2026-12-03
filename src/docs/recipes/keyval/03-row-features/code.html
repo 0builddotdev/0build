@@ -1,0 +1,12 @@
+<z-kv>
+  <select data-fn="data-source" hidden>
+    <!-- Standard plain-text row -->
+    <option data-key="PUBLIC_URL" value="https://example.com"></option>
+
+    <!-- Sensitive row with empty value (wand button enabled) -->
+    <option data-key="WEBHOOK_SECRET" value="" data-sensitive></option>
+
+    <!-- Sensitive row with existing value (masked by default, wand disabled) -->
+    <option data-key="STRIPE_KEY" value="sk_live_987654321" data-sensitive></option>
+  </select>
+</z-kv>

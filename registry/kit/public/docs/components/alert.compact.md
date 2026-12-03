@@ -5,6 +5,147 @@
 - **Kind:** css
 - **Category:** feedback
 
+## Examples
+
+### Usage
+
+Apply the `.z-alert` class to a block element to display an alert message.
+
+```html
+<div class="z-alert">
+  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+  incididunt ut labore et dolore magna aliqua.
+</div>
+```
+
+### Close button
+
+Add `.z-alert-close` and `data-close` to a `<button>` or `<a>` element inside the alert box to make it dismissible.
+
+```html
+<div class="z-alert">
+  <button class="z-alert-close" type="button" data-close aria-label="Close">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+  </button>
+  <div class="z-alert-title">Notice</div>
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua.
+  </p>
+</div>
+```
+
+### Style modifiers
+
+Add a color modifier class such as `.z-alert-danger`, `.z-alert-warning`, `.z-alert-success`, or `.z-alert-info` to customize the alert appearance.
+
+```html
+<div class="z-alert z-alert-danger">
+  <button class="z-alert-close" type="button" data-close aria-label="Close">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+  </button>
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt.
+  </p>
+</div>
+
+<div class="z-alert z-alert-warning mt" style="--mt: 4">
+  <button class="z-alert-close" type="button" data-close aria-label="Close">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+  </button>
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt.
+  </p>
+</div>
+
+<div class="z-alert z-alert-success mt" style="--mt: 4">
+  <button class="z-alert-close" type="button" data-close aria-label="Close">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+  </button>
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt.
+  </p>
+</div>
+
+<div class="z-alert z-alert-info mt" style="--mt: 4">
+  <button class="z-alert-close" type="button" data-close aria-label="Close">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+  </button>
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt.
+  </p>
+</div>
+```
+
 ## Reference inventories
 
 - [CSS Variables (7)](https://next.0build.dev/docs/components/alert/css-vars.md)

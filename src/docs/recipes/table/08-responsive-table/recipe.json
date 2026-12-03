@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "08-responsive-table",
+  "component": "table",
+  "title": "Responsive table",
+  "description": "If your table happens to be wider than its container element or would eventually get too big on a specific viewport width, just wrap it inside a <div> element and add the .z-overflow-auto class. This creates a container that provides a horizontal scrollbar whenever the elements inside it are wider than the container itself.",
+  "order": 8,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "If your table happens to be wider than its container element or would eventually get too big on a specific viewport width, just wrap it inside a `<div>` element and add the `.z-overflow-auto` class. This creates a container that provides a horizontal scrollbar whenever the elements inside it are wider than the container itself."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "code",
+      "file": "code-2.html"
+    }
+  ]
+}

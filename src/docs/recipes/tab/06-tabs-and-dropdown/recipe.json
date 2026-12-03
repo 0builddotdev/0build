@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-tabs-and-dropdown",
+  "component": "tab",
+  "title": "Tabs and dropdown",
+  "description": "Combine .z-tab with <z-drop dropdown> to trigger a dropdown menu from a tab item.",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Combine `.z-tab` with `<z-drop dropdown>` to trigger a dropdown menu from a tab item."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

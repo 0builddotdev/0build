@@ -5,6 +5,35 @@
 - **Kind:** css
 - **Category:** content
 
+## Examples
+
+### Usage
+
+Add `.z-tag` to a `<span>` or `<a>` element to render a compact tag chip.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <span class="z-tag">Default</span>
+  <span class="z-tag z-tag-secondary">Secondary</span>
+</div>
+```
+
+### Style modifiers
+
+Combine `.z-tag` with a semantic color modifier to distinguish categories or status states.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <span class="z-tag z-tag-primary">Primary</span>
+  <span class="z-tag z-tag-secondary">Secondary</span>
+  <span class="z-tag z-tag-muted">Muted</span>
+  <span class="z-tag z-tag-info">Info</span>
+  <span class="z-tag z-tag-success">Success</span>
+  <span class="z-tag z-tag-warning">Warning</span>
+  <span class="z-tag z-tag-danger">Danger</span>
+</div>
+```
+
 ## Reference inventories
 
 - [CSS Variables (12)](https://next.0build.dev/docs/components/tag/css-vars.md)

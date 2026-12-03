@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-navigation-and-counter",
+  "component": "lightbox",
+  "title": "Navigation & Counter",
+  "description": "Customize lightbox navigation with dotnav or thumbnav, hide arrows or the counter, and disable wrapping with finite.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Set `nav=\"thumbnav\"` with `data-thumb` URLs for a thumbnail strip, `no-slidenav` to hide previous/next arrows, `no-counter` to hide the `current / total` indicator, or `finite` to stop wrapping at the ends."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

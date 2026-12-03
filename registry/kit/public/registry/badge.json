@@ -142,7 +142,59 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "To create a badge, just add the `.z-badge` class to an inline element like `<a>` or `<span>` element.",
+          "type": "text"
+        },
+        {
+          "code": "<span class=\"z-badge\">1</span>\n<span class=\"z-badge\">100</span>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To create a badge, just add the .z-badge class to an inline element like <a> or <span> element.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "There are several style modifiers available. Just add one of the following classes to apply a different look.",
+          "type": "text"
+        },
+        {
+          "code": "<span class=\"z-badge\">1</span>\n<span class=\"z-badge z-badge-danger\">8</span>\n<span class=\"z-badge z-badge-warning\">15</span>\n<span class=\"z-badge z-badge-success\">26</span>\n<span class=\"z-badge z-badge-info\">37</span>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "There are several style modifiers available. Just add one of the following classes to apply a different look.",
+      "id": "02-style-modifiers",
+      "order": 2,
+      "title": "Style modifiers"
+    },
+    {
+      "blocks": [
+        {
+          "md": "You can use CSS variables to customize this component in any way you prefer.",
+          "type": "text"
+        },
+        {
+          "code": "<span\n  class=\"z-badge\"\n  style=\"\n    --z-badge-bg: var(--color-purple-500);\n    --z-badge-bg-o: 8%;\n    --z-badge-color: var(--color-purple-800);\n    --z-badge-border: var(--color-purple-500);\n    --z-badge-border-o: 32%;\n    --z-badge-shadow: var(--shadow-xs);\n  \"\n>\n  99+\n</span>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "You can use CSS variables to customize this component in any way you prefer.",
+      "id": "03-customization",
+      "order": 3,
+      "title": "Customization"
+    }
+  ],
   "related": [],
   "schemaVersion": 1,
   "sources": {

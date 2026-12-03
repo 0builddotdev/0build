@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "09-column-width-modifier",
+  "component": "table",
+  "title": "Column width modifier",
+  "description": "To modify the column width or content, you can use one of the following classes. You just need to add this class to one of the column cells.",
+  "order": 9,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To modify the column width or content, you can use one of the following classes. You just need to add this class to one of the column cells."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

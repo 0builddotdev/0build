@@ -406,7 +406,183 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "To apply this component, add the `.z-table` class to a `<table>` element.",
+          "type": "text"
+        },
+        {
+          "code": "<table class=\"z-table\">\n  <caption>\n    Table Caption\n  </caption>\n  <thead>\n    <tr>\n      <th>Table Heading</th>\n      <th>Table Heading</th>\n      <th>Table Heading</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n  </tbody>\n  <tfoot>\n    <tr>\n      <td>Table Footer</td>\n      <td>Table Footer</td>\n      <td>Table Footer</td>\n    </tr>\n  </tfoot>\n</table>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To apply this component, add the .z-table class to a <table> element.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add the `.z-table-divider` class to display a divider between table rows.",
+          "type": "text"
+        },
+        {
+          "code": "<table class=\"z-table z-table-divider\">\n  <thead>\n    <tr>\n      <th>Table Heading</th>\n      <th>Table Heading</th>\n      <th>Table Heading</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n  </tbody>\n</table>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add the .z-table-divider class to display a divider between table rows.",
+      "id": "02-divider-modifier",
+      "order": 2,
+      "title": "Divider modifier"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add zebra-striping to a table by adding the `.z-table-striped` class.",
+          "type": "text"
+        },
+        {
+          "code": "<table class=\"z-table z-table-striped\">\n  <thead>\n    <tr>\n      <th>Table Heading</th>\n      <th>Table Heading</th>\n      <th>Table Heading</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n  </tbody>\n</table>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add zebra-striping to a table by adding the .z-table-striped class.",
+      "id": "03-striped-modifier",
+      "order": 3,
+      "title": "Striped modifier"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add the `.z-table-hover` class to display a hover state on table rows.",
+          "type": "text"
+        },
+        {
+          "code": "<table class=\"z-table z-table-divider z-table-hover\">\n  <thead>\n    <tr>\n      <th>Table Heading</th>\n      <th>Table Heading</th>\n      <th>Table Heading</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n  </tbody>\n</table>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add the .z-table-hover class to display a hover state on table rows.",
+      "id": "04-hover-modifier",
+      "order": 4,
+      "title": "Hover modifier"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add the `.z-table-small` or `.z-table-large` class to a table to make it smaller or larger.",
+          "type": "text"
+        },
+        {
+          "code": "<table class=\"z-table-sm z-table z-table-divider\">\n  <thead>\n    <tr>\n      <th>Table Heading</th>\n      <th>Table Heading</th>\n      <th>Table Heading</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n  </tbody>\n</table>\n\n<table class=\"z-table-large z-table z-table-divider mt\" style=\"--mt: 4\">\n  <thead>\n    <tr>\n      <th>Table Heading</th>\n      <th>Table Heading</th>\n      <th>Table Heading</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n  </tbody>\n</table>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add the .z-table-small or .z-table-large class to a table to make it smaller or larger.",
+      "id": "05-size-modifiers",
+      "order": 5,
+      "title": "Size modifiers"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To remove the outer padding of the first and last columns so that they are flush with the table, add the `.z-table-justify` class.",
+          "type": "text"
+        },
+        {
+          "code": "<table class=\"z-table z-table-divider z-table-justify\">\n  <thead>\n    <tr>\n      <th class=\"w\" style=\"--w: 40\">Table Heading</th>\n      <th>Table Heading</th>\n      <th>Table Heading</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Table Data</td>\n      <td>\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n        tempor incididunt ut labore et dolore magna aliqua.\n      </td>\n      <td>\n        <button class=\"z-button z-button-default\" type=\"button\">Button</button>\n      </td>\n    </tr>\n    <tr>\n      <td>Table Data</td>\n      <td>\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n        tempor incididunt ut labore et dolore magna aliqua.\n      </td>\n      <td>\n        <button class=\"z-button z-button-default\" type=\"button\">Button</button>\n      </td>\n    </tr>\n  </tbody>\n</table>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To remove the outer padding of the first and last columns so that they are flush with the table, add the .z-table-justify class.",
+      "id": "06-justify-modifier",
+      "order": 6,
+      "title": "Justify modifier"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To vertically center table content, just add the `.z-table-middle` class. You can also apply the class to `<tr>` or `<td>` elements for a more specific selection.",
+          "type": "text"
+        },
+        {
+          "code": "<table class=\"z-table z-table-middle z-table-divider\">\n  <thead>\n    <tr>\n      <th class=\"w\" style=\"--w: 40\">Table Heading</th>\n      <th>Table Heading</th>\n      <th>Table Heading</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Table Data</td>\n      <td>\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n        tempor incididunt ut labore et dolore magna aliqua.\n      </td>\n      <td>\n        <button class=\"z-button z-button-default\" type=\"button\">Button</button>\n      </td>\n    </tr>\n    <tr>\n      <td>Table Data</td>\n      <td>\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\n        tempor incididunt ut labore et dolore magna aliqua.\n      </td>\n      <td>\n        <button class=\"z-button z-button-default\" type=\"button\">Button</button>\n      </td>\n    </tr>\n  </tbody>\n</table>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To vertically center table content, just add the .z-table-middle class. You can also apply the class to <tr> or <td> elements for a more specific selection.",
+      "id": "07-alignment-modifier",
+      "order": 7,
+      "title": "Alignment modifier"
+    },
+    {
+      "blocks": [
+        {
+          "md": "If your table happens to be wider than its container element or would eventually get too big on a specific viewport width, just wrap it inside a `<div>` element and add the `.z-overflow-auto` class. This creates a container that provides a horizontal scrollbar whenever the elements inside it are wider than the container itself.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"z-overflow-auto\">\n  <table class=\"z-table-small z-table z-table-divider\">\n    <thead>\n      <tr>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n      </tr>\n      <tr>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n      </tr>\n      <tr>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n      </tr>\n    </tbody>\n  </table>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<table\n  class=\"z-table z-table-divider z-table-responsive z-table-responsive-stack\"\n>\n  <thead>\n    <tr>\n      <th>Table Heading</th>\n      <th>Table Heading</th>\n      <th>Table Heading</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td data-label=\"Product Name\">Table Data</td>\n      <td data-label=\"Product Name\">Table Data</td>\n      <td data-label=\"Product Name\">Table Data</td>\n    </tr>\n    <tr>\n      <td data-label=\"Product Name\">Table Data</td>\n      <td data-label=\"Product Name\">Table Data</td>\n      <td data-label=\"Product Name\">Table Data</td>\n    </tr>\n    <tr>\n      <td data-label=\"Product Name\">Table Data</td>\n      <td data-label=\"Product Name\">Table Data</td>\n      <td data-label=\"Product Name\">Table Data</td>\n    </tr>\n  </tbody>\n</table>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "If your table happens to be wider than its container element or would eventually get too big on a specific viewport width, just wrap it inside a <div> element and add the .z-overflow-auto class. This creates a container that provides a horizontal scrollbar whenever the elements inside it are wider than the container itself.",
+      "id": "08-responsive-table",
+      "order": 8,
+      "title": "Responsive table"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To modify the column width or content, you can use one of the following classes. You just need to add this class to one of the column cells.",
+          "type": "text"
+        },
+        {
+          "code": "<table class=\"z-table z-table-divider\">\n  <thead>\n    <tr>\n      <th class=\"z-table-shrink\">Shrink</th>\n      <th class=\"z-table-expand\">Expand</th>\n      <th class=\"w\" style=\"--w: 40\">Width Small</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n    <tr>\n      <td>Table Data</td>\n      <td>Table Data</td>\n      <td>Table Data</td>\n    </tr>\n  </tbody>\n</table>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To modify the column width or content, you can use one of the following classes. You just need to add this class to one of the column cells.",
+      "id": "09-column-width-modifier",
+      "order": 9,
+      "title": "Column width modifier"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To optimize the display of table cells and their specific content, you can add one of the following classes.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"z-overflow-auto\">\n  <table class=\"z-table z-table-middle z-table-divider z-table-hover\">\n    <thead>\n      <tr>\n        <th class=\"z-table-shrink\"></th>\n        <th class=\"z-table-shrink\">Preserve</th>\n        <th class=\"z-table-expand\">Expand + Link</th>\n        <th class=\"w\" style=\"--w: 40\">Truncate</th>\n        <th class=\"z-table-shrink text-nowrap\">Shrink + Nowrap</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>\n          <input class=\"z-checkbox\" type=\"checkbox\" aria-label=\"Checkbox\" />\n        </td>\n        <td>\n          <img\n            class=\"z-preserve-width rounded-full\"\n            src=\"https://i.pravatar.cc/150?img=12\"\n            width=\"40\"\n            height=\"40\"\n            alt=\"\"\n          />\n        </td>\n        <td class=\"z-table-link\">\n          <a class=\"z-link-reset\" href=\"\"\n            >Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do\n            eiusmod tempor.</a\n          >\n        </td>\n        <td class=\"z-text-truncate\">\n          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do\n          eiusmod tempor.\n        </td>\n        <td class=\"text-nowrap\">Lorem ipsum dolor</td>\n      </tr>\n      <tr>\n        <td>\n          <input class=\"z-checkbox\" type=\"checkbox\" aria-label=\"Checkbox\" />\n        </td>\n        <td>\n          <img\n            class=\"z-preserve-width rounded-full\"\n            src=\"https://i.pravatar.cc/150?img=12\"\n            width=\"40\"\n            height=\"40\"\n            alt=\"\"\n          />\n        </td>\n        <td class=\"z-table-link\">\n          <a class=\"z-link-reset\" href=\"\"\n            >Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do\n            eiusmod tempor.</a\n          >\n        </td>\n        <td class=\"z-text-truncate\">\n          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do\n          eiusmod tempor.\n        </td>\n        <td class=\"text-nowrap\">Lorem ipsum dolor</td>\n      </tr>\n      <tr>\n        <td>\n          <input class=\"z-checkbox\" type=\"checkbox\" aria-label=\"Checkbox\" />\n        </td>\n        <td>\n          <img\n            class=\"z-preserve-width rounded-full\"\n            src=\"https://i.pravatar.cc/150?img=12\"\n            width=\"40\"\n            height=\"40\"\n            alt=\"\"\n          />\n        </td>\n        <td class=\"z-table-link\">\n          <a class=\"z-link-reset\" href=\"\"\n            >Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do\n            eiusmod tempor.</a\n          >\n        </td>\n        <td class=\"z-text-truncate\">\n          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do\n          eiusmod tempor.\n        </td>\n        <td class=\"text-nowrap\">Lorem ipsum dolor</td>\n      </tr>\n      <tr>\n        <td>\n          <input class=\"z-checkbox\" type=\"checkbox\" aria-label=\"Checkbox\" />\n        </td>\n        <td>\n          <img\n            class=\"z-preserve-width rounded-full\"\n            src=\"https://i.pravatar.cc/150?img=12\"\n            width=\"40\"\n            height=\"40\"\n            alt=\"\"\n          />\n        </td>\n        <td class=\"z-table-link\">\n          <a class=\"z-link-reset\" href=\"\"\n            >Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do\n            eiusmod tempor.</a\n          >\n        </td>\n        <td class=\"z-text-truncate\">\n          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do\n          eiusmod tempor.\n        </td>\n        <td class=\"text-nowrap\">Lorem ipsum dolor</td>\n      </tr>\n    </tbody>\n  </table>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To optimize the display of table cells and their specific content, you can add one of the following classes.",
+      "id": "10-utilities",
+      "order": 10,
+      "title": "Utilities"
+    }
+  ],
   "related": [],
   "schemaVersion": 1,
   "sources": {

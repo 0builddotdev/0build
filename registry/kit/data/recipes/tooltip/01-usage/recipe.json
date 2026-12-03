@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "tooltip",
+  "title": "Usage",
+  "description": "Add the data-tooltip attribute to an element to display a tooltip with that text on hover or focus.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add the `data-tooltip` attribute to an element to display a tooltip with that text on hover or focus."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

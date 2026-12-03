@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-header-and-footer",
+  "component": "dialog",
+  "title": "Header, footer & close button",
+  "description": "Structured dialog with .z-modal-header, .z-modal-body, .z-modal-footer, and top-right close button.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Combine `.z-modal-header`, `.z-modal-body`, and `.z-modal-footer` with an explicit `.z-modal-close` button marked with `data-close`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

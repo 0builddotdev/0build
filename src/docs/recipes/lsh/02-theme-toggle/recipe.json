@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-theme-toggle",
+  "component": "lsh",
+  "title": "Theme toggle",
+  "description": "Enable toggle mode to create a button that switches between light and dark modes.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Enable toggle mode to create a button that switches between light and dark modes."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

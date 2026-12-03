@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "08-reactivity",
+  "component": "select",
+  "title": "Reactivity",
+  "description": "By default, <z-select> is not reactive. Add data-reactive to its <select data-fn=\"data-source\"> child to observe option changes.",
+  "order": 8,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "By default, `<z-select>` is not reactive. Add `data-reactive` to `<select data-fn=\"data-source\">` to watch option updates with `MutationObserver`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

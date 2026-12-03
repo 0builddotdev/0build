@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-header-and-footer",
+  "component": "card",
+  "title": "Header and footer",
+  "description": "You can also divide a card into header and footer — around the default body. Just add the .z-card-header or .z-card-footer class to a <div> element inside the card.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "You can also divide a card into header and footer — around the default body. Just add the `.z-card-header` or `.z-card-footer` class to a `<div>` element inside the card."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

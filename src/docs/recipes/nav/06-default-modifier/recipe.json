@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-default-modifier",
+  "component": "nav",
+  "title": "Default modifier",
+  "description": "Add the .z-nav-default class to give the nav its default style. You can place the nav inside cards or anywhere else in your content.",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add the `.z-nav-default` class to give the nav its default style. You can place the nav inside cards or anywhere else in your content."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-dual-range",
+  "component": "input-range",
+  "title": "Dual range",
+  "description": "To enable dual range functionality (allowing you to select a range with both a minimum and maximum value), simply add the multiple attribute to your <z-input-range> element. When this attribute is present, the component renders two knobs: one for the minimum value and one for the maximum value.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To enable dual range functionality (allowing you to select a range with both a minimum and maximum value), simply add the `multiple` attribute to your `<z-input-range>` element. When this attribute is present, the component renders two knobs: one for the minimum value and one for the maximum value."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

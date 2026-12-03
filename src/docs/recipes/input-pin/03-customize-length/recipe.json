@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-customize-length",
+  "component": "input-pin",
+  "title": "Customize length",
+  "description": "By default, the Input PIN component is set to accept 6 characters. However, you can easily customize this by adding the length attribute to the <z-input-pin> element.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "By default, the Input PIN component is set to accept 6 characters. However, you can easily customize this by adding the `length` attribute to the `<z-input-pin>` element."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

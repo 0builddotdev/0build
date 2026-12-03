@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-groups",
+  "component": "scrollspy",
+  "title": "Groups",
+  "description": "Watch multiple descendant targets from one <z-scrollspy> and stagger their reveal using delay.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Pass a `target` selector to `<z-scrollspy>` with a millisecond `delay` to stagger multiple child elements sequentially as they become visible."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-alert-dialog",
+  "component": "dialog",
+  "title": "Alert dialog & close guards",
+  "description": "Confirmation dialog with dialog-role=\"alertdialog\", no-bg-close, and no-esc-close.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Combine `dialog-role=\"alertdialog\"` with `no-bg-close` and `no-esc-close` when an explicit decision is required."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

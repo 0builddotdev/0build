@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-tag-states",
+  "component": "input-tag",
+  "title": "Tag states",
+  "description": "You can use the cls attribute to customize tag styling. This allows you to add visual cues to your tags, making it easier to convey different types of information or categorizations.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "You can use the `cls` attribute to customize tag styling. This allows you to add visual cues to your tags, making it easier to convey different types of information or categorizations."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

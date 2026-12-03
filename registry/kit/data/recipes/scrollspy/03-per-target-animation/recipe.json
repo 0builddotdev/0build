@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-per-target-animation",
+  "component": "scrollspy",
+  "title": "Per-target Animation",
+  "description": "Override the reveal animation on individual targets with the data-scrollspy-class attribute.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Set `data-scrollspy-class` on an individual target to override `<z-scrollspy>`'s default `animation` class for that element."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

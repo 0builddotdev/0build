@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-toggle",
+  "component": "link",
+  "title": "Toggle",
+  "description": "To use an anchor as a parent element and apply the link style on one of its child elements, just add the .z-link-toggle class to the parent element and one of the .z-link-* classes to the child element. For instance, you can link the whole card and still have the hover effect on the heading.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To use an anchor as a parent element and apply the link style on one of its child elements, just add the `.z-link-toggle` class to the parent element and one of the `.z-link-*` classes to the child element. For instance, you can link the whole card and still have the hover effect on the heading."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

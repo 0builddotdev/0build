@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-dot-indicator",
+  "component": "avatar",
+  "title": "Dot indicator",
+  "description": "Add a status dot with .z-avatar-dot, repositioned with .z-avatar-dot-* modifiers, colored, or resized.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add a status dot using `.z-avatar-dot`, reposition it with `.z-avatar-dot-*` modifiers, and customize its color or size."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "code",
+      "file": "code-2.html"
+    },
+    {
+      "type": "code",
+      "file": "code-3.html"
+    }
+  ]
+}

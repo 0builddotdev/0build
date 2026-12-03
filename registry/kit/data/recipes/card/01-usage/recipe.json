@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "card",
+  "title": "Usage",
+  "description": "The Card component consists of the card itself, the card body and an optional card title. Typically, cards are arranged in grid columns.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The Card component consists of the card itself, the card body and an optional card title. Typically, cards are arranged in grid columns."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

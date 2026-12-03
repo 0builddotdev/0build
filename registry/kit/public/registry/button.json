@@ -364,7 +364,161 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "To apply this component, add the `.z-button` class and a modifier such as `.z-button-default` to an `<a>` or `<button>` element. Add the `disabled` attribute to a `<button>` element to disable the button.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex flex-wrap gap\" style=\"--gap: 2\">\n  <a class=\"z-button z-button-default\" href=\"#\">Link</a>\n  <button class=\"z-button z-button-default\">Button</button>\n  <button class=\"z-button z-button-default\" disabled>Disabled</button>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To apply this component, add the .z-button class and a modifier such as .z-button-default to an <a> or <button> element. Add the disabled attribute to a <button> element to disable the button.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "There are several style modifiers available. Just add one of the following classes to apply a different look.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex flex-wrap items-center gap\" style=\"--gap: 2\">\n  <button class=\"z-button z-button-default\">Default</button>\n  <button class=\"z-button z-button-ghost\">Ghost</button>\n  <button class=\"z-button z-button-primary\">Primary</button>\n  <button class=\"z-button z-button-secondary\">Secondary</button>\n  <button class=\"z-button z-button-success\">Success</button>\n  <button class=\"z-button z-button-warning\">Warning</button>\n  <button class=\"z-button z-button-info\">Info</button>\n  <button class=\"z-button z-button-danger\">Danger</button>\n  <button class=\"z-button z-button-text\">Text</button>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "There are several style modifiers available. Just add one of the following classes to apply a different look.",
+      "id": "02-style-modifiers",
+      "order": 2,
+      "title": "Style modifiers"
+    },
+    {
+      "blocks": [
+        {
+          "md": "You can use CSS variables to customize this component in any way you prefer.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"gap display-flex flex-wrap items-center\" style=\"--gap: 2\">\n  <button\n    class=\"z-button\"\n    style=\"\n      --z-button-bg: var(--color-purple-500);\n      --z-button-color: white;\n      --z-button-border: var(--color-purple-500);\n      --z-button-hover-bg: var(--color-purple-600);\n      --z-button-hover-bg-o: 100%;\n      --z-button-hover-color: white;\n    \"\n  >\n    Custom Purple\n  </button>\n  <button\n    class=\"z-button\"\n    style=\"\n      --z-button-bg: var(--color-teal-500);\n      --z-button-color: white;\n      --z-button-border: var(--color-teal-500);\n      --z-button-hover-bg: var(--color-teal-600);\n      --z-button-hover-bg-o: 100%;\n      --z-button-hover-color: white;\n    \"\n  >\n    Custom Teal\n  </button>\n  <button\n    class=\"z-button\"\n    style=\"\n      --z-button-bg: var(--color-pink-500);\n      --z-button-color: white;\n      --z-button-border: var(--color-pink-500);\n      --z-button-hover-bg: var(--color-pink-600);\n      --z-button-hover-bg-o: 100%;\n      --z-button-hover-color: white;\n    \"\n  >\n    Custom Pink\n  </button>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "You can use CSS variables to customize this component in any way you prefer.",
+      "id": "03-customization",
+      "order": 3,
+      "title": "Customization"
+    },
+    {
+      "blocks": [
+        {
+          "md": "There are several size modifiers available. Just add one of the following classes to make the button smaller or larger.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex flex-wrap gap\" style=\"--gap: 2\">\n  <button class=\"z-button z-button-default z-button-xsmall\">xs</button>\n  <button class=\"z-button z-button-primary z-button-xsmall\">xs</button>\n  <button class=\"z-button z-button-secondary z-button-xsmall\">xs</button>\n</div>\n\n<div class=\"mt display-flex flex-wrap gap\" style=\"--mt: 4; --gap: 2\">\n  <button class=\"z-button z-button-default z-button-small\">sm</button>\n  <button class=\"z-button z-button-primary z-button-small\">sm</button>\n  <button class=\"z-button z-button-secondary z-button-small\">sm</button>\n</div>\n\n<div class=\"mt display-flex flex-wrap gap\" style=\"--mt: 4; --gap: 2\">\n  <button class=\"z-button z-button-default\">md</button>\n  <button class=\"z-button z-button-primary\">md</button>\n  <button class=\"z-button z-button-secondary\">md</button>\n</div>\n\n<div class=\"mt display-flex flex-wrap gap\" style=\"--mt: 4; --gap: 2\">\n  <button class=\"z-button z-button-default z-button-large\">lg</button>\n  <button class=\"z-button z-button-primary z-button-large\">lg</button>\n  <button class=\"z-button z-button-secondary z-button-large\">lg</button>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "There are several size modifiers available. Just add one of the following classes to make the button smaller or larger.",
+      "id": "04-size-modifiers",
+      "order": 4,
+      "title": "Size modifiers"
+    },
+    {
+      "blocks": [
+        {
+          "md": "You can use utility classes alongside button classes and the it will follow its width.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex flex-col gap\" style=\"--gap: 2\">\n  <button class=\"z-button z-button-default w\" style=\"--w: 40\">w-40</button>\n  <button class=\"z-button z-button-primary w\" style=\"--w: 44\">w-44</button>\n  <button class=\"z-button z-button-secondary w\" style=\"--w: 48\">w-48</button>\n  <button class=\"z-button z-button-danger w\" style=\"--w: 52\">w-52</button>\n  <button class=\"z-button z-button-destructive w-full\">w-full</button>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "You can use utility classes alongside button classes and the it will follow its width.",
+      "id": "05-width-modifiers",
+      "order": 5,
+      "title": "Width modifiers"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Use `.z-button-icon` class to create an icon button, which can be used for social icons or toolbars.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex gap-x\" style=\"--gap-x: 2\">\n  <button class=\"z-button z-button-default z-button-icon\">\n    <z-icon icon=\"copy\"></z-icon>\n  </button>\n  <button class=\"z-button z-button-default z-button-icon\">\n    <z-icon icon=\"file\"></z-icon>\n  </button>\n  <button class=\"z-button z-button-default z-button-icon\">\n    <z-icon icon=\"trash\"></z-icon>\n  </button>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Use .z-button-icon class to create an icon button, which can be used for social icons or toolbars.",
+      "id": "06-icon",
+      "order": 6,
+      "title": "Icon"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To create a button group, add the `.z-button-group` class to a `<div>` element around the buttons. That's it!",
+          "type": "text"
+        },
+        {
+          "code": "<div>\n  <div class=\"z-button-group\">\n    <button class=\"z-button z-button-secondary\">Button</button>\n    <button class=\"z-button z-button-secondary\">Button</button>\n    <button class=\"z-button z-button-secondary\">Button</button>\n  </div>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <div class=\"z-button-group\">\n    <button class=\"z-button z-button-primary\">Button</button>\n    <button class=\"z-button z-button-primary\">Button</button>\n    <button class=\"z-button z-button-primary\">Button</button>\n  </div>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <div class=\"z-button-group\">\n    <button class=\"z-button z-button-destructive\">Button</button>\n    <button class=\"z-button z-button-destructive\">Button</button>\n    <button class=\"z-button z-button-destructive\">Button</button>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To create a button group, add the .z-button-group class to a <div> element around the buttons. That's it!",
+      "id": "07-group",
+      "order": 7,
+      "title": "Group"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Place a `<z-drop dropdown>` after a button to trigger a dropdown menu.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"z-inline\">\n  <button class=\"z-button z-button-default\" type=\"button\">Dropdown</button>\n  <z-drop dropdown>\n    <template data-fn=\"template\">\n      <ul class=\"z-nav z-dropdown-nav\">\n        <li class=\"z-active\"><a href=\"#\">Active</a></li>\n        <li><a href=\"#\">Item</a></li>\n        <li class=\"z-nav-header\">Header</li>\n        <li><a href=\"#\">Item</a></li>\n        <li><a href=\"#\">Item</a></li>\n        <li class=\"z-nav-divider\"></li>\n        <li><a href=\"#\">Item</a></li>\n      </ul>\n    </template>\n  </z-drop>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Place a <z-drop dropdown> after a button to trigger a dropdown menu.",
+      "id": "08-button-with-dropdowns",
+      "order": 8,
+      "title": "Button with dropdowns"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Combine `.z-button` with a spinning icon or inline SVG using `.animate-spin` to indicate a loading state.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"gap display-flex flex-wrap items-center\" style=\"--gap: 2\">\n  <button class=\"z-button z-button-primary gap-x\" style=\"--gap-x: 2\" type=\"button\">\n    <z-icon class=\"size animate-spin\" style=\"--size: 4\" icon=\"loader\"></z-icon>\n    <span>Loading</span>\n  </button>\n  <button class=\"z-button gap-x\" style=\"--gap-x: 2\" type=\"button\" disabled>\n    <z-icon class=\"size animate-spin\" style=\"--size: 4\" icon=\"loader\"></z-icon>\n    <span>Processing</span>\n  </button>\n  <button class=\"z-button z-button-info gap-x\" style=\"--gap-x: 2\" type=\"button\">\n    <svg\n      class=\"size animate-spin\"\n      style=\"--size: 4\"\n      xmlns=\"http://www.w3.org/2000/svg\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      stroke-width=\"2\"\n      stroke-linecap=\"round\"\n      stroke-linejoin=\"round\"\n      aria-hidden=\"true\"\n    >\n      <path d=\"M21 12a9 9 0 1 1-6.219-8.56\" />\n    </svg>\n    <span>Logging in</span>\n  </button>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Combine .z-button with a spinning icon or inline SVG using .animate-spin to indicate a loading state.",
+      "id": "09-loading",
+      "order": 9,
+      "title": "Loading"
+    }
+  ],
   "related": [],
   "schemaVersion": 1,
   "sources": {

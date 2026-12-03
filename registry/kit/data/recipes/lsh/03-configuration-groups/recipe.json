@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-configuration-groups",
+  "component": "lsh",
+  "title": "Configuration groups",
+  "description": "Use multiple configuration groups such as mode, density, theme, font, and corners.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Configure multiple independent preference groups beyond light/dark mode using distinct `group` attributes."
+    },
+    {
+      "type": "snippet",
+      "file": "snippet.html"
+    },
+    {
+      "type": "snippet",
+      "file": "snippet-2.css"
+    },
+    {
+      "type": "snippet",
+      "file": "snippet-3.html"
+    },
+    {
+      "type": "snippet",
+      "file": "snippet-4.html"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "09-nav-in-drawer",
+  "component": "nav",
+  "title": "Nav in drawer",
+  "description": "Place a .z-nav inside a <z-drawer> panel with no extra drawer-specific nav modifier needed.",
+  "order": 9,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Place a `.z-nav` inside a `<z-drawer>` panel with no extra drawer-specific nav modifier needed."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

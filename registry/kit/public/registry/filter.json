@@ -347,7 +347,93 @@
       }
     ]
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Wrap filter controls and a `data-filter-target` list inside `<z-filter>`, marking clickable controls with `data-filter-control`. An optional `data-filter-empty` element displays when no items match.",
+          "type": "text"
+        },
+        {
+          "code": "<z-filter>\n  <ul class=\"z-subnav z-subnav-primary flex-wrap gap-y\" style=\"--gap-y: 2\">\n    <li class=\"z-active\" data-filter-control=\"\"><a href=\"#\">All</a></li>\n    <li data-filter-control=\".tag-white\"><a href=\"#\">White</a></li>\n    <li data-filter-control=\".tag-blue\"><a href=\"#\">Blue</a></li>\n    <li data-filter-control=\".tag-black\"><a href=\"#\">Black</a></li>\n  </ul>\n\n  <ul\n    data-filter-target\n    class=\"display-grid grid-cols gap mt\"\n    style=\"--grid-cols: 3; --gap: 3; --mt: 4\"\n  >\n    <li class=\"tag-white\">\n      <div class=\"z-card z-card-body z-text-center\">White Item 1</div>\n    </li>\n    <li class=\"tag-blue\">\n      <div\n        class=\"z-card z-card-body z-text-center\"\n        style=\"background: color-mix(in srgb, var(--z-primary) 12%, transparent)\"\n      >\n        Blue Item 1\n      </div>\n    </li>\n    <li class=\"tag-black\">\n      <div\n        class=\"z-card z-card-body z-text-center\"\n        style=\"background: color-mix(in srgb, var(--z-muted) 40%, transparent)\"\n      >\n        Black Item 1\n      </div>\n    </li>\n    <li class=\"tag-blue\">\n      <div\n        class=\"z-card z-card-body z-text-center\"\n        style=\"background: color-mix(in srgb, var(--z-primary) 12%, transparent)\"\n      >\n        Blue Item 2\n      </div>\n    </li>\n    <li class=\"tag-white\">\n      <div class=\"z-card z-card-body z-text-center\">White Item 2</div>\n    </li>\n    <li class=\"tag-black\">\n      <div\n        class=\"z-card z-card-body z-text-center\"\n        style=\"background: color-mix(in srgb, var(--z-muted) 40%, transparent)\"\n      >\n        Black Item 2\n      </div>\n    </li>\n  </ul>\n\n  <p class=\"mt z-text-muted\" style=\"--mt: 4\" data-filter-empty hidden>\n    No items match this filter.\n  </p>\n</z-filter>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Wrap filter controls and a data-filter-target list inside <z-filter>, marking clickable controls with data-filter-control.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set the `animation` attribute on `<z-filter>` to `slide` (default), `fade`, `delayed-fade`, or `none` (or use `no-animation`) to control item transitions.",
+          "type": "text"
+        },
+        {
+          "code": "<z-filter animation=\"fade\">\n  <ul class=\"z-subnav z-subnav-primary flex-wrap gap-y\" style=\"--gap-y: 2\">\n    <li class=\"z-active\" data-filter-control=\"\"><a href=\"#\">All</a></li>\n    <li data-filter-control=\".cat-design\"><a href=\"#\">Design</a></li>\n    <li data-filter-control=\".cat-code\"><a href=\"#\">Code</a></li>\n  </ul>\n\n  <ul\n    data-filter-target\n    class=\"display-grid grid-cols gap mt\"\n    style=\"--grid-cols: 3; --gap: 3; --mt: 4\"\n  >\n    <li class=\"cat-design\">\n      <div class=\"z-card z-card-body z-text-center\">Typography</div>\n    </li>\n    <li class=\"cat-code\">\n      <div class=\"z-card z-card-body z-text-center\">Components</div>\n    </li>\n    <li class=\"cat-design\">\n      <div class=\"z-card z-card-body z-text-center\">Color Tokens</div>\n    </li>\n    <li class=\"cat-code\">\n      <div class=\"z-card z-card-body z-text-center\">Directives</div>\n    </li>\n    <li class=\"cat-design\">\n      <div class=\"z-card z-card-body z-text-center\">Spacing Scale</div>\n    </li>\n    <li class=\"cat-code\">\n      <div class=\"z-card z-card-body z-text-center\">Events</div>\n    </li>\n  </ul>\n</z-filter>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Configure how items transition in and out using the animation attribute on <z-filter>.",
+      "id": "02-animations",
+      "order": 2,
+      "title": "Animations"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add `.z-active` to a control to pre-apply that filter on load, filter against metadata attributes like `data-color`, and add an empty `data-filter-control` to reset the view.",
+          "type": "text"
+        },
+        {
+          "code": "<z-filter>\n  <ul class=\"z-subnav z-subnav-primary flex-wrap gap-y\" style=\"--gap-y: 2\">\n    <li data-filter-control=\"\"><a href=\"#\">Reset</a></li>\n    <li data-filter-control=\"[data-color='white']\"><a href=\"#\">White</a></li>\n    <li class=\"z-active\" data-filter-control=\"[data-color='blue']\">\n      <a href=\"#\">Blue</a>\n    </li>\n    <li data-filter-control=\"[data-color='black']\"><a href=\"#\">Black</a></li>\n  </ul>\n\n  <ul\n    data-filter-target\n    class=\"display-grid grid-cols gap mt\"\n    style=\"--grid-cols: 3; --gap: 3; --mt: 4\"\n  >\n    <li data-color=\"white\">\n      <div class=\"z-card z-card-body z-text-center\">White Card</div>\n    </li>\n    <li data-color=\"blue\">\n      <div\n        class=\"z-card z-card-body z-text-center\"\n        style=\"background: color-mix(in srgb, var(--z-primary) 12%, transparent)\"\n      >\n        Blue Card 1\n      </div>\n    </li>\n    <li data-color=\"black\">\n      <div\n        class=\"z-card z-card-body z-text-center\"\n        style=\"background: color-mix(in srgb, var(--z-muted) 40%, transparent)\"\n      >\n        Black Card\n      </div>\n    </li>\n    <li data-color=\"blue\">\n      <div\n        class=\"z-card z-card-body z-text-center\"\n        style=\"background: color-mix(in srgb, var(--z-primary) 12%, transparent)\"\n      >\n        Blue Card 2\n      </div>\n    </li>\n  </ul>\n</z-filter>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Seed an initial active filter with .z-active, filter by custom data attributes, and provide a reset control.",
+      "id": "03-active-and-reset",
+      "order": 3,
+      "title": "Active State & Reset"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Use `data-group` with `data-filter` to combine multiple independent filter groups. Items must satisfy all active groups, or the `data-filter-empty` element is revealed.",
+          "type": "text"
+        },
+        {
+          "code": "<z-filter>\n  <div class=\"display-flex flex-wrap items-center gap\" style=\"--gap: 4\">\n    <ul class=\"z-subnav z-subnav-primary\">\n      <li class=\"z-active\" data-filter-control=\"\" data-group=\"color\">\n        <a href=\"#\">All Colors</a>\n      </li>\n      <li data-filter-control data-group=\"color\" data-filter=\"[data-color='blue']\">\n        <a href=\"#\">Blue</a>\n      </li>\n      <li data-filter-control data-group=\"color\" data-filter=\"[data-color='white']\">\n        <a href=\"#\">White</a>\n      </li>\n    </ul>\n\n    <ul class=\"z-subnav z-subnav-primary\">\n      <li class=\"z-active\" data-filter-control=\"\" data-group=\"size\">\n        <a href=\"#\">All Sizes</a>\n      </li>\n      <li data-filter-control data-group=\"size\" data-filter=\"[data-size='sm']\">\n        <a href=\"#\">Small</a>\n      </li>\n      <li data-filter-control data-group=\"size\" data-filter=\"[data-size='lg']\">\n        <a href=\"#\">Large</a>\n      </li>\n    </ul>\n\n    <button class=\"z-button z-button-default z-button-sm\" type=\"button\" data-filter-control=\"\">\n      Reset\n    </button>\n  </div>\n\n  <ul\n    data-filter-target\n    class=\"display-grid grid-cols gap mt\"\n    style=\"--grid-cols: 3; --gap: 3; --mt: 4\"\n  >\n    <li data-color=\"blue\" data-size=\"sm\">\n      <div class=\"z-card z-card-body z-text-center\">Blue · Small</div>\n    </li>\n    <li data-color=\"blue\" data-size=\"lg\">\n      <div class=\"z-card z-card-body z-text-center\">Blue · Large</div>\n    </li>\n    <li data-color=\"white\" data-size=\"sm\">\n      <div class=\"z-card z-card-body z-text-center\">White · Small</div>\n    </li>\n  </ul>\n\n  <p class=\"mt z-text-muted\" style=\"--mt: 4\" data-filter-empty hidden>\n    No items match the selected combination (try White + Large).\n  </p>\n</z-filter>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Combine multiple independent filter groups with AND logic using data-group and show an empty state when no items match.",
+      "id": "04-groups",
+      "order": 4,
+      "title": "Groups"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Pass `sort: data-key` (and optionally `order: desc`) in `data-filter-control`, or set separate `data-sort` / `data-order` attributes. Passing `sort: ` clears sorting back to the original order.",
+          "type": "text"
+        },
+        {
+          "code": "<z-filter>\n  <ul class=\"z-subnav z-subnav-primary flex-wrap gap-y\" style=\"--gap-y: 2\">\n    <li class=\"z-active\" data-filter-control=\"sort: \"><a href=\"#\">Default</a></li>\n    <li data-filter-control=\"sort: data-date\"><a href=\"#\">Date (Asc)</a></li>\n    <li data-filter-control=\"sort: data-date; order: desc\">\n      <a href=\"#\">Date (Desc)</a>\n    </li>\n    <li data-filter-control=\"sort: data-name\"><a href=\"#\">Name (A–Z)</a></li>\n  </ul>\n\n  <ul\n    data-filter-target\n    class=\"display-grid grid-cols gap mt\"\n    style=\"--grid-cols: 3; --gap: 3; --mt: 4\"\n  >\n    <li data-date=\"2025-03-10\" data-name=\"Charlie\">\n      <div class=\"z-card z-card-body\">\n        <strong>Charlie</strong>\n        <div class=\"z-text-sm z-text-muted\">2025-03-10</div>\n      </div>\n    </li>\n    <li data-date=\"2025-01-15\" data-name=\"Alpha\">\n      <div class=\"z-card z-card-body\">\n        <strong>Alpha</strong>\n        <div class=\"z-text-sm z-text-muted\">2025-01-15</div>\n      </div>\n    </li>\n    <li data-date=\"2025-02-22\" data-name=\"Bravo\">\n      <div class=\"z-card z-card-body\">\n        <strong>Bravo</strong>\n        <div class=\"z-text-sm z-text-muted\">2025-02-22</div>\n      </div>\n    </li>\n  </ul>\n</z-filter>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Sort filtered items ascending or descending by data attributes using sort and order controls.",
+      "id": "05-sorting",
+      "order": 5,
+      "title": "Sorting"
+    }
+  ],
   "related": [
     "sortable"
   ],

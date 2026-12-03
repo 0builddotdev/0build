@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "input-tag",
+  "title": "Usage",
+  "description": "Token input that lets users create, edit, and remove a list of tags.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `<z-input-tag>` to let users create and manage a list of tags or keywords."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

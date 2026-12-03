@@ -6,6 +6,118 @@
 - **Category:** inputs
 - **Inherits:** `InputMixin`, `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+The Input Time component is a web component built from scratch to allow users to easily select time in a 12-hour format, while outputting the selected time in a 24-hour format. To get started, simply use the `<z-input-time>` markup in your HTML code.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-time></z-input-time>
+</div>
+```
+
+### Capturing values
+
+There are several ways to capture values from the `<z-input-time>` component. The simplest approach is to add a `name` attribute to the component.
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-time name="time" form="my-form"></z-input-time>
+```
+
+### Prepopulating values
+
+To prepopulate the Input Time component with an existing value, simply pass the `value` attribute with a 24-hour time format. To prepopulate with current time, just use the `now` attribute and it will automatically set the current time as the default value.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-time value="20:00"></z-input-time>
+</div>
+
+<div class="[h] mt" style="--h: calc(var(--z-global-font-size) * 2.5); --mt: 4">
+  <z-input-time now></z-input-time>
+</div>
+```
+
+### Size modifiers
+
+There are several size modifiers available. Just add one of the following classes to the `cls` attribute to make the input smaller or larger.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2)">
+  <z-input-time cls="z-input-time z-form-xsmall"></z-input-time>
+</div>
+
+<div
+  class="mt [h]"
+  style="--mt: 4; --h: calc(var(--z-global-font-size) * 2.25)"
+>
+  <z-input-time cls="z-input-time z-form-small"></z-input-time>
+</div>
+
+<div
+  class="mt [h]"
+  style="--mt: 4; --h: calc(var(--z-global-font-size) * 2.75)"
+>
+  <z-input-time cls="z-input-time z-form-medium"></z-input-time>
+</div>
+
+<div class="mt [h]" style="--mt: 4; --h: calc(var(--z-global-font-size) * 3)">
+  <z-input-time cls="z-input-time z-form-large"></z-input-time>
+</div>
+```
+
+### Disable input
+
+To prevent user input, add the `disabled` attribute to the `<z-input-time>` element. This will disable all input fields, making it impossible for users to enter or modify time.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-time disabled></z-input-time>
+</div>
+```
+
+### Error state
+
+To indicate an error state in the form, simply add the `.z-form-danger` class to the `cls` attribute. This will apply a "danger" state to the component, providing visual feedback to the user.
+
+```html
+<div class="space-y" style="--space-y: 2">
+  <label
+    class="z-form-label color display-block"
+    style="--color: var(--z-danger)"
+  >
+    Time
+  </label>
+  <div
+    class="z-form-controls [h]"
+    style="--h: calc(var(--z-global-font-size) * 2.5)"
+  >
+    <z-input-time
+      cls="container: z-input-time; input: z-input z-form-danger; meridiem-button: z-input-fake z-form-danger"
+    ></z-input-time>
+  </div>
+  <p class="z-form-help color" style="--color: var(--z-danger)">
+    This field is required.
+  </p>
+</div>
+```
+
+### Preventing layout shift
+
+When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-time>...</z-input-time>
+</div>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

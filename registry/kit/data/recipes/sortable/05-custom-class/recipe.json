@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-custom-class",
+  "component": "sortable",
+  "title": "Custom drag & placeholder classes",
+  "description": "Style the floating drag clone and drop-position placeholder using the cls attribute.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `cls` to add custom classes to `custom` (applied to the floating drag clone) and `placeholder` (applied to the drop gap)."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

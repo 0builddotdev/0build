@@ -1,0 +1,10 @@
+<!-- Fixed schema table: cannot add new rows, cannot delete existing rows -->
+<z-kv noninsertable>
+  <select data-fn="data-source" hidden>
+    <option data-key="meta-title" value="" data-key-readonly data-removable="false"></option>
+    <option data-key="meta-description" value="" data-key-readonly data-textarea data-removable="false"></option>
+  </select>
+</z-kv>
+
+<!-- Dynamic table allowing between 2 and 5 rows -->
+<z-kv min="2" max="5"></z-kv>

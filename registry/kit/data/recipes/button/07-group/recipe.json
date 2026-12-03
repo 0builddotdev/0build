@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "07-group",
+  "component": "button",
+  "title": "Group",
+  "description": "To create a button group, add the .z-button-group class to a <div> element around the buttons. That's it!",
+  "order": 7,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To create a button group, add the `.z-button-group` class to a `<div>` element around the buttons. That's it!"
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-area-chart",
+  "component": "chart",
+  "title": "Area Chart",
+  "description": "Area Chart example for chart.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "code",
+      "file": "code-2.html"
+    }
+  ]
+}

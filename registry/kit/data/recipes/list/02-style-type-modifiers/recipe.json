@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-style-type-modifiers",
+  "component": "list",
+  "title": "Style type modifiers",
+  "description": "Add one of the following classes to set the marker of a list item.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add one of the following classes to set the marker of a list item."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

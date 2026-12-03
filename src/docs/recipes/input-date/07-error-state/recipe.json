@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "07-error-state",
+  "component": "input-date",
+  "title": "Error state",
+  "description": "To indicate an error state in the form, simply add the .z-form-danger class to the cls attribute. This will apply a \"danger\" state to the component, providing visual feedback to the user.",
+  "order": 7,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To indicate an error state in the form, simply add the `.z-form-danger` class to the `cls` attribute. This will apply a \"danger\" state to the component, providing visual feedback to the user."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

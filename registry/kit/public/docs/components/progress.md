@@ -5,6 +5,35 @@
 - **Kind:** css
 - **Category:** feedback
 
+## Examples
+
+### Usage
+
+To apply this component, add the `.z-progress` class to a `<progress>` element.
+
+```html
+<progress
+  id="js-progressbar"
+  class="z-progress"
+  value="10"
+  max="100"
+></progress>
+
+<script>
+  const bar = document.getElementById('js-progressbar');
+  const animate = setInterval(() => {
+    if (!bar) {
+      clearInterval(animate);
+      return;
+    }
+    bar.value += 10;
+    if (bar.value >= bar.max) {
+      clearInterval(animate);
+    }
+  }, 1000);
+</script>
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |

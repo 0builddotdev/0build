@@ -6,6 +6,174 @@
 - **Category:** inputs
 - **Inherits:** `InputMixin`, `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+Use `<z-rte>` for formatted HTML input in content editors, comments, and documentation tools.
+
+```html
+<!-- Basic editor -->
+<z-rte name="content" placeholder="Start writing..."></z-rte>
+
+<!-- With form integration -->
+<form>
+  <z-rte name="description" placeholder="Enter description..."></z-rte>
+  <button type="submit">Save</button>
+</form>
+```
+
+### CSS
+
+RTE is headless by default. This means there is no built-in typography styling inside the content area, and developers are expected to style prose elements (headings, lists, blockquotes, paragraphs) according to their design system.
+
+```html
+.z-rte-body .ProseMirror strong {
+  font-weight: 700;
+}
+
+.z-rte-body .ProseMirror u {
+  --z-u-font-weight: 500;
+  --z-u-underline-offset: 4px;
+
+  font-weight: var(--z-u-font-weight);
+  text-decoration-line: underline;
+  text-underline-offset: var(--z-u-underline-offset);
+}
+
+.z-rte-body .ProseMirror ol {
+  list-style-type: decimal;
+}
+
+.z-rte-body .ProseMirror ul {
+  list-style-type: disc;
+}
+
+.z-rte-body .ProseMirror ol,
+.z-rte-body .ProseMirror ul {
+  --z-list-indent: 32px;
+
+  padding-inline-start: var(--z-list-indent);
+}
+
+.z-rte .ProseMirror h1 {
+  font-size: calc(var(--z-global-font-size) * 3.052);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.z-rte .ProseMirror h2 {
+  font-size: calc(var(--z-global-font-size) * 2.441);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.z-rte .ProseMirror h3 {
+  font-size: calc(var(--z-global-font-size) * 1.953);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.z-rte .ProseMirror h4 {
+  font-size: calc(var(--z-global-font-size) * 1.563);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.z-rte .ProseMirror h5 {
+  font-size: calc(var(--z-global-font-size) * 1.25);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+.z-rte .ProseMirror h6 {
+  font-size: var(--z-global-font-size);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
+```
+
+### Initial content
+
+Set initial HTML content strictly using a `<template data-fn="value">` element inside the component.
+
+```html
+<z-rte name="article">
+  <template data-fn="value">
+    <h2>Welcome to the Editor</h2>
+    <p>This is some <strong>initial content</strong> with formatting.</p>
+    <ul>
+      <li>Bulleted lists work</li>
+      <li>So do <em>italic</em> and other formatting</li>
+    </ul>
+  </template>
+</z-rte>
+```
+
+### Toolbar
+
+Customize which formatting controls appear in the toolbar or set `toolbar="none"` to hide it.
+
+```html
+<z-rte toolbar="[[bold, italic, underline], [list, list-ordered], [blockquote]]"></z-rte>
+```
+
+```html
+<z-rte toolbar="bold, italic | h1, h2 | list, list-ordered"></z-rte>
+```
+
+```html
+<z-rte>
+  <script type="application/json" data-fn="config">
+    {
+      "toolbar": [
+        ["bold", "italic"],
+        ["h1", "h2", "blockquote"]
+      ]
+    }
+  </script>
+</z-rte>
+```
+
+```html
+<z-rte toolbar="none" placeholder="Write a comment..."></z-rte>
+```
+
+### Form integration
+
+When a `name` attribute is provided, the component automatically renders and syncs a hidden `<input type="hidden">` element for form submission.
+
+```html
+<form method="POST" action="/save">
+  <z-rte name="blog_content" placeholder="Write your blog post..."></z-rte>
+  <button type="submit">Publish</button>
+</form>
+```
+
+```html
+<form id="my-form" method="POST" action="/save">
+  <button type="submit">Publish</button>
+</form>
+
+<z-rte name="blog_content" form="my-form" placeholder="Write your blog post..."></z-rte>
+```
+
+### Preventing layout shift
+
+When loading Web Components, a brief delay may cause a flash of unstyled content. To mitigate this issue, consider setting a predefined height on the parent element to prevent layout shift and ensure a smooth user experience.
+
+```html
+<div style="min-height: 250px;">
+  <z-rte name="content"></z-rte>
+</div>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

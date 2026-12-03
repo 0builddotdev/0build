@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-layout",
+  "component": "form",
+  "title": "Layout",
+  "description": "Define labels and controls and apply a stacked layout to form elements. Layout modifiers can be added to any parent element like the <fieldset> element.",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Define labels and controls and apply a stacked layout to form elements. Layout modifiers can be added to any parent element like the `<fieldset>` element."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-stretch",
+  "component": "drop",
+  "title": "Stretch sizing",
+  "description": "Match the trigger width or span available viewport width using stretch.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Set `stretch=\"trigger\"` to match the trigger element's width, or `stretch=\"fill\"` to span the available viewport width."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

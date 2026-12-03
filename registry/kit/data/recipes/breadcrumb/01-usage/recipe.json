@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "breadcrumb",
+  "title": "Usage",
+  "description": "The Breadcrumb component consists of links, which are aligned side by side and separated by a divider. Add the .z-breadcrumb class to a <ul> element to define the component.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The Breadcrumb component consists of links, which are aligned side by side and separated by a divider. Add the `.z-breadcrumb` class to a `<ul>` element to define the component."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

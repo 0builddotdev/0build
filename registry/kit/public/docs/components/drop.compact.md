@@ -6,6 +6,182 @@
 - **Category:** overlays
 - **Inherits:** `Hwc`, `Base`
 
+## Examples
+
+### Usage (dropdown menu & popover card)
+
+Place `<z-drop>` directly after a trigger button (or bind via `data-toggle`). Add `dropdown` for menu styling, or omit it for a free-form popover card.
+
+```html
+<div class="display-flex flex-wrap items-center gap" style="--gap: 2">
+  <button class="z-button z-button-default" type="button">
+    Dropdown Menu <span class="z-drop-parent-icon">▾</span>
+  </button>
+  <z-drop dropdown>
+    <template data-fn="template">
+      <ul class="z-nav z-dropdown-nav">
+        <li class="z-nav-header">Workspace</li>
+        <li><a href="#profile" role="menuitem">Profile</a></li>
+        <li><a href="#billing" role="menuitem">Billing</a></li>
+        <li class="z-nav-divider"></li>
+        <li><a href="#signout" role="menuitem">Sign Out</a></li>
+      </ul>
+    </template>
+  </z-drop>
+
+  <button class="z-button z-button-default" type="button">Popover Card</button>
+  <z-drop>
+    <template data-fn="template">
+      <div class="z-card z-card-body space-y" style="--space-y: 3">
+        <div class="z-card-title">Quick Filter</div>
+        <input class="z-input" type="text" placeholder="Filter items..." />
+        <div class="z-text-right">
+          <button class="z-button z-button-primary z-button-sm" data-close type="button">
+            Apply
+          </button>
+        </div>
+      </div>
+    </template>
+  </z-drop>
+</div>
+```
+
+### Trigger modes (click & hover)
+
+Set `mode` to `click` (default), `hover`, or `click,hover`, and tune hover responsiveness with `delay-show` and `delay-hide`.
+
+```html
+<div class="display-flex flex-wrap items-center gap" style="--gap: 2">
+  <button class="z-button z-button-default" type="button">Click (Default)</button>
+  <z-drop mode="click" dropdown>
+    <template data-fn="template">
+      <div class="p z-text-small" style="--p: 3">Opened via <code>mode="click"</code>.</div>
+    </template>
+  </z-drop>
+
+  <button class="z-button z-button-default" type="button">Hover (150ms / 250ms)</button>
+  <z-drop mode="hover" delay-show="150" delay-hide="250" dropdown>
+    <template data-fn="template">
+      <div class="p z-text-small" style="--p: 3">Opened via <code>mode="hover"</code>.</div>
+    </template>
+  </z-drop>
+
+  <button class="z-button z-button-default" type="button">Click + Hover</button>
+  <z-drop mode="click,hover" dropdown>
+    <template data-fn="template">
+      <div class="p z-text-small" style="--p: 3">
+        Opens on both hover and click (<code>mode="click,hover"</code>).
+      </div>
+    </template>
+  </z-drop>
+</div>
+```
+
+### Placements & offset
+
+Use `placement` (e.g. `top-start`, `right`, `bottom-end`) and `offset` (in pixels) to position the floating panel relative to its trigger.
+
+```html
+<div class="display-flex flex-wrap items-center gap" style="--gap: 2">
+  <div>
+    <button class="z-button z-button-default" type="button">top-start</button>
+    <z-drop placement="top-start" dropdown>
+      <template data-fn="template">
+        <div class="p z-text-small" style="--p: 3"><code>placement="top-start"</code></div>
+      </template>
+    </z-drop>
+  </div>
+
+  <div>
+    <button class="z-button z-button-default" type="button">right</button>
+    <z-drop placement="right" dropdown>
+      <template data-fn="template">
+        <div class="p z-text-small" style="--p: 3"><code>placement="right"</code></div>
+      </template>
+    </z-drop>
+  </div>
+
+  <div>
+    <button class="z-button z-button-default" type="button">bottom-end</button>
+    <z-drop placement="bottom-end" dropdown>
+      <template data-fn="template">
+        <div class="p z-text-small" style="--p: 3"><code>placement="bottom-end"</code></div>
+      </template>
+    </z-drop>
+  </div>
+
+  <div>
+    <button class="z-button z-button-default" type="button">offset="12"</button>
+    <z-drop offset="12" dropdown>
+      <template data-fn="template">
+        <div class="p z-text-small" style="--p: 3">12px gap from trigger</div>
+      </template>
+    </z-drop>
+  </div>
+</div>
+```
+
+### Shared instance across triggers
+
+Point multiple buttons at a single `<z-drop id="...">` using `data-toggle` so the floating panel re-anchors smoothly to whichever trigger opened it.
+
+```html
+<div class="display-flex flex-wrap items-center gap" style="--gap: 2">
+  <button class="z-button z-button-default" data-toggle="#drop-shared" type="button">
+    Anchor A
+  </button>
+  <button class="z-button z-button-default" data-toggle="#drop-shared" type="button">
+    Anchor B
+  </button>
+  <button class="z-button z-button-default" data-toggle="#drop-shared" type="button">
+    Anchor C
+  </button>
+</div>
+
+<z-drop id="drop-shared" dropdown>
+  <template data-fn="template">
+    <ul class="z-nav z-dropdown-nav">
+      <li class="z-nav-header">Shared Dropdown</li>
+      <li><a href="#shared-1" role="menuitem">Re-anchors cleanly</a></li>
+      <li><a href="#shared-2" role="menuitem">Single lazy instance</a></li>
+    </ul>
+  </template>
+</z-drop>
+```
+
+### Stretch sizing
+
+Set `stretch="trigger"` to match the trigger element's width, or `stretch="fill"` to span the available viewport width.
+
+```html
+<div class="display-flex flex-wrap items-center gap" style="--gap: 2">
+  <div>
+    <button class="z-button z-button-default" style="width: 14rem" type="button">
+      stretch="trigger"
+    </button>
+    <z-drop stretch="trigger" dropdown>
+      <template data-fn="template">
+        <ul class="z-nav z-dropdown-nav">
+          <li><a href="#s1" role="menuitem">Matches trigger min-width</a></li>
+          <li><a href="#s2" role="menuitem">Item two</a></li>
+        </ul>
+      </template>
+    </z-drop>
+  </div>
+
+  <div>
+    <button class="z-button z-button-default" type="button">stretch="fill"</button>
+    <z-drop stretch="fill" dropdown>
+      <template data-fn="template">
+        <div class="p z-text-small" style="--p: 4">
+          Spans available viewport width via <code>stretch="fill"</code>.
+        </div>
+      </template>
+    </z-drop>
+  </div>
+</div>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

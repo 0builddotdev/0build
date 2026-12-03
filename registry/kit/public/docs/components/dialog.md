@@ -6,6 +6,257 @@
 - **Category:** overlays
 - **Inherits:** `DialogMixin`, `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+Place dialog markup inside `<template data-fn="template">` on `<z-dialog>` and trigger it with `data-toggle="#id"`.
+
+```html
+<button class="z-button z-button-default" data-toggle="#dlg-basic" type="button">
+  Open Dialog
+</button>
+
+<z-dialog id="dlg-basic">
+  <template data-fn="template">
+    <div class="z-modal-body">
+      <h2 class="z-modal-title">Basic Dialog</h2>
+      <p class="mt" style="--mt: 3">
+        Mounted lazily from <code>&lt;template data-fn="template"&gt;</code>. Dismiss using the
+        backdrop, <kbd class="z-kbd">Esc</kbd>, or the buttons below.
+      </p>
+      <div class="mt z-text-right" style="--mt: 4">
+        <button class="z-button z-button-default mr" style="--mr: 2" data-close type="button">
+          Cancel
+        </button>
+        <button class="z-button z-button-primary z-modal-close" type="button">Done</button>
+      </div>
+    </div>
+  </template>
+</z-dialog>
+```
+
+### Header, footer & close button
+
+Combine `.z-modal-header`, `.z-modal-body`, and `.z-modal-footer` with an explicit `.z-modal-close` button marked with `data-close`.
+
+```html
+<button class="z-button z-button-default" data-toggle="#dlg-sections" type="button">
+  Header, Body &amp; Footer
+</button>
+
+<z-dialog id="dlg-sections" center>
+  <template data-fn="template">
+    <button
+      class="z-modal-close absolute right top z-focus-visible"
+      style="--right: 4; --top: 4"
+      type="button"
+      data-close
+      aria-label="Close"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </button>
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Edit Project</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>
+        Focuses the first <code>autofocus</code> field on open and wires
+        <code>aria-labelledby</code> to <code>.z-modal-title</code>.
+      </p>
+      <input class="z-input mt" style="--mt: 3" type="text" placeholder="Project name" autofocus />
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-default mr" style="--mr: 2" data-close type="button">
+        Close
+      </button>
+      <button class="z-button z-button-primary" data-close type="button">Save Changes</button>
+    </div>
+  </template>
+</z-dialog>
+```
+
+### Center, container & full viewport
+
+Use `center` to vertically center the modal, `container` to expand to the container width (`1200px`), or `full` to fill the viewport.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button class="z-button z-button-default" data-toggle="#dlg-center" type="button">Center</button>
+  <button class="z-button z-button-default" data-toggle="#dlg-container" type="button">
+    Container
+  </button>
+  <button class="z-button z-button-default" data-toggle="#dlg-full" type="button">
+    Full Viewport
+  </button>
+</div>
+
+<z-dialog id="dlg-center" center>
+  <template data-fn="template">
+    <div class="z-modal-body">
+      <h2 class="z-modal-title">Centered Dialog</h2>
+      <p class="mt" style="--mt: 3">Vertically centered using the <code>center</code> attribute.</p>
+      <div class="mt z-text-right" style="--mt: 4">
+        <button class="z-button z-button-primary" data-close type="button">Got it</button>
+      </div>
+    </div>
+  </template>
+</z-dialog>
+
+<z-dialog id="dlg-container" container>
+  <template data-fn="template">
+    <div class="z-modal-body">
+      <h2 class="z-modal-title">Container Width (1200px)</h2>
+      <p class="mt" style="--mt: 3">
+        Expanded using the <code>container</code> attribute (<code>.z-modal-container</code>).
+      </p>
+      <div class="mt z-text-right" style="--mt: 4">
+        <button class="z-button z-button-default" data-close type="button">Close</button>
+      </div>
+    </div>
+  </template>
+</z-dialog>
+
+<z-dialog id="dlg-full" full>
+  <template data-fn="template">
+    <div class="p" style="--p: 8">
+      <h2 class="z-h2">Full Viewport Dialog</h2>
+      <p class="mt" style="--mt: 3">Covers the entire screen via the <code>full</code> attribute.</p>
+      <button class="z-button z-button-primary mt" style="--mt: 4" data-close type="button">
+        Exit Fullscreen
+      </button>
+    </div>
+  </template>
+</z-dialog>
+```
+
+### Alert dialog & close guards
+
+Combine `dialog-role="alertdialog"` with `no-bg-close` and `no-esc-close` when an explicit decision is required.
+
+```html
+<button class="z-button z-button-danger" data-toggle="#dlg-locked" type="button">
+  Locked AlertDialog
+</button>
+
+<z-dialog id="dlg-locked" center no-bg-close no-esc-close dialog-role="alertdialog">
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Confirm Action</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>
+        Backdrop clicks (<code>no-bg-close</code>) and <kbd class="z-kbd">Esc</kbd>
+        (<code>no-esc-close</code>) are disabled. Use an action button below to dismiss.
+      </p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-default mr" style="--mr: 2" data-close type="button">
+        Cancel
+      </button>
+      <button class="z-button z-button-danger" data-close type="button">Acknowledge</button>
+    </div>
+  </template>
+</z-dialog>
+```
+
+### Wizard flow & stacking
+
+By default, opening another `<z-dialog>` with `data-open` replaces the active one for wizard steps. Add `stack` to layer dialogs on top of each other.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button class="z-button z-button-default" data-toggle="#dlg-wizard-1" type="button">
+    Wizard (Step 1 -> Step 2)
+  </button>
+  <button class="z-button z-button-primary" data-toggle="#dlg-stack-1" type="button">
+    Stacked Dialogs
+  </button>
+</div>
+
+<z-dialog id="dlg-wizard-1" center>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Wizard — Step 1 of 2</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Clicking Next closes Step 1 automatically before opening Step 2.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-default mr" style="--mr: 2" data-close type="button">
+        Cancel
+      </button>
+      <button class="z-button z-button-primary" data-open="#dlg-wizard-2" type="button">
+        Next Step
+      </button>
+    </div>
+  </template>
+</z-dialog>
+
+<z-dialog id="dlg-wizard-2" center>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Wizard — Step 2 of 2</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Click Previous to jump back or Finish to close.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-default mr" style="--mr: 2" data-open="#dlg-wizard-1" type="button">
+        Previous
+      </button>
+      <button class="z-button z-button-primary" data-close type="button">Finish</button>
+    </div>
+  </template>
+</z-dialog>
+
+<z-dialog id="dlg-stack-1" center>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Stack Level 1</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Remains open underneath Level 2.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-default mr" style="--mr: 2" data-close type="button">
+        Close
+      </button>
+      <button class="z-button z-button-primary" data-open="#dlg-stack-2" type="button">
+        Open Level 2
+      </button>
+    </div>
+  </template>
+</z-dialog>
+
+<z-dialog id="dlg-stack-2" center stack>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Stack Level 2</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Layered via <code>stack</code>. Press <kbd class="z-kbd">Esc</kbd> to unwind.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-primary" data-close type="button">Close Top</button>
+    </div>
+  </template>
+</z-dialog>
+```
+
 ## Attributes
 
 ### Inherited from `DialogMixin`

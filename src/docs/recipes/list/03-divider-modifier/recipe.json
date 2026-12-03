@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-divider-modifier",
+  "component": "list",
+  "title": "Divider modifier",
+  "description": "Add the .z-list-divider class to separate list items with lines.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add the `.z-list-divider` class to separate list items with lines."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

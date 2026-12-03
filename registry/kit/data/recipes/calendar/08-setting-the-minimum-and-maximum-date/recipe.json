@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "08-setting-the-minimum-and-maximum-date",
+  "component": "calendar",
+  "title": "Setting the minimum and maximum date",
+  "description": "To set the minimum and maximum date that can be selected in the calendar, use the min and max attributes. g.",
+  "order": 8,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To set the minimum and maximum date that can be selected in the calendar, use the `min` and `max` attributes. g."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

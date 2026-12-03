@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "08-disable-input",
+  "component": "input-range",
+  "title": "Disable input",
+  "description": "To prevent user input, add the disabled attribute to the <z-input-range> element. This will disable the component, making it impossible for users to enter or modify value.",
+  "order": 8,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To prevent user input, add the `disabled` attribute to the `<z-input-range>` element. This will disable the component, making it impossible for users to enter or modify value."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

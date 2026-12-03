@@ -1,0 +1,18 @@
+<z-sortable class="space-y" style="--space-y: 2">
+  <div class="z-card z-card-body display-flex items-center gap" style="--gap: 3" data-id="h-1">
+    <span class="z-sortable-handle" data-sortable-handle aria-label="Reorder">⋮⋮</span>
+    <span>Task 1 (drag by handle)</span>
+  </div>
+  <div class="z-card z-card-body display-flex items-center gap" style="--gap: 3" data-id="h-2">
+    <span class="z-sortable-handle" data-sortable-handle aria-label="Reorder">⋮⋮</span>
+    <span>Task 2 (drag by handle)</span>
+  </div>
+  <div
+    class="z-card z-card-body display-flex items-center justify-between"
+    data-id="h-3"
+    data-sortable-nodrag
+  >
+    <span>Pinned Task (no-drag)</span>
+    <span class="z-badge z-badge-muted">Locked</span>
+  </div>
+</z-sortable>

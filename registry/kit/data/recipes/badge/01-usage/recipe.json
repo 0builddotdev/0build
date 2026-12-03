@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "badge",
+  "title": "Usage",
+  "description": "To create a badge, just add the .z-badge class to an inline element like <a> or <span> element.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To create a badge, just add the `.z-badge` class to an inline element like `<a>` or `<span>` element."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

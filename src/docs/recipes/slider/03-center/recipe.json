@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-center",
+  "component": "slider",
+  "title": "Center mode",
+  "description": "Keep the active slide centered in the viewport using the center attribute.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `center` to `<z-slider>` to center the active slide inside the track."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

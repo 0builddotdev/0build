@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "slidenav",
+  "title": "Usage",
+  "description": "Add the .z-slidenav class to <a> or <button> elements with previous or next arrow icons to build slide navigation controls.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add the `.z-slidenav` class to `<a>` or `<button>` elements with previous or next arrow icons to build slide navigation controls."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

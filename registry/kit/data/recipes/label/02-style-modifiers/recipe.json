@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-style-modifiers",
+  "component": "label",
+  "title": "Style modifiers",
+  "description": "There are several style modifiers available. Just add one of the following classes to apply a different look.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "There are several style modifiers available. Just add one of the following classes to apply a different look."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

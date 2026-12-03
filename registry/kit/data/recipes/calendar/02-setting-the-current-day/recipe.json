@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-setting-the-current-day",
+  "component": "calendar",
+  "title": "Setting the current day",
+  "description": "To automatically set today's date as the active date in the calendar, use the today attribute. This will highlight the current day in the calendar, making it easy for users to quickly identify the current date.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To automatically set today's date as the active date in the calendar, use the `today` attribute. This will highlight the current day in the calendar, making it easy for users to quickly identify the current date."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

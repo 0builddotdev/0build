@@ -131,7 +131,25 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "To apply this component, add the `.z-progress` class to a `<progress>` element.",
+          "type": "text"
+        },
+        {
+          "code": "<progress\n  id=\"js-progressbar\"\n  class=\"z-progress\"\n  value=\"10\"\n  max=\"100\"\n></progress>\n\n<script>\n  const bar = document.getElementById('js-progressbar');\n  const animate = setInterval(() => {\n    if (!bar) {\n      clearInterval(animate);\n      return;\n    }\n    bar.value += 10;\n    if (bar.value >= bar.max) {\n      clearInterval(animate);\n    }\n  }, 1000);\n</script>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To apply this component, add the .z-progress class to a <progress> element.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    }
+  ],
   "related": [],
   "schemaVersion": 1,
   "sources": {

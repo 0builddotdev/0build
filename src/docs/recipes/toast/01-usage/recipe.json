@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "toast",
+  "title": "Usage",
+  "description": "Trigger Sonner-style stacked toast notifications imperatively using window.zToast.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Call `zToast.message()` with a string or options object (`title` and `description`). The toaster container is created on demand with no wrapper markup required."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-multiple",
+  "component": "accordion",
+  "title": "Multiple open items & controls",
+  "description": "Allow multiple panels open simultaneously with initial active indices and declarative open-all/close-all controls.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `multiple` and `active=\"0, 2\"` to open several items at once, and bind buttons with `data-accordion-item=\"open-all\"` or `\"close-all\"`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

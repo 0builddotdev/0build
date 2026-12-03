@@ -5,6 +5,170 @@
 - **Kind:** css
 - **Category:** feedback
 
+## Examples
+
+### Usage
+
+Call `zToast.message()` with a string or options object (`title` and `description`). The toaster container is created on demand with no wrapper markup required.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.message('Event has been created')"
+  >
+    Show Toast
+  </button>
+  <button
+    class="z-button z-button-primary"
+    type="button"
+    onclick="window.zToast.message('Changes saved', { description: 'Your profile has been updated.' })"
+  >
+    Toast with Description
+  </button>
+</div>
+```
+
+### Status
+
+Use `zToast.success()`, `zToast.info()`, `zToast.warning()`, `zToast.danger()`, or persistent `zToast.loading()`, and enable `richColors: true` to tint the entire surface.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.success('Saved successfully')"
+  >
+    Success
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.info('New update available')"
+  >
+    Info
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.warning('Storage almost full')"
+  >
+    Warning
+  </button>
+  <button
+    class="z-button z-button-danger"
+    type="button"
+    onclick="window.zToast.danger('Failed to save changes')"
+  >
+    Danger
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.loading('Syncing data...')"
+  >
+    Loading
+  </button>
+  <button
+    class="z-button z-button-primary"
+    type="button"
+    onclick="window.zToast.success('Published', { richColors: true })"
+  >
+    Rich Colors
+  </button>
+</div>
+```
+
+### Positions
+
+Pass `position` (`top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`, or the default `bottom-right`) per toast, or set a default globally with `zToast.config({ position })`.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.message('Top Left', { position: 'top-left' })"
+  >
+    Top Left
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.message('Top Center', { position: 'top-center' })"
+  >
+    Top Center
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.message('Top Right', { position: 'top-right' })"
+  >
+    Top Right
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.message('Bottom Left', { position: 'bottom-left' })"
+  >
+    Bottom Left
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.message('Bottom Center', { position: 'bottom-center' })"
+  >
+    Bottom Center
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.message('Bottom Right', { position: 'bottom-right' })"
+  >
+    Bottom Right
+  </button>
+</div>
+```
+
+### Actions & Dismiss
+
+Provide `action`, `cancel`, and `closeButton: true` in options, or call `zToast.dismiss()` with an id (or no arguments to clear all toasts).
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.message('Item archived', { description: 'Moved to Archive.', closeButton: true, action: { label: 'Undo', onClick: () => window.zToast.info('Restored item') }, cancel: { label: 'Dismiss' } })"
+  >
+    Toast with Actions
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.dismiss()"
+  >
+    Dismiss All
+  </button>
+</div>
+```
+
+### Promise
+
+Use `zToast.promise()` to show a loading toast immediately and transition in place to `success` or `error` once the promise settles.
+
+```html
+<button
+  class="z-button z-button-primary"
+  type="button"
+  onclick="window.zToast.promise(() => new Promise(resolve => setTimeout(() => resolve({ count: 3 }), 1200)), { loading: 'Uploading files...', success: data => data.count + ' files uploaded', error: 'Upload failed' })"
+>
+  Run Async Upload
+</button>
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |

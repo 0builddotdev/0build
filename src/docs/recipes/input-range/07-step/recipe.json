@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "07-step",
+  "component": "input-range",
+  "title": "Step",
+  "description": "The step attribute determines the interval at which the slider's value increments or decrements. This attribute mimics the behavior of the native HTML <input type=\"range\">, ensuring that as you drag or use keyboard navigation, the value snaps to defined increments.",
+  "order": 7,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The step attribute determines the interval at which the slider's value increments or decrements. This attribute mimics the behavior of the native HTML `<input type=\"range\">`, ensuring that as you drag or use keyboard navigation, the value snaps to defined increments."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

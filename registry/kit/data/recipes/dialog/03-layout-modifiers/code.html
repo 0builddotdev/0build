@@ -1,0 +1,47 @@
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button class="z-button z-button-default" data-toggle="#dlg-center" type="button">Center</button>
+  <button class="z-button z-button-default" data-toggle="#dlg-container" type="button">
+    Container
+  </button>
+  <button class="z-button z-button-default" data-toggle="#dlg-full" type="button">
+    Full Viewport
+  </button>
+</div>
+
+<z-dialog id="dlg-center" center>
+  <template data-fn="template">
+    <div class="z-modal-body">
+      <h2 class="z-modal-title">Centered Dialog</h2>
+      <p class="mt" style="--mt: 3">Vertically centered using the <code>center</code> attribute.</p>
+      <div class="mt z-text-right" style="--mt: 4">
+        <button class="z-button z-button-primary" data-close type="button">Got it</button>
+      </div>
+    </div>
+  </template>
+</z-dialog>
+
+<z-dialog id="dlg-container" container>
+  <template data-fn="template">
+    <div class="z-modal-body">
+      <h2 class="z-modal-title">Container Width (1200px)</h2>
+      <p class="mt" style="--mt: 3">
+        Expanded using the <code>container</code> attribute (<code>.z-modal-container</code>).
+      </p>
+      <div class="mt z-text-right" style="--mt: 4">
+        <button class="z-button z-button-default" data-close type="button">Close</button>
+      </div>
+    </div>
+  </template>
+</z-dialog>
+
+<z-dialog id="dlg-full" full>
+  <template data-fn="template">
+    <div class="p" style="--p: 8">
+      <h2 class="z-h2">Full Viewport Dialog</h2>
+      <p class="mt" style="--mt: 3">Covers the entire screen via the <code>full</code> attribute.</p>
+      <button class="z-button z-button-primary mt" style="--mt: 4" data-close type="button">
+        Exit Fullscreen
+      </button>
+    </div>
+  </template>
+</z-dialog>

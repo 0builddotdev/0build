@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-placements",
+  "component": "drawer",
+  "title": "Placements",
+  "description": "Edge placements for <z-drawer>: bottom, top, left, and right.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Set `placement` to `bottom` (default), `top`, `left`, or `right` to slide from any viewport edge."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

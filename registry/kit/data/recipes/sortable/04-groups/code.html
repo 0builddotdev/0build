@@ -1,0 +1,19 @@
+<div class="display-grid md:grid-cols gap" style="--md-grid-cols: 2; --gap: 6">
+  <div>
+    <div class="z-text-small mb" style="--mb: 2">To Do</div>
+    <z-sortable class="space-y p z-rounded" style="--space-y: 2; --p: 2; border: 1px dashed var(--z-border)" group="tasks">
+      <div class="z-card z-card-body" data-id="t-1">Draft release notes</div>
+      <div class="z-card z-card-body" data-id="t-2">Review pull requests</div>
+      <div class="z-card z-card-body" data-id="t-3">Publish changelog</div>
+    </z-sortable>
+  </div>
+
+  <div>
+    <div class="z-text-small mb" style="--mb: 2">Done (drop items here)</div>
+    <z-sortable
+      class="space-y p z-rounded"
+      style="--space-y: 2; --p: 2; border: 1px dashed var(--z-border)"
+      group="tasks"
+    ></z-sortable>
+  </div>
+</div>

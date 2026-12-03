@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-customization",
+  "component": "button",
+  "title": "Customization",
+  "description": "You can use CSS variables to customize this component in any way you prefer.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "You can use CSS variables to customize this component in any way you prefer."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

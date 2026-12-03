@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-animations",
+  "component": "lightbox",
+  "title": "Animations",
+  "description": "Switch item transitions on <z-lightbox> between slide, fade, and scale.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Set the `animation` attribute to `slide` (default), `fade`, or `scale` to control how items transition inside `<z-lightbox>`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

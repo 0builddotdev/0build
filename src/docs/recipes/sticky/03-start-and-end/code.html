@@ -1,0 +1,42 @@
+<div class="space-y" style="--space-y: 4">
+  <div
+    class="p z-rounded"
+    style="
+      --p: 4;
+      border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+      min-height: 18rem;
+    "
+  >
+    <z-sticky start="150" end="true">
+      <div class="z-card z-card-body">
+        Sticks after 150px scroll until parent bottom.
+      </div>
+    </z-sticky>
+  </div>
+
+  <div
+    class="p z-rounded"
+    style="
+      --p: 4;
+      border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+      min-height: 14rem;
+    "
+  >
+    <z-sticky end="#sticky-boundary">
+      <div class="z-card z-card-body">
+        Stops sticking once #sticky-boundary is reached.
+      </div>
+    </z-sticky>
+  </div>
+
+  <div
+    id="sticky-boundary"
+    class="p z-rounded z-text-center z-text-muted"
+    style="
+      --p: 4;
+      border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+    "
+  >
+    Sticky Boundary
+  </div>
+</div>

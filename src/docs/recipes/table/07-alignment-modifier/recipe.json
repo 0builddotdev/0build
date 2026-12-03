@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "07-alignment-modifier",
+  "component": "table",
+  "title": "Alignment modifier",
+  "description": "To vertically center table content, just add the .z-table-middle class. You can also apply the class to <tr> or <td> elements for a more specific selection.",
+  "order": 7,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To vertically center table content, just add the `.z-table-middle` class. You can also apply the class to `<tr>` or `<td>` elements for a more specific selection."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

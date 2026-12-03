@@ -6,6 +6,289 @@
 - **Category:** navigation
 - **Inherits:** `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+The LSH (Local Storage Head) component provides an easy way to manage theme switching and style preferences. It stores selections in `localStorage` under the key `__Z_THEME__` and applies them as classes to the `<html>` element.
+
+```html
+<script>
+  const htmlElement = document.documentElement;
+
+  const __Z_THEME__ = JSON.parse(localStorage.getItem("__Z_THEME__") || "{}");
+
+  if (
+    __Z_THEME__.mode === "dark" ||
+    (!__Z_THEME__.mode &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches)
+  ) {
+    htmlElement.classList.add("dark");
+  } else {
+    htmlElement.classList.remove("dark");
+  }
+
+  /* below is just an example, feel free to implement your own */
+  htmlElement.classList.add(__Z_THEME__.layout || "z-layout-small");
+  htmlElement.classList.add(__Z_THEME__.ff || "z-ff-a");
+</script>
+```
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- ... -->
+  </head>
+  <body class="bg color" style="--bg: var(--z-bg); --color: var(--z-bg-f)">
+    <!-- ... -->
+  </body>
+</html>
+```
+
+### Theme toggle
+
+Enable toggle mode to create a button that switches between light and dark modes.
+
+```html
+<style>
+  @layer base {
+    .dark\:display-hidden:where(.dark, .dark *) {
+      display: none;
+    }
+
+    .dark\:display-inline-block:where(.dark, .dark *) {
+      display: inline-block;
+    }
+
+    .dark-slide-icon {
+      transition:
+        transform 0.3s ease,
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+      overflow: hidden;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .dark-slide-sun {
+      transform: translate(-50%, -100%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .dark-slide-moon {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .dark\:dark-slide-moon:where(.dark, .dark *) {
+      transform: translate(-50%, 100%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .dark\:dark-slide-sun:where(.dark, .dark *) {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+  }
+</style>
+
+<z-lsh
+  class="size"
+  style="--size: 8"
+  toggle
+  group="mode"
+  cls="z-button z-button-icon z-button-secondary z-button-small relative"
+>
+  <template data-fn="template">
+    <z-icon
+      class="dark-slide-icon dark-slide-moon dark:dark-slide-moon"
+      icon="moon"
+    >
+    </z-icon>
+    <z-icon
+      class="dark-slide-icon dark-slide-sun dark:dark-slide-sun"
+      icon="sun"
+    >
+    </z-icon>
+  </template>
+</z-lsh>
+```
+
+### Configuration groups
+
+Configure multiple independent preference groups beyond light/dark mode using distinct `group` attributes.
+
+```html
+<z-lsh group="mode" value="light">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+
+<z-lsh group="mode" value="dark">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+```
+
+```css
+@layer theme {
+  .z-density-compact {
+    --z-interactive-padding-block-multiplier: 0.35;
+    --z-interactive-padding-inline-multiplier: 0.75;
+  }
+  
+  .z-density-comfortable {
+    /* Assumes your default root multipliers are used here */
+  }
+  
+  .z-density-spacious {
+    --z-interactive-padding-block-multiplier: 1;
+    --z-interactive-padding-inline-multiplier: 1.75;
+  }
+}
+```
+
+```html
+<z-lsh group="density" value="z-density-compact">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+
+<z-lsh group="density" value="z-density-comfortable">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+
+<z-lsh group="density" value="z-density-spacious">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+```
+
+```html
+<!-- Themes -->
+<z-lsh group="theme" value="z-theme-blue">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+<z-lsh group="theme" value="z-theme-red">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+<z-lsh group="theme" value="z-theme-green">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+
+<!-- Font sizes -->
+<z-lsh group="font" value="z-font-small">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+<z-lsh group="font" value="z-font-medium">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+<z-lsh group="font" value="z-font-large">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+
+<!-- Radii -->
+<z-lsh group="corners" value="z-radius-sharp">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+
+<z-lsh group="corners" value="z-radius-rounded">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+
+<z-lsh group="corners" value="z-radius-pill">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+```
+
+### Prevent auto-update
+
+By default, all instances sync when one changes. Use `prevent-autoupdate` to create standalone buttons.
+
+```html
+<z-lsh group="mode" value="dark" prevent-autoupdate>
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+```
+
+### Programmatic control
+
+Listen to events to respond to theme changes.
+
+```html
+<z-lsh id="theme-toggle" toggle group="mode" cls="z-button z-button-default z-button-sm">
+  <template data-fn="template">
+    <span>Toggle theme</span>
+  </template>
+</z-lsh>
+
+<script>
+  const toggle = document.getElementById("theme-toggle");
+
+  // Before change (cancelable)
+  toggle.addEventListener("z-lsh:before-change", (e) => {
+    console.log("About to change:", e.detail);
+    // e.preventDefault(); // Cancel the change
+  });
+
+  // After change
+  toggle.addEventListener("z-lsh:change", (e) => {
+    console.log("Changed:", e.detail);
+    // e.detail.group - The configuration group
+    // e.detail.value - The new value
+    // e.detail.previousValue - The old value
+    // e.detail.config - Complete configuration object
+  });
+</script>
+```
+
+### Local storage structure
+
+The component stores configuration in localStorage under the key `__Z_THEME__`.
+
+```html
+{
+  "mode": "dark",
+  "color": "z-theme-blue",
+  "font": "z-font-medium"
+}
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

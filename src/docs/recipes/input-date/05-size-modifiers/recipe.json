@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-size-modifiers",
+  "component": "input-date",
+  "title": "Size modifiers",
+  "description": "There are several size modifiers available. Just add one of the following classes to the cls attribute to make the input smaller or larger.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "There are several size modifiers available. Just add one of the following classes to the `cls` attribute to make the input smaller or larger."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

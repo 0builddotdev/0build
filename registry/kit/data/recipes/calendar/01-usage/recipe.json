@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "calendar",
+  "title": "Usage",
+  "description": "You can build your calendar manually using server-side rendering with the following classes, or use our web components that have been built from scratch with the <z-calendar> markup.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "You can build your calendar manually using server-side rendering with the following classes, or use our web components that have been built from scratch with the `<z-calendar>` markup."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

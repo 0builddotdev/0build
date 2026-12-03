@@ -1,0 +1,57 @@
+<z-filter>
+  <ul class="z-subnav z-subnav-primary flex-wrap gap-y" style="--gap-y: 2">
+    <li class="z-active" data-filter-control=""><a href="#">All</a></li>
+    <li data-filter-control=".tag-white"><a href="#">White</a></li>
+    <li data-filter-control=".tag-blue"><a href="#">Blue</a></li>
+    <li data-filter-control=".tag-black"><a href="#">Black</a></li>
+  </ul>
+
+  <ul
+    data-filter-target
+    class="display-grid grid-cols gap mt"
+    style="--grid-cols: 3; --gap: 3; --mt: 4"
+  >
+    <li class="tag-white">
+      <div class="z-card z-card-body z-text-center">White Item 1</div>
+    </li>
+    <li class="tag-blue">
+      <div
+        class="z-card z-card-body z-text-center"
+        style="background: color-mix(in srgb, var(--z-primary) 12%, transparent)"
+      >
+        Blue Item 1
+      </div>
+    </li>
+    <li class="tag-black">
+      <div
+        class="z-card z-card-body z-text-center"
+        style="background: color-mix(in srgb, var(--z-muted) 40%, transparent)"
+      >
+        Black Item 1
+      </div>
+    </li>
+    <li class="tag-blue">
+      <div
+        class="z-card z-card-body z-text-center"
+        style="background: color-mix(in srgb, var(--z-primary) 12%, transparent)"
+      >
+        Blue Item 2
+      </div>
+    </li>
+    <li class="tag-white">
+      <div class="z-card z-card-body z-text-center">White Item 2</div>
+    </li>
+    <li class="tag-black">
+      <div
+        class="z-card z-card-body z-text-center"
+        style="background: color-mix(in srgb, var(--z-muted) 40%, transparent)"
+      >
+        Black Item 2
+      </div>
+    </li>
+  </ul>
+
+  <p class="mt z-text-muted" style="--mt: 4" data-filter-empty hidden>
+    No items match this filter.
+  </p>
+</z-filter>

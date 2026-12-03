@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "09-preventing-layout-shift",
+  "component": "input-range",
+  "title": "Preventing layout shift",
+  "description": "When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.",
+  "order": 9,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

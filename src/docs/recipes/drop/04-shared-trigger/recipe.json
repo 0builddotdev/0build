@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-shared-trigger",
+  "component": "drop",
+  "title": "Shared instance across triggers",
+  "description": "Reuse a single <z-drop> instance across multiple data-toggle buttons.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Point multiple buttons at a single `<z-drop id=\"...\">` using `data-toggle` so the floating panel re-anchors smoothly to whichever trigger opened it."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

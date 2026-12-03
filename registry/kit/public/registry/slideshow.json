@@ -549,7 +549,76 @@
       }
     ]
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Place `.z-slideshow-items` inside `<z-slideshow>` with `ratio=\"16:9\"`, `.z-slidenav` controls, and `<ul class=\"z-slideshow-nav z-dotnav\">`.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slideshow ratio=\"16:9\">\n  <div class=\"z-slideshow-items\">\n    <div>\n      <img\n        src=\"https://picsum.photos/id/1018/800/450\"\n        alt=\"Mountain landscape\"\n        style=\"width: 100%; height: 100%; object-fit: cover; display: block\"\n      />\n    </div>\n    <div>\n      <img\n        src=\"https://picsum.photos/id/1015/800/450\"\n        alt=\"River valley\"\n        style=\"width: 100%; height: 100%; object-fit: cover; display: block\"\n      />\n    </div>\n    <div>\n      <img\n        src=\"https://picsum.photos/id/1002/800/450\"\n        alt=\"Coastal rocks\"\n        style=\"width: 100%; height: 100%; object-fit: cover; display: block\"\n      />\n    </div>\n  </div>\n\n  <a\n    class=\"z-slidenav z-position-center-left z-position-small\"\n    href=\"#\"\n    data-slideshow-item=\"previous\"\n    aria-label=\"Previous slide\"\n  >\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n      <polyline points=\"15 18 9 12 15 6\"></polyline>\n    </svg>\n  </a>\n  <a\n    class=\"z-slidenav z-position-center-right z-position-small\"\n    href=\"#\"\n    data-slideshow-item=\"next\"\n    aria-label=\"Next slide\"\n  >\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n      <polyline points=\"9 18 15 12 9 6\"></polyline>\n    </svg>\n  </a>\n\n  <ul class=\"z-slideshow-nav z-dotnav mt justify-center\" style=\"--mt: 3\"></ul>\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Full-width aspect-ratio slideshow with slidenav arrows and auto-generated dotnav.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set `animation` to `slide` (default), `fade`, `scale`, `pull`, or `push`.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-grid md:grid-cols gap\" style=\"--md-grid-cols: 2; --gap: 6\">\n  <div>\n    <div class=\"z-text-small mb\" style=\"--mb: 2\"><code>animation=\"fade\"</code></div>\n    <z-slideshow animation=\"fade\" ratio=\"4:3\">\n      <div class=\"z-slideshow-items\">\n        <div>\n          <img\n            src=\"https://picsum.photos/id/1018/640/480\"\n            alt=\"Fade 1\"\n            style=\"width: 100%; height: 100%; object-fit: cover; display: block\"\n          />\n        </div>\n        <div>\n          <img\n            src=\"https://picsum.photos/id/1015/640/480\"\n            alt=\"Fade 2\"\n            style=\"width: 100%; height: 100%; object-fit: cover; display: block\"\n          />\n        </div>\n        <div>\n          <img\n            src=\"https://picsum.photos/id/1002/640/480\"\n            alt=\"Fade 3\"\n            style=\"width: 100%; height: 100%; object-fit: cover; display: block\"\n          />\n        </div>\n      </div>\n      <a\n        class=\"z-slidenav z-position-center-left z-position-small\"\n        href=\"#\"\n        data-slideshow-item=\"previous\"\n        aria-label=\"Previous slide\"\n      >\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n          <polyline points=\"15 18 9 12 15 6\"></polyline>\n        </svg>\n      </a>\n      <a\n        class=\"z-slidenav z-position-center-right z-position-small\"\n        href=\"#\"\n        data-slideshow-item=\"next\"\n        aria-label=\"Next slide\"\n      >\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n          <polyline points=\"9 18 15 12 9 6\"></polyline>\n        </svg>\n      </a>\n      <ul class=\"z-slideshow-nav z-dotnav mt justify-center\" style=\"--mt: 2\"></ul>\n    </z-slideshow>\n  </div>\n\n  <div>\n    <div class=\"z-text-small mb\" style=\"--mb: 2\"><code>animation=\"scale\"</code></div>\n    <z-slideshow animation=\"scale\" ratio=\"4:3\">\n      <div class=\"z-slideshow-items\">\n        <div>\n          <img\n            src=\"https://picsum.photos/id/1019/640/480\"\n            alt=\"Scale 1\"\n            style=\"width: 100%; height: 100%; object-fit: cover; display: block\"\n          />\n        </div>\n        <div>\n          <img\n            src=\"https://picsum.photos/id/1020/640/480\"\n            alt=\"Scale 2\"\n            style=\"width: 100%; height: 100%; object-fit: cover; display: block\"\n          />\n        </div>\n        <div>\n          <img\n            src=\"https://picsum.photos/id/1021/640/480\"\n            alt=\"Scale 3\"\n            style=\"width: 100%; height: 100%; object-fit: cover; display: block\"\n          />\n        </div>\n      </div>\n      <a\n        class=\"z-slidenav z-position-center-left z-position-small\"\n        href=\"#\"\n        data-slideshow-item=\"previous\"\n        aria-label=\"Previous slide\"\n      >\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n          <polyline points=\"15 18 9 12 15 6\"></polyline>\n        </svg>\n      </a>\n      <a\n        class=\"z-slidenav z-position-center-right z-position-small\"\n        href=\"#\"\n        data-slideshow-item=\"next\"\n        aria-label=\"Next slide\"\n      >\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n          <polyline points=\"9 18 15 12 9 6\"></polyline>\n        </svg>\n      </a>\n      <ul class=\"z-slideshow-nav z-dotnav mt justify-center\" style=\"--mt: 2\"></ul>\n    </z-slideshow>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Choose between slide, fade, scale, pull, and push deck transitions via the animation attribute.",
+      "id": "02-animations",
+      "order": 2,
+      "title": "Animations (slide, fade, scale, pull, push)"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add `autoplay` and `autoplay-interval` (in milliseconds) to cycle slides automatically while pausing on hover or focus.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slideshow autoplay autoplay-interval=\"3500\" ratio=\"16:9\">\n  <div class=\"z-slideshow-items\">\n    <div>\n      <img\n        src=\"https://picsum.photos/id/1018/800/450\"\n        alt=\"Autoplay slide 1\"\n        style=\"width: 100%; height: 100%; object-fit: cover; display: block\"\n      />\n    </div>\n    <div>\n      <img\n        src=\"https://picsum.photos/id/1015/800/450\"\n        alt=\"Autoplay slide 2\"\n        style=\"width: 100%; height: 100%; object-fit: cover; display: block\"\n      />\n    </div>\n    <div>\n      <img\n        src=\"https://picsum.photos/id/1002/800/450\"\n        alt=\"Autoplay slide 3\"\n        style=\"width: 100%; height: 100%; object-fit: cover; display: block\"\n      />\n    </div>\n  </div>\n\n  <ul class=\"z-slideshow-nav z-dotnav mt justify-center\" style=\"--mt: 3\"></ul>\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Automatically advance slideshow decks using autoplay and autoplay-interval.",
+      "id": "03-autoplay",
+      "order": 3,
+      "title": "Autoplay"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Pair `<ul class=\"z-slideshow-nav z-thumbnav\">` with `data-slideshow-item` indices to jump directly to any slide via thumbnail previews.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slideshow class=\"z-position-relative\" animation=\"fade\" ratio=\"16:9\">\n  <div class=\"z-slideshow-items\">\n    <div>\n      <img\n        src=\"https://picsum.photos/id/1018/800/450\"\n        alt=\"Mountain landscape\"\n        style=\"width: 100%; height: 100%; object-fit: cover; display: block\"\n      />\n    </div>\n    <div>\n      <img\n        src=\"https://picsum.photos/id/1002/800/450\"\n        alt=\"Coastal rocks\"\n        style=\"width: 100%; height: 100%; object-fit: cover; display: block\"\n      />\n    </div>\n    <div>\n      <img\n        src=\"https://picsum.photos/id/1015/800/450\"\n        alt=\"River valley\"\n        style=\"width: 100%; height: 100%; object-fit: cover; display: block\"\n      />\n    </div>\n  </div>\n\n  <div class=\"z-position-small z-position-bottom-center\">\n    <ul class=\"z-slideshow-nav z-thumbnav\">\n      <li data-slideshow-item=\"0\">\n        <a href=\"#\">\n          <img src=\"https://picsum.photos/id/1018/800/450\" width=\"100\" height=\"56\" alt=\"Slide 1\" />\n        </a>\n      </li>\n      <li data-slideshow-item=\"1\">\n        <a href=\"#\">\n          <img src=\"https://picsum.photos/id/1002/800/450\" width=\"100\" height=\"56\" alt=\"Slide 2\" />\n        </a>\n      </li>\n      <li data-slideshow-item=\"2\">\n        <a href=\"#\">\n          <img src=\"https://picsum.photos/id/1015/800/450\" width=\"100\" height=\"56\" alt=\"Slide 3\" />\n        </a>\n      </li>\n    </ul>\n  </div>\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Use .z-thumbnav overlay thumbnails wired with data-slideshow-item indices.",
+      "id": "04-thumbnav",
+      "order": 4,
+      "title": "Thumbnail navigation"
+    }
+  ],
   "related": [
     "slider",
     "switcher"

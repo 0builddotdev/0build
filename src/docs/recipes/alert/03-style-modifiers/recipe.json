@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-style-modifiers",
+  "component": "alert",
+  "title": "Style modifiers",
+  "description": "Add a color modifier class such as .z-alert-danger, .z-alert-warning, .z-alert-success, or .z-alert-info to customize the alert appearance.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add a color modifier class such as `.z-alert-danger`, `.z-alert-warning`, `.z-alert-success`, or `.z-alert-info` to customize the alert appearance."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<z-lsh id="theme-toggle" toggle group="mode" cls="z-button z-button-default z-button-sm">
+  <template data-fn="template">
+    <span>Toggle theme</span>
+  </template>
+</z-lsh>
+
+<script>
+  const toggle = document.getElementById("theme-toggle");
+
+  // Before change (cancelable)
+  toggle.addEventListener("z-lsh:before-change", (e) => {
+    console.log("About to change:", e.detail);
+    // e.preventDefault(); // Cancel the change
+  });
+
+  // After change
+  toggle.addEventListener("z-lsh:change", (e) => {
+    console.log("Changed:", e.detail);
+    // e.detail.group - The configuration group
+    // e.detail.value - The new value
+    // e.detail.previousValue - The old value
+    // e.detail.config - Complete configuration object
+  });
+</script>

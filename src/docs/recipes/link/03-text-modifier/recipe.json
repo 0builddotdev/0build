@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-text-modifier",
+  "component": "link",
+  "title": "Text modifier",
+  "description": "To make a link appear like body text and apply a hover effect, add the .z-link-text class to the anchor element. You can also add the class to a parent element, and it will be applied to all <a> elements inside it.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To make a link appear like body text and apply a hover effect, add the `.z-link-text` class to the anchor element. You can also add the class to a parent element, and it will be applied to all `<a>` elements inside it."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

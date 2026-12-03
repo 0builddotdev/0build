@@ -997,7 +997,93 @@
       }
     ]
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Place `<z-drop>` directly after a trigger button (or bind via `data-toggle`). Add `dropdown` for menu styling, or omit it for a free-form popover card.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex flex-wrap items-center gap\" style=\"--gap: 2\">\n  <button class=\"z-button z-button-default\" type=\"button\">\n    Dropdown Menu <span class=\"z-drop-parent-icon\">▾</span>\n  </button>\n  <z-drop dropdown>\n    <template data-fn=\"template\">\n      <ul class=\"z-nav z-dropdown-nav\">\n        <li class=\"z-nav-header\">Workspace</li>\n        <li><a href=\"#profile\" role=\"menuitem\">Profile</a></li>\n        <li><a href=\"#billing\" role=\"menuitem\">Billing</a></li>\n        <li class=\"z-nav-divider\"></li>\n        <li><a href=\"#signout\" role=\"menuitem\">Sign Out</a></li>\n      </ul>\n    </template>\n  </z-drop>\n\n  <button class=\"z-button z-button-default\" type=\"button\">Popover Card</button>\n  <z-drop>\n    <template data-fn=\"template\">\n      <div class=\"z-card z-card-body space-y\" style=\"--space-y: 3\">\n        <div class=\"z-card-title\">Quick Filter</div>\n        <input class=\"z-input\" type=\"text\" placeholder=\"Filter items...\" />\n        <div class=\"z-text-right\">\n          <button class=\"z-button z-button-primary z-button-sm\" data-close type=\"button\">\n            Apply\n          </button>\n        </div>\n      </div>\n    </template>\n  </z-drop>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Floating dropdown menu and popover card automatically bound to their preceding trigger element.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage (dropdown menu & popover card)"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set `mode` to `click` (default), `hover`, or `click,hover`, and tune hover responsiveness with `delay-show` and `delay-hide`.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex flex-wrap items-center gap\" style=\"--gap: 2\">\n  <button class=\"z-button z-button-default\" type=\"button\">Click (Default)</button>\n  <z-drop mode=\"click\" dropdown>\n    <template data-fn=\"template\">\n      <div class=\"p z-text-small\" style=\"--p: 3\">Opened via <code>mode=\"click\"</code>.</div>\n    </template>\n  </z-drop>\n\n  <button class=\"z-button z-button-default\" type=\"button\">Hover (150ms / 250ms)</button>\n  <z-drop mode=\"hover\" delay-show=\"150\" delay-hide=\"250\" dropdown>\n    <template data-fn=\"template\">\n      <div class=\"p z-text-small\" style=\"--p: 3\">Opened via <code>mode=\"hover\"</code>.</div>\n    </template>\n  </z-drop>\n\n  <button class=\"z-button z-button-default\" type=\"button\">Click + Hover</button>\n  <z-drop mode=\"click,hover\" dropdown>\n    <template data-fn=\"template\">\n      <div class=\"p z-text-small\" style=\"--p: 3\">\n        Opens on both hover and click (<code>mode=\"click,hover\"</code>).\n      </div>\n    </template>\n  </z-drop>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Open drops on click, hover with configurable delays, or both.",
+      "id": "02-modes",
+      "order": 2,
+      "title": "Trigger modes (click & hover)"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Use `placement` (e.g. `top-start`, `right`, `bottom-end`) and `offset` (in pixels) to position the floating panel relative to its trigger.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex flex-wrap items-center gap\" style=\"--gap: 2\">\n  <div>\n    <button class=\"z-button z-button-default\" type=\"button\">top-start</button>\n    <z-drop placement=\"top-start\" dropdown>\n      <template data-fn=\"template\">\n        <div class=\"p z-text-small\" style=\"--p: 3\"><code>placement=\"top-start\"</code></div>\n      </template>\n    </z-drop>\n  </div>\n\n  <div>\n    <button class=\"z-button z-button-default\" type=\"button\">right</button>\n    <z-drop placement=\"right\" dropdown>\n      <template data-fn=\"template\">\n        <div class=\"p z-text-small\" style=\"--p: 3\"><code>placement=\"right\"</code></div>\n      </template>\n    </z-drop>\n  </div>\n\n  <div>\n    <button class=\"z-button z-button-default\" type=\"button\">bottom-end</button>\n    <z-drop placement=\"bottom-end\" dropdown>\n      <template data-fn=\"template\">\n        <div class=\"p z-text-small\" style=\"--p: 3\"><code>placement=\"bottom-end\"</code></div>\n      </template>\n    </z-drop>\n  </div>\n\n  <div>\n    <button class=\"z-button z-button-default\" type=\"button\">offset=\"12\"</button>\n    <z-drop offset=\"12\" dropdown>\n      <template data-fn=\"template\">\n        <div class=\"p z-text-small\" style=\"--p: 3\">12px gap from trigger</div>\n      </template>\n    </z-drop>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Position floating drops on any edge or alignment with Floating UI placement and offset.",
+      "id": "03-placements-and-offset",
+      "order": 3,
+      "title": "Placements & offset"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Point multiple buttons at a single `<z-drop id=\"...\">` using `data-toggle` so the floating panel re-anchors smoothly to whichever trigger opened it.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex flex-wrap items-center gap\" style=\"--gap: 2\">\n  <button class=\"z-button z-button-default\" data-toggle=\"#drop-shared\" type=\"button\">\n    Anchor A\n  </button>\n  <button class=\"z-button z-button-default\" data-toggle=\"#drop-shared\" type=\"button\">\n    Anchor B\n  </button>\n  <button class=\"z-button z-button-default\" data-toggle=\"#drop-shared\" type=\"button\">\n    Anchor C\n  </button>\n</div>\n\n<z-drop id=\"drop-shared\" dropdown>\n  <template data-fn=\"template\">\n    <ul class=\"z-nav z-dropdown-nav\">\n      <li class=\"z-nav-header\">Shared Dropdown</li>\n      <li><a href=\"#shared-1\" role=\"menuitem\">Re-anchors cleanly</a></li>\n      <li><a href=\"#shared-2\" role=\"menuitem\">Single lazy instance</a></li>\n    </ul>\n  </template>\n</z-drop>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Reuse a single <z-drop> instance across multiple data-toggle buttons.",
+      "id": "04-shared-trigger",
+      "order": 4,
+      "title": "Shared instance across triggers"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set `stretch=\"trigger\"` to match the trigger element's width, or `stretch=\"fill\"` to span the available viewport width.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex flex-wrap items-center gap\" style=\"--gap: 2\">\n  <div>\n    <button class=\"z-button z-button-default\" style=\"width: 14rem\" type=\"button\">\n      stretch=\"trigger\"\n    </button>\n    <z-drop stretch=\"trigger\" dropdown>\n      <template data-fn=\"template\">\n        <ul class=\"z-nav z-dropdown-nav\">\n          <li><a href=\"#s1\" role=\"menuitem\">Matches trigger min-width</a></li>\n          <li><a href=\"#s2\" role=\"menuitem\">Item two</a></li>\n        </ul>\n      </template>\n    </z-drop>\n  </div>\n\n  <div>\n    <button class=\"z-button z-button-default\" type=\"button\">stretch=\"fill\"</button>\n    <z-drop stretch=\"fill\" dropdown>\n      <template data-fn=\"template\">\n        <div class=\"p z-text-small\" style=\"--p: 4\">\n          Spans available viewport width via <code>stretch=\"fill\"</code>.\n        </div>\n      </template>\n    </z-drop>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Match the trigger width or span available viewport width using stretch.",
+      "id": "05-stretch",
+      "order": 5,
+      "title": "Stretch sizing"
+    }
+  ],
   "related": [
     "dialog",
     "drawer"

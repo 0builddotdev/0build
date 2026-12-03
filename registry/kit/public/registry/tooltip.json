@@ -273,7 +273,59 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Add the `data-tooltip` attribute to an element to display a tooltip with that text on hover or focus.",
+          "type": "text"
+        },
+        {
+          "code": "<button class=\"z-button z-button-default\" type=\"button\" data-tooltip=\"Hello World\">\n  Hover\n</button>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add the data-tooltip attribute to an element to display a tooltip with that text on hover or focus.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Pass the `pos` option inside `data-tooltip` to control where the tooltip aligns relative to its trigger.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex flex-wrap gap\" style=\"--gap: 2\">\n  <button class=\"z-button z-button-default\" type=\"button\" data-tooltip=\"Hello World\">\n    Top\n  </button>\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    data-tooltip=\"title: Hello World; pos: top-left\"\n  >\n    Top Left\n  </button>\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    data-tooltip=\"title: Hello World; pos: top-right\"\n  >\n    Top Right\n  </button>\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    data-tooltip=\"title: Hello World; pos: bottom\"\n  >\n    Bottom\n  </button>\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    data-tooltip=\"title: Hello World; pos: bottom-left\"\n  >\n    Bottom Left\n  </button>\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    data-tooltip=\"title: Hello World; pos: bottom-right\"\n  >\n    Bottom Right\n  </button>\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    data-tooltip=\"title: Hello World; pos: left\"\n  >\n    Left\n  </button>\n  <button\n    class=\"z-button z-button-default\"\n    type=\"button\"\n    data-tooltip=\"title: Hello World; pos: right\"\n  >\n    Right\n  </button>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Pass the pos option inside data-tooltip to control where the tooltip aligns relative to its trigger.",
+      "id": "02-alignment",
+      "order": 2,
+      "title": "Alignment"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Pass the `delay` option in milliseconds inside `data-tooltip` to wait before showing the tooltip.",
+          "type": "text"
+        },
+        {
+          "code": "<button\n  class=\"z-button z-button-default\"\n  type=\"button\"\n  data-tooltip=\"title: Hello World; delay: 500\"\n>\n  Hover\n</button>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Pass the delay option in milliseconds inside data-tooltip to wait before showing the tooltip.",
+      "id": "03-delay",
+      "order": 3,
+      "title": "Delay"
+    }
+  ],
   "related": [],
   "schemaVersion": 1,
   "sources": {

@@ -116,7 +116,59 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "To create a navigation with thumbnails, use the following classes. This component is built with Flexbox.",
+          "type": "text"
+        },
+        {
+          "code": "<ul class=\"z-thumbnav\">\n  <li class=\"z-active\">\n    <a href=\"#\">\n      <img src=\"https://picsum.photos/id/1018/800/533\" width=\"100\" height=\"67\" alt=\"\" />\n    </a>\n  </li>\n  <li>\n    <a href=\"#\">\n      <img src=\"https://picsum.photos/id/1002/800/533\" width=\"100\" height=\"67\" alt=\"\" />\n    </a>\n  </li>\n  <li>\n    <a href=\"#\">\n      <img src=\"https://picsum.photos/id/1015/800/533\" width=\"100\" height=\"67\" alt=\"\" />\n    </a>\n  </li>\n</ul>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To create a navigation with thumbnails, use the following classes. This component is built with Flexbox.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The thumbnav can also be displayed vertically. Just add the `.z-thumbnav-vertical` modifier.",
+          "type": "text"
+        },
+        {
+          "code": "<ul class=\"z-thumbnav z-thumbnav-vertical\">\n  <li class=\"z-active\">\n    <a href=\"#\">\n      <img src=\"https://picsum.photos/id/1018/800/533\" width=\"100\" height=\"67\" alt=\"\" />\n    </a>\n  </li>\n  <li>\n    <a href=\"#\">\n      <img src=\"https://picsum.photos/id/1002/800/533\" width=\"100\" height=\"67\" alt=\"\" />\n    </a>\n  </li>\n  <li>\n    <a href=\"#\">\n      <img src=\"https://picsum.photos/id/1015/800/533\" width=\"100\" height=\"67\" alt=\"\" />\n    </a>\n  </li>\n</ul>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The thumbnav can also be displayed vertically. Just add the .z-thumbnav-vertical modifier.",
+      "id": "02-vertical-alignment",
+      "order": 2,
+      "title": "Vertical alignment"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To position the thumbnav on top of an element or the Slideshow component for example, add one of the `.z-position-*` classes from the Position component to a `div` element wrapping the thumbnav. To create a position context on the container, add the `.z-position-relative` class.",
+          "type": "text"
+        },
+        {
+          "code": "<z-slideshow class=\"z-position-relative\" animation=\"fade\" ratio=\"16:9\">\n  <div class=\"z-slideshow-items\">\n    <div>\n      <img\n        src=\"https://picsum.photos/id/1018/800/533\"\n        alt=\"Mountain landscape\"\n        style=\"width: 100%; height: 100%; object-fit: cover\"\n      />\n    </div>\n    <div>\n      <img\n        src=\"https://picsum.photos/id/1002/800/533\"\n        alt=\"Coastal rocks\"\n        style=\"width: 100%; height: 100%; object-fit: cover\"\n      />\n    </div>\n    <div>\n      <img\n        src=\"https://picsum.photos/id/1015/800/533\"\n        alt=\"River valley\"\n        style=\"width: 100%; height: 100%; object-fit: cover\"\n      />\n    </div>\n  </div>\n\n  <div class=\"z-position-small z-position-bottom-center\">\n    <ul class=\"z-slideshow-nav z-thumbnav\">\n      <li data-slideshow-item=\"0\">\n        <a href=\"#\">\n          <img src=\"https://picsum.photos/id/1018/800/533\" width=\"100\" height=\"67\" alt=\"Slide 1\" />\n        </a>\n      </li>\n      <li data-slideshow-item=\"1\">\n        <a href=\"#\">\n          <img src=\"https://picsum.photos/id/1002/800/533\" width=\"100\" height=\"67\" alt=\"Slide 2\" />\n        </a>\n      </li>\n      <li data-slideshow-item=\"2\">\n        <a href=\"#\">\n          <img src=\"https://picsum.photos/id/1015/800/533\" width=\"100\" height=\"67\" alt=\"Slide 3\" />\n        </a>\n      </li>\n    </ul>\n  </div>\n</z-slideshow>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To position the thumbnav on top of an element or the Slideshow component for example, add one of the .z-position-* classes from the Position component to a div element wrapping the thumbnav. To create a position context on the container, add the .z-position-relative class.",
+      "id": "03-position-as-overlay",
+      "order": 3,
+      "title": "Position as overlay"
+    }
+  ],
   "related": [
     "lightbox",
     "dotnav"

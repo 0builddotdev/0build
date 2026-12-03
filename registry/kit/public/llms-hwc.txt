@@ -6,6 +6,210 @@
 - **Category:** inputs
 - **Inherits:** `BaseCalendarMixin`, `InputMixin`, `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+You can build your calendar manually using server-side rendering with the following classes, or use our web components that have been built from scratch with the `<z-calendar>` markup.
+
+```html
+<div class="display-flex justify-center">
+  <div
+    class="z-rounded z-shadow border-w border/o p"
+    style="
+      --border-w: 1px;
+      --border: var(--z-border);
+      --border-o: var(--z-border-o);
+      --p: 3;
+    "
+  >
+    <z-calendar></z-calendar>
+  </div>
+</div>
+```
+
+### Setting the current day
+
+To automatically set today's date as the active date in the calendar, use the `today` attribute. This will highlight the current day in the calendar, making it easy for users to quickly identify the current date.
+
+```html
+<div class="display-flex justify-center">
+  <div
+    class="z-rounded z-shadow border-w border/o p"
+    style="
+      --border-w: 1px;
+      --border: var(--z-border);
+      --border-o: var(--z-border-o);
+      --p: 3;
+    "
+  >
+    <z-calendar today></z-calendar>
+  </div>
+</div>
+```
+
+### Enabling month and year selection
+
+To allow month and year selection, use the `jumpable` attribute. This will enable a dropdown menu for selecting the month and a text input field for entering the year, allowing users to quickly "jump" to a specific date.
+
+```html
+<div class="display-flex justify-center">
+  <div
+    class="z-rounded z-shadow border-w border/o p"
+    style="
+      --border-w: 1px;
+      --border: var(--z-border);
+      --border-o: var(--z-border-o);
+      --p: 3;
+    "
+  >
+    <z-calendar jumpable></z-calendar>
+  </div>
+</div>
+```
+
+### Setting the starting day of the week
+
+To customize the starting day of the week in the calendar, use the `starts-with` attribute. This allows you to specify whether the week should start on Sunday (0) or Monday (1).
+
+```html
+<div class="display-flex justify-center">
+  <div
+    class="z-rounded z-shadow border-w border/o p"
+    style="
+      --border-w: 1px;
+      --border: var(--z-border);
+      --border-o: var(--z-border-o);
+      --p: 3;
+    "
+  >
+    <z-calendar starts-with="1"></z-calendar>
+  </div>
+</div>
+```
+
+### Disabling specific dates
+
+To disable specific dates in the calendar, use the `disabled-dates` attribute. This attribute accepts a comma-separated list of dates.
+
+```html
+<div class="display-flex justify-center">
+  <div
+    class="z-rounded z-shadow border-w border/o p"
+    style="
+      --border-w: 1px;
+      --border: var(--z-border);
+      --border-o: var(--z-border-o);
+      --p: 3;
+    "
+  >
+    <z-calendar
+      disabled-dates="2022-07-25,2022-08-01,2022-08-15"
+      view-date="2022-07-01"
+    ></z-calendar>
+  </div>
+</div>
+```
+
+### Marking specific dates
+
+To add an indicator to specific dates in the calendar, use the `marked-dates` attribute. This attribute accepts a comma-separated list of dates.
+
+```html
+<div class="display-flex justify-center">
+  <div
+    class="z-rounded z-shadow border-w border/o p"
+    style="
+      --border-w: 1px;
+      --border: var(--z-border);
+      --border-o: var(--z-border-o);
+      --p: 3;
+    "
+  >
+    <z-calendar
+      marked-dates="2022-07-25,2022-08-01,2022-08-15"
+      view-date="2022-07-01"
+    ></z-calendar>
+  </div>
+</div>
+```
+
+### Setting the view date
+
+To customize the initial view date of the calendar, use the `view-date` attribute. By default, the calendar will display the current date.
+
+```html
+<div class="display-flex justify-center">
+  <div
+    class="z-rounded z-shadow border-w border/o p"
+    style="
+      --border-w: 1px;
+      --border: var(--z-border);
+      --border-o: var(--z-border-o);
+      --p: 3;
+    "
+  >
+    <z-calendar view-date="2023-06-30"></z-calendar>
+  </div>
+</div>
+```
+
+### Setting the minimum and maximum date
+
+To set the minimum and maximum date that can be selected in the calendar, use the `min` and `max` attributes. g.
+
+```html
+<div class="display-flex justify-center">
+  <div
+    class="z-rounded z-shadow border-w border/o p"
+    style="
+      --border-w: 1px;
+      --border: var(--z-border);
+      --border-o: var(--z-border-o);
+      --p: 3;
+    "
+  >
+    <z-calendar
+      min="2022-01-01"
+      max="2022-12-31"
+      view-date="2022-07-01"
+    ></z-calendar>
+  </div>
+</div>
+```
+
+### Setting the current value
+
+To set the current value of the calendar, use the `value` attribute. g.
+
+```html
+<div class="display-flex justify-center">
+  <div
+    class="z-rounded z-shadow border-w border/o p"
+    style="
+      --border-w: 1px;
+      --border: var(--z-border);
+      --border-o: var(--z-border-o);
+      --p: 3;
+    "
+  >
+    <z-calendar value="2022-07-01"></z-calendar>
+  </div>
+</div>
+```
+
+### Capturing values
+
+There are several ways to capture values from the `<z-calendar>` component. The simplest approach is to add a `name` attribute to the component.
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-calendar name="calendar" form="my-form"></z-calendar>
+```
+
 ## Attributes
 
 ### Inherited from `BaseCalendarMixin`
@@ -297,6 +501,181 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 - **Kind:** hwc
 - **Category:** overlays
 - **Inherits:** `BaseSelectMixin`, `DialogMixin`, `Hwc`, `Base`
+
+## Examples
+
+### Usage
+
+Populate `<z-cmd>` with `<select data-fn="data-source" hidden>` and bind a trigger via `data-toggle` or the `shortcut="mod+k"` hotkey.
+
+```html
+<button class="z-button z-button-primary" data-toggle="#cmd-usage" type="button">
+  Open Command Palette (<kbd class="z-kbd">Ctrl+K</kbd> / <kbd class="z-kbd">⌘+K</kbd>)
+</button>
+
+<z-cmd id="cmd-usage" shortcut="mod+k" placeholder="Type a command or search...">
+  <template data-fn="icons">
+    <svg
+      data-key="globe"
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+      <path d="M2 12h20" />
+    </svg>
+    <svg
+      data-key="settings"
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="12" cy="12" r="3" />
+      <path
+        d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+      />
+    </svg>
+  </template>
+  <select data-fn="data-source" hidden>
+    <optgroup label="Suggestions">
+      <option value="linear" data-keywords="issues, tasks" data-kbd="⌘+L">Linear</option>
+      <option value="figma" data-keywords="design, ui" data-kbd="⌘+F">Figma</option>
+      <option value="raycast" data-keywords="launcher, spotlight" data-kbd="⌘+R">Raycast</option>
+    </optgroup>
+    <optgroup label="Navigation">
+      <option
+        value="/dns"
+        data-keywords="domain, records"
+        data-icon="globe"
+        data-description="Manage DNS records and zones"
+        data-kbd="G+D"
+      >
+        DNS
+      </option>
+      <option
+        value="/billing"
+        data-keywords="invoices, payments"
+        data-description="View billing history (disabled)"
+        disabled
+      >
+        Billing (Disabled)
+      </option>
+      <option
+        value="/settings"
+        data-keywords="preferences, account"
+        data-icon="settings"
+        data-description="Workspace preferences"
+        data-kbd="G+S"
+      >
+        Settings
+      </option>
+    </optgroup>
+  </select>
+</z-cmd>
+```
+
+### Single-key shortcut & input guard
+
+Set `shortcut="/"` to open the palette with a single keystroke. Bare-key shortcuts are ignored while focus is inside an `<input>`, `<textarea>`, `<select>`, or editable element.
+
+```html
+<div class="display-flex flex-wrap items-center gap" style="--gap: 3">
+  <button class="z-button z-button-default" data-toggle="#cmd-slash" type="button">
+    Press <kbd class="z-kbd">/</kbd> or Click
+  </button>
+  <input
+    class="z-input"
+    style="max-width: 24rem"
+    type="text"
+    placeholder="Type / here — shortcut ignores focused inputs"
+  />
+</div>
+
+<z-cmd id="cmd-slash" shortcut="/" placeholder="Jump to section...">
+  <select data-fn="data-source" hidden>
+    <optgroup label="Quick Jump">
+      <option value="overview">Overview</option>
+      <option value="installation">Installation</option>
+      <option value="components">Components</option>
+    </optgroup>
+  </select>
+</z-cmd>
+```
+
+### Compact, centered & stay open
+
+Combine `no-footer`, `center`, and `prevent-close` for a compact centered palette that stays open after selecting an action.
+
+```html
+<button class="z-button z-button-default" data-toggle="#cmd-compact" type="button">
+  Open Compact Palette
+</button>
+
+<z-cmd
+  id="cmd-compact"
+  no-footer
+  prevent-close
+  center
+  placeholder="Select multiple actions..."
+>
+  <select data-fn="data-source" hidden>
+    <optgroup label="Actions">
+      <option value="copy-url">Copy page URL</option>
+      <option value="toggle-grid">Toggle grid overlay</option>
+      <option value="reset-filters">Reset filters</option>
+    </optgroup>
+  </select>
+</z-cmd>
+```
+
+### Custom search icon
+
+Set `icon="sparkles"` on `<z-cmd>` and provide `<svg data-key="sparkles">` inside `<template data-fn="icons">`.
+
+```html
+<button class="z-button z-button-default" data-toggle="#cmd-icon" type="button">
+  Open Custom Icon Palette
+</button>
+
+<z-cmd id="cmd-icon" icon="sparkles" placeholder="Ask AI or run a prompt...">
+  <template data-fn="icons">
+    <svg
+      data-key="sparkles"
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+    </svg>
+  </template>
+  <select data-fn="data-source" hidden>
+    <optgroup label="AI Prompts">
+      <option value="summarize">Summarize document</option>
+      <option value="rewrite">Improve writing</option>
+      <option value="translate">Translate selection</option>
+    </optgroup>
+  </select>
+</z-cmd>
+```
 
 ## Attributes
 
@@ -622,6 +1001,257 @@ Default `cls` target: `dialog`. Default `stl` target: `dialog`.
 - **Category:** overlays
 - **Inherits:** `DialogMixin`, `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+Place dialog markup inside `<template data-fn="template">` on `<z-dialog>` and trigger it with `data-toggle="#id"`.
+
+```html
+<button class="z-button z-button-default" data-toggle="#dlg-basic" type="button">
+  Open Dialog
+</button>
+
+<z-dialog id="dlg-basic">
+  <template data-fn="template">
+    <div class="z-modal-body">
+      <h2 class="z-modal-title">Basic Dialog</h2>
+      <p class="mt" style="--mt: 3">
+        Mounted lazily from <code>&lt;template data-fn="template"&gt;</code>. Dismiss using the
+        backdrop, <kbd class="z-kbd">Esc</kbd>, or the buttons below.
+      </p>
+      <div class="mt z-text-right" style="--mt: 4">
+        <button class="z-button z-button-default mr" style="--mr: 2" data-close type="button">
+          Cancel
+        </button>
+        <button class="z-button z-button-primary z-modal-close" type="button">Done</button>
+      </div>
+    </div>
+  </template>
+</z-dialog>
+```
+
+### Header, footer & close button
+
+Combine `.z-modal-header`, `.z-modal-body`, and `.z-modal-footer` with an explicit `.z-modal-close` button marked with `data-close`.
+
+```html
+<button class="z-button z-button-default" data-toggle="#dlg-sections" type="button">
+  Header, Body &amp; Footer
+</button>
+
+<z-dialog id="dlg-sections" center>
+  <template data-fn="template">
+    <button
+      class="z-modal-close absolute right top z-focus-visible"
+      style="--right: 4; --top: 4"
+      type="button"
+      data-close
+      aria-label="Close"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </button>
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Edit Project</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>
+        Focuses the first <code>autofocus</code> field on open and wires
+        <code>aria-labelledby</code> to <code>.z-modal-title</code>.
+      </p>
+      <input class="z-input mt" style="--mt: 3" type="text" placeholder="Project name" autofocus />
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-default mr" style="--mr: 2" data-close type="button">
+        Close
+      </button>
+      <button class="z-button z-button-primary" data-close type="button">Save Changes</button>
+    </div>
+  </template>
+</z-dialog>
+```
+
+### Center, container & full viewport
+
+Use `center` to vertically center the modal, `container` to expand to the container width (`1200px`), or `full` to fill the viewport.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button class="z-button z-button-default" data-toggle="#dlg-center" type="button">Center</button>
+  <button class="z-button z-button-default" data-toggle="#dlg-container" type="button">
+    Container
+  </button>
+  <button class="z-button z-button-default" data-toggle="#dlg-full" type="button">
+    Full Viewport
+  </button>
+</div>
+
+<z-dialog id="dlg-center" center>
+  <template data-fn="template">
+    <div class="z-modal-body">
+      <h2 class="z-modal-title">Centered Dialog</h2>
+      <p class="mt" style="--mt: 3">Vertically centered using the <code>center</code> attribute.</p>
+      <div class="mt z-text-right" style="--mt: 4">
+        <button class="z-button z-button-primary" data-close type="button">Got it</button>
+      </div>
+    </div>
+  </template>
+</z-dialog>
+
+<z-dialog id="dlg-container" container>
+  <template data-fn="template">
+    <div class="z-modal-body">
+      <h2 class="z-modal-title">Container Width (1200px)</h2>
+      <p class="mt" style="--mt: 3">
+        Expanded using the <code>container</code> attribute (<code>.z-modal-container</code>).
+      </p>
+      <div class="mt z-text-right" style="--mt: 4">
+        <button class="z-button z-button-default" data-close type="button">Close</button>
+      </div>
+    </div>
+  </template>
+</z-dialog>
+
+<z-dialog id="dlg-full" full>
+  <template data-fn="template">
+    <div class="p" style="--p: 8">
+      <h2 class="z-h2">Full Viewport Dialog</h2>
+      <p class="mt" style="--mt: 3">Covers the entire screen via the <code>full</code> attribute.</p>
+      <button class="z-button z-button-primary mt" style="--mt: 4" data-close type="button">
+        Exit Fullscreen
+      </button>
+    </div>
+  </template>
+</z-dialog>
+```
+
+### Alert dialog & close guards
+
+Combine `dialog-role="alertdialog"` with `no-bg-close` and `no-esc-close` when an explicit decision is required.
+
+```html
+<button class="z-button z-button-danger" data-toggle="#dlg-locked" type="button">
+  Locked AlertDialog
+</button>
+
+<z-dialog id="dlg-locked" center no-bg-close no-esc-close dialog-role="alertdialog">
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Confirm Action</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>
+        Backdrop clicks (<code>no-bg-close</code>) and <kbd class="z-kbd">Esc</kbd>
+        (<code>no-esc-close</code>) are disabled. Use an action button below to dismiss.
+      </p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-default mr" style="--mr: 2" data-close type="button">
+        Cancel
+      </button>
+      <button class="z-button z-button-danger" data-close type="button">Acknowledge</button>
+    </div>
+  </template>
+</z-dialog>
+```
+
+### Wizard flow & stacking
+
+By default, opening another `<z-dialog>` with `data-open` replaces the active one for wizard steps. Add `stack` to layer dialogs on top of each other.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button class="z-button z-button-default" data-toggle="#dlg-wizard-1" type="button">
+    Wizard (Step 1 -> Step 2)
+  </button>
+  <button class="z-button z-button-primary" data-toggle="#dlg-stack-1" type="button">
+    Stacked Dialogs
+  </button>
+</div>
+
+<z-dialog id="dlg-wizard-1" center>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Wizard — Step 1 of 2</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Clicking Next closes Step 1 automatically before opening Step 2.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-default mr" style="--mr: 2" data-close type="button">
+        Cancel
+      </button>
+      <button class="z-button z-button-primary" data-open="#dlg-wizard-2" type="button">
+        Next Step
+      </button>
+    </div>
+  </template>
+</z-dialog>
+
+<z-dialog id="dlg-wizard-2" center>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Wizard — Step 2 of 2</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Click Previous to jump back or Finish to close.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-default mr" style="--mr: 2" data-open="#dlg-wizard-1" type="button">
+        Previous
+      </button>
+      <button class="z-button z-button-primary" data-close type="button">Finish</button>
+    </div>
+  </template>
+</z-dialog>
+
+<z-dialog id="dlg-stack-1" center>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Stack Level 1</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Remains open underneath Level 2.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-default mr" style="--mr: 2" data-close type="button">
+        Close
+      </button>
+      <button class="z-button z-button-primary" data-open="#dlg-stack-2" type="button">
+        Open Level 2
+      </button>
+    </div>
+  </template>
+</z-dialog>
+
+<z-dialog id="dlg-stack-2" center stack>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Stack Level 2</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Layered via <code>stack</code>. Press <kbd class="z-kbd">Esc</kbd> to unwind.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-primary" data-close type="button">Close Top</button>
+    </div>
+  </template>
+</z-dialog>
+```
+
 ## Attributes
 
 ### Inherited from `DialogMixin`
@@ -849,6 +1479,238 @@ Default `cls` target: `dialog`. Default `stl` target: `dialog`.
 - **Kind:** hwc
 - **Category:** overlays
 - **Inherits:** `DialogMixin`, `Hwc`, `Base`
+
+## Examples
+
+### Usage
+
+Wrap drawer markup in `<template data-fn="template">` inside `<z-drawer>` and open it with `data-toggle="#id"`. By default, drawers open from the bottom with a centered drag handle.
+
+```html
+<button class="z-button z-button-primary" data-toggle="#drw-bottom" type="button">
+  Open Bottom Drawer
+</button>
+
+<z-drawer id="drw-bottom">
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <button
+        class="z-drawer-close absolute right top z-focus-visible"
+        style="--right: 4; --top: 4"
+        type="button"
+        data-close
+        aria-label="Close"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+      <h2 class="z-modal-title">Bottom Sheet Drawer</h2>
+    </div>
+    <div class="z-modal-body space-y" style="--space-y: 3">
+      <p>
+        Drag the centered handle bar downward (or flick fast) to dismiss, or press
+        <kbd class="z-kbd">Esc</kbd>.
+      </p>
+      <input class="z-input" type="text" placeholder="Interactive input (focusable)" />
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-default mr" style="--mr: 2" data-close type="button">
+        Cancel
+      </button>
+      <button class="z-button z-button-primary" data-close type="button">Confirm</button>
+    </div>
+  </template>
+</z-drawer>
+```
+
+### Placements
+
+Set `placement` to `bottom` (default), `top`, `left`, or `right` to slide from any viewport edge.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button class="z-button z-button-default" data-toggle="#drw-pos-bottom" type="button">
+    Bottom
+  </button>
+  <button class="z-button z-button-default" data-toggle="#drw-pos-top" type="button">Top</button>
+  <button class="z-button z-button-default" data-toggle="#drw-pos-left" type="button">Left</button>
+  <button class="z-button z-button-default" data-toggle="#drw-pos-right" type="button">Right</button>
+</div>
+
+<z-drawer id="drw-pos-bottom" placement="bottom">
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Bottom Sheet</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Slides up from the bottom edge.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-primary" data-close type="button">Close</button>
+    </div>
+  </template>
+</z-drawer>
+
+<z-drawer id="drw-pos-top" placement="top">
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Top Sheet</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Slides down from the top edge.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-primary" data-close type="button">Close</button>
+    </div>
+  </template>
+</z-drawer>
+
+<z-drawer id="drw-pos-left" placement="left">
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Left Navigation</h2>
+    </div>
+    <div class="z-modal-body">
+      <ul class="z-nav z-nav-default">
+        <li class="z-active"><a href="#overview" data-close>Overview</a></li>
+        <li><a href="#analytics" data-close>Analytics</a></li>
+        <li><a href="#projects" data-close>Projects</a></li>
+        <li class="z-nav-divider"></li>
+        <li><a href="#settings" data-close>Settings</a></li>
+      </ul>
+    </div>
+  </template>
+</z-drawer>
+
+<z-drawer id="drw-pos-right" placement="right">
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Right Inspector</h2>
+    </div>
+    <div class="z-modal-body space-y" style="--space-y: 3">
+      <p>Slides in from the right edge.</p>
+      <input class="z-input" type="text" value="Inspector field" />
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-primary" data-close type="button">Save</button>
+    </div>
+  </template>
+</z-drawer>
+```
+
+### Handle & swipe options
+
+Use `no-handle` to omit the built-in drag handle bar, or `no-swipe` to disable gesture dismissal.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button class="z-button z-button-default" data-toggle="#drw-no-handle" type="button">
+    no-handle
+  </button>
+  <button class="z-button z-button-default" data-toggle="#drw-no-swipe" type="button">
+    no-swipe (Static)
+  </button>
+</div>
+
+<z-drawer id="drw-no-handle" no-handle>
+  <template data-fn="template">
+    <div class="z-modal-body space-y" style="--space-y: 3">
+      <h2 class="z-modal-title">No Handle Bar</h2>
+      <p>
+        Built-in handle bar is omitted via <code>no-handle</code>. Touch swipe, backdrop click,
+        and <kbd class="z-kbd">Esc</kbd> still dismiss the drawer.
+      </p>
+      <div class="z-text-right">
+        <button class="z-button z-button-default" data-close type="button">Close</button>
+      </div>
+    </div>
+  </template>
+</z-drawer>
+
+<z-drawer id="drw-no-swipe" placement="right" no-handle no-swipe>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Static Drawer (no-swipe)</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Both the drag handle and swipe-to-dismiss are disabled.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-primary" data-close type="button">Close</button>
+    </div>
+  </template>
+</z-drawer>
+```
+
+### Container, full & backdrop blur
+
+Add `container` to constrain bottom/top sheets to `1200px`, `full` for full-viewport coverage, or `blur` to blur the backdrop.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button class="z-button z-button-default" data-toggle="#drw-container" type="button">
+    Container
+  </button>
+  <button class="z-button z-button-default" data-toggle="#drw-full" type="button">
+    Full Viewport
+  </button>
+  <button class="z-button z-button-default" data-toggle="#drw-blur" type="button">
+    Backdrop Blur
+  </button>
+</div>
+
+<z-drawer id="drw-container" container>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Container Bottom Sheet</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Centered and constrained to <code>1200px</code> max-width via <code>container</code>.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-primary" data-close type="button">Close</button>
+    </div>
+  </template>
+</z-drawer>
+
+<z-drawer id="drw-full" full>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Full Viewport Drawer</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Covers the entire viewport via the <code>full</code> attribute.</p>
+      <button class="z-button z-button-primary mt" style="--mt: 4" data-close type="button">
+        Exit Fullscreen
+      </button>
+    </div>
+  </template>
+</z-drawer>
+
+<z-drawer id="drw-blur" blur>
+  <template data-fn="template">
+    <div class="z-modal-body space-y" style="--space-y: 3">
+      <h2 class="z-modal-title">Backdrop Blur</h2>
+      <p>Enabled via the <code>blur</code> attribute.</p>
+      <div class="z-text-right">
+        <button class="z-button z-button-default" data-close type="button">Close</button>
+      </div>
+    </div>
+  </template>
+</z-drawer>
+```
 
 ## Attributes
 
@@ -1100,6 +1962,182 @@ Default `cls` target: `drawer`. Default `stl` target: `drawer`.
 - **Category:** overlays
 - **Inherits:** `Hwc`, `Base`
 
+## Examples
+
+### Usage (dropdown menu & popover card)
+
+Place `<z-drop>` directly after a trigger button (or bind via `data-toggle`). Add `dropdown` for menu styling, or omit it for a free-form popover card.
+
+```html
+<div class="display-flex flex-wrap items-center gap" style="--gap: 2">
+  <button class="z-button z-button-default" type="button">
+    Dropdown Menu <span class="z-drop-parent-icon">▾</span>
+  </button>
+  <z-drop dropdown>
+    <template data-fn="template">
+      <ul class="z-nav z-dropdown-nav">
+        <li class="z-nav-header">Workspace</li>
+        <li><a href="#profile" role="menuitem">Profile</a></li>
+        <li><a href="#billing" role="menuitem">Billing</a></li>
+        <li class="z-nav-divider"></li>
+        <li><a href="#signout" role="menuitem">Sign Out</a></li>
+      </ul>
+    </template>
+  </z-drop>
+
+  <button class="z-button z-button-default" type="button">Popover Card</button>
+  <z-drop>
+    <template data-fn="template">
+      <div class="z-card z-card-body space-y" style="--space-y: 3">
+        <div class="z-card-title">Quick Filter</div>
+        <input class="z-input" type="text" placeholder="Filter items..." />
+        <div class="z-text-right">
+          <button class="z-button z-button-primary z-button-sm" data-close type="button">
+            Apply
+          </button>
+        </div>
+      </div>
+    </template>
+  </z-drop>
+</div>
+```
+
+### Trigger modes (click & hover)
+
+Set `mode` to `click` (default), `hover`, or `click,hover`, and tune hover responsiveness with `delay-show` and `delay-hide`.
+
+```html
+<div class="display-flex flex-wrap items-center gap" style="--gap: 2">
+  <button class="z-button z-button-default" type="button">Click (Default)</button>
+  <z-drop mode="click" dropdown>
+    <template data-fn="template">
+      <div class="p z-text-small" style="--p: 3">Opened via <code>mode="click"</code>.</div>
+    </template>
+  </z-drop>
+
+  <button class="z-button z-button-default" type="button">Hover (150ms / 250ms)</button>
+  <z-drop mode="hover" delay-show="150" delay-hide="250" dropdown>
+    <template data-fn="template">
+      <div class="p z-text-small" style="--p: 3">Opened via <code>mode="hover"</code>.</div>
+    </template>
+  </z-drop>
+
+  <button class="z-button z-button-default" type="button">Click + Hover</button>
+  <z-drop mode="click,hover" dropdown>
+    <template data-fn="template">
+      <div class="p z-text-small" style="--p: 3">
+        Opens on both hover and click (<code>mode="click,hover"</code>).
+      </div>
+    </template>
+  </z-drop>
+</div>
+```
+
+### Placements & offset
+
+Use `placement` (e.g. `top-start`, `right`, `bottom-end`) and `offset` (in pixels) to position the floating panel relative to its trigger.
+
+```html
+<div class="display-flex flex-wrap items-center gap" style="--gap: 2">
+  <div>
+    <button class="z-button z-button-default" type="button">top-start</button>
+    <z-drop placement="top-start" dropdown>
+      <template data-fn="template">
+        <div class="p z-text-small" style="--p: 3"><code>placement="top-start"</code></div>
+      </template>
+    </z-drop>
+  </div>
+
+  <div>
+    <button class="z-button z-button-default" type="button">right</button>
+    <z-drop placement="right" dropdown>
+      <template data-fn="template">
+        <div class="p z-text-small" style="--p: 3"><code>placement="right"</code></div>
+      </template>
+    </z-drop>
+  </div>
+
+  <div>
+    <button class="z-button z-button-default" type="button">bottom-end</button>
+    <z-drop placement="bottom-end" dropdown>
+      <template data-fn="template">
+        <div class="p z-text-small" style="--p: 3"><code>placement="bottom-end"</code></div>
+      </template>
+    </z-drop>
+  </div>
+
+  <div>
+    <button class="z-button z-button-default" type="button">offset="12"</button>
+    <z-drop offset="12" dropdown>
+      <template data-fn="template">
+        <div class="p z-text-small" style="--p: 3">12px gap from trigger</div>
+      </template>
+    </z-drop>
+  </div>
+</div>
+```
+
+### Shared instance across triggers
+
+Point multiple buttons at a single `<z-drop id="...">` using `data-toggle` so the floating panel re-anchors smoothly to whichever trigger opened it.
+
+```html
+<div class="display-flex flex-wrap items-center gap" style="--gap: 2">
+  <button class="z-button z-button-default" data-toggle="#drop-shared" type="button">
+    Anchor A
+  </button>
+  <button class="z-button z-button-default" data-toggle="#drop-shared" type="button">
+    Anchor B
+  </button>
+  <button class="z-button z-button-default" data-toggle="#drop-shared" type="button">
+    Anchor C
+  </button>
+</div>
+
+<z-drop id="drop-shared" dropdown>
+  <template data-fn="template">
+    <ul class="z-nav z-dropdown-nav">
+      <li class="z-nav-header">Shared Dropdown</li>
+      <li><a href="#shared-1" role="menuitem">Re-anchors cleanly</a></li>
+      <li><a href="#shared-2" role="menuitem">Single lazy instance</a></li>
+    </ul>
+  </template>
+</z-drop>
+```
+
+### Stretch sizing
+
+Set `stretch="trigger"` to match the trigger element's width, or `stretch="fill"` to span the available viewport width.
+
+```html
+<div class="display-flex flex-wrap items-center gap" style="--gap: 2">
+  <div>
+    <button class="z-button z-button-default" style="width: 14rem" type="button">
+      stretch="trigger"
+    </button>
+    <z-drop stretch="trigger" dropdown>
+      <template data-fn="template">
+        <ul class="z-nav z-dropdown-nav">
+          <li><a href="#s1" role="menuitem">Matches trigger min-width</a></li>
+          <li><a href="#s2" role="menuitem">Item two</a></li>
+        </ul>
+      </template>
+    </z-drop>
+  </div>
+
+  <div>
+    <button class="z-button z-button-default" type="button">stretch="fill"</button>
+    <z-drop stretch="fill" dropdown>
+      <template data-fn="template">
+        <div class="p z-text-small" style="--p: 4">
+          Spans available viewport width via <code>stretch="fill"</code>.
+        </div>
+      </template>
+    </z-drop>
+  </div>
+</div>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -1322,6 +2360,270 @@ Default `cls` target: `drop`. Default `stl` target: `drop`.
 - **Kind:** hwc
 - **Category:** overlays
 - **Inherits:** `DialogMixin`, `Hwc`, `Base`
+
+## Examples
+
+### Usage
+
+Wrap trigger links inside `<z-lightbox>`. By default every descendant `a[href]` is collected into the gallery.
+
+```html
+<z-lightbox>
+  <div class="display-grid grid-cols gap" style="--grid-cols: 3; --gap: 3">
+    <a href="https://picsum.photos/id/1018/1200/800">
+      <img
+        src="https://picsum.photos/id/1018/400/267"
+        alt="Mountain landscape"
+        class="w-full z-rounded"
+        style="display: block"
+      />
+    </a>
+    <a href="https://picsum.photos/id/1015/1200/800">
+      <img
+        src="https://picsum.photos/id/1015/400/267"
+        alt="River valley"
+        class="w-full z-rounded"
+        style="display: block"
+      />
+    </a>
+    <a href="https://picsum.photos/id/1002/1200/800">
+      <img
+        src="https://picsum.photos/id/1002/400/267"
+        alt="Coastal rocks"
+        class="w-full z-rounded"
+        style="display: block"
+      />
+    </a>
+  </div>
+</z-lightbox>
+```
+
+### Captions & Alt
+
+Add `data-caption` to show a footer caption below the active slide and `data-alt` to provide accessible image alt text inside the viewer.
+
+```html
+<z-lightbox>
+  <div class="display-grid grid-cols gap" style="--grid-cols: 3; --gap: 3">
+    <a
+      href="https://picsum.photos/id/1018/1200/800"
+      data-caption="Misty alpine peaks at dawn"
+      data-alt="Misty alpine peaks"
+    >
+      <img
+        src="https://picsum.photos/id/1018/400/267"
+        alt="Alpine peaks"
+        class="w-full z-rounded"
+        style="display: block"
+      />
+    </a>
+    <a
+      href="https://picsum.photos/id/1015/1200/800"
+      data-caption="Winding fjord between steep cliffs"
+      data-alt="Winding fjord"
+    >
+      <img
+        src="https://picsum.photos/id/1015/400/267"
+        alt="Fjord valley"
+        class="w-full z-rounded"
+        style="display: block"
+      />
+    </a>
+    <a
+      href="https://picsum.photos/id/1002/1200/800"
+      data-caption="Ocean tide washing over coastal rocks"
+      data-alt="Coastal rocks"
+    >
+      <img
+        src="https://picsum.photos/id/1002/400/267"
+        alt="Coastal rocks"
+        class="w-full z-rounded"
+        style="display: block"
+      />
+    </a>
+  </div>
+</z-lightbox>
+```
+
+### Animations
+
+Set the `animation` attribute to `slide` (default), `fade`, or `scale` to control how items transition inside `<z-lightbox>`.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 3">
+  <z-lightbox animation="slide">
+    <div class="display-flex gap" style="--gap: 2">
+      <a class="z-button z-button-default" href="https://picsum.photos/id/1018/1200/800" data-caption="Slide 1">
+        Slide Gallery
+      </a>
+      <a href="https://picsum.photos/id/1015/1200/800" data-caption="Slide 2" hidden></a>
+    </div>
+  </z-lightbox>
+
+  <z-lightbox animation="fade">
+    <div class="display-flex gap" style="--gap: 2">
+      <a class="z-button z-button-default" href="https://picsum.photos/id/1018/1200/800" data-caption="Fade 1">
+        Fade Gallery
+      </a>
+      <a href="https://picsum.photos/id/1015/1200/800" data-caption="Fade 2" hidden></a>
+    </div>
+  </z-lightbox>
+
+  <z-lightbox animation="scale">
+    <div class="display-flex gap" style="--gap: 2">
+      <a class="z-button z-button-default" href="https://picsum.photos/id/1018/1200/800" data-caption="Scale 1">
+        Scale Gallery
+      </a>
+      <a href="https://picsum.photos/id/1015/1200/800" data-caption="Scale 2" hidden></a>
+    </div>
+  </z-lightbox>
+</div>
+```
+
+### Navigation & Counter
+
+Set `nav="thumbnav"` with `data-thumb` URLs for a thumbnail strip, `no-slidenav` to hide previous/next arrows, `no-counter` to hide the `current / total` indicator, or `finite` to stop wrapping at the ends.
+
+```html
+<div class="space-y" style="--space-y: 4">
+  <z-lightbox nav="thumbnav" no-slidenav>
+    <div class="display-grid grid-cols gap" style="--grid-cols: 3; --gap: 3">
+      <a
+        href="https://picsum.photos/id/1018/1200/800"
+        data-thumb="https://picsum.photos/id/1018/200/133"
+        data-caption="Thumbnav 1"
+      >
+        <img
+          src="https://picsum.photos/id/1018/400/267"
+          alt="Mountain vista"
+          class="w-full z-rounded"
+          style="display: block"
+        />
+      </a>
+      <a
+        href="https://picsum.photos/id/1015/1200/800"
+        data-thumb="https://picsum.photos/id/1015/200/133"
+        data-caption="Thumbnav 2"
+      >
+        <img
+          src="https://picsum.photos/id/1015/400/267"
+          alt="Valley stream"
+          class="w-full z-rounded"
+          style="display: block"
+        />
+      </a>
+      <a
+        href="https://picsum.photos/id/1002/1200/800"
+        data-thumb="https://picsum.photos/id/1002/200/133"
+        data-caption="Thumbnav 3"
+      >
+        <img
+          src="https://picsum.photos/id/1002/400/267"
+          alt="Ocean shoreline"
+          class="w-full z-rounded"
+          style="display: block"
+        />
+      </a>
+    </div>
+  </z-lightbox>
+
+  <z-lightbox nav="dotnav" no-counter finite>
+    <div class="display-flex flex-wrap gap" style="--gap: 2">
+      <a
+        class="z-button z-button-default"
+        href="https://picsum.photos/id/1018/1200/800"
+        data-caption="No counter, finite start"
+      >
+        Open Finite Dotnav (1)
+      </a>
+      <a
+        class="z-button z-button-default"
+        href="https://picsum.photos/id/1002/1200/800"
+        data-caption="No counter, finite end"
+      >
+        Open Finite Dotnav (2)
+      </a>
+    </div>
+  </z-lightbox>
+</div>
+```
+
+### Content sources
+
+Media types are inferred from each trigger URL, or forced explicitly via `data-type` (`image`, `video`, `youtube`, `vimeo`, or `iframe`). Videos accept `data-poster`, and placeholder links can supply `data-source`.
+
+```html
+<z-lightbox>
+  <div class="display-flex flex-wrap gap" style="--gap: 2">
+    <a
+      class="z-button z-button-default"
+      href="https://picsum.photos/id/1018/1200/800"
+      data-type="image"
+      data-caption="Remote image"
+    >
+      Image
+    </a>
+    <a
+      class="z-button z-button-default"
+      href="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+      data-type="video"
+      data-poster="https://picsum.photos/id/1018/800/450"
+      data-caption="MP4 video"
+    >
+      Video
+    </a>
+    <a
+      class="z-button z-button-default"
+      href="https://www.youtube.com/watch?v=c2pz2mlSfXA"
+      data-type="youtube"
+      data-caption="YouTube embed"
+    >
+      YouTube
+    </a>
+    <a
+      class="z-button z-button-default"
+      href="https://vimeo.com/1084537"
+      data-type="vimeo"
+      data-caption="Vimeo embed"
+    >
+      Vimeo
+    </a>
+    <a
+      class="z-button z-button-default"
+      href="https://example.com"
+      data-type="iframe"
+      data-caption="Iframe page"
+    >
+      Iframe
+    </a>
+  </div>
+</z-lightbox>
+```
+
+### Controls & Backdrop
+
+Set `delay-controls="0"` to keep the toolbar and navigation arrows visible without auto-hiding, and add `no-bg-close` so users close explicitly via the toolbar button or `Esc`.
+
+```html
+<z-lightbox delay-controls="0" no-bg-close>
+  <div class="display-flex flex-wrap gap" style="--gap: 2">
+    <a
+      class="z-button z-button-default"
+      href="https://picsum.photos/id/1018/1200/800"
+      data-caption="Always-visible controls; backdrop click disabled"
+    >
+      Persistent Controls (Slide 1)
+    </a>
+    <a
+      class="z-button z-button-default"
+      href="https://picsum.photos/id/1015/1200/800"
+      data-caption="Use Esc or the Close button to exit"
+    >
+      Persistent Controls (Slide 2)
+    </a>
+  </div>
+</z-lightbox>
+```
 
 ## Attributes
 
@@ -1630,6 +2932,614 @@ Default `cls` target: `overlay`. Default `stl` target: `overlay`.
 - **Category:** inputs
 - **Inherits:** `BaseSelectMixin`, `DropdownMixin`, `InputMixin`, `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+The custom select component is a web component built from scratch to enhance the native `<select>` tag. To get started, simply use the `<z-select>` markup in your HTML code with one `<select data-fn="data-source" hidden></select>` tag as options reference.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select
+    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+  >
+    <select data-fn="data-source" hidden>
+      <option value="option1">Option 1</option>
+      <option value="option2">Option 2</option>
+      <option value="option3">Option 3</option>
+      <option value="option4">Option 4</option>
+      <option value="option5">Option 5</option>
+    </select>
+  </z-select>
+</div>
+```
+
+### Capturing values
+
+There are several ways to capture values from the `<z-select>` component. The simplest approach is to add a `name` attribute to the component.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select
+    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+    name="option"
+  >
+    <select data-fn="data-source" hidden>
+      <option value="option1">Option 1</option>
+      <option value="option2">Option 2</option>
+      <option value="option3">Option 3</option>
+      <option value="option4">Option 4</option>
+      <option value="option5">Option 5</option>
+    </select>
+  </z-select>
+</div>
+```
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-select name="fruit" form="my-form">
+  <select data-fn="data-source" hidden>
+    <option value="apple">Apple</option>
+  </select>
+</z-select>
+```
+
+### Size modifiers
+
+There are several size modifiers available. Just add one of the following classes to make the fake input smaller or larger.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2)">
+  <z-select
+    cls="button: z-input-fake z-form-xsmall justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+  >
+    <select data-fn="data-source" hidden>
+      <option value="option1">Option 1</option>
+      <option value="option2">Option 2</option>
+      <option value="option3">Option 3</option>
+      <option value="option4">Option 4</option>
+      <option value="option5">Option 5</option>
+    </select>
+  </z-select>
+</div>
+
+<div
+  class="mt [h]"
+  style="--mt: 4; --h: calc(var(--z-global-font-size) * 2.25)"
+>
+  <z-select
+    cls="button: z-input-fake z-form-small justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+  >
+    <select data-fn="data-source" hidden>
+      <option value="option1">Option 1</option>
+      <option value="option2">Option 2</option>
+      <option value="option3">Option 3</option>
+      <option value="option4">Option 4</option>
+      <option value="option5">Option 5</option>
+    </select>
+  </z-select>
+</div>
+
+<div
+  class="mt [h]"
+  style="--mt: 4; --h: calc(var(--z-global-font-size) * 2.75)"
+>
+  <z-select
+    cls="button: z-input-fake z-form-medium justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+  >
+    <select data-fn="data-source" hidden>
+      <option value="option1">Option 1</option>
+      <option value="option2">Option 2</option>
+      <option value="option3">Option 3</option>
+      <option value="option4">Option 4</option>
+      <option value="option5">Option 5</option>
+    </select>
+  </z-select>
+</div>
+
+<div class="mt [h]" style="--mt: 4; --h: calc(var(--z-global-font-size) * 3)">
+  <z-select
+    cls="button: z-input-fake z-form-large justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+  >
+    <select data-fn="data-source" hidden>
+      <option value="option1">Option 1</option>
+      <option value="option2">Option 2</option>
+      <option value="option3">Option 3</option>
+      <option value="option4">Option 4</option>
+      <option value="option5">Option 5</option>
+    </select>
+  </z-select>
+</div>
+```
+
+### Adding header
+
+To add a header to your custom select component, use the `<optgroup>` tag, which will be automatically converted into a dropdown header, providing a seamless developer experience.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select
+    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+  >
+    <select data-fn="data-source" hidden>
+      <optgroup label="Letter A">
+        <option value="apple">Apple</option>
+        <option value="apricot">Apricot</option>
+        <option value="avocado">Avocado</option>
+        <option value="ackee">Ackee</option>
+        <option value="asian_pear">Asian Pear</option>
+        <option value="abiu">Abiu</option>
+        <option value="ambarella">Ambarella</option>
+      </optgroup>
+
+      <optgroup label="Letter B">
+        <option value="banana">Banana</option>
+        <option value="blackberry">Blackberry</option>
+        <option value="blueberry">Blueberry</option>
+        <option value="boysenberry">Boysenberry</option>
+        <option value="breadfruit">Breadfruit</option>
+        <option value="bilberry">Bilberry</option>
+        <option value="bael">Bael</option>
+        <option value="black_sapote">Black Sapote</option>
+      </optgroup>
+
+      <optgroup label="Letter C">
+        <option value="cherry">Cherry</option>
+        <option value="coconut">Coconut</option>
+        <option value="cranberry">Cranberry</option>
+        <option value="cantaloupe">Cantaloupe</option>
+        <option value="clementine">Clementine</option>
+        <option value="cactus_pear">Cactus Pear</option>
+        <option value="cherimoya">Cherimoya</option>
+        <option value="cloudberry">Cloudberry</option>
+        <option value="calamansi">Calamansi</option>
+      </optgroup>
+
+      <optgroup label="Letter D">
+        <option value="date">Date</option>
+        <option value="dragonfruit">Dragonfruit</option>
+        <option value="durian">Durian</option>
+        <option value="damson">Damson</option>
+        <option value="dewberry">Dewberry</option>
+        <option value="duku">Duku</option>
+        <option value="dilly">Dilly</option>
+      </optgroup>
+    </select>
+  </z-select>
+</div>
+```
+
+### Selecting multiple values
+
+To enable the selection of multiple values, simply add the `multiple` attribute to the `<z-select>` element. This will allow users to choose multiple options from the dropdown list.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select
+    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+    multiple
+  >
+    <select data-fn="data-source" hidden>
+      <option value="python">Python Programming Language</option>
+      <option value="javascript">JavaScript Programming Language</option>
+      <option value="html">HTML Markup Language</option>
+      <option value="css">CSS Styling Language</option>
+      <option value="ruby">Ruby Programming Language</option>
+      <option value="java">Java Programming Language</option>
+      <option value="swift">Swift Programming Language</option>
+      <option value="go">Go Programming Language</option>
+    </select>
+  </z-select>
+</div>
+```
+
+### Prepopulating values
+
+There are two ways to prepopulate values from the `<z-select>` component. The simplest approach is to add a `selected` attribute to one or more of your `<option>` tags.
+
+```html
+<div class="space-y" style="--space-y: 2">
+  <label class="z-form-label display-block">Select your planet</label>
+  <div class="z-form-controls">
+    <div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+      <z-select
+        cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+        stl="dropdown: z-index\: 1020"
+      >
+        <select data-fn="data-source" hidden>
+          <option>Mars</option>
+          <option>Jupiter</option>
+          <option>Saturn</option>
+          <option selected>Earth</option>
+        </select>
+      </z-select>
+    </div>
+  </div>
+</div>
+
+<div class="mt space-y" style="--mt: 4; --space-y: 2">
+  <label class="z-form-label display-block">Select your cars</label>
+  <div class="z-form-controls">
+    <div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+      <z-select
+        cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+        stl="dropdown: z-index\: 1020"
+        multiple
+      >
+        <select data-fn="data-source" hidden>
+          <option selected>Mercedes-Benz</option>
+          <option selected>Bentley</option>
+          <option>Audi</option>
+          <option selected>Porsche</option>
+          <option selected>Lamborghini</option>
+          <option>Ferrari</option>
+        </select>
+      </z-select>
+    </div>
+  </div>
+</div>
+```
+
+```html
+<div class="space-y" style="--space-y: 2">
+  <label class="z-form-label display-block">Select your planet</label>
+  <div class="z-form-controls">
+    <div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+      <z-select
+        cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+        stl="dropdown: z-index\: 1020"
+        value="Earth"
+      >
+        <select data-fn="data-source" hidden>
+          <option>Mars</option>
+          <option>Jupiter</option>
+          <option>Saturn</option>
+          <option>Earth</option>
+        </select>
+      </z-select>
+    </div>
+  </div>
+</div>
+
+<div class="mt space-y" style="--mt: 4; --space-y: 2">
+  <label class="z-form-label display-block">Select your cars</label>
+  <div class="z-form-controls">
+    <div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+      <z-select
+        cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+        stl="dropdown: z-index\: 1020"
+        multiple
+        value="Mercedes-Benz,Bentley,Porsche,Lamborghini"
+      >
+        <select data-fn="data-source" hidden>
+          <option>Mercedes-Benz</option>
+          <option>Bentley</option>
+          <option>Audi</option>
+          <option>Porsche</option>
+          <option>Lamborghini</option>
+          <option>Ferrari</option>
+        </select>
+      </z-select>
+    </div>
+  </div>
+</div>
+```
+
+### Disabling options
+
+Similar to the native `<select>` tag, you can disable specific options in the custom select component by adding the `disabled` attribute to one or more of your `<option>` or `<optgroup>` tags. This allows you to prevent users from selecting certain options.
+
+```html
+<div class="space-y" style="--space-y: 2">
+  <label class="z-form-label display-block">JavaScript Framework</label>
+  <div class="z-form-controls">
+    <div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+      <z-select
+        cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+        stl="dropdown: z-index\: 1020"
+      >
+        <select data-fn="data-source" hidden>
+          <option disabled>React</option>
+          <option>Angular</option>
+          <option>Astro</option>
+          <option disabled>Ember.js</option>
+          <option disabled>Backbone.js</option>
+          <option disabled>jQuery</option>
+          <option>Vue</option>
+          <option>SvelteKit</option>
+        </select>
+      </z-select>
+    </div>
+  </div>
+  <p class="z-form-help">Disabled options are library and not a framework.</p>
+</div>
+
+<div class="mt space-y" style="--mt: 4; --space-y: 2">
+  <label class="z-form-label display-block">Select fruits</label>
+  <div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+    <z-select
+      cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+      stl="dropdown: z-index\: 1020"
+      multiple
+    >
+      <select data-fn="data-source" hidden>
+        <optgroup label="Letter A">
+          <option value="apple">Apple</option>
+          <option value="apricot">Apricot</option>
+          <option value="avocado">Avocado</option>
+          <option value="ackee">Ackee</option>
+          <option value="asian_pear">Asian Pear</option>
+          <option value="abiu">Abiu</option>
+          <option value="ambarella">Ambarella</option>
+        </optgroup>
+        <optgroup label="Letter B" disabled>
+          <option value="banana">Banana</option>
+          <option value="blackberry">Blackberry</option>
+          <option value="blueberry">Blueberry</option>
+          <option value="boysenberry">Boysenberry</option>
+          <option value="breadfruit">Breadfruit</option>
+          <option value="bilberry">Bilberry</option>
+          <option value="bael">Bael</option>
+          <option value="black_sapote">Black Sapote</option>
+        </optgroup>
+        <optgroup label="Letter C">
+          <option value="cherry">Cherry</option>
+          <option value="coconut">Coconut</option>
+          <option value="cranberry">Cranberry</option>
+          <option value="cantaloupe">Cantaloupe</option>
+          <option value="clementine">Clementine</option>
+          <option value="cactus_pear">Cactus Pear</option>
+          <option value="cherimoya">Cherimoya</option>
+          <option value="cloudberry">Cloudberry</option>
+          <option value="calamansi">Calamansi</option>
+        </optgroup>
+        <optgroup label="Letter D" disabled>
+          <option value="date">Date</option>
+          <option value="dragonfruit">Dragonfruit</option>
+          <option value="durian">Durian</option>
+          <option value="damson">Damson</option>
+          <option value="dewberry">Dewberry</option>
+          <option value="duku">Duku</option>
+          <option value="dilly">Dilly</option>
+        </optgroup>
+      </select>
+    </z-select>
+  </div>
+</div>
+```
+
+### Reactivity
+
+By default, `<z-select>` is not reactive. Add `data-reactive` to `<select data-fn="data-source">` to watch option updates with `MutationObserver`.
+
+```html
+<z-select>
+  <select data-fn="data-source" data-reactive hidden>
+    <!-- -->
+  </select>
+</z-select>
+```
+
+### Searchable
+
+To add a search box, simply add the `searchable` attribute. This will add an input field within the dropdown menu, enabling users to search for specific options.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select
+    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+    placeholder="Select a country"
+    searchable
+  >
+    <select data-fn="data-source" hidden>
+      <option value="Argentina">Argentina</option>
+      <option value="Australia">Australia</option>
+      <option value="Brazil">Brazil</option>
+      <option value="Canada">Canada</option>
+      <option value="Egypt">Egypt</option>
+      <option value="France">France</option>
+      <option value="Germany">Germany</option>
+      <option value="India">India</option>
+      <option value="Japan">Japan</option>
+      <option value="Mexico">Mexico</option>
+      <option value="Nigeria">Nigeria</option>
+      <option value="Philippines">Philippines</option>
+      <option value="Spain">Spain</option>
+      <option value="United Kingdom">United Kingdom</option>
+      <option value="United States">United States</option>
+    </select>
+  </z-select>
+</div>
+```
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select
+    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+    name="option"
+    searchable
+  >
+    <select data-fn="data-source" hidden>
+      <option data-keywords="apple, mango, lemon" value="option1">
+        Option 1
+      </option>
+      <option value="option2">Option 2</option>
+      <option value="option3">Option 3</option>
+      <option value="option4">Option 4</option>
+      <option value="option5">Option 5</option>
+    </select>
+  </z-select>
+</div>
+```
+
+### Disable input
+
+To prevent user input, add the `disabled` attribute to the `<z-select>` element. This will disable the custom select, making it impossible for users to enter or modify its value.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select
+    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+    disabled
+  >
+    <select data-fn="data-source" hidden>
+      <option value="apple">Apple</option>
+      <option value="apricot">Apricot</option>
+      <option value="avocado" selected>Avocado</option>
+      <option value="ackee">Ackee</option>
+      <option value="asian_pear">Asian Pear</option>
+      <option value="abiu">Abiu</option>
+      <option value="ambarella">Ambarella</option>
+    </select>
+  </z-select>
+</div>
+```
+
+### Icon
+
+Customize icons locally via `<template data-fn="icons">` (falling back to global `<template id="z-icons">` and built-in defaults).
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select
+    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+  >
+    <template data-fn="icons">
+      <svg
+        data-key="chevrons-up-down"
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </template>
+
+    <select data-fn="data-source" hidden>
+      <option data-icon="circle" value="option1">Option 1</option>
+      <option data-icon="circle" value="option2">Option 2</option>
+      <option data-icon="circle" value="option3">Option 3</option>
+      <option data-icon="circle" value="option4">Option 4</option>
+      <option data-icon="circle" value="option5">Option 5</option>
+    </select>
+  </z-select>
+</div>
+```
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select
+    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+  >
+    <template data-fn="icons">
+      <svg
+        data-key="chevrons-up-down"
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+      <svg
+        data-key="circle"
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="10" />
+      </svg>
+    </template>
+    <select data-fn="data-source" hidden>
+      <option data-icon="circle" value="option1">Option 1</option>
+      <option data-icon="circle" value="option2">Option 2</option>
+      <option data-icon="circle" value="option3">Option 3</option>
+      <option data-icon="circle" value="option4">Option 4</option>
+      <option data-icon="circle" value="option5">Option 5</option>
+    </select>
+  </z-select>
+</div>
+```
+
+### Error state
+
+To indicate an error state in the form, simply add the `.z-form-danger` class to the `cls` attribute. This will apply a "danger" state to the component, providing visual feedback to the user.
+
+```html
+<div class="space-y" style="--space-y: 2">
+  <label
+    class="z-form-label color display-block"
+    style="--color: var(--z-danger)"
+  >
+    Select an option
+  </label>
+  <div
+    class="z-form-controls [h]"
+    style="--h: calc(var(--z-global-font-size) * 2.5)"
+  >
+    <z-select
+      cls="button: z-input-fake z-form-danger justify-between w-full; dropdown: z-dropdown w-full"
+      stl="dropdown: z-index\: 1020"
+    >
+      <select data-fn="data-source" hidden>
+        <option value="option1">Option 1</option>
+        <option value="option2">Option 2</option>
+        <option value="option3">Option 3</option>
+        <option value="option4">Option 4</option>
+        <option value="option5">Option 5</option>
+      </select>
+    </z-select>
+  </div>
+  <p class="z-form-help color" style="--color: var(--z-danger)">
+    This field is required.
+  </p>
+</div>
+```
+
+### Preventing layout shift
+
+When loading Web Components, a brief delay may cause a flash of unstyled content. To mitigate this issue, consider setting a predefined height on the parent element to prevent layout shift and ensure a smooth user experience.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select>
+    <!-- ... -->
+  </z-select>
+</div>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -1888,6 +3798,200 @@ Default `cls` target: `button`. Default `stl` target: `button`.
 - **Category:** inputs
 - **Inherits:** `InputMixin`, `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+Use `<z-input-tag>` to let users create and manage a list of tags or keywords.
+
+```html
+<form class="[min-h]" style="--min-h: 2.875rem">
+  <z-input-tag placeholder="Add a fruit"></z-input-tag>
+</form>
+```
+
+### Tag states
+
+You can use the `cls` attribute to customize tag styling. This allows you to add visual cues to your tags, making it easier to convey different types of information or categorizations.
+
+```html
+<form>
+  <div class="[min-h]" style="--min-h: 2.875rem">
+    <z-input-tag
+      cls="tag: z-tag z-tag-primary"
+      placeholder="Add a tag"
+      value="Featured,Recommended,Verified"
+    ></z-input-tag>
+  </div>
+
+  <div class="mt [min-h]" style="--mt: 4; --min-h: 2.875rem">
+    <z-input-tag
+      cls="tag: z-tag z-tag-secondary"
+      placeholder="Add a tag"
+      value="Category,Topic,Tag,Label,Filter"
+    ></z-input-tag>
+  </div>
+
+  <div class="mt [min-h]" style="--mt: 4; --min-h: 2.875rem">
+    <z-input-tag
+      cls="tag: z-tag z-tag-danger"
+      placeholder="Add a tag"
+      value="Deprecated,Error,Unsupported"
+    ></z-input-tag>
+  </div>
+
+  <div class="mt [min-h]" style="--mt: 4; --min-h: 2.875rem">
+    <z-input-tag
+      cls="tag: z-tag z-tag-success"
+      placeholder="Add a tag"
+      value="Approved,Completed,Solved,Paid"
+    ></z-input-tag>
+  </div>
+
+  <div class="mt [min-h]" style="--mt: 4; --min-h: 2.875rem">
+    <z-input-tag
+      cls="tag: z-tag z-tag-warning"
+      placeholder="Add a tag"
+      value="Pending,Review,Beta,Hold"
+    ></z-input-tag>
+  </div>
+
+  <div class="mt [min-h]" style="--mt: 4; --min-h: 2.875rem">
+    <z-input-tag
+      cls="tag: z-tag z-tag-info"
+      placeholder="Add a tag"
+      value="Note,Documentation,Help,Update"
+    ></z-input-tag>
+  </div>
+
+  <div class="mt [min-h]" style="--mt: 4; --min-h: 2.875rem">
+    <z-input-tag
+      cls="tag: z-tag z-tag-muted"
+      placeholder="Add a tag"
+      value="Archived,Hidden,Ignored,Draft"
+    ></z-input-tag>
+  </div>
+</form>
+```
+
+### Capturing values
+
+There are several ways to capture values from the `<z-input-tag>` component. The simplest approach is to add a `name` attribute to the component.
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-tag name="tags" form="my-form"></z-input-tag>
+```
+
+### Prepopulating values
+
+To prepopulate the Input Tag component with existing values, simply pass the `value` attribute with a comma-separated list of tag values. This allows you to initialize the component with a set of default tags, making it easier for users to build upon or edit existing data.
+
+```html
+<form class="[min-h]" style="--min-h: 2.875rem">
+  <z-input-tag
+    placeholder="Add a fruit"
+    value="Apple,Mango,Lemon"
+  ></z-input-tag>
+</form>
+```
+
+### Allow duplicates
+
+By default, duplicate tags are prevented. Add the `allow-duplicates` attribute to permit repeated tag values.
+
+```html
+<form class="[min-h]" style="--min-h: 2.875rem">
+  <z-input-tag allow-duplicates placeholder="Add a fruit"></z-input-tag>
+</form>
+```
+
+### Maximum tags
+
+Limit the number of tags that can be added with the `max-tags` attribute. Set to 0 for unlimited (default).
+
+```html
+<form class="[min-h]" style="--min-h: 2.875rem">
+  <z-input-tag max-tags="3" placeholder="Add a fruit"></z-input-tag>
+</form>
+```
+
+### Custom delimiters
+
+By default, tags are created when pressing <kbd>Enter</kbd> or comma (`,`). Customize delimiters with the `delimiters` attribute.
+
+```html
+<!-- Use comma, semicolon, or space as delimiters -->
+<z-input-tag delimiters=",; "></z-input-tag>
+```
+
+### Slugifying tags
+
+By default, user-submitted tags will be added exactly as they are entered. ), simply add the `slugify` attribute to the `<z-input-tag>` element.
+
+```html
+<form class="[min-h]" style="--min-h: 2.875rem">
+  <z-input-tag
+    placeholder="Add a tag"
+    slugify
+    value="fan-fiction"
+  ></z-input-tag>
+</form>
+```
+
+### Disable input
+
+To prevent user input, add the `disabled` attribute to the `<z-input-tag>` element. This will disable input field, prevent tags editing and removal.
+
+```html
+<form class="[min-h]" style="--min-h: 2.875rem">
+  <z-input-tag
+    placeholder="Add a tag"
+    slugify
+    value="Verified,Exclusive"
+    cls="tag: z-tag z-tag-primary"
+    disabled
+  ></z-input-tag>
+</form>
+```
+
+### Error state
+
+To indicate an error state in the form, simply add the `.z-form-danger` class to the `cls` attribute. This will apply a "danger" state to the component, providing visual feedback to the user.
+
+```html
+<form class="space-y" style="--space-y: 2">
+  <label
+    class="z-form-label color display-block"
+    style="--color: var(--z-danger)"
+  >
+    Tags
+  </label>
+  <div class="z-form-controls [min-h]" style="--min-h: 2.875rem">
+    <z-input-tag
+      cls="z-input-tag z-form-danger"
+      placeholder="Add a tag"
+    ></z-input-tag>
+  </div>
+  <p class="z-form-help color" style="--color: var(--z-danger)">
+    This field is required.
+  </p>
+</form>
+```
+
+### Preventing layout shift
+
+When loading Web Components, a brief delay may cause a flash of unstyled content. To mitigate this issue, consider setting a predefined height on the parent element to prevent layout shift and ensure a smooth user experience.
+
+```html
+<div class="[min-h]" style="--min-h: 2.875rem">
+  <z-input-tag></z-input-tag>
+</div>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -2118,6 +4222,122 @@ Default `cls` target: `wrapper`. Default `stl` target: `wrapper`.
 - **Category:** inputs
 - **Inherits:** `InputMixin`, `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+Use `<z-input-pin>` for segmented one-character alphanumeric inputs such as verification codes, PINs, or OTPs.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-pin></z-input-pin>
+</div>
+```
+
+### Capturing values
+
+There are several ways to capture values from the `<z-input-pin>` component. The simplest approach is to add a `name` attribute to the component.
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-pin name="pin" form="my-form"></z-input-pin>
+```
+
+### Customize length
+
+By default, the Input PIN component is set to accept 6 characters. However, you can easily customize this by adding the `length` attribute to the `<z-input-pin>` element.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-pin length="4"></z-input-pin>
+</div>
+```
+
+### Separated input
+
+By default, the input fields in the Input PIN component are displayed adjacent to each other. To add visual separation between each input, simply add the `.z-input-pin-separated` class to the `cls` attribute.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-pin cls="z-input-pin z-input-pin-separated"></z-input-pin>
+</div>
+```
+
+### Size modifiers
+
+There are several size modifiers available. Just add one of the following classes to the `cls` attribute to make the input smaller or larger.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2)">
+  <z-input-pin cls="z-input-pin z-form-xsmall"></z-input-pin>
+</div>
+
+<div
+  class="mt [h]"
+  style="--mt: 4; --h: calc(var(--z-global-font-size) * 2.25)"
+>
+  <z-input-pin cls="z-input-pin z-form-small"></z-input-pin>
+</div>
+
+<div
+  class="mt [h]"
+  style="--mt: 4; --h: calc(var(--z-global-font-size) * 2.75)"
+>
+  <z-input-pin cls="z-input-pin z-form-medium"></z-input-pin>
+</div>
+
+<div class="mt [h]" style="--mt: 4; --h: calc(var(--z-global-font-size) * 3)">
+  <z-input-pin cls="z-input-pin z-form-large"></z-input-pin>
+</div>
+```
+
+### Disable input
+
+To prevent user input, add the `disabled` attribute to the `<z-input-pin>` element. This will disable all input fields, making it impossible for users to enter or modify the PIN sequence.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-pin disabled></z-input-pin>
+</div>
+```
+
+### Error state
+
+To indicate an error state in the form, simply add the `.z-form-danger` class to the `cls` attribute. This will apply a "danger" state to the component, providing visual feedback to the user.
+
+```html
+<div class="space-y" style="--space-y: 2">
+  <label
+    class="z-form-label color display-block"
+    style="--color: var(--z-danger)"
+  >
+    OTP
+  </label>
+  <div
+    class="z-form-controls [h]"
+    style="--h: calc(var(--z-global-font-size) * 2.5)"
+  >
+    <z-input-pin cls="z-input-pin z-form-danger"></z-input-pin>
+  </div>
+  <p class="z-form-help color" style="--color: var(--z-danger)">
+    This field is required.
+  </p>
+</div>
+```
+
+### Preventing layout shift
+
+When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-pin>...</z-input-pin>
+</div>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -2325,6 +4545,122 @@ Default `cls` target: `wrapper`. Default `stl` target: `wrapper`.
 - **Kind:** hwc
 - **Category:** inputs
 - **Inherits:** `InputMixin`, `Hwc`, `Base`
+
+## Examples
+
+### Usage
+
+Input Range is a web component built from scratch to enable users to easily integrate customizable range sliders. With built-in support for keyboard navigation, ARIA attributes for accessibility, and a minimalist design.
+
+```html
+<div class="h" style="--h: 10">
+  <z-input-range></z-input-range>
+</div>
+```
+
+### Dual range
+
+To enable dual range functionality (allowing you to select a range with both a minimum and maximum value), simply add the `multiple` attribute to your `<z-input-range>` element. When this attribute is present, the component renders two knobs: one for the minimum value and one for the maximum value.
+
+```html
+<div class="h" style="--h: 10">
+  <z-input-range multiple></z-input-range>
+</div>
+```
+
+### Capturing values
+
+There are several ways to capture values from the `<z-input-range>` component. The simplest approach is to add a `name` attribute to the component.
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-range name="range" form="my-form"></z-input-range>
+```
+
+### Prepopulating values
+
+Prepopulating the Input Range component is straightforward. Simply pass a value (or values) via the `value` attribute when declaring the component in your HTML.
+
+```html
+<div class="h" style="--h: 10">
+  <z-input-range value="75"></z-input-range>
+</div>
+
+<div class="h mt" style="--h: 10; --mt: 10">
+  <z-input-range multiple value="20,80"></z-input-range>
+</div>
+```
+
+### Labeling
+
+The `label` attribute allows you to display a label on each knob of the slider. This label can be used to show the current numeric value, or a custom text concatenated with the value.
+
+```html
+<div class="h" style="--h: 10">
+  <z-input-range label></z-input-range>
+</div>
+
+<div class="h mt" style="--h: 10; --mt: 10">
+  <z-input-range label="kg"></z-input-range>
+</div>
+```
+
+```html
+<div class="h" style="--h: 10">
+  <z-input-range label="kg"></z-input-range>
+</div>
+
+<div class="h mt" style="--h: 10; --mt: 10">
+  <z-input-range label="kg" label-position="bottom"></z-input-range>
+</div>
+```
+
+### Min and max
+
+The `min` and `max` attributes define the range boundaries of the slider. They determine the lowest and highest possible values that can be selected.
+
+```html
+<div class="h" style="--h: 10">
+  <z-input-range min="50" max="75" label></z-input-range>
+</div>
+```
+
+### Step
+
+The step attribute determines the interval at which the slider's value increments or decrements. This attribute mimics the behavior of the native HTML `<input type="range">`, ensuring that as you drag or use keyboard navigation, the value snaps to defined increments.
+
+```html
+<div class="h" style="--h: 10">
+  <z-input-range label step="0.5"></z-input-range>
+</div>
+
+<div class="h mt" style="--h: 10; --mt: 10">
+  <z-input-range label multiple step="0.5"></z-input-range>
+</div>
+```
+
+### Disable input
+
+To prevent user input, add the `disabled` attribute to the `<z-input-range>` element. This will disable the component, making it impossible for users to enter or modify value.
+
+```html
+<div class="h" style="--h: 10">
+  <z-input-range disabled value="50"></z-input-range>
+</div>
+```
+
+### Preventing layout shift
+
+When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.
+
+```html
+<div class="h" style="--h: 10">
+    <z-input-range name="range"></z-input-range>
+</div>
+```
 
 ## Attributes
 
@@ -2556,6 +4892,153 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 - **Category:** inputs
 - **Inherits:** `BaseCalendarMixin`, `DropdownMixin`, `InputMixin`, `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+The Input Date component is a web component built from scratch to allow users to easily select date and time. To get started, simply use the `<z-input-date>` markup in your HTML code.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-date
+    cls="z-input-fake justify-between"
+    stl="dropdown: z-index\: 1020"
+  ></z-input-date>
+</div>
+```
+
+### Capturing values
+
+There are several ways to capture values from the `<z-input-date>` component. The simplest approach is to add a `name` attribute to the component.
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-date name="date" form="my-form"></z-input-date>
+```
+
+### Prepopulating values
+
+To prepopulate the Input Date component with an existing value, simply pass the `value` attribute with a `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM` format. To prepopulate with current date and time, just use the `today` attribute and it will automatically set the current date and time as the default value.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-date
+    cls="z-input-fake justify-between"
+    stl="dropdown: z-index\: 1020"
+    value="2023-06-30T20:00"
+    with-time
+  ></z-input-date>
+</div>
+
+<div class="[h] mt" style="--h: calc(var(--z-global-font-size) * 2.5); --mt: 4">
+  <z-input-date
+    cls="z-input-fake justify-between"
+    stl="dropdown: z-index\: 1020"
+    today
+    with-time
+  ></z-input-date>
+</div>
+```
+
+### Customize display format
+
+To customize the display format, you can use the following parsing tokens and pass them to the `display-format` attribute.
+
+```html
+<z-input-date display-format="YYYY/MM/DD"></z-input-date>
+```
+
+### Size modifiers
+
+There are several size modifiers available. Just add one of the following classes to the `cls` attribute to make the input smaller or larger.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2)">
+  <z-input-date
+    cls="z-input-fake z-form-xsmall justify-between"
+    stl="dropdown: z-index\: 1020"
+  ></z-input-date>
+</div>
+
+<div
+  class="mt [h]"
+  style="--mt: 4; --h: calc(var(--z-global-font-size) * 2.25)"
+>
+  <z-input-date
+    cls="z-input-fake z-form-small justify-between"
+    stl="dropdown: z-index\: 1020"
+  ></z-input-date>
+</div>
+
+<div
+  class="mt [h]"
+  style="--mt: 4; --h: calc(var(--z-global-font-size) * 2.75)"
+>
+  <z-input-date
+    cls="z-input-fake z-form-medium justify-between"
+    stl="dropdown: z-index\: 1020"
+  ></z-input-date>
+</div>
+
+<div class="mt [h]" style="--mt: 4; --h: calc(var(--z-global-font-size) * 3)">
+  <z-input-date
+    cls="z-input-fake z-form-large justify-between"
+    stl="dropdown: z-index\: 1020"
+  ></z-input-date>
+</div>
+```
+
+### Disable input
+
+To prevent user input, add the `disabled` attribute to the `<z-input-date>` element. This will disable the component, making it impossible for users to enter or modify its value.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-date
+    cls="z-input-fake justify-between"
+    stl="dropdown: z-index\: 1020"
+    disabled
+  ></z-input-date>
+</div>
+```
+
+### Error state
+
+To indicate an error state in the form, simply add the `.z-form-danger` class to the `cls` attribute. This will apply a "danger" state to the component, providing visual feedback to the user.
+
+```html
+<div class="space-y" style="--space-y: 2">
+  <label
+    class="z-form-label color display-block"
+    style="--color: var(--z-danger)"
+  >
+    Date
+  </label>
+  <div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+    <z-input-date
+      cls="z-input-fake z-form-danger justify-between"
+      stl="dropdown: z-index\: 1020"
+    ></z-input-date>
+  </div>
+  <p class="z-form-help color" style="--color: var(--z-danger)">
+    This field is required.
+  </p>
+</div>
+```
+
+### Preventing layout shift
+
+When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-date>...</z-input-date>
+</div>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -2782,6 +5265,118 @@ Default `cls` target: `button`. Default `stl` target: `button`.
 - **Category:** inputs
 - **Inherits:** `InputMixin`, `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+The Input Time component is a web component built from scratch to allow users to easily select time in a 12-hour format, while outputting the selected time in a 24-hour format. To get started, simply use the `<z-input-time>` markup in your HTML code.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-time></z-input-time>
+</div>
+```
+
+### Capturing values
+
+There are several ways to capture values from the `<z-input-time>` component. The simplest approach is to add a `name` attribute to the component.
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-input-time name="time" form="my-form"></z-input-time>
+```
+
+### Prepopulating values
+
+To prepopulate the Input Time component with an existing value, simply pass the `value` attribute with a 24-hour time format. To prepopulate with current time, just use the `now` attribute and it will automatically set the current time as the default value.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-time value="20:00"></z-input-time>
+</div>
+
+<div class="[h] mt" style="--h: calc(var(--z-global-font-size) * 2.5); --mt: 4">
+  <z-input-time now></z-input-time>
+</div>
+```
+
+### Size modifiers
+
+There are several size modifiers available. Just add one of the following classes to the `cls` attribute to make the input smaller or larger.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2)">
+  <z-input-time cls="z-input-time z-form-xsmall"></z-input-time>
+</div>
+
+<div
+  class="mt [h]"
+  style="--mt: 4; --h: calc(var(--z-global-font-size) * 2.25)"
+>
+  <z-input-time cls="z-input-time z-form-small"></z-input-time>
+</div>
+
+<div
+  class="mt [h]"
+  style="--mt: 4; --h: calc(var(--z-global-font-size) * 2.75)"
+>
+  <z-input-time cls="z-input-time z-form-medium"></z-input-time>
+</div>
+
+<div class="mt [h]" style="--mt: 4; --h: calc(var(--z-global-font-size) * 3)">
+  <z-input-time cls="z-input-time z-form-large"></z-input-time>
+</div>
+```
+
+### Disable input
+
+To prevent user input, add the `disabled` attribute to the `<z-input-time>` element. This will disable all input fields, making it impossible for users to enter or modify time.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-time disabled></z-input-time>
+</div>
+```
+
+### Error state
+
+To indicate an error state in the form, simply add the `.z-form-danger` class to the `cls` attribute. This will apply a "danger" state to the component, providing visual feedback to the user.
+
+```html
+<div class="space-y" style="--space-y: 2">
+  <label
+    class="z-form-label color display-block"
+    style="--color: var(--z-danger)"
+  >
+    Time
+  </label>
+  <div
+    class="z-form-controls [h]"
+    style="--h: calc(var(--z-global-font-size) * 2.5)"
+  >
+    <z-input-time
+      cls="container: z-input-time; input: z-input z-form-danger; meridiem-button: z-input-fake z-form-danger"
+    ></z-input-time>
+  </div>
+  <p class="z-form-help color" style="--color: var(--z-danger)">
+    This field is required.
+  </p>
+</div>
+```
+
+### Preventing layout shift
+
+When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-input-time>...</z-input-time>
+</div>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -2988,6 +5583,26 @@ Default `cls` target: `container`. Default `stl` target: `container`.
 - **Category:** media
 - **Inherits:** `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+Once everything is configured, you may now use the `<z-icon>` tag and place any icon you like, for example.
+
+```html
+<z-icon class="size" style="--size: 4" icon="smile"></z-icon>
+```
+
+### Preventing layout shift
+
+When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.
+
+```html
+<div class="size" style="--size: 4">
+  <z-icon icon="smile"></z-icon>
+</div>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -3149,6 +5764,176 @@ Default `cls` target: `svg`. Default `stl` target: `svg`.
 - **Category:** inputs
 - **Inherits:** `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+Use `<z-kv>` for structured key-value pair inputs such as configuration panels and metadata editors.
+
+```html
+<!-- Basic key-value table (starts with 1 empty row by default) -->
+<z-kv></z-kv>
+
+<!-- With form integration and pre-populated rows -->
+<form method="POST" action="/save-settings">
+  <z-kv aria-label="Environment Variables">
+    <select data-fn="data-source" hidden>
+      <option data-key="APP_ENV" value="production"></option>
+      <option data-key="API_SECRET" value="" data-sensitive></option>
+    </select>
+  </z-kv>
+  <button type="submit">Save</button>
+</form>
+```
+
+### Data source
+
+Initial rows and fine-grained per-row behaviors are configured using a hidden `<select data-fn="data-source">` element inside `<z-kv>`. Each `<option>` represents a single row in the table.
+
+```html
+<z-kv>
+  <select data-fn="data-source" hidden>
+    <option data-key="SITE_NAME" value="Acme Corp"></option>
+    <option data-key="SUPPORT_EMAIL" value="help@acme.com"></option>
+  </select>
+</z-kv>
+```
+
+```html
+<z-kv>
+  <select data-fn="data-source" hidden>
+    <option value="Acme Corp">SITE_NAME</option>
+  </select>
+</z-kv>
+```
+
+```html
+<z-kv>
+  <select data-fn="data-source" data-reactive hidden>
+    <option data-key="FEATURE_FLAG" value="true"></option>
+  </select>
+</z-kv>
+```
+
+### Row features
+
+When an `<option>` has `data-sensitive` (or `data-type="password"`), that specific row masks its value and renders two additional controls.
+
+```html
+<z-kv>
+  <select data-fn="data-source" hidden>
+    <!-- Standard plain-text row -->
+    <option data-key="PUBLIC_URL" value="https://example.com"></option>
+
+    <!-- Sensitive row with empty value (wand button enabled) -->
+    <option data-key="WEBHOOK_SECRET" value="" data-sensitive></option>
+
+    <!-- Sensitive row with existing value (masked by default, wand disabled) -->
+    <option data-key="STRIPE_KEY" value="sk_live_987654321" data-sensitive></option>
+  </select>
+</z-kv>
+```
+
+```html
+<z-kv>
+  <select data-fn="data-source" hidden>
+    <option
+      data-key="WEBHOOK_PAYLOAD"
+      value='{"event": "user.created"}'
+      data-textarea
+      data-rows="4"
+    ></option>
+    <option
+      data-key="SSH_PRIVATE_KEY"
+      value=""
+      data-textarea
+      data-rows="5"
+      data-sensitive
+    ></option>
+  </select>
+</z-kv>
+```
+
+```html
+<z-kv>
+  <select data-fn="data-source" hidden>
+    <!-- Strict key: user can edit the value, but cannot rename or delete the row -->
+    <option
+      data-key="meta-description"
+      value="Default page description"
+      data-key-readonly
+      data-textarea
+      data-removable="false"
+    ></option>
+
+    <!-- Fully locked system row: neither key nor value can be edited or removed -->
+    <option
+      data-key="SYSTEM_ID"
+      value="sys_01HXYZ"
+      data-readonly
+      data-removable="false"
+    ></option>
+
+    <!-- Disabled legacy row -->
+    <option
+      data-key="LEGACY_TOKEN"
+      value="deprecated_val"
+      disabled
+    ></option>
+  </select>
+</z-kv>
+```
+
+```html
+<!-- Fixed schema table: cannot add new rows, cannot delete existing rows -->
+<z-kv noninsertable>
+  <select data-fn="data-source" hidden>
+    <option data-key="meta-title" value="" data-key-readonly data-removable="false"></option>
+    <option data-key="meta-description" value="" data-key-readonly data-textarea data-removable="false"></option>
+  </select>
+</z-kv>
+
+<!-- Dynamic table allowing between 2 and 5 rows -->
+<z-kv min="2" max="5"></z-kv>
+```
+
+### Form integration
+
+Because `<z-kv>` renders in the Light DOM, every row's value `<input>` or `<textarea>` automatically binds its `name` attribute to that row's key (`option.data.key`).
+
+```html
+<form method="POST" action="/api/config">
+  <z-kv>
+    <select data-fn="data-source" hidden>
+      <option data-key="HOST" value="localhost"></option>
+      <option data-key="PORT" value="8080"></option>
+    </select>
+  </z-kv>
+  <button type="submit">Save Configuration</button>
+</form>
+<!-- Submits: HOST=localhost&PORT=8080 -->
+```
+
+### Error state
+
+To indicate a validation error state on the component or specific inputs, apply `.z-form-danger` via the `cls` attribute.
+
+```html
+<z-kv
+  cls="host-inner: z-kv z-form-danger; input: z-input z-form-danger"
+></z-kv>
+```
+
+### Preventing layout shift
+
+When loading Web Components, a brief delay before hydration may cause a flash of unstyled content. Reserve vertical space on a wrapper element or use `force-prevent-rerender` when pre-rendering `[data-host-inner]` on the server.
+
+```html
+<div style="min-height: 140px;">
+  <z-kv></z-kv>
+</div>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -3285,7 +6070,26 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
       | `disabled` | — | `boolean` | Makes the option non-selectable. |
       | `selected` | — | `boolean` | Marks the option as initially selected. |
       | `data-keywords` | — | `comma-separated string` | Extra search terms, comma-separated; searched alongside the label and value. |
+      | `data-disabled-key` | — | `string` | Alias of `data-key-disabled`; disables only the key input for this row. |
+      | `data-disabled-value` | — | `string` | Alias of `data-value-disabled`; disables only the value field for this row. |
       | `data-key` | — | `string` | Explicit key for this row; defaults to the option text when it differs from the value. |
+      | `data-key-disabled` | — | `string` | Disables only the key input for this row. |
+      | `data-key-placeholder` | — | `string` | Placeholder text for this row's key input. |
+      | `data-key-readonly` | — | `string` | Makes only the key input read-only for this row. |
+      | `data-placeholder` | — | `string` | Fallback placeholder text for this row's value field. |
+      | `data-placeholder-key` | — | `string` | Alias of `data-key-placeholder`; placeholder text for this row's key input. |
+      | `data-placeholder-value` | — | `string` | Alias of `data-value-placeholder`; placeholder text for this row's value field. |
+      | `data-readonly` | — | `string` | Makes both the key and value inputs read-only for this row. |
+      | `data-readonly-key` | — | `string` | Alias of `data-key-readonly`; makes only the key input read-only for this row. |
+      | `data-readonly-value` | — | `string` | Alias of `data-value-readonly`; makes only the value field read-only for this row. |
+      | `data-removable` | — | `string` | Set to `false` to prevent removing this row. |
+      | `data-rows` | — | `string` | Number of visible text rows when the value cell renders as a `<textarea>` (default 3). |
+      | `data-sensitive` | — | `string` | Masks the value input as a password field with a visibility toggle. |
+      | `data-textarea` | — | `string` | Renders the value cell as a multiline `<textarea>` instead of a single-line input. |
+      | `data-type` | — | `string` | Row value field type override (`password` for sensitive masking or `textarea` for multiline). |
+      | `data-value-disabled` | — | `string` | Disables only the value field for this row. |
+      | `data-value-placeholder` | — | `string` | Placeholder text for this row's value field. |
+      | `data-value-readonly` | — | `string` | Makes only the value field read-only for this row. |
 
   - `<option>` — One ungrouped option entry.
 
@@ -3295,7 +6099,26 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
     | `disabled` | — | `boolean` | Makes the option non-selectable. |
     | `selected` | — | `boolean` | Marks the option as initially selected. |
     | `data-keywords` | — | `comma-separated string` | Extra search terms, comma-separated. |
+    | `data-disabled-key` | — | `string` | Alias of `data-key-disabled`; disables only the key input for this row. |
+    | `data-disabled-value` | — | `string` | Alias of `data-value-disabled`; disables only the value field for this row. |
     | `data-key` | — | `string` | Explicit key for this row; defaults to the option text when it differs from the value. |
+    | `data-key-disabled` | — | `string` | Disables only the key input for this row. |
+    | `data-key-placeholder` | — | `string` | Placeholder text for this row's key input. |
+    | `data-key-readonly` | — | `string` | Makes only the key input read-only for this row. |
+    | `data-placeholder` | — | `string` | Fallback placeholder text for this row's value field. |
+    | `data-placeholder-key` | — | `string` | Alias of `data-key-placeholder`; placeholder text for this row's key input. |
+    | `data-placeholder-value` | — | `string` | Alias of `data-value-placeholder`; placeholder text for this row's value field. |
+    | `data-readonly` | — | `string` | Makes both the key and value inputs read-only for this row. |
+    | `data-readonly-key` | — | `string` | Alias of `data-key-readonly`; makes only the key input read-only for this row. |
+    | `data-readonly-value` | — | `string` | Alias of `data-value-readonly`; makes only the value field read-only for this row. |
+    | `data-removable` | — | `string` | Set to `false` to prevent removing this row. |
+    | `data-rows` | — | `string` | Number of visible text rows when the value cell renders as a `<textarea>` (default 3). |
+    | `data-sensitive` | — | `string` | Masks the value input as a password field with a visibility toggle. |
+    | `data-textarea` | — | `string` | Renders the value cell as a multiline `<textarea>` instead of a single-line input. |
+    | `data-type` | — | `string` | Row value field type override (`password` for sensitive masking or `textarea` for multiline). |
+    | `data-value-disabled` | — | `string` | Disables only the value field for this row. |
+    | `data-value-placeholder` | — | `string` | Placeholder text for this row's value field. |
+    | `data-value-readonly` | — | `string` | Makes only the value field read-only for this row. |
 
 - `<template data-fn="icons">` — Instance-level icon repository.
 
@@ -3393,6 +6216,603 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 - **Kind:** hwc
 - **Category:** data
 - **Inherits:** `Hwc`, `Base`
+
+## Examples
+
+### Reactivity
+
+By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn="config" type="application/json" data-reactive>` to watch config changes with `MutationObserver`.
+
+```html
+<z-chart>
+  <script data-fn="config" type="application/json" data-reactive></script>
+</z-chart>
+```
+
+### Area Chart
+
+```html
+<div class="z-card max-w-md">
+  <div class="p" style="--p: 4">
+    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
+  </div>
+
+  <div class="px" style="--px: 4">
+    <z-chart>
+      <script data-fn="config" type="application/json">
+        {
+          "apexCharts": {
+            "series": [
+              {
+                "name": "Desktops",
+                "data": [186, 305, 237, 73, 209, 214]
+              }
+            ],
+            "chart": {
+              "type": "area",
+              "zoom": {
+                "enabled": false
+              },
+              "toolbar": {
+                "show": false
+              }
+            },
+            "dataLabels": {
+              "enabled": false
+            },
+            "stroke": {
+              "curve": "smooth",
+              "width": 2
+            },
+            "colors": ["var(--z-chart-1)"],
+            "grid": {
+              "row": {
+                "colors": []
+              },
+              "borderColor": "color-mix( in srgb, var(--z-border) var(--z-border-o), transparent)"
+            },
+            "xaxis": {
+              "categories": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+              "tooltip": {
+                "enabled": false
+              },
+              "labels": {
+                "style": {
+                  "colors": "var(--z-muted-f)"
+                }
+              },
+              "axisBorder": {
+                "show": false
+              },
+              "axisTicks": {
+                "show": false
+              }
+            },
+            "yaxis": {
+              "labels": {
+                "show": false
+              }
+            },
+            "tooltip": {
+              "title": {
+                "show": false
+              }
+            }
+          }
+        }
+      </script>
+    </z-chart>
+  </div>
+
+  <div class="p" style="--p: 4">
+    <div
+      class="display-flex gap-x items-center font-medium leading-none"
+      style="--gap-x: 2"
+    >
+      Trending up by 5.2% this month
+      <z-icon icon="trending-up"></z-icon>
+    </div>
+    <div
+      class="color mt leading-none"
+      style="--color: var(--z-muted-f); --mt: 2"
+    >
+      Showing total visitors for the last 6 months
+    </div>
+  </div>
+</div>
+```
+
+```html
+<div class="z-card max-w-md">
+  <div class="p" style="--p: 4">
+    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
+  </div>
+
+  <div class="px" style="--px: 4">
+    <z-chart>
+      <script data-fn="config" type="application/json">
+        {
+          "apexCharts": {
+            "series": [
+              {
+                "name": "Desktops",
+                "data": [186, 305, 237, 73, 209, 214]
+              },
+              {
+                "name": "Mobile",
+                "data": [80, 200, 120, 190, 130, 140]
+              }
+            ],
+            "chart": {
+              "type": "area",
+              "zoom": {
+                "enabled": false
+              },
+              "toolbar": {
+                "show": false
+              }
+            },
+            "dataLabels": {
+              "enabled": false
+            },
+            "stroke": {
+              "curve": "smooth",
+              "width": 2
+            },
+            "colors": ["var(--z-chart-1)", "var(--z-chart-2)"],
+            "grid": {
+              "row": {
+                "colors": []
+              },
+              "borderColor": "color-mix( in srgb, var(--z-border) var(--z-border-o), transparent)"
+            },
+            "xaxis": {
+              "categories": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+              "tooltip": {
+                "enabled": false
+              },
+              "labels": {
+                "style": {
+                  "colors": "var(--z-muted-f)"
+                }
+              },
+              "axisBorder": {
+                "show": false
+              },
+              "axisTicks": {
+                "show": false
+              }
+            },
+            "yaxis": {
+              "labels": {
+                "show": false
+              }
+            },
+            "tooltip": {
+              "title": {
+                "show": false
+              }
+            },
+            "legend": {
+              "show": false
+            }
+          }
+        }
+      </script>
+    </z-chart>
+  </div>
+
+  <div class="p" style="--p: 4">
+    <div
+      class="display-flex gap-x items-center font-medium leading-none"
+      style="--gap-x: 2"
+    >
+      Trending up by 5.2% this month
+      <z-icon icon="trending-up"></z-icon>
+    </div>
+    <div
+      class="color mt leading-none"
+      style="--color: var(--z-muted-f); --mt: 2"
+    >
+      Showing total visitors for the last 6 months
+    </div>
+  </div>
+</div>
+```
+
+### Line Chart
+
+```html
+<div class="z-card max-w-md">
+  <div class="p" style="--p: 4">
+    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
+  </div>
+
+  <div class="px" style="--px: 4">
+    <z-chart>
+      <script data-fn="config" type="application/json">
+        {
+          "apexCharts": {
+            "series": [
+              {
+                "name": "Desktops",
+                "data": [186, 305, 237, 73, 209, 214]
+              }
+            ],
+            "chart": {
+              "type": "line",
+              "zoom": {
+                "enabled": false
+              },
+              "toolbar": {
+                "show": false
+              }
+            },
+            "dataLabels": {
+              "enabled": false
+            },
+            "stroke": {
+              "curve": "smooth",
+              "width": 2
+            },
+            "colors": ["var(--z-chart-1)"],
+            "grid": {
+              "row": {
+                "colors": []
+              },
+              "borderColor": "color-mix( in srgb, var(--z-border) var(--z-border-o), transparent)"
+            },
+            "xaxis": {
+              "categories": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+              "tooltip": {
+                "enabled": false
+              },
+              "labels": {
+                "style": {
+                  "colors": "var(--z-muted-f)"
+                }
+              },
+              "axisBorder": {
+                "show": false
+              },
+              "axisTicks": {
+                "show": false
+              }
+            },
+            "yaxis": {
+              "labels": {
+                "show": false
+              }
+            },
+            "tooltip": {
+              "title": {
+                "show": false
+              }
+            }
+          }
+        }
+      </script>
+    </z-chart>
+  </div>
+
+  <div class="p" style="--p: 4">
+    <div
+      class="display-flex gap-x items-center font-medium leading-none"
+      style="--gap-x: 2"
+    >
+      Trending up by 5.2% this month
+      <z-icon icon="trending-up"></z-icon>
+    </div>
+    <div
+      class="color mt leading-none"
+      style="--color: var(--z-muted-f); --mt: 2"
+    >
+      Showing total visitors for the last 6 months
+    </div>
+  </div>
+</div>
+```
+
+```html
+<div class="z-card max-w-md">
+  <div class="p" style="--p: 4">
+    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
+  </div>
+
+  <div class="px" style="--px: 4">
+    <z-chart>
+      <script data-fn="config" type="application/json">
+        {
+          "apexCharts": {
+            "series": [
+              {
+                "name": "Desktops",
+                "data": [186, 305, 237, 73, 209, 214]
+              }
+            ],
+            "chart": {
+              "type": "line",
+              "zoom": {
+                "enabled": false
+              },
+              "toolbar": {
+                "show": false
+              }
+            },
+            "dataLabels": {
+              "enabled": false
+            },
+            "stroke": {
+              "curve": "straight",
+              "width": 2
+            },
+            "colors": ["var(--z-chart-1)"],
+            "grid": {
+              "row": {
+                "colors": []
+              },
+              "borderColor": "color-mix( in srgb, var(--z-border) var(--z-border-o), transparent)"
+            },
+            "xaxis": {
+              "categories": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+              "tooltip": {
+                "enabled": false
+              },
+              "labels": {
+                "style": {
+                  "colors": "var(--z-muted-f)"
+                }
+              },
+              "axisBorder": {
+                "show": false
+              },
+              "axisTicks": {
+                "show": false
+              }
+            },
+            "yaxis": {
+              "labels": {
+                "show": false
+              }
+            },
+            "tooltip": {
+              "title": {
+                "show": false
+              }
+            }
+          }
+        }
+      </script>
+    </z-chart>
+  </div>
+
+  <div class="p" style="--p: 4">
+    <div
+      class="display-flex gap-x items-center font-medium leading-none"
+      style="--gap-x: 2"
+    >
+      Trending up by 5.2% this month
+      <z-icon icon="trending-up"></z-icon>
+    </div>
+    <div
+      class="color mt leading-none"
+      style="--color: var(--z-muted-f); --mt: 2"
+    >
+      Showing total visitors for the last 6 months
+    </div>
+  </div>
+</div>
+```
+
+```html
+<div class="z-card max-w-md">
+  <div class="p" style="--p: 4">
+    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
+  </div>
+
+  <div class="px" style="--px: 4">
+    <z-chart>
+      <script data-fn="config" type="application/json">
+        {
+          "apexCharts": {
+            "series": [
+              {
+                "name": "Desktops",
+                "data": [186, 305, 237, 73, 209, 214]
+              }
+            ],
+            "chart": {
+              "type": "line",
+              "zoom": {
+                "enabled": false
+              },
+              "toolbar": {
+                "show": false
+              }
+            },
+            "dataLabels": {
+              "enabled": false
+            },
+            "stroke": {
+              "curve": "stepline",
+              "width": 2
+            },
+            "colors": ["var(--z-chart-1)"],
+            "grid": {
+              "row": {
+                "colors": []
+              },
+              "borderColor": "color-mix( in srgb, var(--z-border) var(--z-border-o), transparent)"
+            },
+            "xaxis": {
+              "categories": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+              "tooltip": {
+                "enabled": false
+              },
+              "labels": {
+                "style": {
+                  "colors": "var(--z-muted-f)"
+                }
+              },
+              "axisBorder": {
+                "show": false
+              },
+              "axisTicks": {
+                "show": false
+              }
+            },
+            "yaxis": {
+              "labels": {
+                "show": false
+              }
+            },
+            "tooltip": {
+              "title": {
+                "show": false
+              }
+            },
+            "markers": {
+              "hover": {
+                "sizeOffset": 4
+              }
+            }
+          }
+        }
+      </script>
+    </z-chart>
+  </div>
+
+  <div class="p" style="--p: 4">
+    <div
+      class="display-flex gap-x items-center font-medium leading-none"
+      style="--gap-x: 2"
+    >
+      Trending up by 5.2% this month
+      <z-icon icon="trending-up"></z-icon>
+    </div>
+    <div
+      class="color mt leading-none"
+      style="--color: var(--z-muted-f); --mt: 2"
+    >
+      Showing total visitors for the last 6 months
+    </div>
+  </div>
+</div>
+```
+
+```html
+<div class="z-card max-w-md">
+  <div class="p" style="--p: 4">
+    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
+  </div>
+
+  <div class="px" style="--px: 4">
+    <z-chart>
+      <script data-fn="config" type="application/json">
+        {
+          "apexCharts": {
+            "series": [
+              {
+                "name": "Desktops",
+                "data": [186, 305, 237, 73, 209, 214]
+              },
+              {
+                "name": "Mobile",
+                "data": [80, 200, 120, 190, 130, 140]
+              }
+            ],
+            "chart": {
+              "type": "line",
+              "zoom": {
+                "enabled": false
+              },
+              "toolbar": {
+                "show": false
+              }
+            },
+            "dataLabels": {
+              "enabled": false
+            },
+            "stroke": {
+              "curve": "smooth",
+              "width": 2
+            },
+            "colors": ["var(--z-chart-1)", "var(--z-chart-2)"],
+            "grid": {
+              "row": {
+                "colors": []
+              },
+              "borderColor": "color-mix( in srgb, var(--z-border) var(--z-border-o), transparent)"
+            },
+            "xaxis": {
+              "categories": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+              "tooltip": {
+                "enabled": false
+              },
+              "labels": {
+                "style": {
+                  "colors": "var(--z-muted-f)"
+                }
+              },
+              "axisBorder": {
+                "show": false
+              },
+              "axisTicks": {
+                "show": false
+              }
+            },
+            "yaxis": {
+              "labels": {
+                "show": false
+              }
+            },
+            "tooltip": {
+              "title": {
+                "show": false
+              },
+              "style": {
+                "fontFamily": "inherit",
+                "fontSize": "var(--z-global-font-size-small)",
+                "lineHeight": "var(--z-global-line-height-small)"
+              }
+            },
+            "legend": {
+              "fontFamily": "inherit",
+              "fontSize": "",
+              "lineHeight": "",
+              "markers": {
+                "strokeWidth": 0
+              }
+            }
+          }
+        }
+      </script>
+    </z-chart>
+  </div>
+
+  <div class="p" style="--p: 4">
+    <div
+      class="display-flex gap-x items-center font-medium leading-none"
+      style="--gap-x: 2"
+    >
+      Trending up by 5.2% this month
+      <z-icon icon="trending-up"></z-icon>
+    </div>
+    <div
+      class="color mt leading-none"
+      style="--color: var(--z-muted-f); --mt: 2"
+    >
+      Showing total visitors for the last 6 months
+    </div>
+  </div>
+</div>
+```
 
 ## Attributes
 
@@ -3557,6 +6977,174 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 - **Kind:** hwc
 - **Category:** inputs
 - **Inherits:** `InputMixin`, `Hwc`, `Base`
+
+## Examples
+
+### Usage
+
+Use `<z-rte>` for formatted HTML input in content editors, comments, and documentation tools.
+
+```html
+<!-- Basic editor -->
+<z-rte name="content" placeholder="Start writing..."></z-rte>
+
+<!-- With form integration -->
+<form>
+  <z-rte name="description" placeholder="Enter description..."></z-rte>
+  <button type="submit">Save</button>
+</form>
+```
+
+### CSS
+
+RTE is headless by default. This means there is no built-in typography styling inside the content area, and developers are expected to style prose elements (headings, lists, blockquotes, paragraphs) according to their design system.
+
+```html
+.z-rte-body .ProseMirror strong {
+  font-weight: 700;
+}
+
+.z-rte-body .ProseMirror u {
+  --z-u-font-weight: 500;
+  --z-u-underline-offset: 4px;
+
+  font-weight: var(--z-u-font-weight);
+  text-decoration-line: underline;
+  text-underline-offset: var(--z-u-underline-offset);
+}
+
+.z-rte-body .ProseMirror ol {
+  list-style-type: decimal;
+}
+
+.z-rte-body .ProseMirror ul {
+  list-style-type: disc;
+}
+
+.z-rte-body .ProseMirror ol,
+.z-rte-body .ProseMirror ul {
+  --z-list-indent: 32px;
+
+  padding-inline-start: var(--z-list-indent);
+}
+
+.z-rte .ProseMirror h1 {
+  font-size: calc(var(--z-global-font-size) * 3.052);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.z-rte .ProseMirror h2 {
+  font-size: calc(var(--z-global-font-size) * 2.441);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.z-rte .ProseMirror h3 {
+  font-size: calc(var(--z-global-font-size) * 1.953);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.z-rte .ProseMirror h4 {
+  font-size: calc(var(--z-global-font-size) * 1.563);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.z-rte .ProseMirror h5 {
+  font-size: calc(var(--z-global-font-size) * 1.25);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+.z-rte .ProseMirror h6 {
+  font-size: var(--z-global-font-size);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
+```
+
+### Initial content
+
+Set initial HTML content strictly using a `<template data-fn="value">` element inside the component.
+
+```html
+<z-rte name="article">
+  <template data-fn="value">
+    <h2>Welcome to the Editor</h2>
+    <p>This is some <strong>initial content</strong> with formatting.</p>
+    <ul>
+      <li>Bulleted lists work</li>
+      <li>So do <em>italic</em> and other formatting</li>
+    </ul>
+  </template>
+</z-rte>
+```
+
+### Toolbar
+
+Customize which formatting controls appear in the toolbar or set `toolbar="none"` to hide it.
+
+```html
+<z-rte toolbar="[[bold, italic, underline], [list, list-ordered], [blockquote]]"></z-rte>
+```
+
+```html
+<z-rte toolbar="bold, italic | h1, h2 | list, list-ordered"></z-rte>
+```
+
+```html
+<z-rte>
+  <script type="application/json" data-fn="config">
+    {
+      "toolbar": [
+        ["bold", "italic"],
+        ["h1", "h2", "blockquote"]
+      ]
+    }
+  </script>
+</z-rte>
+```
+
+```html
+<z-rte toolbar="none" placeholder="Write a comment..."></z-rte>
+```
+
+### Form integration
+
+When a `name` attribute is provided, the component automatically renders and syncs a hidden `<input type="hidden">` element for form submission.
+
+```html
+<form method="POST" action="/save">
+  <z-rte name="blog_content" placeholder="Write your blog post..."></z-rte>
+  <button type="submit">Publish</button>
+</form>
+```
+
+```html
+<form id="my-form" method="POST" action="/save">
+  <button type="submit">Publish</button>
+</form>
+
+<z-rte name="blog_content" form="my-form" placeholder="Write your blog post..."></z-rte>
+```
+
+### Preventing layout shift
+
+When loading Web Components, a brief delay may cause a flash of unstyled content. To mitigate this issue, consider setting a predefined height on the parent element to prevent layout shift and ensure a smooth user experience.
+
+```html
+<div style="min-height: 250px;">
+  <z-rte name="content"></z-rte>
+</div>
+```
 
 ## Attributes
 
@@ -3771,6 +7359,289 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 - **Kind:** hwc
 - **Category:** navigation
 - **Inherits:** `Hwc`, `Base`
+
+## Examples
+
+### Usage
+
+The LSH (Local Storage Head) component provides an easy way to manage theme switching and style preferences. It stores selections in `localStorage` under the key `__Z_THEME__` and applies them as classes to the `<html>` element.
+
+```html
+<script>
+  const htmlElement = document.documentElement;
+
+  const __Z_THEME__ = JSON.parse(localStorage.getItem("__Z_THEME__") || "{}");
+
+  if (
+    __Z_THEME__.mode === "dark" ||
+    (!__Z_THEME__.mode &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches)
+  ) {
+    htmlElement.classList.add("dark");
+  } else {
+    htmlElement.classList.remove("dark");
+  }
+
+  /* below is just an example, feel free to implement your own */
+  htmlElement.classList.add(__Z_THEME__.layout || "z-layout-small");
+  htmlElement.classList.add(__Z_THEME__.ff || "z-ff-a");
+</script>
+```
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- ... -->
+  </head>
+  <body class="bg color" style="--bg: var(--z-bg); --color: var(--z-bg-f)">
+    <!-- ... -->
+  </body>
+</html>
+```
+
+### Theme toggle
+
+Enable toggle mode to create a button that switches between light and dark modes.
+
+```html
+<style>
+  @layer base {
+    .dark\:display-hidden:where(.dark, .dark *) {
+      display: none;
+    }
+
+    .dark\:display-inline-block:where(.dark, .dark *) {
+      display: inline-block;
+    }
+
+    .dark-slide-icon {
+      transition:
+        transform 0.3s ease,
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+      overflow: hidden;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .dark-slide-sun {
+      transform: translate(-50%, -100%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .dark-slide-moon {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .dark\:dark-slide-moon:where(.dark, .dark *) {
+      transform: translate(-50%, 100%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .dark\:dark-slide-sun:where(.dark, .dark *) {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+  }
+</style>
+
+<z-lsh
+  class="size"
+  style="--size: 8"
+  toggle
+  group="mode"
+  cls="z-button z-button-icon z-button-secondary z-button-small relative"
+>
+  <template data-fn="template">
+    <z-icon
+      class="dark-slide-icon dark-slide-moon dark:dark-slide-moon"
+      icon="moon"
+    >
+    </z-icon>
+    <z-icon
+      class="dark-slide-icon dark-slide-sun dark:dark-slide-sun"
+      icon="sun"
+    >
+    </z-icon>
+  </template>
+</z-lsh>
+```
+
+### Configuration groups
+
+Configure multiple independent preference groups beyond light/dark mode using distinct `group` attributes.
+
+```html
+<z-lsh group="mode" value="light">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+
+<z-lsh group="mode" value="dark">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+```
+
+```css
+@layer theme {
+  .z-density-compact {
+    --z-interactive-padding-block-multiplier: 0.35;
+    --z-interactive-padding-inline-multiplier: 0.75;
+  }
+  
+  .z-density-comfortable {
+    /* Assumes your default root multipliers are used here */
+  }
+  
+  .z-density-spacious {
+    --z-interactive-padding-block-multiplier: 1;
+    --z-interactive-padding-inline-multiplier: 1.75;
+  }
+}
+```
+
+```html
+<z-lsh group="density" value="z-density-compact">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+
+<z-lsh group="density" value="z-density-comfortable">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+
+<z-lsh group="density" value="z-density-spacious">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+```
+
+```html
+<!-- Themes -->
+<z-lsh group="theme" value="z-theme-blue">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+<z-lsh group="theme" value="z-theme-red">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+<z-lsh group="theme" value="z-theme-green">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+
+<!-- Font sizes -->
+<z-lsh group="font" value="z-font-small">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+<z-lsh group="font" value="z-font-medium">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+<z-lsh group="font" value="z-font-large">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+
+<!-- Radii -->
+<z-lsh group="corners" value="z-radius-sharp">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+
+<z-lsh group="corners" value="z-radius-rounded">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+
+<z-lsh group="corners" value="z-radius-pill">
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+```
+
+### Prevent auto-update
+
+By default, all instances sync when one changes. Use `prevent-autoupdate` to create standalone buttons.
+
+```html
+<z-lsh group="mode" value="dark" prevent-autoupdate>
+  <template data-fn="template">
+    <!-- -->
+  </template>
+</z-lsh>
+```
+
+### Programmatic control
+
+Listen to events to respond to theme changes.
+
+```html
+<z-lsh id="theme-toggle" toggle group="mode" cls="z-button z-button-default z-button-sm">
+  <template data-fn="template">
+    <span>Toggle theme</span>
+  </template>
+</z-lsh>
+
+<script>
+  const toggle = document.getElementById("theme-toggle");
+
+  // Before change (cancelable)
+  toggle.addEventListener("z-lsh:before-change", (e) => {
+    console.log("About to change:", e.detail);
+    // e.preventDefault(); // Cancel the change
+  });
+
+  // After change
+  toggle.addEventListener("z-lsh:change", (e) => {
+    console.log("Changed:", e.detail);
+    // e.detail.group - The configuration group
+    // e.detail.value - The new value
+    // e.detail.previousValue - The old value
+    // e.detail.config - Complete configuration object
+  });
+</script>
+```
+
+### Local storage structure
+
+The component stores configuration in localStorage under the key `__Z_THEME__`.
+
+```html
+{
+  "mode": "dark",
+  "color": "z-theme-blue",
+  "font": "z-font-medium"
+}
+```
 
 ## Attributes
 

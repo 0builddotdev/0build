@@ -1,0 +1,30 @@
+<z-switcher manual collapsible>
+  <ul class="z-tab">
+    <li class="z-active"><button type="button">Live Tab</button></li>
+    <li><button type="button">Deferred Template</button></li>
+    <li><button type="button">Third Tab</button></li>
+  </ul>
+
+  <div class="z-switcher mt" style="--mt: 3">
+    <div
+      class="z-active p z-rounded"
+      style="--p: 3; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+    >
+      Click "Live Tab" again to collapse its panel.
+    </div>
+    <div
+      class="p z-rounded"
+      style="--p: 3; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+    >
+      <template data-fn="template">
+        <p>Unwrapped lazily on first activation (<code>z-switcher:mount</code>).</p>
+      </template>
+    </div>
+    <div
+      class="p z-rounded"
+      style="--p: 3; border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent)"
+    >
+      Arrow keys move focus only; press <kbd class="z-kbd">Enter</kbd> or <kbd class="z-kbd">Space</kbd> to activate.
+    </div>
+  </div>
+</z-switcher>

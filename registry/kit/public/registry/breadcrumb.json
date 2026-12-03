@@ -84,7 +84,25 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "The Breadcrumb component consists of links, which are aligned side by side and separated by a divider. Add the `.z-breadcrumb` class to a `<ul>` element to define the component.",
+          "type": "text"
+        },
+        {
+          "code": "<nav aria-label=\"Breadcrumb\">\n  <ul class=\"z-breadcrumb\">\n    <li><a href=\"#\">Home</a></li>\n    <li><a href=\"#\">Linked Category</a></li>\n    <li class=\"z-disabled\"><a>Disabled Category</a></li>\n    <li>\n      <span aria-current=\"page\">0build</span>\n    </li>\n  </ul>\n</nav>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The Breadcrumb component consists of links, which are aligned side by side and separated by a divider. Add the .z-breadcrumb class to a <ul> element to define the component.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    }
+  ],
   "related": [],
   "schemaVersion": 1,
   "sources": {

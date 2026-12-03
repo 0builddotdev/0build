@@ -235,7 +235,86 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "To get started with the Avatar component, simply wrap your image directly inside the `.z-avatar` class or `.z-avatar-text` if it's just a text or initials.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"gap-x display-flex items-center\" style=\"--gap-x: 4\">\n  <div class=\"z-avatar\">\n    <img src=\"https://i.pravatar.cc/150?img=1\" alt=\"User 1\" />\n  </div>\n  <div class=\"z-avatar\">\n    <div class=\"z-avatar-text\">JD</div>\n  </div>\n  <div class=\"z-avatar z-avatar-rounded\">\n    <img src=\"https://i.pravatar.cc/150?img=2\" alt=\"User 2\" />\n  </div>\n  <div class=\"z-avatar z-avatar-rounded\">\n    <div class=\"z-avatar-text\">AB</div>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To get started with the Avatar component, simply wrap your image directly inside the .z-avatar class or .z-avatar-text if it's just a text or initials.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To add a border around your avatar, include the `.z-avatar-bordered` class along with any other modifiers you like.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"gap-x display-flex items-center\" style=\"--gap-x: 4\">\n  <div class=\"z-avatar z-avatar-bordered\">\n    <img src=\"https://i.pravatar.cc/150?img=3\" alt=\"User 3\" />\n  </div>\n  <div class=\"z-avatar z-avatar-rounded z-avatar-bordered\">\n    <img src=\"https://i.pravatar.cc/150?img=4\" alt=\"User 4\" />\n  </div>\n  <div class=\"z-avatar z-avatar-bordered\">\n    <div class=\"z-avatar-text\">CD</div>\n  </div>\n  <div class=\"z-avatar z-avatar-rounded z-avatar-bordered\">\n    <div class=\"z-avatar-text\">EF</div>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To add a border around your avatar, include the .z-avatar-bordered class along with any other modifiers you like.",
+      "id": "02-bordered",
+      "order": 2,
+      "title": "Bordered"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add a status dot using `.z-avatar-dot`, reposition it with `.z-avatar-dot-*` modifiers, and customize its color or size.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"gap-x display-flex flex-wrap items-center\" style=\"--gap-x: 4\">\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-top-left\">\n      <img src=\"https://i.pravatar.cc/150?img=5\" alt=\"Top Left\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-top\">\n      <img src=\"https://i.pravatar.cc/150?img=6\" alt=\"Top\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-top-right\">\n      <img src=\"https://i.pravatar.cc/150?img=7\" alt=\"Top Right\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-right\">\n      <img src=\"https://i.pravatar.cc/150?img=8\" alt=\"Right\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-bottom-right\">\n      <img src=\"https://i.pravatar.cc/150?img=9\" alt=\"Bottom Right\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-bottom\">\n      <img src=\"https://i.pravatar.cc/150?img=10\" alt=\"Bottom\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-bottom-left\">\n      <img src=\"https://i.pravatar.cc/150?img=11\" alt=\"Bottom Left\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-left\">\n      <img src=\"https://i.pravatar.cc/150?img=12\" alt=\"Left\" />\n    </div>\n  </div>\n</div>\n\n<div\n  class=\"mt gap-x display-flex flex-wrap items-center\"\n  style=\"--mt: 4; --gap-x: 4\"\n>\n  <div>\n    <div class=\"z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-top-left\">\n      <img src=\"https://i.pravatar.cc/150?img=13\" alt=\"Top Left\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-top\">\n      <img src=\"https://i.pravatar.cc/150?img=14\" alt=\"Top\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-top-right\">\n      <img src=\"https://i.pravatar.cc/150?img=15\" alt=\"Top Right\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-right\">\n      <img src=\"https://i.pravatar.cc/150?img=16\" alt=\"Right\" />\n    </div>\n  </div>\n  <div>\n    <div\n      class=\"z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-bottom-right\"\n    >\n      <img src=\"https://i.pravatar.cc/150?img=17\" alt=\"Bottom Right\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-bottom\">\n      <img src=\"https://i.pravatar.cc/150?img=18\" alt=\"Bottom\" />\n    </div>\n  </div>\n  <div>\n    <div\n      class=\"z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-bottom-left\"\n    >\n      <img src=\"https://i.pravatar.cc/150?img=19\" alt=\"Bottom Left\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-left\">\n      <img src=\"https://i.pravatar.cc/150?img=20\" alt=\"Left\" />\n    </div>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<div class=\"gap-x display-flex flex-wrap items-center\" style=\"--gap-x: 4\">\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-danger\">\n      <img src=\"https://i.pravatar.cc/150?img=22\" alt=\"Danger\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-warning\">\n      <img src=\"https://i.pravatar.cc/150?img=23\" alt=\"Warning\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-success\">\n      <img src=\"https://i.pravatar.cc/150?img=24\" alt=\"Success\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-info\">\n      <img src=\"https://i.pravatar.cc/150?img=25\" alt=\"Info\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-muted\">\n      <img src=\"https://i.pravatar.cc/150?img=26\" alt=\"Muted\" />\n    </div>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<div class=\"mt gap-x display-flex items-center\" style=\"--mt: 4; --gap-x: 4\">\n  <div class=\"z-avatar z-avatar-dot\" style=\"--z-avatar-dot-size: 0.75rem\">\n    <img src=\"https://i.pravatar.cc/150?img=33\" alt=\"Small dot\" />\n  </div>\n  <div class=\"z-avatar z-avatar-dot\" style=\"--z-avatar-dot-size: 1.25rem\">\n    <img src=\"https://i.pravatar.cc/150?img=35\" alt=\"Large dot\" />\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add a status dot with .z-avatar-dot, repositioned with .z-avatar-dot-* modifiers, colored, or resized.",
+      "id": "03-dot-indicator",
+      "order": 3,
+      "title": "Dot indicator"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Stack multiple avatars together to represent a group or team. Use flex utilities and negative spacing to achieve the overlapping effect.",
+          "type": "text"
+        },
+        {
+          "code": "<div\n  class=\"display-flex items-center justify-center space-x\"\n  style=\"--space-x: -4\"\n>\n  <div class=\"z-avatar z-avatar-rounded\">\n    <div class=\"z-avatar-image\">\n      <img src=\"https://i.pravatar.cc/150?img=36\" alt=\"\" />\n    </div>\n  </div>\n\n  <div class=\"z-avatar z-avatar-rounded\">\n    <div class=\"z-avatar-image\">\n      <img src=\"https://i.pravatar.cc/150?img=37\" alt=\"\" />\n    </div>\n  </div>\n\n  <div class=\"z-avatar z-avatar-rounded\">\n    <div class=\"z-avatar-image\">\n      <img src=\"https://i.pravatar.cc/150?img=38\" alt=\"\" />\n    </div>\n  </div>\n\n  <div class=\"z-avatar z-avatar-rounded\">\n    <div class=\"z-avatar-image\">\n      <img src=\"https://i.pravatar.cc/150?img=39\" alt=\"\" />\n    </div>\n  </div>\n\n  <div\n    class=\"z-avatar z-avatar-rounded bg color\"\n    style=\"--bg: var(--z-primary); --color: var(--z-primary-f)\"\n  >\n    <div class=\"z-avatar-text\">+99</div>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Stack multiple avatars together to represent a group or team. Use flex utilities and negative spacing to achieve the overlapping effect.",
+      "id": "04-stacked",
+      "order": 4,
+      "title": "Stacked"
+    }
+  ],
   "related": [],
   "schemaVersion": 1,
   "sources": {

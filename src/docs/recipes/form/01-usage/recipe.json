@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "form",
+  "title": "Usage",
+  "description": "Add one of the following classes to form controls inside a <form> element to define them.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add one of the following classes to form controls inside a `<form>` element to define them."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

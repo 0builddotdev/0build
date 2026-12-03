@@ -1,0 +1,26 @@
+<div class="display-flex flex-wrap items-center gap" style="--gap: 2">
+  <div>
+    <button class="z-button z-button-default" style="width: 14rem" type="button">
+      stretch="trigger"
+    </button>
+    <z-drop stretch="trigger" dropdown>
+      <template data-fn="template">
+        <ul class="z-nav z-dropdown-nav">
+          <li><a href="#s1" role="menuitem">Matches trigger min-width</a></li>
+          <li><a href="#s2" role="menuitem">Item two</a></li>
+        </ul>
+      </template>
+    </z-drop>
+  </div>
+
+  <div>
+    <button class="z-button z-button-default" type="button">stretch="fill"</button>
+    <z-drop stretch="fill" dropdown>
+      <template data-fn="template">
+        <div class="p z-text-small" style="--p: 4">
+          Spans available viewport width via <code>stretch="fill"</code>.
+        </div>
+      </template>
+    </z-drop>
+  </div>
+</div>

@@ -748,7 +748,176 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "To apply this component, use the following classes.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"max-w-sm\">\n  <ul class=\"z-nav z-nav-default\">\n    <li class=\"z-active\"><a href=\"#\">Active</a></li>\n    <li><a href=\"#\">Item</a></li>\n    <li><a href=\"#\">Item</a></li>\n  </ul>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To apply this component, use the following classes.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add the `.z-parent` class to an item to turn it into a parent. Add the `.z-nav-sub` class to a `<ul>` element inside the item to create the subnav.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"max-w-sm\">\n  <ul class=\"z-nav z-nav-default\">\n    <li class=\"z-active\"><a href=\"#\">Active</a></li>\n    <li class=\"z-parent\">\n      <a href=\"#\">Parent</a>\n      <ul class=\"z-nav-sub\">\n        <li><a href=\"#\">Sub item</a></li>\n        <li>\n          <a href=\"#\">Sub item</a>\n          <ul>\n            <li><a href=\"#\">Sub item</a></li>\n            <li><a href=\"#\">Sub item</a></li>\n          </ul>\n        </li>\n      </ul>\n    </li>\n  </ul>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add the .z-parent class to an item to turn it into a parent. Add the .z-nav-sub class to a <ul> element inside the item to create the subnav.",
+      "id": "02-nested-navs",
+      "order": 2,
+      "title": "Nested navs"
+    },
+    {
+      "blocks": [
+        {
+          "md": "By default, child menu items are always visible. Wrap a `.z-nav` list in `<z-accordion>` (with optional `multiple` attribute) to add collapsible accordion behavior.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"max-w-sm\">\n  <z-accordion>\n    <ul class=\"z-nav z-nav-default\">\n      <li class=\"z-active\"><a href=\"#\">Active</a></li>\n      <li class=\"z-parent\">\n        <a href=\"#\">Parent</a>\n        <ul class=\"z-nav-sub\" hidden>\n          <li><a href=\"#\">Sub item</a></li>\n          <li>\n            <a href=\"#\">Sub item</a>\n            <ul>\n              <li><a href=\"#\">Sub item</a></li>\n              <li><a href=\"#\">Sub item</a></li>\n            </ul>\n          </li>\n        </ul>\n      </li>\n      <li class=\"z-parent\">\n        <a href=\"#\">Parent</a>\n        <ul class=\"z-nav-sub\" hidden>\n          <li><a href=\"#\">Sub item</a></li>\n          <li><a href=\"#\">Sub item</a></li>\n        </ul>\n      </li>\n    </ul>\n  </z-accordion>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<div class=\"max-w-sm\">\n  <z-accordion>\n    <ul class=\"z-nav z-nav-default\">\n      <li class=\"z-active\"><a href=\"#\">Active</a></li>\n      <li class=\"z-parent\">\n        <a href=\"#\">\n          Parent\n          <span class=\"z-nav-parent-icon\">\n            <svg\n              width=\"16\"\n              height=\"16\"\n              viewBox=\"0 0 24 24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              stroke-width=\"2\"\n              stroke-linecap=\"round\"\n              stroke-linejoin=\"round\"\n              aria-hidden=\"true\"\n            >\n              <path d=\"m6 9 6 6 6-6\" />\n            </svg>\n          </span>\n        </a>\n        <ul class=\"z-nav-sub\" hidden>\n          <li><a href=\"#\">Sub item</a></li>\n          <li>\n            <a href=\"#\">Sub item</a>\n            <ul>\n              <li><a href=\"#\">Sub item</a></li>\n              <li><a href=\"#\">Sub item</a></li>\n            </ul>\n          </li>\n        </ul>\n      </li>\n      <li class=\"z-parent\">\n        <a href=\"#\">\n          Parent\n          <span class=\"z-nav-parent-icon\">\n            <svg\n              width=\"16\"\n              height=\"16\"\n              viewBox=\"0 0 24 24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              stroke-width=\"2\"\n              stroke-linecap=\"round\"\n              stroke-linejoin=\"round\"\n              aria-hidden=\"true\"\n            >\n              <path d=\"m6 9 6 6 6-6\" />\n            </svg>\n          </span>\n        </a>\n        <ul class=\"z-nav-sub\" hidden>\n          <li><a href=\"#\">Sub item</a></li>\n          <li><a href=\"#\">Sub item</a></li>\n        </ul>\n      </li>\n    </ul>\n  </z-accordion>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<div class=\"max-w-sm\">\n  <z-accordion multiple>\n    <ul class=\"z-nav z-nav-default\">\n      <li class=\"z-active\"><a href=\"#\">Active</a></li>\n      <li class=\"z-parent\">\n        <a href=\"#\">\n          Parent\n          <span class=\"z-nav-parent-icon\">\n            <svg\n              width=\"16\"\n              height=\"16\"\n              viewBox=\"0 0 24 24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              stroke-width=\"2\"\n              stroke-linecap=\"round\"\n              stroke-linejoin=\"round\"\n              aria-hidden=\"true\"\n            >\n              <path d=\"m6 9 6 6 6-6\" />\n            </svg>\n          </span>\n        </a>\n        <ul class=\"z-nav-sub\" hidden>\n          <li><a href=\"#\">Sub item</a></li>\n          <li>\n            <a href=\"#\">Sub item</a>\n            <ul>\n              <li><a href=\"#\">Sub item</a></li>\n              <li><a href=\"#\">Sub item</a></li>\n            </ul>\n          </li>\n        </ul>\n      </li>\n      <li class=\"z-parent\">\n        <a href=\"#\">\n          Parent\n          <span class=\"z-nav-parent-icon\">\n            <svg\n              width=\"16\"\n              height=\"16\"\n              viewBox=\"0 0 24 24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              stroke-width=\"2\"\n              stroke-linecap=\"round\"\n              stroke-linejoin=\"round\"\n              aria-hidden=\"true\"\n            >\n              <path d=\"m6 9 6 6 6-6\" />\n            </svg>\n          </span>\n        </a>\n        <ul class=\"z-nav-sub\" hidden>\n          <li><a href=\"#\">Sub item</a></li>\n          <li><a href=\"#\">Sub item</a></li>\n        </ul>\n      </li>\n    </ul>\n  </z-accordion>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "By default, child menu items are always visible. Wrap a .z-nav list in <z-accordion> (with optional multiple attribute) to add collapsible accordion behavior.",
+      "id": "03-accordion",
+      "order": 3,
+      "title": "Accordion"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add one of the following classes to a list item to create a header or a divider between items.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"max-w-sm\">\n  <ul class=\"z-nav z-nav-default\">\n    <li class=\"z-nav-header\">Header</li>\n    <li><a href=\"#\">Item</a></li>\n    <li><a href=\"#\">Item</a></li>\n    <li class=\"z-nav-divider\"></li>\n    <li><a href=\"#\">Item</a></li>\n  </ul>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add one of the following classes to a list item to create a header or a divider between items.",
+      "id": "04-header-and-divider",
+      "order": 4,
+      "title": "Header and divider"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"max-w-sm\">\n  <ul class=\"z-nav z-nav-default\">\n    <li class=\"z-active\">\n      <a href=\"#\"\n        ><div>\n          Active\n          <div class=\"z-nav-subtitle\">\n            Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,\n            sed do.\n          </div>\n        </div></a\n      >\n    </li>\n    <li>\n      <a href=\"#\"\n        ><div>\n          Item\n          <div class=\"z-nav-subtitle\">\n            Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,\n            sed do.\n          </div>\n        </div></a\n      >\n    </li>\n    <li>\n      <a href=\"#\"\n        ><div>\n          Item\n          <div class=\"z-nav-subtitle\">\n            Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,\n            sed do.\n          </div>\n        </div></a\n      >\n    </li>\n    <li>\n      <a href=\"#\"\n        ><div>\n          Item\n          <div class=\"z-nav-subtitle\">\n            Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,\n            sed do.\n          </div>\n        </div></a\n      >\n    </li>\n  </ul>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add the .z-nav-subtitle class to a div element to create an item subtitled.",
+      "id": "05-subtitle",
+      "order": 5,
+      "title": "Subtitle"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add the `.z-nav-default` class to give the nav its default style. You can place the nav inside cards or anywhere else in your content.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"z-card z-card-body max-w-sm\">\n  <z-accordion>\n    <ul class=\"z-nav z-nav-default\">\n      <li class=\"z-active\"><a href=\"#\">Active</a></li>\n      <li class=\"z-parent\">\n        <a href=\"#\">\n          Parent\n          <span class=\"z-nav-parent-icon\">\n            <svg\n              width=\"16\"\n              height=\"16\"\n              viewBox=\"0 0 24 24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              stroke-width=\"2\"\n              stroke-linecap=\"round\"\n              stroke-linejoin=\"round\"\n              aria-hidden=\"true\"\n            >\n              <path d=\"m6 9 6 6 6-6\" />\n            </svg>\n          </span>\n        </a>\n        <ul class=\"z-nav-sub\" hidden>\n          <li><a href=\"#\">Sub item</a></li>\n          <li><a href=\"#\">Sub item</a></li>\n        </ul>\n      </li>\n      <li class=\"z-parent\">\n        <a href=\"#\">\n          Parent\n          <span class=\"z-nav-parent-icon\">\n            <svg\n              width=\"16\"\n              height=\"16\"\n              viewBox=\"0 0 24 24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              stroke-width=\"2\"\n              stroke-linecap=\"round\"\n              stroke-linejoin=\"round\"\n              aria-hidden=\"true\"\n            >\n              <path d=\"m6 9 6 6 6-6\" />\n            </svg>\n          </span>\n        </a>\n        <ul class=\"z-nav-sub\" hidden>\n          <li><a href=\"#\">Sub item</a></li>\n          <li><a href=\"#\">Sub item</a></li>\n        </ul>\n      </li>\n      <li class=\"z-nav-header\">Header</li>\n      <li>\n        <a href=\"#\">\n          <z-icon class=\"mr size\" style=\"--mr: 2; --size: 4\" icon=\"table\"></z-icon>\n          Item\n        </a>\n      </li>\n      <li>\n        <a href=\"#\">\n          <z-icon class=\"mr size\" style=\"--mr: 2; --size: 4\" icon=\"bell\"></z-icon>\n          Item\n        </a>\n      </li>\n      <li class=\"z-nav-divider\"></li>\n      <li>\n        <a href=\"#\">\n          <z-icon class=\"mr size\" style=\"--mr: 2; --size: 4\" icon=\"trash\"></z-icon>\n          Item\n        </a>\n      </li>\n    </ul>\n  </z-accordion>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add the .z-nav-default class to give the nav its default style. You can place the nav inside cards or anywhere else in your content.",
+      "id": "06-default-modifier",
+      "order": 6,
+      "title": "Default modifier"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add `.z-nav-alt` class to give the nav a more distinct styling.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"max-w-sm\">\n  <z-accordion>\n    <ul class=\"z-nav z-nav-alt\">\n      <li class=\"z-active\"><a href=\"#\">Active</a></li>\n      <li class=\"z-parent\">\n        <a href=\"#\">\n          Parent\n          <span class=\"z-nav-parent-icon\">\n            <svg\n              width=\"16\"\n              height=\"16\"\n              viewBox=\"0 0 24 24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              stroke-width=\"2\"\n              stroke-linecap=\"round\"\n              stroke-linejoin=\"round\"\n              aria-hidden=\"true\"\n            >\n              <path d=\"m6 9 6 6 6-6\" />\n            </svg>\n          </span>\n        </a>\n        <ul class=\"z-nav-sub\" hidden>\n          <li><a href=\"#\">Sub item</a></li>\n          <li><a href=\"#\">Sub item</a></li>\n        </ul>\n      </li>\n      <li class=\"z-parent\">\n        <a href=\"#\">\n          Parent\n          <span class=\"z-nav-parent-icon\">\n            <svg\n              width=\"16\"\n              height=\"16\"\n              viewBox=\"0 0 24 24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              stroke-width=\"2\"\n              stroke-linecap=\"round\"\n              stroke-linejoin=\"round\"\n              aria-hidden=\"true\"\n            >\n              <path d=\"m6 9 6 6 6-6\" />\n            </svg>\n          </span>\n        </a>\n        <ul class=\"z-nav-sub\" hidden>\n          <li><a href=\"#\">Sub item</a></li>\n          <li><a href=\"#\">Sub item</a></li>\n        </ul>\n      </li>\n      <li><a href=\"#\">Item</a></li>\n    </ul>\n  </z-accordion>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<div class=\"max-w-sm\">\n  <ul\n    class=\"z-nav z-nav-alt\"\n    style=\"\n      --z-nav-item-active-bg: var(--color-purple-500);\n      --z-nav-item-active-bg-o: 100%;\n      --z-nav-item-active-color: var(--color-white);\n\n      --z-nav-item-hover-bg: var(--color-purple-600);\n      --z-nav-item-hover-bg-o: 100%;\n      --z-nav-item-hover-color: var(--color-purple-100);\n    \"\n  >\n    <li class=\"z-active\">\n      <a href=\"#\">Custom Purple</a>\n      <ul\n        class=\"z-nav-sub\"\n        style=\"--z-nav-sub-active-bg: var(--color-green-400)\"\n      >\n        <li class=\"z-active\">\n          <a href=\"#\">Active with green indicator</a>\n        </li>\n        <li><a href=\"#\">Another item</a></li>\n      </ul>\n    </li>\n    <li><a href=\"#\">Regular Item</a></li>\n  </ul>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add .z-nav-alt class to give the nav a more distinct styling.",
+      "id": "07-alternative-layout",
+      "order": 7,
+      "title": "Alternative layout"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add the `.z-dropdown-nav` class to place a nav inside a `<z-drop dropdown>` menu.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"z-inline\">\n  <button class=\"z-button z-button-default\" type=\"button\">Hover</button>\n  <z-drop mode=\"hover\" dropdown>\n    <template data-fn=\"template\">\n      <ul class=\"z-nav z-dropdown-nav\">\n        <li class=\"z-active\"><a href=\"#\">Active</a></li>\n        <li class=\"z-nav-divider\"></li>\n        <li class=\"z-nav-header\">Header</li>\n        <li><a href=\"#\">Item</a></li>\n        <li><a href=\"#\">Item</a></li>\n      </ul>\n    </template>\n  </z-drop>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add the .z-dropdown-nav class to place a nav inside a <z-drop dropdown> menu.",
+      "id": "08-nav-in-dropdown",
+      "order": 8,
+      "title": "Nav in Dropdown"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Place a `.z-nav` inside a `<z-drawer>` panel with no extra drawer-specific nav modifier needed.",
+          "type": "text"
+        },
+        {
+          "code": "<button class=\"z-button z-button-default\" data-toggle=\"#nav-drawer\" type=\"button\">\n  Open\n</button>\n\n<z-drawer id=\"nav-drawer\" placement=\"left\">\n  <template data-fn=\"template\">\n    <div class=\"z-modal-body\">\n      <z-accordion>\n        <ul class=\"z-nav z-nav-alt\">\n          <li class=\"z-active\"><a href=\"#\">Active</a></li>\n          <li class=\"z-parent\">\n            <a href=\"#\">\n              Parent\n              <span class=\"z-nav-parent-icon\">\n                <svg\n                  width=\"16\"\n                  height=\"16\"\n                  viewBox=\"0 0 24 24\"\n                  fill=\"none\"\n                  stroke=\"currentColor\"\n                  stroke-width=\"2\"\n                  stroke-linecap=\"round\"\n                  stroke-linejoin=\"round\"\n                  aria-hidden=\"true\"\n                >\n                  <path d=\"m6 9 6 6 6-6\" />\n                </svg>\n              </span>\n            </a>\n            <ul class=\"z-nav-sub\" hidden>\n              <li><a href=\"#\">Sub item</a></li>\n              <li><a href=\"#\">Sub item</a></li>\n            </ul>\n          </li>\n          <li class=\"z-parent\">\n            <a href=\"#\">\n              Parent\n              <span class=\"z-nav-parent-icon\">\n                <svg\n                  width=\"16\"\n                  height=\"16\"\n                  viewBox=\"0 0 24 24\"\n                  fill=\"none\"\n                  stroke=\"currentColor\"\n                  stroke-width=\"2\"\n                  stroke-linecap=\"round\"\n                  stroke-linejoin=\"round\"\n                  aria-hidden=\"true\"\n                >\n                  <path d=\"m6 9 6 6 6-6\" />\n                </svg>\n              </span>\n            </a>\n            <ul class=\"z-nav-sub\" hidden>\n              <li><a href=\"#\">Sub item</a></li>\n              <li><a href=\"#\">Sub item</a></li>\n            </ul>\n          </li>\n          <li><a href=\"#\">Item</a></li>\n        </ul>\n      </z-accordion>\n    </div>\n  </template>\n</z-drawer>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Place a .z-nav inside a <z-drawer> panel with no extra drawer-specific nav modifier needed.",
+      "id": "09-nav-in-drawer",
+      "order": 9,
+      "title": "Nav in drawer"
+    }
+  ],
   "related": [
     "accordion",
     "drop",

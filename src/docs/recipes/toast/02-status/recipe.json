@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-status",
+  "component": "toast",
+  "title": "Status",
+  "description": "Display status-colored and persistent loading toasts using success, info, warning, danger, loading, and richColors.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `zToast.success()`, `zToast.info()`, `zToast.warning()`, `zToast.danger()`, or persistent `zToast.loading()`, and enable `richColors: true` to tint the entire surface."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

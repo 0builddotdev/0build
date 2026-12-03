@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-alignment",
+  "component": "pagination",
+  "title": "Alignment",
+  "description": "The Pagination component utilizes flexbox, so navigations can easily be aligned with Flex utility classes.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The Pagination component utilizes flexbox, so navigations can easily be aligned with Flex utility classes."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

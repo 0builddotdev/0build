@@ -1,0 +1,22 @@
+<z-accordion no-collapsible>
+  <ul class="z-accordion">
+    <li class="z-open">
+      <button class="z-accordion-title" type="button">Always One Open (Item 1)</button>
+      <div class="z-accordion-content">
+        <p>Clicking this trigger while it is the only open item is blocked.</p>
+      </div>
+    </li>
+    <li>
+      <button class="z-accordion-title" type="button">Item 2</button>
+      <div class="z-accordion-content" hidden>
+        <p>Opening Item 2 closes Item 1 and keeps Item 2 locked open.</p>
+      </div>
+    </li>
+    <li>
+      <button class="z-accordion-title" type="button">Item 3</button>
+      <div class="z-accordion-content" hidden>
+        <p>Content for Item 3.</p>
+      </div>
+    </li>
+  </ul>
+</z-accordion>

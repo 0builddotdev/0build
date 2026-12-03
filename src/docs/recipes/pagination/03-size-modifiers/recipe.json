@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-size-modifiers",
+  "component": "pagination",
+  "title": "Size modifiers",
+  "description": "Add a size modifier class such as .z-pagination-xsmall, .z-pagination-small, .z-pagination-medium, or .z-pagination-large.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add a size modifier class such as `.z-pagination-xsmall`, `.z-pagination-small`, `.z-pagination-medium`, or `.z-pagination-large`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

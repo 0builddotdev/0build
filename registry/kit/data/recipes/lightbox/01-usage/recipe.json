@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "lightbox",
+  "title": "Usage",
+  "description": "Wrap anchor links with <z-lightbox> to open their targets in an interactive media viewer overlay.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Wrap trigger links inside `<z-lightbox>`. By default every descendant `a[href]` is collected into the gallery."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

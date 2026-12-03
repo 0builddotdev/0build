@@ -1,0 +1,24 @@
+<div class="display-flex flex-wrap items-center gap" style="--gap: 2">
+  <button class="z-button z-button-default" type="button">Click (Default)</button>
+  <z-drop mode="click" dropdown>
+    <template data-fn="template">
+      <div class="p z-text-small" style="--p: 3">Opened via <code>mode="click"</code>.</div>
+    </template>
+  </z-drop>
+
+  <button class="z-button z-button-default" type="button">Hover (150ms / 250ms)</button>
+  <z-drop mode="hover" delay-show="150" delay-hide="250" dropdown>
+    <template data-fn="template">
+      <div class="p z-text-small" style="--p: 3">Opened via <code>mode="hover"</code>.</div>
+    </template>
+  </z-drop>
+
+  <button class="z-button z-button-default" type="button">Click + Hover</button>
+  <z-drop mode="click,hover" dropdown>
+    <template data-fn="template">
+      <div class="p z-text-small" style="--p: 3">
+        Opens on both hover and click (<code>mode="click,hover"</code>).
+      </div>
+    </template>
+  </z-drop>
+</div>

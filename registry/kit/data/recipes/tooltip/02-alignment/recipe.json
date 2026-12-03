@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-alignment",
+  "component": "tooltip",
+  "title": "Alignment",
+  "description": "Pass the pos option inside data-tooltip to control where the tooltip aligns relative to its trigger.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Pass the `pos` option inside `data-tooltip` to control where the tooltip aligns relative to its trigger."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

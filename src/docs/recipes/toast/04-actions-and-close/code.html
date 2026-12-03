@@ -1,0 +1,16 @@
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.message('Item archived', { description: 'Moved to Archive.', closeButton: true, action: { label: 'Undo', onClick: () => window.zToast.info('Restored item') }, cancel: { label: 'Dismiss' } })"
+  >
+    Toast with Actions
+  </button>
+  <button
+    class="z-button z-button-default"
+    type="button"
+    onclick="window.zToast.dismiss()"
+  >
+    Dismiss All
+  </button>
+</div>

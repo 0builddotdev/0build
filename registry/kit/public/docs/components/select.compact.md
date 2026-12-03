@@ -6,6 +6,614 @@
 - **Category:** inputs
 - **Inherits:** `BaseSelectMixin`, `DropdownMixin`, `InputMixin`, `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+The custom select component is a web component built from scratch to enhance the native `<select>` tag. To get started, simply use the `<z-select>` markup in your HTML code with one `<select data-fn="data-source" hidden></select>` tag as options reference.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select
+    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+  >
+    <select data-fn="data-source" hidden>
+      <option value="option1">Option 1</option>
+      <option value="option2">Option 2</option>
+      <option value="option3">Option 3</option>
+      <option value="option4">Option 4</option>
+      <option value="option5">Option 5</option>
+    </select>
+  </z-select>
+</div>
+```
+
+### Capturing values
+
+There are several ways to capture values from the `<z-select>` component. The simplest approach is to add a `name` attribute to the component.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select
+    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+    name="option"
+  >
+    <select data-fn="data-source" hidden>
+      <option value="option1">Option 1</option>
+      <option value="option2">Option 2</option>
+      <option value="option3">Option 3</option>
+      <option value="option4">Option 4</option>
+      <option value="option5">Option 5</option>
+    </select>
+  </z-select>
+</div>
+```
+
+```html
+<form id="my-form" method="POST" action="/submit">
+  <button type="submit">Submit</button>
+</form>
+
+<z-select name="fruit" form="my-form">
+  <select data-fn="data-source" hidden>
+    <option value="apple">Apple</option>
+  </select>
+</z-select>
+```
+
+### Size modifiers
+
+There are several size modifiers available. Just add one of the following classes to make the fake input smaller or larger.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2)">
+  <z-select
+    cls="button: z-input-fake z-form-xsmall justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+  >
+    <select data-fn="data-source" hidden>
+      <option value="option1">Option 1</option>
+      <option value="option2">Option 2</option>
+      <option value="option3">Option 3</option>
+      <option value="option4">Option 4</option>
+      <option value="option5">Option 5</option>
+    </select>
+  </z-select>
+</div>
+
+<div
+  class="mt [h]"
+  style="--mt: 4; --h: calc(var(--z-global-font-size) * 2.25)"
+>
+  <z-select
+    cls="button: z-input-fake z-form-small justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+  >
+    <select data-fn="data-source" hidden>
+      <option value="option1">Option 1</option>
+      <option value="option2">Option 2</option>
+      <option value="option3">Option 3</option>
+      <option value="option4">Option 4</option>
+      <option value="option5">Option 5</option>
+    </select>
+  </z-select>
+</div>
+
+<div
+  class="mt [h]"
+  style="--mt: 4; --h: calc(var(--z-global-font-size) * 2.75)"
+>
+  <z-select
+    cls="button: z-input-fake z-form-medium justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+  >
+    <select data-fn="data-source" hidden>
+      <option value="option1">Option 1</option>
+      <option value="option2">Option 2</option>
+      <option value="option3">Option 3</option>
+      <option value="option4">Option 4</option>
+      <option value="option5">Option 5</option>
+    </select>
+  </z-select>
+</div>
+
+<div class="mt [h]" style="--mt: 4; --h: calc(var(--z-global-font-size) * 3)">
+  <z-select
+    cls="button: z-input-fake z-form-large justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+  >
+    <select data-fn="data-source" hidden>
+      <option value="option1">Option 1</option>
+      <option value="option2">Option 2</option>
+      <option value="option3">Option 3</option>
+      <option value="option4">Option 4</option>
+      <option value="option5">Option 5</option>
+    </select>
+  </z-select>
+</div>
+```
+
+### Adding header
+
+To add a header to your custom select component, use the `<optgroup>` tag, which will be automatically converted into a dropdown header, providing a seamless developer experience.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select
+    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+  >
+    <select data-fn="data-source" hidden>
+      <optgroup label="Letter A">
+        <option value="apple">Apple</option>
+        <option value="apricot">Apricot</option>
+        <option value="avocado">Avocado</option>
+        <option value="ackee">Ackee</option>
+        <option value="asian_pear">Asian Pear</option>
+        <option value="abiu">Abiu</option>
+        <option value="ambarella">Ambarella</option>
+      </optgroup>
+
+      <optgroup label="Letter B">
+        <option value="banana">Banana</option>
+        <option value="blackberry">Blackberry</option>
+        <option value="blueberry">Blueberry</option>
+        <option value="boysenberry">Boysenberry</option>
+        <option value="breadfruit">Breadfruit</option>
+        <option value="bilberry">Bilberry</option>
+        <option value="bael">Bael</option>
+        <option value="black_sapote">Black Sapote</option>
+      </optgroup>
+
+      <optgroup label="Letter C">
+        <option value="cherry">Cherry</option>
+        <option value="coconut">Coconut</option>
+        <option value="cranberry">Cranberry</option>
+        <option value="cantaloupe">Cantaloupe</option>
+        <option value="clementine">Clementine</option>
+        <option value="cactus_pear">Cactus Pear</option>
+        <option value="cherimoya">Cherimoya</option>
+        <option value="cloudberry">Cloudberry</option>
+        <option value="calamansi">Calamansi</option>
+      </optgroup>
+
+      <optgroup label="Letter D">
+        <option value="date">Date</option>
+        <option value="dragonfruit">Dragonfruit</option>
+        <option value="durian">Durian</option>
+        <option value="damson">Damson</option>
+        <option value="dewberry">Dewberry</option>
+        <option value="duku">Duku</option>
+        <option value="dilly">Dilly</option>
+      </optgroup>
+    </select>
+  </z-select>
+</div>
+```
+
+### Selecting multiple values
+
+To enable the selection of multiple values, simply add the `multiple` attribute to the `<z-select>` element. This will allow users to choose multiple options from the dropdown list.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select
+    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+    multiple
+  >
+    <select data-fn="data-source" hidden>
+      <option value="python">Python Programming Language</option>
+      <option value="javascript">JavaScript Programming Language</option>
+      <option value="html">HTML Markup Language</option>
+      <option value="css">CSS Styling Language</option>
+      <option value="ruby">Ruby Programming Language</option>
+      <option value="java">Java Programming Language</option>
+      <option value="swift">Swift Programming Language</option>
+      <option value="go">Go Programming Language</option>
+    </select>
+  </z-select>
+</div>
+```
+
+### Prepopulating values
+
+There are two ways to prepopulate values from the `<z-select>` component. The simplest approach is to add a `selected` attribute to one or more of your `<option>` tags.
+
+```html
+<div class="space-y" style="--space-y: 2">
+  <label class="z-form-label display-block">Select your planet</label>
+  <div class="z-form-controls">
+    <div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+      <z-select
+        cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+        stl="dropdown: z-index\: 1020"
+      >
+        <select data-fn="data-source" hidden>
+          <option>Mars</option>
+          <option>Jupiter</option>
+          <option>Saturn</option>
+          <option selected>Earth</option>
+        </select>
+      </z-select>
+    </div>
+  </div>
+</div>
+
+<div class="mt space-y" style="--mt: 4; --space-y: 2">
+  <label class="z-form-label display-block">Select your cars</label>
+  <div class="z-form-controls">
+    <div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+      <z-select
+        cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+        stl="dropdown: z-index\: 1020"
+        multiple
+      >
+        <select data-fn="data-source" hidden>
+          <option selected>Mercedes-Benz</option>
+          <option selected>Bentley</option>
+          <option>Audi</option>
+          <option selected>Porsche</option>
+          <option selected>Lamborghini</option>
+          <option>Ferrari</option>
+        </select>
+      </z-select>
+    </div>
+  </div>
+</div>
+```
+
+```html
+<div class="space-y" style="--space-y: 2">
+  <label class="z-form-label display-block">Select your planet</label>
+  <div class="z-form-controls">
+    <div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+      <z-select
+        cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+        stl="dropdown: z-index\: 1020"
+        value="Earth"
+      >
+        <select data-fn="data-source" hidden>
+          <option>Mars</option>
+          <option>Jupiter</option>
+          <option>Saturn</option>
+          <option>Earth</option>
+        </select>
+      </z-select>
+    </div>
+  </div>
+</div>
+
+<div class="mt space-y" style="--mt: 4; --space-y: 2">
+  <label class="z-form-label display-block">Select your cars</label>
+  <div class="z-form-controls">
+    <div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+      <z-select
+        cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+        stl="dropdown: z-index\: 1020"
+        multiple
+        value="Mercedes-Benz,Bentley,Porsche,Lamborghini"
+      >
+        <select data-fn="data-source" hidden>
+          <option>Mercedes-Benz</option>
+          <option>Bentley</option>
+          <option>Audi</option>
+          <option>Porsche</option>
+          <option>Lamborghini</option>
+          <option>Ferrari</option>
+        </select>
+      </z-select>
+    </div>
+  </div>
+</div>
+```
+
+### Disabling options
+
+Similar to the native `<select>` tag, you can disable specific options in the custom select component by adding the `disabled` attribute to one or more of your `<option>` or `<optgroup>` tags. This allows you to prevent users from selecting certain options.
+
+```html
+<div class="space-y" style="--space-y: 2">
+  <label class="z-form-label display-block">JavaScript Framework</label>
+  <div class="z-form-controls">
+    <div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+      <z-select
+        cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+        stl="dropdown: z-index\: 1020"
+      >
+        <select data-fn="data-source" hidden>
+          <option disabled>React</option>
+          <option>Angular</option>
+          <option>Astro</option>
+          <option disabled>Ember.js</option>
+          <option disabled>Backbone.js</option>
+          <option disabled>jQuery</option>
+          <option>Vue</option>
+          <option>SvelteKit</option>
+        </select>
+      </z-select>
+    </div>
+  </div>
+  <p class="z-form-help">Disabled options are library and not a framework.</p>
+</div>
+
+<div class="mt space-y" style="--mt: 4; --space-y: 2">
+  <label class="z-form-label display-block">Select fruits</label>
+  <div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+    <z-select
+      cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+      stl="dropdown: z-index\: 1020"
+      multiple
+    >
+      <select data-fn="data-source" hidden>
+        <optgroup label="Letter A">
+          <option value="apple">Apple</option>
+          <option value="apricot">Apricot</option>
+          <option value="avocado">Avocado</option>
+          <option value="ackee">Ackee</option>
+          <option value="asian_pear">Asian Pear</option>
+          <option value="abiu">Abiu</option>
+          <option value="ambarella">Ambarella</option>
+        </optgroup>
+        <optgroup label="Letter B" disabled>
+          <option value="banana">Banana</option>
+          <option value="blackberry">Blackberry</option>
+          <option value="blueberry">Blueberry</option>
+          <option value="boysenberry">Boysenberry</option>
+          <option value="breadfruit">Breadfruit</option>
+          <option value="bilberry">Bilberry</option>
+          <option value="bael">Bael</option>
+          <option value="black_sapote">Black Sapote</option>
+        </optgroup>
+        <optgroup label="Letter C">
+          <option value="cherry">Cherry</option>
+          <option value="coconut">Coconut</option>
+          <option value="cranberry">Cranberry</option>
+          <option value="cantaloupe">Cantaloupe</option>
+          <option value="clementine">Clementine</option>
+          <option value="cactus_pear">Cactus Pear</option>
+          <option value="cherimoya">Cherimoya</option>
+          <option value="cloudberry">Cloudberry</option>
+          <option value="calamansi">Calamansi</option>
+        </optgroup>
+        <optgroup label="Letter D" disabled>
+          <option value="date">Date</option>
+          <option value="dragonfruit">Dragonfruit</option>
+          <option value="durian">Durian</option>
+          <option value="damson">Damson</option>
+          <option value="dewberry">Dewberry</option>
+          <option value="duku">Duku</option>
+          <option value="dilly">Dilly</option>
+        </optgroup>
+      </select>
+    </z-select>
+  </div>
+</div>
+```
+
+### Reactivity
+
+By default, `<z-select>` is not reactive. Add `data-reactive` to `<select data-fn="data-source">` to watch option updates with `MutationObserver`.
+
+```html
+<z-select>
+  <select data-fn="data-source" data-reactive hidden>
+    <!-- -->
+  </select>
+</z-select>
+```
+
+### Searchable
+
+To add a search box, simply add the `searchable` attribute. This will add an input field within the dropdown menu, enabling users to search for specific options.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select
+    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+    placeholder="Select a country"
+    searchable
+  >
+    <select data-fn="data-source" hidden>
+      <option value="Argentina">Argentina</option>
+      <option value="Australia">Australia</option>
+      <option value="Brazil">Brazil</option>
+      <option value="Canada">Canada</option>
+      <option value="Egypt">Egypt</option>
+      <option value="France">France</option>
+      <option value="Germany">Germany</option>
+      <option value="India">India</option>
+      <option value="Japan">Japan</option>
+      <option value="Mexico">Mexico</option>
+      <option value="Nigeria">Nigeria</option>
+      <option value="Philippines">Philippines</option>
+      <option value="Spain">Spain</option>
+      <option value="United Kingdom">United Kingdom</option>
+      <option value="United States">United States</option>
+    </select>
+  </z-select>
+</div>
+```
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select
+    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+    name="option"
+    searchable
+  >
+    <select data-fn="data-source" hidden>
+      <option data-keywords="apple, mango, lemon" value="option1">
+        Option 1
+      </option>
+      <option value="option2">Option 2</option>
+      <option value="option3">Option 3</option>
+      <option value="option4">Option 4</option>
+      <option value="option5">Option 5</option>
+    </select>
+  </z-select>
+</div>
+```
+
+### Disable input
+
+To prevent user input, add the `disabled` attribute to the `<z-select>` element. This will disable the custom select, making it impossible for users to enter or modify its value.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select
+    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+    disabled
+  >
+    <select data-fn="data-source" hidden>
+      <option value="apple">Apple</option>
+      <option value="apricot">Apricot</option>
+      <option value="avocado" selected>Avocado</option>
+      <option value="ackee">Ackee</option>
+      <option value="asian_pear">Asian Pear</option>
+      <option value="abiu">Abiu</option>
+      <option value="ambarella">Ambarella</option>
+    </select>
+  </z-select>
+</div>
+```
+
+### Icon
+
+Customize icons locally via `<template data-fn="icons">` (falling back to global `<template id="z-icons">` and built-in defaults).
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select
+    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+  >
+    <template data-fn="icons">
+      <svg
+        data-key="chevrons-up-down"
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </template>
+
+    <select data-fn="data-source" hidden>
+      <option data-icon="circle" value="option1">Option 1</option>
+      <option data-icon="circle" value="option2">Option 2</option>
+      <option data-icon="circle" value="option3">Option 3</option>
+      <option data-icon="circle" value="option4">Option 4</option>
+      <option data-icon="circle" value="option5">Option 5</option>
+    </select>
+  </z-select>
+</div>
+```
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select
+    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+    stl="dropdown: z-index\: 1020"
+  >
+    <template data-fn="icons">
+      <svg
+        data-key="chevrons-up-down"
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+      <svg
+        data-key="circle"
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="10" />
+      </svg>
+    </template>
+    <select data-fn="data-source" hidden>
+      <option data-icon="circle" value="option1">Option 1</option>
+      <option data-icon="circle" value="option2">Option 2</option>
+      <option data-icon="circle" value="option3">Option 3</option>
+      <option data-icon="circle" value="option4">Option 4</option>
+      <option data-icon="circle" value="option5">Option 5</option>
+    </select>
+  </z-select>
+</div>
+```
+
+### Error state
+
+To indicate an error state in the form, simply add the `.z-form-danger` class to the `cls` attribute. This will apply a "danger" state to the component, providing visual feedback to the user.
+
+```html
+<div class="space-y" style="--space-y: 2">
+  <label
+    class="z-form-label color display-block"
+    style="--color: var(--z-danger)"
+  >
+    Select an option
+  </label>
+  <div
+    class="z-form-controls [h]"
+    style="--h: calc(var(--z-global-font-size) * 2.5)"
+  >
+    <z-select
+      cls="button: z-input-fake z-form-danger justify-between w-full; dropdown: z-dropdown w-full"
+      stl="dropdown: z-index\: 1020"
+    >
+      <select data-fn="data-source" hidden>
+        <option value="option1">Option 1</option>
+        <option value="option2">Option 2</option>
+        <option value="option3">Option 3</option>
+        <option value="option4">Option 4</option>
+        <option value="option5">Option 5</option>
+      </select>
+    </z-select>
+  </div>
+  <p class="z-form-help color" style="--color: var(--z-danger)">
+    This field is required.
+  </p>
+</div>
+```
+
+### Preventing layout shift
+
+When loading Web Components, a brief delay may cause a flash of unstyled content. To mitigate this issue, consider setting a predefined height on the parent element to prevent layout shift and ensure a smooth user experience.
+
+```html
+<div class="[h]" style="--h: calc(var(--z-global-font-size) * 2.5)">
+  <z-select>
+    <!-- ... -->
+  </z-select>
+</div>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

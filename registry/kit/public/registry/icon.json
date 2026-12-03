@@ -484,7 +484,42 @@
       }
     ]
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Once everything is configured, you may now use the `<z-icon>` tag and place any icon you like, for example.",
+          "type": "text"
+        },
+        {
+          "code": "<z-icon class=\"size\" style=\"--size: 4\" icon=\"smile\"></z-icon>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Once everything is configured, you may now use the <z-icon> tag and place any icon you like, for example.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"size\" style=\"--size: 4\">\n  <z-icon icon=\"smile\"></z-icon>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.",
+      "id": "02-preventing-layout-shift",
+      "order": 2,
+      "title": "Preventing layout shift"
+    }
+  ],
   "related": [],
   "schemaVersion": 1,
   "sources": {

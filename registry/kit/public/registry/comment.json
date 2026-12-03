@@ -367,7 +367,59 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "The Comment component consists of the comment itself, a comment header, including an avatar, a title and meta text, and a comment body.",
+          "type": "text"
+        },
+        {
+          "code": "<article class=\"z-comment\" tabindex=\"-1\" role=\"comment\">\n  <header class=\"z-comment-header\">\n    <div class=\"display-flex items-center\">\n      <div class=\"z-comment-avatar mr\" style=\"--mr: 2\">\n        <img\n          src=\"https://api.dicebear.com/9.x/lorelei/svg?seed=Tyler Johnson\"\n          alt=\"\"\n        />\n      </div>\n      <div class=\"flex-1\">\n        <div class=\"z-comment-title\"><a href=\"#\">Tyler Johnson</a></div>\n        <p class=\"z-comment-meta\"><a href=\"#\">Just posted</a></p>\n      </div>\n    </div>\n  </header>\n  <div class=\"z-comment-body\">\n    <p>\n      I agree, this was a really insightful article. The historical context\n      provided a great foundation for understanding the current challenges the\n      company is facing.\n    </p>\n  </div>\n</article>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The Comment component consists of the comment itself, a comment header, including an avatar, a title and meta text, and a comment body.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "To style a comment differently, for example to highlight it as the admin's comment, just add the `.z-comment-primary` class.",
+          "type": "text"
+        },
+        {
+          "code": "<article class=\"z-comment z-comment-primary\" tabindex=\"-1\" role=\"comment\">\n  <header class=\"z-comment-header\">\n    <div class=\"display-flex items-center\">\n      <div class=\"z-comment-avatar mr\" style=\"--mr: 2\">\n        <img\n          src=\"https://api.dicebear.com/9.x/lorelei/svg?seed=John Doe\"\n          alt=\"\"\n        />\n      </div>\n      <div class=\"flex-1\">\n        <div class=\"z-comment-title\"><a href=\"#\">John Doe</a></div>\n        <p class=\"z-comment-meta\"><a href=\"#\">2 hours ago</a></p>\n      </div>\n    </div>\n  </header>\n  <div class=\"z-comment-body\">\n    <p>\n      This is a great article! I really enjoyed reading about the history of the\n      company and the challenges they faced. The insights provided are valuable\n      for anyone interested in the industry.\n    </p>\n  </div>\n</article>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "To style a comment differently, for example to highlight it as the admin's comment, just add the .z-comment-primary class.",
+      "id": "02-primary-modifier",
+      "order": 2,
+      "title": "Primary modifier"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add the `.z-comment-list` class to a `<ul>` element to create a list of comments. You can nest any number of `<ul>` elements inside a comment list.",
+          "type": "text"
+        },
+        {
+          "code": "<ul class=\"z-comment-list\">\n  <li>\n    <article class=\"z-comment\" tabindex=\"-1\" role=\"comment\">\n      <header class=\"z-comment-header\">\n        <div class=\"display-flex items-center\">\n          <div class=\"z-comment-avatar mr\" style=\"--mr: 2\">\n            <img\n              src=\"https://api.dicebear.com/9.x/lorelei/svg?seed=John Doe\"\n              alt=\"\"\n            />\n          </div>\n          <div class=\"flex-1\">\n            <div class=\"z-comment-title\"><a href=\"#\">John Doe</a></div>\n            <p class=\"z-comment-meta\"><a href=\"#\">2 hours ago</a></p>\n          </div>\n        </div>\n      </header>\n      <div class=\"z-comment-body\">\n        <p>\n          This is a great article! I really enjoyed reading about the history of\n          the company and the challenges they faced. The insights provided are\n          valuable for anyone interested in the industry.\n        </p>\n      </div>\n    </article>\n    <ul>\n      <li>\n        <article class=\"z-comment\" tabindex=\"-1\" role=\"comment\">\n          <header class=\"z-comment-header\">\n            <div class=\"display-flex items-center\">\n              <div class=\"z-comment-avatar mr\" style=\"--mr: 2\">\n                <img\n                  src=\"https://api.dicebear.com/9.x/lorelei/svg?seed=Jane Smith\"\n                  alt=\"\"\n                />\n              </div>\n              <div class=\"flex-1\">\n                <div class=\"z-comment-title\"><a href=\"#\">Jane Smith</a></div>\n                <p class=\"z-comment-meta\"><a href=\"#\">1 hour ago</a></p>\n              </div>\n            </div>\n          </header>\n          <div class=\"z-comment-body\">\n            <p>\n              I agree, this was a really insightful article. The historical\n              context provided a great foundation for understanding the current\n              challenges the company is facing.\n            </p>\n          </div>\n        </article>\n      </li>\n    </ul>\n  </li>\n  <li>\n    <article class=\"z-comment\" tabindex=\"-1\" role=\"comment\">\n      <header class=\"z-comment-header\">\n        <div class=\"display-flex items-center\">\n          <div class=\"z-comment-avatar mr\" style=\"--mr: 2\">\n            <img\n              src=\"https://api.dicebear.com/9.x/lorelei/svg?seed=Sarah Johnson\"\n              alt=\"\"\n            />\n          </div>\n          <div class=\"flex-1\">\n            <div class=\"z-comment-title\"><a href=\"#\">Sarah Johnson</a></div>\n            <p class=\"z-comment-meta\"><a href=\"#\">4 days ago</a></p>\n          </div>\n        </div>\n      </header>\n      <div class=\"z-comment-body\">\n        <p>\n          I have a few thoughts on this article. While the historical context\n          was interesting, I felt the analysis of the current challenges could\n          have been more in-depth. It would have been helpful to see some\n          concrete recommendations or solutions proposed.\n        </p>\n      </div>\n    </article>\n    <ul>\n      <li>\n        <article class=\"z-comment\" tabindex=\"-1\" role=\"comment\">\n          <header class=\"z-comment-header\">\n            <div class=\"display-flex items-center\">\n              <div class=\"z-comment-avatar mr\" style=\"--mr: 2\">\n                <img\n                  src=\"https://api.dicebear.com/9.x/lorelei/svg?seed=Alice Cooper\"\n                  alt=\"\"\n                />\n              </div>\n              <div class=\"flex-1\">\n                <div class=\"z-comment-title\"><a href=\"#\">Alice Cooper</a></div>\n                <p class=\"z-comment-meta\"><a href=\"#\">1 hour ago</a></p>\n              </div>\n            </div>\n          </header>\n          <div class=\"z-comment-body\">\n            <p>\n              I agree, this is a really useful feature. I can see it being great\n              for managing discussions on my blog.\n            </p>\n          </div>\n        </article>\n      </li>\n      <li>\n        <article class=\"z-comment\" tabindex=\"-1\" role=\"comment\">\n          <header class=\"z-comment-header\">\n            <div class=\"display-flex items-center\">\n              <div class=\"z-comment-avatar mr\" style=\"--mr: 2\">\n                <img\n                  src=\"https://api.dicebear.com/9.x/lorelei/svg?seed=Sarah Miller\"\n                  alt=\"\"\n                />\n              </div>\n              <div class=\"flex-1\">\n                <div class=\"z-comment-title\"><a href=\"#\">Sarah Miller</a></div>\n                <p class=\"z-comment-meta\"><a href=\"#\">30 minutes ago</a></p>\n              </div>\n            </div>\n          </header>\n          <div class=\"z-comment-body\">\n            <p>\n              I'm really excited to try this out. It looks like it will make\n              managing comments a breeze.\n            </p>\n          </div>\n        </article>\n      </li>\n    </ul>\n  </li>\n</ul>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add the .z-comment-list class to a <ul> element to create a list of comments. You can nest any number of <ul> elements inside a comment list.",
+      "id": "03-lists",
+      "order": 3,
+      "title": "Lists"
+    }
+  ],
   "related": [
     "avatar",
     "list"

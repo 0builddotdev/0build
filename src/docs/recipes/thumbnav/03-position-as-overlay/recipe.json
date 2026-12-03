@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-position-as-overlay",
+  "component": "thumbnav",
+  "title": "Position as overlay",
+  "description": "To position the thumbnav on top of an element or the Slideshow component for example, add one of the .z-position-* classes from the Position component to a div element wrapping the thumbnav. To create a position context on the container, add the .z-position-relative class.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To position the thumbnav on top of an element or the Slideshow component for example, add one of the `.z-position-*` classes from the Position component to a `div` element wrapping the thumbnav. To create a position context on the container, add the `.z-position-relative` class."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

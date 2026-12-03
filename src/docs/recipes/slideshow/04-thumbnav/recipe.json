@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-thumbnav",
+  "component": "slideshow",
+  "title": "Thumbnail navigation",
+  "description": "Use .z-thumbnav overlay thumbnails wired with data-slideshow-item indices.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Pair `<ul class=\"z-slideshow-nav z-thumbnav\">` with `data-slideshow-item` indices to jump directly to any slide via thumbnail previews."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

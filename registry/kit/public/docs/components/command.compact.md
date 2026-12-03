@@ -6,6 +6,181 @@
 - **Category:** overlays
 - **Inherits:** `BaseSelectMixin`, `DialogMixin`, `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+Populate `<z-cmd>` with `<select data-fn="data-source" hidden>` and bind a trigger via `data-toggle` or the `shortcut="mod+k"` hotkey.
+
+```html
+<button class="z-button z-button-primary" data-toggle="#cmd-usage" type="button">
+  Open Command Palette (<kbd class="z-kbd">Ctrl+K</kbd> / <kbd class="z-kbd">⌘+K</kbd>)
+</button>
+
+<z-cmd id="cmd-usage" shortcut="mod+k" placeholder="Type a command or search...">
+  <template data-fn="icons">
+    <svg
+      data-key="globe"
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+      <path d="M2 12h20" />
+    </svg>
+    <svg
+      data-key="settings"
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="12" cy="12" r="3" />
+      <path
+        d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+      />
+    </svg>
+  </template>
+  <select data-fn="data-source" hidden>
+    <optgroup label="Suggestions">
+      <option value="linear" data-keywords="issues, tasks" data-kbd="⌘+L">Linear</option>
+      <option value="figma" data-keywords="design, ui" data-kbd="⌘+F">Figma</option>
+      <option value="raycast" data-keywords="launcher, spotlight" data-kbd="⌘+R">Raycast</option>
+    </optgroup>
+    <optgroup label="Navigation">
+      <option
+        value="/dns"
+        data-keywords="domain, records"
+        data-icon="globe"
+        data-description="Manage DNS records and zones"
+        data-kbd="G+D"
+      >
+        DNS
+      </option>
+      <option
+        value="/billing"
+        data-keywords="invoices, payments"
+        data-description="View billing history (disabled)"
+        disabled
+      >
+        Billing (Disabled)
+      </option>
+      <option
+        value="/settings"
+        data-keywords="preferences, account"
+        data-icon="settings"
+        data-description="Workspace preferences"
+        data-kbd="G+S"
+      >
+        Settings
+      </option>
+    </optgroup>
+  </select>
+</z-cmd>
+```
+
+### Single-key shortcut & input guard
+
+Set `shortcut="/"` to open the palette with a single keystroke. Bare-key shortcuts are ignored while focus is inside an `<input>`, `<textarea>`, `<select>`, or editable element.
+
+```html
+<div class="display-flex flex-wrap items-center gap" style="--gap: 3">
+  <button class="z-button z-button-default" data-toggle="#cmd-slash" type="button">
+    Press <kbd class="z-kbd">/</kbd> or Click
+  </button>
+  <input
+    class="z-input"
+    style="max-width: 24rem"
+    type="text"
+    placeholder="Type / here — shortcut ignores focused inputs"
+  />
+</div>
+
+<z-cmd id="cmd-slash" shortcut="/" placeholder="Jump to section...">
+  <select data-fn="data-source" hidden>
+    <optgroup label="Quick Jump">
+      <option value="overview">Overview</option>
+      <option value="installation">Installation</option>
+      <option value="components">Components</option>
+    </optgroup>
+  </select>
+</z-cmd>
+```
+
+### Compact, centered & stay open
+
+Combine `no-footer`, `center`, and `prevent-close` for a compact centered palette that stays open after selecting an action.
+
+```html
+<button class="z-button z-button-default" data-toggle="#cmd-compact" type="button">
+  Open Compact Palette
+</button>
+
+<z-cmd
+  id="cmd-compact"
+  no-footer
+  prevent-close
+  center
+  placeholder="Select multiple actions..."
+>
+  <select data-fn="data-source" hidden>
+    <optgroup label="Actions">
+      <option value="copy-url">Copy page URL</option>
+      <option value="toggle-grid">Toggle grid overlay</option>
+      <option value="reset-filters">Reset filters</option>
+    </optgroup>
+  </select>
+</z-cmd>
+```
+
+### Custom search icon
+
+Set `icon="sparkles"` on `<z-cmd>` and provide `<svg data-key="sparkles">` inside `<template data-fn="icons">`.
+
+```html
+<button class="z-button z-button-default" data-toggle="#cmd-icon" type="button">
+  Open Custom Icon Palette
+</button>
+
+<z-cmd id="cmd-icon" icon="sparkles" placeholder="Ask AI or run a prompt...">
+  <template data-fn="icons">
+    <svg
+      data-key="sparkles"
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+    </svg>
+  </template>
+  <select data-fn="data-source" hidden>
+    <optgroup label="AI Prompts">
+      <option value="summarize">Summarize document</option>
+      <option value="rewrite">Improve writing</option>
+      <option value="translate">Translate selection</option>
+    </optgroup>
+  </select>
+</z-cmd>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

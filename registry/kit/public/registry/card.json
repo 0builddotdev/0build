@@ -292,7 +292,59 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "The Card component consists of the card itself, the card body and an optional card title. Typically, cards are arranged in grid columns.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"z-card z-card-body max-w-sm\">\n  <h3 class=\"z-card-title\">Default</h3>\n  <p class=\"mt\" style=\"--mt: 4\">\n    Lorem ipsum <a href=\"#\">dolor</a> sit amet, consectetur adipiscing elit, sed\n    do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n  </p>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The Card component consists of the card itself, the card body and an optional card title. Typically, cards are arranged in grid columns.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "There are several style modifiers available. Just add one of the following classes to apply a different look.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-grid gap md:grid-cols\" style=\"--gap: 4; --md-grid-cols: 2\">\n  <div>\n    <div class=\"z-card z-card-body\">\n      <h3 class=\"z-card-title\">Default</h3>\n      <p class=\"mt\" style=\"--mt: 4\">\n        Lorem ipsum dolor sit amet, consectetur adipisicing elit.\n      </p>\n    </div>\n  </div>\n  <div>\n    <div class=\"z-card z-card-body z-card-primary\">\n      <h3 class=\"z-card-title\">Primary</h3>\n      <p class=\"mt\" style=\"--mt: 4\">\n        Lorem ipsum dolor sit amet, consectetur adipisicing elit.\n      </p>\n    </div>\n  </div>\n  <div>\n    <div class=\"z-card z-card-body z-card-secondary\">\n      <h3 class=\"z-card-title\">Secondary</h3>\n      <p class=\"mt\" style=\"--mt: 4\">\n        Lorem ipsum dolor sit amet, consectetur adipisicing elit.\n      </p>\n    </div>\n  </div>\n  <div>\n    <div class=\"z-card z-card-body z-card-success\">\n      <h3 class=\"z-card-title\">Success</h3>\n      <p class=\"mt\" style=\"--mt: 4\">\n        Lorem ipsum dolor sit amet, consectetur adipisicing elit.\n      </p>\n    </div>\n  </div>\n  <div>\n    <div class=\"z-card z-card-body z-card-warning\">\n      <h3 class=\"z-card-title\">Warnng</h3>\n      <p class=\"mt\" style=\"--mt: 4\">\n        Lorem ipsum dolor sit amet, consectetur adipisicing elit.\n      </p>\n    </div>\n  </div>\n  <div>\n    <div class=\"z-card z-card-body z-card-info\">\n      <h3 class=\"z-card-title\">Info</h3>\n      <p class=\"mt\" style=\"--mt: 4\">\n        Lorem ipsum dolor sit amet, consectetur adipisicing elit.\n      </p>\n    </div>\n  </div>\n  <div>\n    <div class=\"z-card z-card-body z-card-danger\">\n      <h3 class=\"z-card-title\">Danger</h3>\n      <p class=\"mt\" style=\"--mt: 4\">\n        Lorem ipsum dolor sit amet, consectetur adipisicing elit.\n      </p>\n    </div>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "There are several style modifiers available. Just add one of the following classes to apply a different look.",
+      "id": "02-style-modifiers",
+      "order": 2,
+      "title": "Style modifiers"
+    },
+    {
+      "blocks": [
+        {
+          "md": "You can also divide a card into header and footer — around the default body. Just add the `.z-card-header` or `.z-card-footer` class to a `<div>` element inside the card.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"z-card max-w-sm\">\n  <div class=\"z-card-header\">\n    <h3 class=\"z-card-title\">Create project</h3>\n    <p class=\"mt color\" style=\"--mt: 2; --color: var(--z-muted-f)\">\n      Deploy your new project in one-click.\n    </p>\n  </div>\n  <div class=\"z-card-body\">\n    <div class=\"\">\n      <label class=\"z-form-label\" for=\"name\">Name</label>\n      <div class=\"z-form-controls mt\" style=\"--mt: 2\">\n        <input\n          class=\"z-input\"\n          id=\"name\"\n          type=\"text\"\n          aria-describedby=\"name-help-block\"\n          placeholder=\"Name\"\n        />\n        <div id=\"name-help-block\" class=\"z-form-help mt\" style=\"--mt: 2\">\n          The name of your project.\n        </div>\n      </div>\n    </div>\n\n    <div class=\"mt\" style=\"--mt: 4\">\n      <label class=\"z-form-label\" for=\"framework\">Framework</label>\n      <div class=\"z-form-controls mt\" style=\"--mt: 2\">\n        <select class=\"z-select\" name=\"framework\">\n          <option value=\"sveltekit\">Sveltekit</option>\n          <option value=\"astro\" selected>Astro</option>\n        </select>\n      </div>\n    </div>\n  </div>\n\n  <div class=\"z-card-footer display-flex justify-between\">\n    <button class=\"z-button z-button-default\">Cancel</button>\n    <button class=\"z-button z-button-primary\">Deploy</button>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "You can also divide a card into header and footer — around the default body. Just add the .z-card-header or .z-card-footer class to a <div> element inside the card.",
+      "id": "03-header-and-footer",
+      "order": 3,
+      "title": "Header and footer"
+    }
+  ],
   "related": [],
   "schemaVersion": 1,
   "sources": {

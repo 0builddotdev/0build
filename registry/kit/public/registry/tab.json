@@ -364,7 +364,115 @@
     "defaultStlTarget": null,
     "items": []
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Wrap a `.z-tab` list in `<z-switcher no-connect>` to render interactive tabs with keyboard navigation and the sliding indicator.",
+          "type": "text"
+        },
+        {
+          "code": "<z-switcher no-connect>\n  <ul class=\"z-tab\">\n    <li class=\"z-active\"><a href=\"#\">Left</a></li>\n    <li><a href=\"#\">Item</a></li>\n    <li><a href=\"#\">Item</a></li>\n    <li class=\"z-disabled\"><a href=\"#\" tabindex=\"-1\">Disabled</a></li>\n  </ul>\n</z-switcher>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Wrap a .z-tab list in <z-switcher no-connect> to render interactive tabs with keyboard navigation and the sliding indicator.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Use the `.z-tab-alt` class for the alternative layout.",
+          "type": "text"
+        },
+        {
+          "code": "<z-switcher no-connect>\n  <ul class=\"z-tab-alt\">\n    <li class=\"z-active\"><a href=\"#\">Account</a></li>\n    <li><a href=\"#\">Password</a></li>\n  </ul>\n</z-switcher>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Use the .z-tab-alt class for the alternative layout.",
+      "id": "02-alternative-layout",
+      "order": 2,
+      "title": "Alternative layout"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add the `.z-tab-bottom` class to flip tab items to the bottom.",
+          "type": "text"
+        },
+        {
+          "code": "<z-switcher no-connect>\n  <ul class=\"z-tab z-tab-bottom\">\n    <li class=\"z-active\"><a href=\"#\">Left</a></li>\n    <li><a href=\"#\">Item</a></li>\n    <li><a href=\"#\">Item</a></li>\n  </ul>\n</z-switcher>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add the .z-tab-bottom class to flip tab items to the bottom.",
+      "id": "03-bottom-modifier",
+      "order": 3,
+      "title": "Bottom modifier"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add `.z-tab-left` or `.z-tab-right` to align tabs vertically on the left or right, and pass `media=\"sm\"` to `<z-switcher>` to switch back to horizontal on narrower viewports.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-grid grid-cols gap\" style=\"--grid-cols: 2; --gap: 4\">\n  <z-switcher no-connect>\n    <ul class=\"z-tab z-tab-left flex-col\">\n      <li class=\"z-active\"><a class=\"py\" style=\"--py: 2\" href=\"#\">Left</a></li>\n      <li><a class=\"py\" style=\"--py: 2\" href=\"#\">Item</a></li>\n      <li><a class=\"py\" style=\"--py: 2\" href=\"#\">Item</a></li>\n    </ul>\n  </z-switcher>\n\n  <z-switcher no-connect>\n    <ul class=\"z-tab z-tab-right\">\n      <li class=\"z-active\">\n        <a class=\"px py\" style=\"--px: 4; --py: 2\" href=\"#\">Right</a>\n      </li>\n      <li><a class=\"px py\" style=\"--px: 4; --py: 2\" href=\"#\">Item</a></li>\n      <li><a class=\"px py\" style=\"--px: 4; --py: 2\" href=\"#\">Item</a></li>\n    </ul>\n  </z-switcher>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "code": "<z-switcher no-connect media=\"sm\">\n  <ul class=\"z-tab z-tab-left\">\n    <li class=\"z-active\"><a href=\"#\">Left</a></li>\n    <li><a href=\"#\">Item</a></li>\n    <li><a href=\"#\">Item</a></li>\n  </ul>\n</z-switcher>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add .z-tab-left or .z-tab-right to align tabs vertically on the left or right, and pass media=\"sm\" to <z-switcher> to switch back to horizontal on narrower viewports.",
+      "id": "04-left-right-modifiers",
+      "order": 4,
+      "title": "Left/Right modifiers"
+    },
+    {
+      "blocks": [
+        {
+          "md": "You can combine tabs with the utility classes to modify the alignment of the navigations.",
+          "type": "text"
+        },
+        {
+          "code": "<div>\n  <z-switcher no-connect>\n    <ul class=\"z-tab\">\n      <li class=\"z-active\"><a href=\"#\">Left</a></li>\n      <li><a href=\"#\">Item</a></li>\n      <li><a href=\"#\">Item</a></li>\n    </ul>\n  </z-switcher>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-switcher no-connect>\n    <ul class=\"z-tab justify-center\">\n      <li class=\"z-active\"><a href=\"#\">Center</a></li>\n      <li><a href=\"#\">Item</a></li>\n      <li><a href=\"#\">Item</a></li>\n    </ul>\n  </z-switcher>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-switcher no-connect>\n    <ul class=\"z-tab justify-end\">\n      <li class=\"z-active\"><a href=\"#\">Right</a></li>\n      <li><a href=\"#\">Item</a></li>\n      <li><a href=\"#\">Item</a></li>\n    </ul>\n  </z-switcher>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-switcher no-connect>\n    <ul class=\"z-tab justify-between\">\n      <li class=\"z-active\"><a href=\"#\">Justify</a></li>\n      <li><a href=\"#\">Item</a></li>\n      <li><a href=\"#\">Item</a></li>\n      <li><a href=\"#\">Item</a></li>\n    </ul>\n  </z-switcher>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "You can combine tabs with the utility classes to modify the alignment of the navigations.",
+      "id": "05-alignment",
+      "order": 5,
+      "title": "Alignment"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Combine `.z-tab` with `<z-drop dropdown>` to trigger a dropdown menu from a tab item.",
+          "type": "text"
+        },
+        {
+          "code": "<z-switcher no-connect>\n  <ul class=\"z-tab\">\n    <li class=\"z-active\"><a href=\"#\">Active</a></li>\n    <li><a href=\"#\">Item</a></li>\n    <li data-switcher-ignore>\n      <a href=\"#\">\n        <span class=\"mr\" style=\"--mr: 2\">More</span>\n        <z-icon icon=\"chevron-down\"></z-icon>\n      </a>\n      <z-drop dropdown>\n        <template data-fn=\"template\">\n          <ul class=\"z-nav z-dropdown-nav\">\n            <li class=\"z-active\"><a href=\"#\">Active</a></li>\n            <li><a href=\"#\">Item</a></li>\n            <li class=\"z-nav-header\">Header</li>\n            <li><a href=\"#\">Item</a></li>\n            <li><a href=\"#\">Item</a></li>\n            <li class=\"z-nav-divider\"></li>\n            <li><a href=\"#\">Item</a></li>\n          </ul>\n        </template>\n      </z-drop>\n    </li>\n  </ul>\n</z-switcher>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Combine .z-tab with <z-drop dropdown> to trigger a dropdown menu from a tab item.",
+      "id": "06-tabs-and-dropdown",
+      "order": 6,
+      "title": "Tabs and dropdown"
+    }
+  ],
   "related": [
     "switcher"
   ],

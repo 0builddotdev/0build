@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "input-date",
+  "title": "Usage",
+  "description": "The Input Date component is a web component built from scratch to allow users to easily select date and time. To get started, simply use the <z-input-date> markup in your HTML code.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The Input Date component is a web component built from scratch to allow users to easily select date and time. To get started, simply use the `<z-input-date>` markup in your HTML code."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

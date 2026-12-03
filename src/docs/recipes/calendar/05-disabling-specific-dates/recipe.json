@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-disabling-specific-dates",
+  "component": "calendar",
+  "title": "Disabling specific dates",
+  "description": "To disable specific dates in the calendar, use the disabled-dates attribute. This attribute accepts a comma-separated list of dates.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To disable specific dates in the calendar, use the `disabled-dates` attribute. This attribute accepts a comma-separated list of dates."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

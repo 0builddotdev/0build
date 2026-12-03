@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-placements-and-offset",
+  "component": "drop",
+  "title": "Placements & offset",
+  "description": "Position floating drops on any edge or alignment with Floating UI placement and offset.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `placement` (e.g. `top-start`, `right`, `bottom-end`) and `offset` (in pixels) to position the floating panel relative to its trigger."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

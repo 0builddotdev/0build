@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-position-and-offset",
+  "component": "sticky",
+  "title": "Position & Offset",
+  "description": "Pin elements to the top or bottom viewport edge with position and customize clearance with offset.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `offset` (e.g. `80`, `4rem`, or a navbar selector) to add viewport edge clearance, or set `position=\"bottom\"` to pin to the bottom edge."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

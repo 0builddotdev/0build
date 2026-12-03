@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-min-and-max",
+  "component": "input-range",
+  "title": "Min and max",
+  "description": "The min and max attributes define the range boundaries of the slider. They determine the lowest and highest possible values that can be selected.",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The `min` and `max` attributes define the range boundaries of the slider. They determine the lowest and highest possible values that can be selected."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

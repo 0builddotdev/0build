@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-style-modifiers",
+  "component": "tag",
+  "title": "Style modifiers",
+  "description": "Color variants for tags including primary, secondary, muted, info, success, warning, and danger.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Combine `.z-tag` with a semantic color modifier to distinguish categories or status states."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

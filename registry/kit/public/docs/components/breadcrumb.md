@@ -5,6 +5,25 @@
 - **Kind:** css
 - **Category:** navigation
 
+## Examples
+
+### Usage
+
+The Breadcrumb component consists of links, which are aligned side by side and separated by a divider. Add the `.z-breadcrumb` class to a `<ul>` element to define the component.
+
+```html
+<nav aria-label="Breadcrumb">
+  <ul class="z-breadcrumb">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Linked Category</a></li>
+    <li class="z-disabled"><a>Disabled Category</a></li>
+    <li>
+      <span aria-current="page">0build</span>
+    </li>
+  </ul>
+</nav>
+```
+
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "sticky",
+  "title": "Usage",
+  "description": "Wrap an element in <z-sticky> to pin it to the top of the viewport while scrolling within its parent container.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Wrap any element in `<z-sticky>`. By default it pins to the top of the viewport while scrolling inside its parent container and falls back smoothly to native `position: sticky` when possible."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

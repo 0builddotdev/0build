@@ -431,7 +431,121 @@
                 },
                 {
                   "description": "",
+                  "name": "data-disabled-key",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-disabled-value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
                   "name": "data-key",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-key-disabled",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-key-placeholder",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-key-readonly",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-placeholder",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-placeholder-key",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-placeholder-value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-readonly",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-readonly-key",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-readonly-value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-removable",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-rows",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-sensitive",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-textarea",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-type",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-value-disabled",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-value-placeholder",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "data-value-readonly",
                   "required": false,
                   "type": "string"
                 }
@@ -473,7 +587,121 @@
             },
             {
               "description": "",
+              "name": "data-disabled-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-disabled-value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
               "name": "data-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-key-disabled",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-key-placeholder",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-key-readonly",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-placeholder",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-placeholder-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-placeholder-value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-readonly",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-readonly-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-readonly-value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-removable",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-rows",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-sensitive",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-textarea",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-type",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-value-disabled",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-value-placeholder",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-value-readonly",
               "required": false,
               "type": "string"
             }

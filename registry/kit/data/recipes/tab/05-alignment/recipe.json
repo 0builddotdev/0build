@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-alignment",
+  "component": "tab",
+  "title": "Alignment",
+  "description": "You can combine tabs with the utility classes to modify the alignment of the navigations.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "You can combine tabs with the utility classes to modify the alignment of the navigations."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

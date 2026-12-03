@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "list",
+  "title": "Usage",
+  "description": "To apply this component, add the .z-list class to an unordered or ordered list. The list will now display without any spacing or list-style.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To apply this component, add the `.z-list` class to an unordered or ordered list. The list will now display without any spacing or list-style."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -6,6 +6,26 @@
 - **Category:** media
 - **Inherits:** `Hwc`, `Base`
 
+## Examples
+
+### Usage
+
+Once everything is configured, you may now use the `<z-icon>` tag and place any icon you like, for example.
+
+```html
+<z-icon class="size" style="--size: 4" icon="smile"></z-icon>
+```
+
+### Preventing layout shift
+
+When loading Web Components, there may be a brief delay before the content is fully rendered. This can result in a flash of unstyled content or unprocessed templates.
+
+```html
+<div class="size" style="--size: 4">
+  <z-icon icon="smile"></z-icon>
+</div>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

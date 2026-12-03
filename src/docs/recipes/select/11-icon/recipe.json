@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "11-icon",
+  "component": "select",
+  "title": "Icon",
+  "description": "Customize select icons locally with <template data-fn=\"icons\"> or globally via <template id=\"z-icons\">.",
+  "order": 11,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Customize icons locally via `<template data-fn=\"icons\">` (falling back to global `<template id=\"z-icons\">` and built-in defaults)."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "code",
+      "file": "code-2.html"
+    }
+  ]
+}

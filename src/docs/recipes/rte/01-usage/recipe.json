@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "rte",
+  "title": "Usage",
+  "description": "Rich text editor (<z-rte>) for formatted HTML input in forms, comments, and content editors.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `<z-rte>` for formatted HTML input in content editors, comments, and documentation tools."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

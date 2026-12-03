@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-subnav-and-controls",
+  "component": "switcher",
+  "title": "Subnav, multiple targets & item controls",
+  "description": "Drive multiple synchronized panel containers from .z-subnav and navigate from inside panels with data-switcher-item.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Pass a comma-separated selector to `connect` to synchronize multiple containers, and use `data-switcher-item=\"next\"`, `\"previous\"`, or an index inside panels."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

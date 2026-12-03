@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "07-custom-delimiters",
+  "component": "input-tag",
+  "title": "Custom delimiters",
+  "description": "By default, tags are created on Enter or comma. Customize delimiters with the delimiters attribute.",
+  "order": 7,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "By default, tags are created when pressing <kbd>Enter</kbd> or comma (`,`). Customize delimiters with the `delimiters` attribute."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

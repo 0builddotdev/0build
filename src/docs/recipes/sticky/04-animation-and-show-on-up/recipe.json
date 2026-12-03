@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-animation-and-show-on-up",
+  "component": "sticky",
+  "title": "Animation & Show On Up",
+  "description": "Animate sticky transitions and stick only while scrolling upward with show-on-up.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Combine `animation` (such as `slide-top` or `fade`) with `show-on-up` and `start` so the sticky element enters only when the user scrolls upward."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

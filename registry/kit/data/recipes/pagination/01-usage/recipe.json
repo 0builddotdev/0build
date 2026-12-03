@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "pagination",
+  "title": "Usage",
+  "description": "The Pagination component consists of button-like styled links, that are aligned side by side in a horizontal list.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The Pagination component consists of button-like styled links, that are aligned side by side in a horizontal list."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

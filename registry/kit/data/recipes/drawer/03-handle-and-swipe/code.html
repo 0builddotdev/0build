@@ -1,0 +1,37 @@
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <button class="z-button z-button-default" data-toggle="#drw-no-handle" type="button">
+    no-handle
+  </button>
+  <button class="z-button z-button-default" data-toggle="#drw-no-swipe" type="button">
+    no-swipe (Static)
+  </button>
+</div>
+
+<z-drawer id="drw-no-handle" no-handle>
+  <template data-fn="template">
+    <div class="z-modal-body space-y" style="--space-y: 3">
+      <h2 class="z-modal-title">No Handle Bar</h2>
+      <p>
+        Built-in handle bar is omitted via <code>no-handle</code>. Touch swipe, backdrop click,
+        and <kbd class="z-kbd">Esc</kbd> still dismiss the drawer.
+      </p>
+      <div class="z-text-right">
+        <button class="z-button z-button-default" data-close type="button">Close</button>
+      </div>
+    </div>
+  </template>
+</z-drawer>
+
+<z-drawer id="drw-no-swipe" placement="right" no-handle no-swipe>
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Static Drawer (no-swipe)</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>Both the drag handle and swipe-to-dismiss are disabled.</p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-primary" data-close type="button">Close</button>
+    </div>
+  </template>
+</z-drawer>

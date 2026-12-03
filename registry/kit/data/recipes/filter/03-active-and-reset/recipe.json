@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-active-and-reset",
+  "component": "filter",
+  "title": "Active State & Reset",
+  "description": "Seed an initial active filter with .z-active, filter by custom data attributes, and provide a reset control.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `.z-active` to a control to pre-apply that filter on load, filter against metadata attributes like `data-color`, and add an empty `data-filter-control` to reset the view."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -485,7 +485,130 @@
       }
     ]
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "The LSH (Local Storage Head) component provides an easy way to manage theme switching and style preferences. It stores selections in `localStorage` under the key `__Z_THEME__` and applies them as classes to the `<html>` element.",
+          "type": "text"
+        },
+        {
+          "code": "<script>\n  const htmlElement = document.documentElement;\n\n  const __Z_THEME__ = JSON.parse(localStorage.getItem(\"__Z_THEME__\") || \"{}\");\n\n  if (\n    __Z_THEME__.mode === \"dark\" ||\n    (!__Z_THEME__.mode &&\n      window.matchMedia(\"(prefers-color-scheme: dark)\").matches)\n  ) {\n    htmlElement.classList.add(\"dark\");\n  } else {\n    htmlElement.classList.remove(\"dark\");\n  }\n\n  /* below is just an example, feel free to implement your own */\n  htmlElement.classList.add(__Z_THEME__.layout || \"z-layout-small\");\n  htmlElement.classList.add(__Z_THEME__.ff || \"z-ff-a\");\n</script>\n",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "code": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <!-- ... -->\n  </head>\n  <body class=\"bg color\" style=\"--bg: var(--z-bg); --color: var(--z-bg-f)\">\n    <!-- ... -->\n  </body>\n</html>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "The LSH (Local Storage Head) component provides an easy way to manage theme switching and style preferences. It stores selections in localStorage under the key __Z_THEME__ and applies them as classes to the <html> element.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Enable toggle mode to create a button that switches between light and dark modes.",
+          "type": "text"
+        },
+        {
+          "code": "<style>\n  @layer base {\n    .dark\\:display-hidden:where(.dark, .dark *) {\n      display: none;\n    }\n\n    .dark\\:display-inline-block:where(.dark, .dark *) {\n      display: inline-block;\n    }\n\n    .dark-slide-icon {\n      transition:\n        transform 0.3s ease,\n        opacity 0.3s ease,\n        visibility 0.3s ease;\n      overflow: hidden;\n      position: absolute;\n      left: 50%;\n      transform: translateX(-50%);\n    }\n\n    .dark-slide-sun {\n      transform: translate(-50%, -100%);\n      opacity: 0;\n      visibility: hidden;\n      pointer-events: none;\n    }\n\n    .dark-slide-moon {\n      transform: translate(-50%, 0);\n      opacity: 1;\n      visibility: visible;\n    }\n\n    .dark\\:dark-slide-moon:where(.dark, .dark *) {\n      transform: translate(-50%, 100%);\n      opacity: 0;\n      visibility: hidden;\n      pointer-events: none;\n    }\n\n    .dark\\:dark-slide-sun:where(.dark, .dark *) {\n      transform: translate(-50%, 0);\n      opacity: 1;\n      visibility: visible;\n      pointer-events: auto;\n    }\n  }\n</style>\n\n<z-lsh\n  class=\"size\"\n  style=\"--size: 8\"\n  toggle\n  group=\"mode\"\n  cls=\"z-button z-button-icon z-button-secondary z-button-small relative\"\n>\n  <template data-fn=\"template\">\n    <z-icon\n      class=\"dark-slide-icon dark-slide-moon dark:dark-slide-moon\"\n      icon=\"moon\"\n    >\n    </z-icon>\n    <z-icon\n      class=\"dark-slide-icon dark-slide-sun dark:dark-slide-sun\"\n      icon=\"sun\"\n    >\n    </z-icon>\n  </template>\n</z-lsh>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Enable toggle mode to create a button that switches between light and dark modes.",
+      "id": "02-theme-toggle",
+      "order": 2,
+      "title": "Theme toggle"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Configure multiple independent preference groups beyond light/dark mode using distinct `group` attributes.",
+          "type": "text"
+        },
+        {
+          "code": "<z-lsh group=\"mode\" value=\"light\">\n  <template data-fn=\"template\">\n    <!-- -->\n  </template>\n</z-lsh>\n\n<z-lsh group=\"mode\" value=\"dark\">\n  <template data-fn=\"template\">\n    <!-- -->\n  </template>\n</z-lsh>\n",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "code": "@layer theme {\n  .z-density-compact {\n    --z-interactive-padding-block-multiplier: 0.35;\n    --z-interactive-padding-inline-multiplier: 0.75;\n  }\n  \n  .z-density-comfortable {\n    /* Assumes your default root multipliers are used here */\n  }\n  \n  .z-density-spacious {\n    --z-interactive-padding-block-multiplier: 1;\n    --z-interactive-padding-inline-multiplier: 1.75;\n  }\n}\n",
+          "lang": "css",
+          "type": "snippet"
+        },
+        {
+          "code": "<z-lsh group=\"density\" value=\"z-density-compact\">\n  <template data-fn=\"template\">\n    <!-- -->\n  </template>\n</z-lsh>\n\n<z-lsh group=\"density\" value=\"z-density-comfortable\">\n  <template data-fn=\"template\">\n    <!-- -->\n  </template>\n</z-lsh>\n\n<z-lsh group=\"density\" value=\"z-density-spacious\">\n  <template data-fn=\"template\">\n    <!-- -->\n  </template>\n</z-lsh>\n",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "code": "<!-- Themes -->\n<z-lsh group=\"theme\" value=\"z-theme-blue\">\n  <template data-fn=\"template\">\n    <!-- -->\n  </template>\n</z-lsh>\n<z-lsh group=\"theme\" value=\"z-theme-red\">\n  <template data-fn=\"template\">\n    <!-- -->\n  </template>\n</z-lsh>\n<z-lsh group=\"theme\" value=\"z-theme-green\">\n  <template data-fn=\"template\">\n    <!-- -->\n  </template>\n</z-lsh>\n\n<!-- Font sizes -->\n<z-lsh group=\"font\" value=\"z-font-small\">\n  <template data-fn=\"template\">\n    <!-- -->\n  </template>\n</z-lsh>\n<z-lsh group=\"font\" value=\"z-font-medium\">\n  <template data-fn=\"template\">\n    <!-- -->\n  </template>\n</z-lsh>\n<z-lsh group=\"font\" value=\"z-font-large\">\n  <template data-fn=\"template\">\n    <!-- -->\n  </template>\n</z-lsh>\n\n<!-- Radii -->\n<z-lsh group=\"corners\" value=\"z-radius-sharp\">\n  <template data-fn=\"template\">\n    <!-- -->\n  </template>\n</z-lsh>\n\n<z-lsh group=\"corners\" value=\"z-radius-rounded\">\n  <template data-fn=\"template\">\n    <!-- -->\n  </template>\n</z-lsh>\n\n<z-lsh group=\"corners\" value=\"z-radius-pill\">\n  <template data-fn=\"template\">\n    <!-- -->\n  </template>\n</z-lsh>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Use multiple configuration groups such as mode, density, theme, font, and corners.",
+      "id": "03-configuration-groups",
+      "order": 3,
+      "title": "Configuration groups"
+    },
+    {
+      "blocks": [
+        {
+          "md": "By default, all instances sync when one changes. Use `prevent-autoupdate` to create standalone buttons.",
+          "type": "text"
+        },
+        {
+          "code": "<z-lsh group=\"mode\" value=\"dark\" prevent-autoupdate>\n  <template data-fn=\"template\">\n    <!-- -->\n  </template>\n</z-lsh>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "By default, all instances sync when one changes. Use prevent-autoupdate to create standalone buttons.",
+      "id": "04-prevent-auto-update",
+      "order": 4,
+      "title": "Prevent auto-update"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Listen to events to respond to theme changes.",
+          "type": "text"
+        },
+        {
+          "code": "<z-lsh id=\"theme-toggle\" toggle group=\"mode\" cls=\"z-button z-button-default z-button-sm\">\n  <template data-fn=\"template\">\n    <span>Toggle theme</span>\n  </template>\n</z-lsh>\n\n<script>\n  const toggle = document.getElementById(\"theme-toggle\");\n\n  // Before change (cancelable)\n  toggle.addEventListener(\"z-lsh:before-change\", (e) => {\n    console.log(\"About to change:\", e.detail);\n    // e.preventDefault(); // Cancel the change\n  });\n\n  // After change\n  toggle.addEventListener(\"z-lsh:change\", (e) => {\n    console.log(\"Changed:\", e.detail);\n    // e.detail.group - The configuration group\n    // e.detail.value - The new value\n    // e.detail.previousValue - The old value\n    // e.detail.config - Complete configuration object\n  });\n</script>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Listen to events to respond to theme changes.",
+      "id": "05-programmatic-control",
+      "order": 5,
+      "title": "Programmatic control"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The component stores configuration in localStorage under the key `__Z_THEME__`.",
+          "type": "text"
+        },
+        {
+          "code": "{\n  \"mode\": \"dark\",\n  \"color\": \"z-theme-blue\",\n  \"font\": \"z-font-medium\"\n}\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "The component stores configuration in localStorage under the key __Z_THEME__.",
+      "id": "06-local-storage-structure",
+      "order": 6,
+      "title": "Local storage structure"
+    }
+  ],
   "related": [],
   "schemaVersion": 1,
   "sources": {

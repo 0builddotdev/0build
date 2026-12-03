@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-maximum-tags",
+  "component": "input-tag",
+  "title": "Maximum tags",
+  "description": "Limit the number of tags that can be added with the max-tags attribute. Set to 0 for unlimited (default).",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Limit the number of tags that can be added with the `max-tags` attribute. Set to 0 for unlimited (default)."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

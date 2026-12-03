@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "07-form-and-icons",
+  "component": "form",
+  "title": "Form and icons",
+  "description": "You use an icon from the Icon component inside a form. Add the .z-form-icon class to a <span> element.",
+  "order": 7,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "You use an icon from the Icon component inside a form. Add the `.z-form-icon` class to a `<span>` element."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "code",
+      "file": "code-2.html"
+    }
+  ]
+}

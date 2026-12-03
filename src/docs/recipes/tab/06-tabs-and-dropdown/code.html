@@ -1,0 +1,25 @@
+<z-switcher no-connect>
+  <ul class="z-tab">
+    <li class="z-active"><a href="#">Active</a></li>
+    <li><a href="#">Item</a></li>
+    <li data-switcher-ignore>
+      <a href="#">
+        <span class="mr" style="--mr: 2">More</span>
+        <z-icon icon="chevron-down"></z-icon>
+      </a>
+      <z-drop dropdown>
+        <template data-fn="template">
+          <ul class="z-nav z-dropdown-nav">
+            <li class="z-active"><a href="#">Active</a></li>
+            <li><a href="#">Item</a></li>
+            <li class="z-nav-header">Header</li>
+            <li><a href="#">Item</a></li>
+            <li><a href="#">Item</a></li>
+            <li class="z-nav-divider"></li>
+            <li><a href="#">Item</a></li>
+          </ul>
+        </template>
+      </z-drop>
+    </li>
+  </ul>
+</z-switcher>

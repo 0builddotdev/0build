@@ -1,0 +1,33 @@
+<div class="display-grid grid-cols gap" style="--grid-cols: 2; --gap: 4">
+  <div
+    class="p z-rounded"
+    style="
+      --p: 4;
+      border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+      min-height: 20rem;
+    "
+  >
+    <z-sticky media="sm">
+      <div class="z-card z-card-body">
+        Sticks only on viewports matching the <code>sm</code> breakpoint and wider.
+      </div>
+    </z-sticky>
+  </div>
+
+  <div
+    class="p z-rounded"
+    style="
+      --p: 4;
+      border: 1px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+      min-height: 28rem;
+    "
+  >
+    <z-sticky overflow-flip>
+      <div class="z-card z-card-body space-y" style="--space-y: 3">
+        <strong>Tall Sidebar Panel</strong>
+        <p>With <code>overflow-flip</code>, tall sticky containers scroll through their full height before pinning to the opposite edge.</p>
+        <p class="z-text-muted z-text-sm">Useful for multi-section table-of-contents or filter sidebars taller than short viewports.</p>
+      </div>
+    </z-sticky>
+  </div>
+</div>

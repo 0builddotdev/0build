@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "divider",
+  "title": "Usage",
+  "description": "Use .z-hr on an <hr> element to render a full-width horizontal divider.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `.z-hr` to an `<hr>` element to create a full-width horizontal rule between sections."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

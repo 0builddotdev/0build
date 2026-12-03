@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-marking-specific-dates",
+  "component": "calendar",
+  "title": "Marking specific dates",
+  "description": "To add an indicator to specific dates in the calendar, use the marked-dates attribute. This attribute accepts a comma-separated list of dates.",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To add an indicator to specific dates in the calendar, use the `marked-dates` attribute. This attribute accepts a comma-separated list of dates."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

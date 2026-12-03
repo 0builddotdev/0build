@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-groups",
+  "component": "sortable",
+  "title": "Cross-list groups",
+  "description": "Drag items between two <z-sortable> containers sharing the same group name.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Assign the same `group` attribute to multiple `<z-sortable>` lists to enable dragging and keyboard transfers (<kbd>PageUp</kbd> / <kbd>PageDown</kbd>) between them."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}
