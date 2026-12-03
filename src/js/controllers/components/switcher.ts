@@ -235,8 +235,15 @@ export class Switcher extends Controller {
     this._active = value;
   }
 
+  private isWithinBoundary(el: Element, fromParent: boolean = false): boolean {
+    const start = fromParent ? el.parentElement : el;
+    const boundary = start?.closest('.z-switcher, z-drop') ?? null;
+
+    return Boolean(boundary && this.contains(boundary));
+  }
+
   private isOwnedElement(el: Element): boolean {
-    return this.owns(el) && !el.closest('.z-switcher, z-drop');
+    return this.owns(el) && !this.isWithinBoundary(el);
   }
 
   private resolveTablist(): HTMLElement | null {
@@ -330,7 +337,7 @@ export class Switcher extends Controller {
     }
 
     const innerContainers = Array.from(this.querySelectorAll<HTMLElement>('.z-switcher')).filter(
-      el => this.owns(el),
+      el => this.owns(el) && !this.isWithinBoundary(el, true),
     );
 
     if (innerContainers.length > 0) {
@@ -982,6 +989,24 @@ export class Switcher extends Controller {
 
     if (!trigger) {
       return;
+    }
+
+    const currentTarget = event.currentTarget;
+
+    if (currentTarget === this) {
+      if (!this.isOwnedElement(trigger)) {
+        return;
+      }
+    } else if (currentTarget instanceof HTMLElement) {
+      if (trigger.closest('.z-switcher') !== currentTarget) {
+        return;
+      }
+
+      const closestHost = trigger.closest('z-switcher');
+
+      if (closestHost && closestHost !== this && currentTarget.contains(closestHost)) {
+        return;
+      }
     }
 
     const target = trigger.getAttribute('data-switcher-item');

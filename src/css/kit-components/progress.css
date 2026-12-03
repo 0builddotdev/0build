@@ -26,6 +26,9 @@
     );
 
     vertical-align: baseline;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
     display: block;
     width: 100%;
     border: 0;

@@ -139,7 +139,7 @@
 
 - [Starter Boilerplate (annotated)](https://next.0build.dev/boilerplate.txt): full HTML starter with load order, pack cheat sheet, theme bootstrap, and pinned CDN assets.
 - [Starter Boilerplate (minimal)](https://next.0build.dev/boilerplate-minimal.txt): minimal HTML starter with CSS/JS tags and bootstrap scripts.
-- [Assets Manifest JSON](https://next.0build.dev/registry/assets.json): machine-readable CSS/JS asset manifest pinned to v0.8.9.
+- [Assets Manifest JSON](https://next.0build.dev/registry/assets.json): machine-readable CSS/JS asset manifest pinned to v0.8.10.
 
 ## Guides
 
