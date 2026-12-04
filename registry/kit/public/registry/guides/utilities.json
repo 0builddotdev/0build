@@ -69,7 +69,7 @@
     }
   ],
   "id": "utilities",
-  "order": 7,
+  "order": 9,
   "summary": "Value-driven CSS utilities, bracketed raw values, shorthand syntax, dark mode, opacity mixes, and runtime states.",
   "title": "Utilities"
 }

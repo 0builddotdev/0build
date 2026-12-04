@@ -1297,7 +1297,7 @@
         {
           "code": "<z-select>\n  <select data-fn=\"data-source\" data-reactive hidden>\n    <!-- -->\n  </select>\n</z-select>\n",
           "lang": "html",
-          "type": "code"
+          "type": "snippet"
         }
       ],
       "description": "By default, <z-select> is not reactive. Add data-reactive to its <select data-fn=\"data-source\"> child to observe option changes.",

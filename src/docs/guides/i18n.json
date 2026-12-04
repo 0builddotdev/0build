@@ -2,7 +2,7 @@
   "$schema": "../schema/guide.v1.json",
   "id": "i18n",
   "title": "Translating Components",
-  "order": 2,
+  "order": 4,
   "summary": "Override built-in strings per instance or globally with the i18n attribute and the z-i18n script.",
   "blocks": [
     {

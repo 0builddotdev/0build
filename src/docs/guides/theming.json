@@ -1,0 +1,204 @@
+{
+  "$schema": "../schema/guide.v1.json",
+  "id": "theming",
+  "title": "Theming",
+  "order": 2,
+  "summary": "Semantic color tokens, dark mode, custom palettes, proportional scaling multipliers, global theme utilities, and z-lsh integration.",
+  "blocks": [
+    {
+      "type": "text",
+      "md": "0build uses a simple background and foreground color convention. Each semantic surface pairs a base token with a contrasting `-f` foreground token (and `-o` opacity percentage where applicable):"
+    },
+    {
+      "type": "snippet",
+      "file": "theming/01-convention.html"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "List of variables"
+    },
+    {
+      "type": "text",
+      "md": "The following light-mode tokens are defined in `@layer theme` on `:root` and `:host`. Dark-mode overrides apply automatically under `.dark` (with sidebar overrides scoped under `.aside` and `.dark .aside`):"
+    },
+    {
+      "type": "snippet",
+      "file": "theming/02-variables.css"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Adding new colors"
+    },
+    {
+      "type": "text",
+      "md": "To add app-level colors, define your custom tokens in `@layer theme` for light and dark modes (for example using the `ui-*` prefix, or any naming convention you prefer):"
+    },
+    {
+      "type": "snippet",
+      "file": "theming/03-custom-color.css"
+    },
+    {
+      "type": "text",
+      "md": "You can then reference them with utility classes or inside your own `@layer components` styles:"
+    },
+    {
+      "type": "snippet",
+      "file": "theming/04-custom-color-usage.html"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Custom palette"
+    },
+    {
+      "type": "text",
+      "md": "To create a custom theme palette, pick colors for `--z-primary`, `--z-primary-f` (contrasting foreground), and `--z-focus` (focus ring) for both light and dark modes. You can override any of the other `--z-*` tokens in the same block if needed:"
+    },
+    {
+      "type": "snippet",
+      "file": "theming/05-custom-palette.css"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Setting the default palette"
+    },
+    {
+      "type": "text",
+      "md": "To apply your palette before first paint and avoid a flash of the default theme, update the inline bootstrap script in your `<head>`:"
+    },
+    {
+      "type": "snippet",
+      "file": "theming/06-theme-bootstrap.html"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Controls"
+    },
+    {
+      "type": "text",
+      "md": "Beyond colors, the design API exposes structural tokens to keep sizing consistent across components. Instead of hardcoding static pixel values, components calculate dimensions relative to `--z-global-font-size` and shared multipliers—for example, a button's height multiplies `--z-global-font-size` by `--z-interactive-height-multiplier`."
+    },
+    {
+      "type": "text",
+      "md": "In text-heavy interfaces (such as reading apps or documentation), letting users adjust `--z-global-font-size` scales the interface proportionally without the layout breakage caused by browser zoom:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Buttons scale cleanly:** Interactive elements grow proportionally without cramped labels.",
+        "**Spacing stays balanced:** Block and inline padding adjust automatically from their multipliers.",
+        "**Layouts stay intact:** Components remain aligned without triggering unexpected horizontal overflow."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Radii"
+    },
+    {
+      "type": "table",
+      "columns": ["Variable", "Default Value", "Role"],
+      "rows": [
+        ["`--z-global-radius`", "`0.375rem`", "Primary global border radius for standard components."],
+        ["`--z-global-radius-small`", "`0.125rem`", "Tighter radius for inner, smaller, or compact elements."]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Shadows"
+    },
+    {
+      "type": "table",
+      "columns": ["Variable", "Default Value", "Role"],
+      "rows": [
+        ["`--z-global-shadow`", "`0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)`", "Default layered shadow for standard elevation."],
+        ["`--z-global-shadow-small`", "`0 1px 2px 0 rgb(0 0 0 / 0.05)`", "Subtler shadow intended for flatter elevations."]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Interactives"
+    },
+    {
+      "type": "table",
+      "columns": ["Variable", "Default Value", "Role"],
+      "rows": [
+        ["`--z-interactive-height-multiplier`", "`2.5`", "Scales the overall height of interactive elements."],
+        ["`--z-interactive-padding-block-multiplier`", "`0.5`", "Scales top and bottom padding."],
+        ["`--z-interactive-padding-inline-multiplier`", "`1`", "Scales left and right padding."]
+      ]
+    },
+    {
+      "type": "text",
+      "md": "Multipliers keep interactive components in sync when a few root tokens change, though you are free to leave them as they are or override component tokens directly."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Theme utilities"
+    },
+    {
+      "type": "text",
+      "md": "0build includes component-layer helper classes that map directly to the global tokens."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Layout & Typography"
+    },
+    {
+      "type": "text",
+      "md": "Apply a layout class to `<html>` to adjust the base font size and line height across the page:"
+    },
+    {
+      "type": "table",
+      "columns": ["Class", "CSS Variables Adjusted", "Effect"],
+      "rows": [
+        ["`.z-layout-small`", "`--z-global-font-size`, `--z-global-line-height`, `--z-global-font-size-small`, `--z-global-line-height-small`", "Scales the layout down to a compact size (`0.875rem` base, `0.75rem` small)."],
+        ["`.z-layout-medium`", "`--z-global-font-size`, `--z-global-line-height`, `--z-global-font-size-small`, `--z-global-line-height-small`", "Scales the layout up for a more spacious UI (`1.125rem` base, `1rem` small)."]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Border Radius"
+    },
+    {
+      "type": "table",
+      "columns": ["Class", "Maps To", "Effect"],
+      "rows": [
+        ["`.z-rounded`", "`--z-global-radius`", "Applies the standard global corner radius."],
+        ["`.z-rounded-small`", "`--z-global-radius-small`", "Applies the tighter corner radius."]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Box Shadows"
+    },
+    {
+      "type": "table",
+      "columns": ["Class", "Maps To", "Effect"],
+      "rows": [
+        ["`.z-shadow`", "`--z-global-shadow`", "Applies the standard layered shadow for primary elevation."],
+        ["`.z-shadow-small`", "`--z-global-shadow-small`", "Applies a subtle shadow for flatter elements."]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Theme Toggle (z-lsh) Integration"
+    },
+    {
+      "type": "text",
+      "md": "Use the Theme Toggle (`<z-lsh>`) component to wire light/dark mode switchers, custom theme palettes, layout density toggles, and font or corner presets directly to `localStorage` under `__Z_THEME__`. Each non-`mode` group updates the matching two-segment class prefix on `<html>` (such as `z-theme-*` or `z-layout-*`) and syncs across all toggle instances on the page."
+    }
+  ]
+}

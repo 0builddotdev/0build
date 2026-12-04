@@ -11,8 +11,8 @@
       "md": "By default, all instances sync when one changes. Use `prevent-autoupdate` to create standalone buttons."
     },
     {
-      "type": "code",
-      "file": "code.html"
+      "type": "snippet",
+      "file": "snippet.html"
     }
   ]
 }

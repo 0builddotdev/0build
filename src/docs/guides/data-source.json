@@ -2,7 +2,7 @@
   "$schema": "../schema/guide.v1.json",
   "id": "data-source",
   "title": "The data-source Convention",
-  "order": 4,
+  "order": 6,
   "summary": "Components read options from a hidden select: groups, values, and data-* configuration.",
   "blocks": [
     {

@@ -144,6 +144,8 @@
 ## Guides
 
 - [Guides JSON](https://next.0build.dev/registry/guides.json): structured guide data for tooling and UI.
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)

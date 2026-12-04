@@ -1,0 +1,66 @@
+@layer theme {
+  :root {
+    /* Background */
+    --z-bg: #fff;
+    --z-bg-f: oklch(21% 0.006 285.885);
+
+    /* Card */
+    --z-card: #fff;
+    --z-card-f: oklch(21% 0.006 285.885);
+
+    /* Popover/Dropdown */
+    --z-drop: #fff;
+    --z-drop-f: oklch(21% 0.006 285.885);
+
+    /* Primary */
+    --z-primary: oklch(27.4% 0.006 286.033);
+    --z-primary-f: oklch(98.5% 0 0);
+
+    /* Secondary */
+    --z-secondary: #000;
+    --z-secondary-o: 4%;
+    --z-secondary-f: oklch(21% 0.006 285.885);
+
+    /* Muted */
+    --z-muted: #000;
+    --z-muted-o: 4%;
+    --z-muted-f: oklch(44.2% 0.017 285.786);
+
+    /* Accent */
+    --z-accent: #000;
+    --z-accent-o: 4%;
+    --z-accent-f: oklch(21% 0.006 285.885);
+
+    /* Destructive/Danger */
+    --z-danger: oklch(63.7% 0.237 25.331);
+    --z-danger-f: oklch(50.5% 0.213 27.518);
+
+    /* Info */
+    --z-info: oklch(62.3% 0.214 259.815);
+    --z-info-f: oklch(48.8% 0.243 264.376);
+
+    /* Success */
+    --z-success: oklch(69.6% 0.17 162.48);
+    --z-success-f: oklch(50.8% 0.118 165.612);
+
+    /* Warning */
+    --z-warning: oklch(76.9% 0.188 70.08);
+    --z-warning-f: oklch(55.5% 0.163 48.998);
+
+    /* Border & Input */
+    --z-border: #000;
+    --z-border-o: 10%;
+    --z-input: #000;
+    --z-input-o: 10%;
+
+    /* Focus Ring */
+    --z-focus: oklch(70.5% 0.015 286.067);
+
+    /* Charts */
+    --z-chart-1: oklch(64.6% 0.222 41.116);
+    --z-chart-2: oklch(60% 0.118 184.704);
+    --z-chart-3: oklch(30.2% 0.056 229.695);
+    --z-chart-4: oklch(82.8% 0.189 84.429);
+    --z-chart-5: oklch(76.9% 0.188 70.08);
+  }
+}

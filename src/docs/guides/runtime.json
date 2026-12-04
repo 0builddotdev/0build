@@ -2,7 +2,7 @@
   "$schema": "../schema/guide.v1.json",
   "id": "runtime",
   "title": "Runtime",
-  "order": 8,
+  "order": 10,
   "summary": "How zRuntime scans the DOM, expands shorthands, compiles interactive utilities on demand, and prevents layout shift.",
   "blocks": [
     {

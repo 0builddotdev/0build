@@ -88,7 +88,7 @@ Wrap `.z-slider-items` in `.z-slider-container` with negative margin and slide p
 
 ```html
 <z-slider>
-  <div class="z-position-relative" style="margin-inline: 2rem">
+  <div class="z-position-relative" style="margin-inline: 3rem">
     <div class="z-slider-container">
       <div class="z-slider-items ml" style="--ml: -4">
         <div
@@ -125,7 +125,7 @@ Wrap `.z-slider-items` in `.z-slider-container` with negative margin and slide p
     </div>
 
     <a
-      class="z-slidenav z-position-center-left-out"
+      class="z-slidenav z-position-center-left-out z-position-small"
       href="#"
       data-slider-item="previous"
       aria-label="Previous slide"
@@ -135,7 +135,7 @@ Wrap `.z-slider-items` in `.z-slider-container` with negative margin and slide p
       </svg>
     </a>
     <a
-      class="z-slidenav z-position-center-right-out"
+      class="z-slidenav z-position-center-right-out z-position-small"
       href="#"
       data-slider-item="next"
       aria-label="Next slide"
@@ -405,6 +405,8 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)

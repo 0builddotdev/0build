@@ -1,0 +1,5 @@
+@layer components {
+  .checkout-summary {
+    padding: 1rem;
+  }
+}

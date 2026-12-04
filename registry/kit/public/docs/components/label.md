@@ -79,6 +79,8 @@ You can use CSS variables to customize this component in any way you prefer.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)

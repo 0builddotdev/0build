@@ -11,8 +11,8 @@
       "md": "By default, `<z-select>` is not reactive. Add `data-reactive` to `<select data-fn=\"data-source\">` to watch option updates with `MutationObserver`."
     },
     {
-      "type": "code",
-      "file": "code.html"
+      "type": "snippet",
+      "file": "snippet.html"
     }
   ]
 }

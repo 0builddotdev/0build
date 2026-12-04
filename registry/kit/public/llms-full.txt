@@ -130,25 +130,61 @@ Add `multiple` and `active="0, 2"` to open several items at once, and bind butto
 Wrap `<ul class="z-nav z-nav-default">` with `<z-accordion>` to make `.z-parent` items expand and collapse their `.z-nav-sub` lists.
 
 ```html
-<z-accordion multiple>
-  <ul class="z-nav z-nav-default" style="max-width: 16rem">
-    <li class="z-parent z-open">
-      <a href="#getting-started">Getting Started</a>
-      <ul class="z-nav-sub">
-        <li class="z-active"><a href="#install">Installation</a></li>
-        <li><a href="#tokens">Design Tokens</a></li>
-      </ul>
-    </li>
-    <li class="z-parent">
-      <button type="button">Components</button>
-      <ul class="z-nav-sub" hidden>
-        <li><a href="#dialog">Dialog</a></li>
-        <li><a href="#drawer">Drawer</a></li>
-        <li><a href="#accordion">Accordion</a></li>
-      </ul>
-    </li>
-  </ul>
-</z-accordion>
+<div class="max-w-sm">
+  <z-accordion multiple>
+    <ul class="z-nav z-nav-default">
+      <li class="z-parent z-open">
+        <a href="#getting-started">
+          Getting Started
+          <span class="z-nav-parent-icon">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        </a>
+        <ul class="z-nav-sub">
+          <li class="z-active"><a href="#install">Installation</a></li>
+          <li><a href="#tokens">Design Tokens</a></li>
+        </ul>
+      </li>
+      <li class="z-parent">
+        <a href="#components">
+          Components
+          <span class="z-nav-parent-icon">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        </a>
+        <ul class="z-nav-sub" hidden>
+          <li><a href="#dialog">Dialog</a></li>
+          <li><a href="#drawer">Drawer</a></li>
+          <li><a href="#accordion">Accordion</a></li>
+        </ul>
+      </li>
+    </ul>
+  </z-accordion>
+</div>
 ```
 
 ## Attributes
@@ -257,6 +293,8 @@ Default `cls` target: `open`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -558,6 +596,8 @@ Combine `.z-button` with a spinning icon or inline SVG using `.animate-spin` to 
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -1055,6 +1095,8 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -1555,6 +1597,8 @@ Default `cls` target: `dialog`. Default `stl` target: `dialog`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -1843,6 +1887,8 @@ Stack multiple avatars together to represent a group or team. Use flex utilities
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -1933,6 +1979,8 @@ You can use CSS variables to customize this component in any way you prefer.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -1994,6 +2042,8 @@ The Breadcrumb component consists of links, which are aligned side by side and s
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -2185,6 +2235,8 @@ You can also divide a card into header and footer — around the default body. J
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -2278,6 +2330,8 @@ You can use CSS variables to customize this component in any way you prefer.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -2356,6 +2410,8 @@ Add `.z-divider-vertical` to draw a vertical divider (`100px` tall by default).
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -2461,6 +2517,8 @@ To use an anchor as a parent element and apply the link style on one of its chil
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -2620,6 +2678,8 @@ Add zebra-striping to a list using the `.z-list-striped` class.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -2694,6 +2754,8 @@ To apply this component, add the `.z-progress` class to a `<progress>` element.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -3295,6 +3357,8 @@ To optimize the display of table cells and their specific content, you can add o
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -3608,6 +3672,8 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -3838,6 +3904,8 @@ Combine `.z-tab` with `<z-drop dropdown>` to trigger a dropdown menu from a tab 
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -4108,6 +4176,8 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -4335,6 +4405,8 @@ Default `cls` target: `default`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -5035,6 +5107,8 @@ Toggle field pairs labels, descriptions, and controls inside clickable bordered 
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -5244,6 +5318,8 @@ Add a color modifier class such as `.z-alert-danger`, `.z-alert-warning`, `.z-al
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -5532,6 +5608,8 @@ Use `zToast.promise()` to show a loading toast immediately and transition in pla
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -5705,6 +5783,8 @@ Pass the `delay` option in milliseconds inside `data-tooltip` to wait before sho
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -6058,6 +6138,8 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -6164,7 +6246,7 @@ Wrap `.z-slider-items` in `.z-slider-container` with negative margin and slide p
 
 ```html
 <z-slider>
-  <div class="z-position-relative" style="margin-inline: 2rem">
+  <div class="z-position-relative" style="margin-inline: 3rem">
     <div class="z-slider-container">
       <div class="z-slider-items ml" style="--ml: -4">
         <div
@@ -6201,7 +6283,7 @@ Wrap `.z-slider-items` in `.z-slider-container` with negative margin and slide p
     </div>
 
     <a
-      class="z-slidenav z-position-center-left-out"
+      class="z-slidenav z-position-center-left-out z-position-small"
       href="#"
       data-slider-item="previous"
       aria-label="Previous slide"
@@ -6211,7 +6293,7 @@ Wrap `.z-slider-items` in `.z-slider-container` with negative margin and slide p
       </svg>
     </a>
     <a
-      class="z-slidenav z-position-center-right-out"
+      class="z-slidenav z-position-center-right-out z-position-small"
       href="#"
       data-slider-item="next"
       aria-label="Next slide"
@@ -6481,6 +6563,8 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -6874,6 +6958,8 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -7121,6 +7207,8 @@ Default `cls` target: `custom`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -7599,6 +7687,8 @@ Default `cls` target: `dialog`. Default `stl` target: `dialog`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -8083,6 +8173,8 @@ Default `cls` target: `drawer`. Default `stl` target: `drawer`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -8483,6 +8575,8 @@ Default `cls` target: `drop`. Default `stl` target: `drop`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -9055,6 +9149,8 @@ Default `cls` target: `overlay`. Default `stl` target: `overlay`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -9870,6 +9966,8 @@ Default `cls` target: `button`. Default `stl` target: `button`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -10295,6 +10393,8 @@ Default `cls` target: `wrapper`. Default `stl` target: `wrapper`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -10592,6 +10692,8 @@ Default `cls` target: `wrapper`. Default `stl` target: `wrapper`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -10914,6 +11016,8 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -11263,6 +11367,8 @@ Default `cls` target: `button`. Default `stl` target: `button`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -11556,6 +11662,8 @@ Default `cls` target: `container`. Default `stl` target: `container`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -11743,6 +11851,8 @@ Default `cls` target: `svg`. Default `stl` target: `svg`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -12192,6 +12302,8 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -12959,6 +13071,8 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -13338,6 +13452,8 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -13786,6 +13902,8 @@ Default `cls` target: `button`. Default `stl` target: `button`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -14435,6 +14553,8 @@ Place a `.z-nav` inside a `<z-drawer>` panel with no extra drawer-specific nav m
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -14522,6 +14642,8 @@ The dotnav can also be displayed vertically. Just add the `.z-dotnav-vertical` m
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -14682,6 +14804,8 @@ Combine `.z-slidenav` with `.z-position-*` utilities inside a positioned contain
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -14837,6 +14961,8 @@ To position the thumbnav on top of an element or the Slideshow component for exa
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -15290,6 +15416,8 @@ The Pagination component utilizes flexbox, so navigations can easily be aligned 
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -15565,6 +15693,8 @@ Add the `.z-comment-list` class to a `<ul>` element to create a list of comments
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -15654,6 +15784,8 @@ Combine `.z-tag` with a semantic color modifier to distinguish categories or sta
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -15668,6 +15800,298 @@ Combine `.z-tag` with a semantic color modifier to distinguish categories or sta
 
 - [Tag Input](https://next.0build.dev/docs/components/input-tag.md)
 - [Badge](https://next.0build.dev/docs/components/badge.md)
+
+---
+
+# Introduction
+
+> What 0build is, how the kit and utility layers fit together, and the cascade conventions for customizing components.
+
+0build is a full-fledged, opinionated, and highly customizable frontend design system. Born from real-world necessity, it builds on top of foundational web standards—no overengineering, no hype, and no reinventing the wheel. Approaches that worked a decade ago and will still work a decade from now.
+
+## Kit
+
+0build ships a cohesive UI kit alongside its styling primitives:
+
+- **CSS components:** Semantic `.z-*` components (cards, buttons, badges, alerts, tables, forms, and navigation) styled through `--z-*` custom properties.
+- **Interactive Web Components:** Modular `<z-*>` elements delivered via `core`, `essentials`, and opt-in packs with zero required build step.
+- **Value-driven utilities and `zRuntime`:** Compact CSS utilities backed by custom properties plus an optional client-side runtime for shorthands and interactive states.
+
+## Utilities
+
+Plain CSS and semantic classes come first (for example, `.z-card` or `.z-button-primary`). Write them in a stylesheet the normal way.
+
+Utilities are here as an escape hatch and helper—useful for a one-off spacing tweak or a fast prototype—not as the default way to build every page. They are included because modern frontend workflows rely on utility helpers when moving quickly.
+
+AI-assisted coding has made writing and maintaining stylesheets dramatically faster than it was a decade ago. Use vanilla CSS on top of the existing design API so the framework works for you instead of getting in your way.
+
+> **Tip:** **The Golden Rule:** Reach for plain CSS when a named class is the clearer choice. Reach for utilities when speed or a genuinely one-off case matters more than pristine clarity.
+
+### Let utilities win
+
+0build orders the cascade with explicit CSS layers:
+
+```css
+@layer theme, base, components, styles, utilities;
+```
+
+Component and named classes belong in the lower `@layer components` layer. Keep them intentionally weak so they can be overridden naturally by value-driven styles (`@layer styles`) and utility classes (`@layer utilities`).
+
+Putting components or named classes in a higher layer—or outside `@layer` altogether—makes them hard to override and leads to selector escalation, `!important`, and unnecessary workarounds. Keep them lower in the hierarchy and let the cascade work for you:
+
+```css
+@layer components {
+  .checkout-summary {
+    padding: 1rem;
+  }
+}
+```
+
+```html
+<!-- sm:p and display-flex classes are provided for you. -->
+<aside class="checkout-summary sm:p display-flex" style="--sm-p: 4">...</aside>
+```
+
+The same rule applies when extending built-in components. Place your custom variants inside `@layer components` and override the component's `--z-*` custom properties. As a convention, you can reserve `z-*` (`.z-*`, `--z-*`) for the framework and prefix app-level classes and tokens with `ui-*` (`.ui-*`, `--ui-*`)—or use any naming prefix your project prefers:
+
+```css
+@layer components {
+  .ui-badge-brand {
+    --z-badge-bg: var(--ui-brand);
+    --z-badge-color: var(--ui-brand-f);
+  }
+}
+```
+
+```html
+<div class="z-badge ui-badge-brand">New</div>
+
+<!-- Utilities still win when you need a one-off tweak -->
+<div class="z-badge ui-badge-brand px" style="--px: 3">Beta</div>
+```
+
+Use unlayered styles—the highest level of the cascade—only as a last resort when customizing third-party libraries whose CSS you do not control, such as ApexCharts.
+
+---
+
+# Theming
+
+> Semantic color tokens, dark mode, custom palettes, proportional scaling multipliers, global theme utilities, and z-lsh integration.
+
+0build uses a simple background and foreground color convention. Each semantic surface pairs a base token with a contrasting `-f` foreground token (and `-o` opacity percentage where applicable):
+
+```html
+<div class="bg color" style="--bg: var(--z-primary); --color: var(--z-primary-f)"></div>
+```
+
+## List of variables
+
+The following light-mode tokens are defined in `@layer theme` on `:root` and `:host`. Dark-mode overrides apply automatically under `.dark` (with sidebar overrides scoped under `.aside` and `.dark .aside`):
+
+```css
+@layer theme {
+  :root {
+    /* Background */
+    --z-bg: #fff;
+    --z-bg-f: oklch(21% 0.006 285.885);
+
+    /* Card */
+    --z-card: #fff;
+    --z-card-f: oklch(21% 0.006 285.885);
+
+    /* Popover/Dropdown */
+    --z-drop: #fff;
+    --z-drop-f: oklch(21% 0.006 285.885);
+
+    /* Primary */
+    --z-primary: oklch(27.4% 0.006 286.033);
+    --z-primary-f: oklch(98.5% 0 0);
+
+    /* Secondary */
+    --z-secondary: #000;
+    --z-secondary-o: 4%;
+    --z-secondary-f: oklch(21% 0.006 285.885);
+
+    /* Muted */
+    --z-muted: #000;
+    --z-muted-o: 4%;
+    --z-muted-f: oklch(44.2% 0.017 285.786);
+
+    /* Accent */
+    --z-accent: #000;
+    --z-accent-o: 4%;
+    --z-accent-f: oklch(21% 0.006 285.885);
+
+    /* Destructive/Danger */
+    --z-danger: oklch(63.7% 0.237 25.331);
+    --z-danger-f: oklch(50.5% 0.213 27.518);
+
+    /* Info */
+    --z-info: oklch(62.3% 0.214 259.815);
+    --z-info-f: oklch(48.8% 0.243 264.376);
+
+    /* Success */
+    --z-success: oklch(69.6% 0.17 162.48);
+    --z-success-f: oklch(50.8% 0.118 165.612);
+
+    /* Warning */
+    --z-warning: oklch(76.9% 0.188 70.08);
+    --z-warning-f: oklch(55.5% 0.163 48.998);
+
+    /* Border & Input */
+    --z-border: #000;
+    --z-border-o: 10%;
+    --z-input: #000;
+    --z-input-o: 10%;
+
+    /* Focus Ring */
+    --z-focus: oklch(70.5% 0.015 286.067);
+
+    /* Charts */
+    --z-chart-1: oklch(64.6% 0.222 41.116);
+    --z-chart-2: oklch(60% 0.118 184.704);
+    --z-chart-3: oklch(30.2% 0.056 229.695);
+    --z-chart-4: oklch(82.8% 0.189 84.429);
+    --z-chart-5: oklch(76.9% 0.188 70.08);
+  }
+}
+```
+
+## Adding new colors
+
+To add app-level colors, define your custom tokens in `@layer theme` for light and dark modes (for example using the `ui-*` prefix, or any naming convention you prefer):
+
+```css
+@layer theme {
+  :root {
+    --ui-brand: oklch(54.6% 0.245 262.881);
+    --ui-brand-f: oklch(98.5% 0 0);
+  }
+
+  .dark {
+    --ui-brand: oklch(62.3% 0.214 259.815);
+    --ui-brand-f: oklch(98.5% 0 0);
+  }
+}
+```
+
+You can then reference them with utility classes or inside your own `@layer components` styles:
+
+```html
+<div class="bg color" style="--bg: var(--ui-brand); --color: var(--ui-brand-f)"></div>
+```
+
+## Custom palette
+
+To create a custom theme palette, pick colors for `--z-primary`, `--z-primary-f` (contrasting foreground), and `--z-focus` (focus ring) for both light and dark modes. You can override any of the other `--z-*` tokens in the same block if needed:
+
+```css
+@layer theme {
+  .z-theme-emerald {
+    --z-primary: oklch(59.6% 0.145 163.225);
+    --z-primary-f: oklch(98.5% 0 0);
+    --z-focus: oklch(69.6% 0.17 162.48);
+  }
+
+  .dark.z-theme-emerald {
+    --z-primary: oklch(69.6% 0.17 162.48);
+    --z-primary-f: oklch(14.1% 0.005 285.823);
+    --z-focus: oklch(59.6% 0.145 163.225);
+  }
+}
+```
+
+## Setting the default palette
+
+To apply your palette before first paint and avoid a flash of the default theme, update the inline bootstrap script in your `<head>`:
+
+```html
+<script>
+  const htmlElement = document.documentElement;
+
+  const __Z_THEME__ = JSON.parse(
+    localStorage.getItem('__Z_THEME__') || '{}',
+  );
+
+  if (
+    __Z_THEME__.mode === 'dark' ||
+    (!__Z_THEME__.mode &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches)
+  ) {
+    htmlElement.classList.add('dark');
+  } else {
+    htmlElement.classList.remove('dark');
+  }
+
+  htmlElement.classList.add(__Z_THEME__.theme || 'z-theme-emerald');
+  htmlElement.classList.add(__Z_THEME__.layout || 'z-layout-small');
+</script>
+```
+
+## Controls
+
+Beyond colors, the design API exposes structural tokens to keep sizing consistent across components. Instead of hardcoding static pixel values, components calculate dimensions relative to `--z-global-font-size` and shared multipliers—for example, a button's height multiplies `--z-global-font-size` by `--z-interactive-height-multiplier`.
+
+In text-heavy interfaces (such as reading apps or documentation), letting users adjust `--z-global-font-size` scales the interface proportionally without the layout breakage caused by browser zoom:
+
+- **Buttons scale cleanly:** Interactive elements grow proportionally without cramped labels.
+- **Spacing stays balanced:** Block and inline padding adjust automatically from their multipliers.
+- **Layouts stay intact:** Components remain aligned without triggering unexpected horizontal overflow.
+
+### Radii
+
+| Variable | Default Value | Role |
+| --- | --- | --- |
+| `--z-global-radius` | `0.375rem` | Primary global border radius for standard components. |
+| `--z-global-radius-small` | `0.125rem` | Tighter radius for inner, smaller, or compact elements. |
+
+### Shadows
+
+| Variable | Default Value | Role |
+| --- | --- | --- |
+| `--z-global-shadow` | `0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)` | Default layered shadow for standard elevation. |
+| `--z-global-shadow-small` | `0 1px 2px 0 rgb(0 0 0 / 0.05)` | Subtler shadow intended for flatter elevations. |
+
+### Interactives
+
+| Variable | Default Value | Role |
+| --- | --- | --- |
+| `--z-interactive-height-multiplier` | `2.5` | Scales the overall height of interactive elements. |
+| `--z-interactive-padding-block-multiplier` | `0.5` | Scales top and bottom padding. |
+| `--z-interactive-padding-inline-multiplier` | `1` | Scales left and right padding. |
+
+Multipliers keep interactive components in sync when a few root tokens change, though you are free to leave them as they are or override component tokens directly.
+
+## Theme utilities
+
+0build includes component-layer helper classes that map directly to the global tokens.
+
+### Layout & Typography
+
+Apply a layout class to `<html>` to adjust the base font size and line height across the page:
+
+| Class | CSS Variables Adjusted | Effect |
+| --- | --- | --- |
+| `.z-layout-small` | `--z-global-font-size`, `--z-global-line-height`, `--z-global-font-size-small`, `--z-global-line-height-small` | Scales the layout down to a compact size (`0.875rem` base, `0.75rem` small). |
+| `.z-layout-medium` | `--z-global-font-size`, `--z-global-line-height`, `--z-global-font-size-small`, `--z-global-line-height-small` | Scales the layout up for a more spacious UI (`1.125rem` base, `1rem` small). |
+
+### Border Radius
+
+| Class | Maps To | Effect |
+| --- | --- | --- |
+| `.z-rounded` | `--z-global-radius` | Applies the standard global corner radius. |
+| `.z-rounded-small` | `--z-global-radius-small` | Applies the tighter corner radius. |
+
+### Box Shadows
+
+| Class | Maps To | Effect |
+| --- | --- | --- |
+| `.z-shadow` | `--z-global-shadow` | Applies the standard layered shadow for primary elevation. |
+| `.z-shadow-small` | `--z-global-shadow-small` | Applies a subtle shadow for flatter elements. |
+
+## Theme Toggle (z-lsh) Integration
+
+Use the Theme Toggle (`<z-lsh>`) component to wire light/dark mode switchers, custom theme palettes, layout density toggles, and font or corner presets directly to `localStorage` under `__Z_THEME__`. Each non-`mode` group updates the matching two-segment class prefix on `<html>` (such as `z-theme-*` or `z-layout-*`) and syncs across all toggle instances on the page.
 
 ---
 

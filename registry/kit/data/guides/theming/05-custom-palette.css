@@ -1,0 +1,13 @@
+@layer theme {
+  .z-theme-emerald {
+    --z-primary: oklch(59.6% 0.145 163.225);
+    --z-primary-f: oklch(98.5% 0 0);
+    --z-focus: oklch(69.6% 0.17 162.48);
+  }
+
+  .dark.z-theme-emerald {
+    --z-primary: oklch(69.6% 0.17 162.48);
+    --z-primary-f: oklch(14.1% 0.005 285.823);
+    --z-focus: oklch(59.6% 0.145 163.225);
+  }
+}

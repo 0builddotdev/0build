@@ -1,0 +1,6 @@
+@layer components {
+  .ui-badge-brand {
+    --z-badge-bg: var(--ui-brand);
+    --z-badge-color: var(--ui-brand-f);
+  }
+}

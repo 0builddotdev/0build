@@ -2,7 +2,7 @@
   "$schema": "../schema/guide.v1.json",
   "id": "gradients",
   "title": "Gradients",
-  "order": 9,
+  "order": 11,
   "summary": "Linear, radial, and conic CSS gradients using 0build gradient utilities, custom properties, and color stops.",
   "blocks": [
     {

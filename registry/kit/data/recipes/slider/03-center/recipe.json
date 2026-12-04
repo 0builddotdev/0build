@@ -12,7 +12,8 @@
     },
     {
       "type": "code",
-      "file": "code.html"
+      "file": "code.html",
+      "preview": "preview.html"
     }
   ]
 }

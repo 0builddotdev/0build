@@ -25,7 +25,7 @@
     }
   ],
   "id": "icons",
-  "order": 3,
+  "order": 5,
   "summary": "How $icons resolves keys through page-level and instance-level repositories before built-ins.",
   "title": "Icon Resolution"
 }

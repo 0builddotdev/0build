@@ -2,7 +2,7 @@
   "$schema": "../schema/guide.v1.json",
   "id": "dialogs",
   "title": "Dialog Behavior",
-  "order": 6,
+  "order": 8,
   "summary": "Shared attributes and focus/Esc behavior inherited by every dialog-based component.",
   "blocks": [
     {

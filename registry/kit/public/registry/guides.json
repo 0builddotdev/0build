@@ -4,6 +4,393 @@
     {
       "blocks": [
         {
+          "md": "0build is a full-fledged, opinionated, and highly customizable frontend design system. Born from real-world necessity, it builds on top of foundational web standards—no overengineering, no hype, and no reinventing the wheel. Approaches that worked a decade ago and will still work a decade from now.",
+          "type": "text"
+        },
+        {
+          "level": 2,
+          "text": "Kit",
+          "type": "heading"
+        },
+        {
+          "md": "0build ships a cohesive UI kit alongside its styling primitives:",
+          "type": "text"
+        },
+        {
+          "items": [
+            "**CSS components:** Semantic `.z-*` components (cards, buttons, badges, alerts, tables, forms, and navigation) styled through `--z-*` custom properties.",
+            "**Interactive Web Components:** Modular `<z-*>` elements delivered via `core`, `essentials`, and opt-in packs with zero required build step.",
+            "**Value-driven utilities and `zRuntime`:** Compact CSS utilities backed by custom properties plus an optional client-side runtime for shorthands and interactive states."
+          ],
+          "ordered": false,
+          "type": "list"
+        },
+        {
+          "level": 2,
+          "text": "Utilities",
+          "type": "heading"
+        },
+        {
+          "md": "Plain CSS and semantic classes come first (for example, `.z-card` or `.z-button-primary`). Write them in a stylesheet the normal way.",
+          "type": "text"
+        },
+        {
+          "md": "Utilities are here as an escape hatch and helper—useful for a one-off spacing tweak or a fast prototype—not as the default way to build every page. They are included because modern frontend workflows rely on utility helpers when moving quickly.",
+          "type": "text"
+        },
+        {
+          "md": "AI-assisted coding has made writing and maintaining stylesheets dramatically faster than it was a decade ago. Use vanilla CSS on top of the existing design API so the framework works for you instead of getting in your way.",
+          "type": "text"
+        },
+        {
+          "md": "**The Golden Rule:** Reach for plain CSS when a named class is the clearer choice. Reach for utilities when speed or a genuinely one-off case matters more than pristine clarity.",
+          "type": "note",
+          "variant": "tip"
+        },
+        {
+          "level": 3,
+          "text": "Let utilities win",
+          "type": "heading"
+        },
+        {
+          "md": "0build orders the cascade with explicit CSS layers:",
+          "type": "text"
+        },
+        {
+          "code": "@layer theme, base, components, styles, utilities;\n",
+          "lang": "css",
+          "type": "snippet"
+        },
+        {
+          "md": "Component and named classes belong in the lower `@layer components` layer. Keep them intentionally weak so they can be overridden naturally by value-driven styles (`@layer styles`) and utility classes (`@layer utilities`).",
+          "type": "text"
+        },
+        {
+          "md": "Putting components or named classes in a higher layer—or outside `@layer` altogether—makes them hard to override and leads to selector escalation, `!important`, and unnecessary workarounds. Keep them lower in the hierarchy and let the cascade work for you:",
+          "type": "text"
+        },
+        {
+          "code": "@layer components {\n  .checkout-summary {\n    padding: 1rem;\n  }\n}\n",
+          "lang": "css",
+          "type": "snippet"
+        },
+        {
+          "code": "<!-- sm:p and display-flex classes are provided for you. -->\n<aside class=\"checkout-summary sm:p display-flex\" style=\"--sm-p: 4\">...</aside>\n",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "md": "The same rule applies when extending built-in components. Place your custom variants inside `@layer components` and override the component's `--z-*` custom properties. As a convention, you can reserve `z-*` (`.z-*`, `--z-*`) for the framework and prefix app-level classes and tokens with `ui-*` (`.ui-*`, `--ui-*`)—or use any naming prefix your project prefers:",
+          "type": "text"
+        },
+        {
+          "code": "@layer components {\n  .ui-badge-brand {\n    --z-badge-bg: var(--ui-brand);\n    --z-badge-color: var(--ui-brand-f);\n  }\n}\n",
+          "lang": "css",
+          "type": "snippet"
+        },
+        {
+          "code": "<div class=\"z-badge ui-badge-brand\">New</div>\n\n<!-- Utilities still win when you need a one-off tweak -->\n<div class=\"z-badge ui-badge-brand px\" style=\"--px: 3\">Beta</div>\n",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "md": "Use unlayered styles—the highest level of the cascade—only as a last resort when customizing third-party libraries whose CSS you do not control, such as ApexCharts.",
+          "type": "text"
+        }
+      ],
+      "id": "introduction",
+      "order": 1,
+      "summary": "What 0build is, how the kit and utility layers fit together, and the cascade conventions for customizing components.",
+      "title": "Introduction"
+    },
+    {
+      "blocks": [
+        {
+          "md": "0build uses a simple background and foreground color convention. Each semantic surface pairs a base token with a contrasting `-f` foreground token (and `-o` opacity percentage where applicable):",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"bg color\" style=\"--bg: var(--z-primary); --color: var(--z-primary-f)\"></div>\n",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "level": 2,
+          "text": "List of variables",
+          "type": "heading"
+        },
+        {
+          "md": "The following light-mode tokens are defined in `@layer theme` on `:root` and `:host`. Dark-mode overrides apply automatically under `.dark` (with sidebar overrides scoped under `.aside` and `.dark .aside`):",
+          "type": "text"
+        },
+        {
+          "code": "@layer theme {\n  :root {\n    /* Background */\n    --z-bg: #fff;\n    --z-bg-f: oklch(21% 0.006 285.885);\n\n    /* Card */\n    --z-card: #fff;\n    --z-card-f: oklch(21% 0.006 285.885);\n\n    /* Popover/Dropdown */\n    --z-drop: #fff;\n    --z-drop-f: oklch(21% 0.006 285.885);\n\n    /* Primary */\n    --z-primary: oklch(27.4% 0.006 286.033);\n    --z-primary-f: oklch(98.5% 0 0);\n\n    /* Secondary */\n    --z-secondary: #000;\n    --z-secondary-o: 4%;\n    --z-secondary-f: oklch(21% 0.006 285.885);\n\n    /* Muted */\n    --z-muted: #000;\n    --z-muted-o: 4%;\n    --z-muted-f: oklch(44.2% 0.017 285.786);\n\n    /* Accent */\n    --z-accent: #000;\n    --z-accent-o: 4%;\n    --z-accent-f: oklch(21% 0.006 285.885);\n\n    /* Destructive/Danger */\n    --z-danger: oklch(63.7% 0.237 25.331);\n    --z-danger-f: oklch(50.5% 0.213 27.518);\n\n    /* Info */\n    --z-info: oklch(62.3% 0.214 259.815);\n    --z-info-f: oklch(48.8% 0.243 264.376);\n\n    /* Success */\n    --z-success: oklch(69.6% 0.17 162.48);\n    --z-success-f: oklch(50.8% 0.118 165.612);\n\n    /* Warning */\n    --z-warning: oklch(76.9% 0.188 70.08);\n    --z-warning-f: oklch(55.5% 0.163 48.998);\n\n    /* Border & Input */\n    --z-border: #000;\n    --z-border-o: 10%;\n    --z-input: #000;\n    --z-input-o: 10%;\n\n    /* Focus Ring */\n    --z-focus: oklch(70.5% 0.015 286.067);\n\n    /* Charts */\n    --z-chart-1: oklch(64.6% 0.222 41.116);\n    --z-chart-2: oklch(60% 0.118 184.704);\n    --z-chart-3: oklch(30.2% 0.056 229.695);\n    --z-chart-4: oklch(82.8% 0.189 84.429);\n    --z-chart-5: oklch(76.9% 0.188 70.08);\n  }\n}\n",
+          "lang": "css",
+          "type": "snippet"
+        },
+        {
+          "level": 2,
+          "text": "Adding new colors",
+          "type": "heading"
+        },
+        {
+          "md": "To add app-level colors, define your custom tokens in `@layer theme` for light and dark modes (for example using the `ui-*` prefix, or any naming convention you prefer):",
+          "type": "text"
+        },
+        {
+          "code": "@layer theme {\n  :root {\n    --ui-brand: oklch(54.6% 0.245 262.881);\n    --ui-brand-f: oklch(98.5% 0 0);\n  }\n\n  .dark {\n    --ui-brand: oklch(62.3% 0.214 259.815);\n    --ui-brand-f: oklch(98.5% 0 0);\n  }\n}\n",
+          "lang": "css",
+          "type": "snippet"
+        },
+        {
+          "md": "You can then reference them with utility classes or inside your own `@layer components` styles:",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"bg color\" style=\"--bg: var(--ui-brand); --color: var(--ui-brand-f)\"></div>\n",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "level": 2,
+          "text": "Custom palette",
+          "type": "heading"
+        },
+        {
+          "md": "To create a custom theme palette, pick colors for `--z-primary`, `--z-primary-f` (contrasting foreground), and `--z-focus` (focus ring) for both light and dark modes. You can override any of the other `--z-*` tokens in the same block if needed:",
+          "type": "text"
+        },
+        {
+          "code": "@layer theme {\n  .z-theme-emerald {\n    --z-primary: oklch(59.6% 0.145 163.225);\n    --z-primary-f: oklch(98.5% 0 0);\n    --z-focus: oklch(69.6% 0.17 162.48);\n  }\n\n  .dark.z-theme-emerald {\n    --z-primary: oklch(69.6% 0.17 162.48);\n    --z-primary-f: oklch(14.1% 0.005 285.823);\n    --z-focus: oklch(59.6% 0.145 163.225);\n  }\n}\n",
+          "lang": "css",
+          "type": "snippet"
+        },
+        {
+          "level": 2,
+          "text": "Setting the default palette",
+          "type": "heading"
+        },
+        {
+          "md": "To apply your palette before first paint and avoid a flash of the default theme, update the inline bootstrap script in your `<head>`:",
+          "type": "text"
+        },
+        {
+          "code": "<script>\n  const htmlElement = document.documentElement;\n\n  const __Z_THEME__ = JSON.parse(\n    localStorage.getItem('__Z_THEME__') || '{}',\n  );\n\n  if (\n    __Z_THEME__.mode === 'dark' ||\n    (!__Z_THEME__.mode &&\n      window.matchMedia('(prefers-color-scheme: dark)').matches)\n  ) {\n    htmlElement.classList.add('dark');\n  } else {\n    htmlElement.classList.remove('dark');\n  }\n\n  htmlElement.classList.add(__Z_THEME__.theme || 'z-theme-emerald');\n  htmlElement.classList.add(__Z_THEME__.layout || 'z-layout-small');\n</script>\n",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "level": 2,
+          "text": "Controls",
+          "type": "heading"
+        },
+        {
+          "md": "Beyond colors, the design API exposes structural tokens to keep sizing consistent across components. Instead of hardcoding static pixel values, components calculate dimensions relative to `--z-global-font-size` and shared multipliers—for example, a button's height multiplies `--z-global-font-size` by `--z-interactive-height-multiplier`.",
+          "type": "text"
+        },
+        {
+          "md": "In text-heavy interfaces (such as reading apps or documentation), letting users adjust `--z-global-font-size` scales the interface proportionally without the layout breakage caused by browser zoom:",
+          "type": "text"
+        },
+        {
+          "items": [
+            "**Buttons scale cleanly:** Interactive elements grow proportionally without cramped labels.",
+            "**Spacing stays balanced:** Block and inline padding adjust automatically from their multipliers.",
+            "**Layouts stay intact:** Components remain aligned without triggering unexpected horizontal overflow."
+          ],
+          "ordered": false,
+          "type": "list"
+        },
+        {
+          "level": 3,
+          "text": "Radii",
+          "type": "heading"
+        },
+        {
+          "columns": [
+            "Variable",
+            "Default Value",
+            "Role"
+          ],
+          "rows": [
+            [
+              "`--z-global-radius`",
+              "`0.375rem`",
+              "Primary global border radius for standard components."
+            ],
+            [
+              "`--z-global-radius-small`",
+              "`0.125rem`",
+              "Tighter radius for inner, smaller, or compact elements."
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "level": 3,
+          "text": "Shadows",
+          "type": "heading"
+        },
+        {
+          "columns": [
+            "Variable",
+            "Default Value",
+            "Role"
+          ],
+          "rows": [
+            [
+              "`--z-global-shadow`",
+              "`0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)`",
+              "Default layered shadow for standard elevation."
+            ],
+            [
+              "`--z-global-shadow-small`",
+              "`0 1px 2px 0 rgb(0 0 0 / 0.05)`",
+              "Subtler shadow intended for flatter elevations."
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "level": 3,
+          "text": "Interactives",
+          "type": "heading"
+        },
+        {
+          "columns": [
+            "Variable",
+            "Default Value",
+            "Role"
+          ],
+          "rows": [
+            [
+              "`--z-interactive-height-multiplier`",
+              "`2.5`",
+              "Scales the overall height of interactive elements."
+            ],
+            [
+              "`--z-interactive-padding-block-multiplier`",
+              "`0.5`",
+              "Scales top and bottom padding."
+            ],
+            [
+              "`--z-interactive-padding-inline-multiplier`",
+              "`1`",
+              "Scales left and right padding."
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "md": "Multipliers keep interactive components in sync when a few root tokens change, though you are free to leave them as they are or override component tokens directly.",
+          "type": "text"
+        },
+        {
+          "level": 2,
+          "text": "Theme utilities",
+          "type": "heading"
+        },
+        {
+          "md": "0build includes component-layer helper classes that map directly to the global tokens.",
+          "type": "text"
+        },
+        {
+          "level": 3,
+          "text": "Layout & Typography",
+          "type": "heading"
+        },
+        {
+          "md": "Apply a layout class to `<html>` to adjust the base font size and line height across the page:",
+          "type": "text"
+        },
+        {
+          "columns": [
+            "Class",
+            "CSS Variables Adjusted",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "`.z-layout-small`",
+              "`--z-global-font-size`, `--z-global-line-height`, `--z-global-font-size-small`, `--z-global-line-height-small`",
+              "Scales the layout down to a compact size (`0.875rem` base, `0.75rem` small)."
+            ],
+            [
+              "`.z-layout-medium`",
+              "`--z-global-font-size`, `--z-global-line-height`, `--z-global-font-size-small`, `--z-global-line-height-small`",
+              "Scales the layout up for a more spacious UI (`1.125rem` base, `1rem` small)."
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "level": 3,
+          "text": "Border Radius",
+          "type": "heading"
+        },
+        {
+          "columns": [
+            "Class",
+            "Maps To",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "`.z-rounded`",
+              "`--z-global-radius`",
+              "Applies the standard global corner radius."
+            ],
+            [
+              "`.z-rounded-small`",
+              "`--z-global-radius-small`",
+              "Applies the tighter corner radius."
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "level": 3,
+          "text": "Box Shadows",
+          "type": "heading"
+        },
+        {
+          "columns": [
+            "Class",
+            "Maps To",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "`.z-shadow`",
+              "`--z-global-shadow`",
+              "Applies the standard layered shadow for primary elevation."
+            ],
+            [
+              "`.z-shadow-small`",
+              "`--z-global-shadow-small`",
+              "Applies a subtle shadow for flatter elements."
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "level": 2,
+          "text": "Theme Toggle (z-lsh) Integration",
+          "type": "heading"
+        },
+        {
+          "md": "Use the Theme Toggle (`<z-lsh>`) component to wire light/dark mode switchers, custom theme palettes, layout density toggles, and font or corner presets directly to `localStorage` under `__Z_THEME__`. Each non-`mode` group updates the matching two-segment class prefix on `<html>` (such as `z-theme-*` or `z-layout-*`) and syncs across all toggle instances on the page.",
+          "type": "text"
+        }
+      ],
+      "id": "theming",
+      "order": 2,
+      "summary": "Semantic color tokens, dark mode, custom palettes, proportional scaling multipliers, global theme utilities, and z-lsh integration.",
+      "title": "Theming"
+    },
+    {
+      "blocks": [
+        {
           "md": "Every component exposes named parts. `cls` adds classes to a part and `stl` adds inline styles; both take `key: value` pairs separated by `;`. A plain value without a key applies to the component's default part.",
           "type": "text"
         },
@@ -40,7 +427,7 @@
         }
       ],
       "id": "styling",
-      "order": 1,
+      "order": 3,
       "summary": "How the cls and stl attributes target internal parts of every component.",
       "title": "Styling with cls and stl"
     },
@@ -71,7 +458,7 @@
         }
       ],
       "id": "i18n",
-      "order": 2,
+      "order": 4,
       "summary": "Override built-in strings per instance or globally with the i18n attribute and the z-i18n script.",
       "title": "Translating Components"
     },
@@ -102,7 +489,7 @@
         }
       ],
       "id": "icons",
-      "order": 3,
+      "order": 5,
       "summary": "How $icons resolves keys through page-level and instance-level repositories before built-ins.",
       "title": "Icon Resolution"
     },
@@ -165,7 +552,7 @@
         }
       ],
       "id": "data-source",
-      "order": 4,
+      "order": 6,
       "summary": "Components read options from a hidden select: groups, values, and data-* configuration.",
       "title": "The data-source Convention"
     },
@@ -196,7 +583,7 @@
         }
       ],
       "id": "triggers",
-      "order": 5,
+      "order": 7,
       "summary": "data-toggle, data-open, and data-close wire any element to a component without JavaScript.",
       "title": "Openers & Triggers"
     },
@@ -267,7 +654,7 @@
         }
       ],
       "id": "dialogs",
-      "order": 6,
+      "order": 8,
       "summary": "Shared attributes and focus/Esc behavior inherited by every dialog-based component.",
       "title": "Dialog Behavior"
     },
@@ -342,7 +729,7 @@
         }
       ],
       "id": "utilities",
-      "order": 7,
+      "order": 9,
       "summary": "Value-driven CSS utilities, bracketed raw values, shorthand syntax, dark mode, opacity mixes, and runtime states.",
       "title": "Utilities"
     },
@@ -397,7 +784,7 @@
         }
       ],
       "id": "runtime",
-      "order": 8,
+      "order": 10,
       "summary": "How zRuntime scans the DOM, expands shorthands, compiles interactive utilities on demand, and prevents layout shift.",
       "title": "Runtime"
     },
@@ -478,7 +865,7 @@
         }
       ],
       "id": "gradients",
-      "order": 9,
+      "order": 11,
       "summary": "Linear, radial, and conic CSS gradients using 0build gradient utilities, custom properties, and color stops.",
       "title": "Gradients"
     }

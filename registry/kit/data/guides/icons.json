@@ -2,7 +2,7 @@
   "$schema": "../schema/guide.v1.json",
   "id": "icons",
   "title": "Icon Resolution",
-  "order": 3,
+  "order": 5,
   "summary": "How $icons resolves keys through page-level and instance-level repositories before built-ins.",
   "blocks": [
     {

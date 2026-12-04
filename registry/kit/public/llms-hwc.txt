@@ -483,6 +483,8 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -983,6 +985,8 @@ Default `cls` target: `dialog`. Default `stl` target: `dialog`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -1457,6 +1461,8 @@ Default `cls` target: `dialog`. Default `stl` target: `dialog`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -1941,6 +1947,8 @@ Default `cls` target: `drawer`. Default `stl` target: `drawer`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -2341,6 +2349,8 @@ Default `cls` target: `drop`. Default `stl` target: `drop`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -2913,6 +2923,8 @@ Default `cls` target: `overlay`. Default `stl` target: `overlay`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -3728,6 +3740,8 @@ Default `cls` target: `button`. Default `stl` target: `button`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -4153,6 +4167,8 @@ Default `cls` target: `wrapper`. Default `stl` target: `wrapper`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -4450,6 +4466,8 @@ Default `cls` target: `wrapper`. Default `stl` target: `wrapper`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -4772,6 +4790,8 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -5121,6 +5141,8 @@ Default `cls` target: `button`. Default `stl` target: `button`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -5414,6 +5436,8 @@ Default `cls` target: `container`. Default `stl` target: `container`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -5601,6 +5625,8 @@ Default `cls` target: `svg`. Default `stl` target: `svg`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -6050,6 +6076,8 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -6817,6 +6845,8 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -7196,6 +7226,8 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
@@ -7644,6 +7676,8 @@ Default `cls` target: `button`. Default `stl` target: `button`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)

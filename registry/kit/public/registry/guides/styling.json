@@ -37,7 +37,7 @@
     }
   ],
   "id": "styling",
-  "order": 1,
+  "order": 3,
   "summary": "How the cls and stl attributes target internal parts of every component.",
   "title": "Styling with cls and stl"
 }

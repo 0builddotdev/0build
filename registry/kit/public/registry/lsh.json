@@ -566,7 +566,7 @@
         {
           "code": "<z-lsh group=\"mode\" value=\"dark\" prevent-autoupdate>\n  <template data-fn=\"template\">\n    <!-- -->\n  </template>\n</z-lsh>\n",
           "lang": "html",
-          "type": "code"
+          "type": "snippet"
         }
       ],
       "description": "By default, all instances sync when one changes. Use prevent-autoupdate to create standalone buttons.",

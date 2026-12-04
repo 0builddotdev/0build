@@ -1,0 +1,11 @@
+@layer theme {
+  :root {
+    --ui-brand: oklch(54.6% 0.245 262.881);
+    --ui-brand-f: oklch(98.5% 0 0);
+  }
+
+  .dark {
+    --ui-brand: oklch(62.3% 0.214 259.815);
+    --ui-brand-f: oklch(98.5% 0 0);
+  }
+}

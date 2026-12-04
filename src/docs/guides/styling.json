@@ -2,7 +2,7 @@
   "$schema": "../schema/guide.v1.json",
   "id": "styling",
   "title": "Styling with cls and stl",
-  "order": 1,
+  "order": 3,
   "summary": "How the cls and stl attributes target internal parts of every component.",
   "blocks": [
     {

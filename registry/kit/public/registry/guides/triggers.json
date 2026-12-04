@@ -25,7 +25,7 @@
     }
   ],
   "id": "triggers",
-  "order": 5,
+  "order": 7,
   "summary": "data-toggle, data-open, and data-close wire any element to a component without JavaScript.",
   "title": "Openers & Triggers"
 }

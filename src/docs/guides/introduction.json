@@ -1,0 +1,98 @@
+{
+  "$schema": "../schema/guide.v1.json",
+  "id": "introduction",
+  "title": "Introduction",
+  "order": 1,
+  "summary": "What 0build is, how the kit and utility layers fit together, and the cascade conventions for customizing components.",
+  "blocks": [
+    {
+      "type": "text",
+      "md": "0build is a full-fledged, opinionated, and highly customizable frontend design system. Born from real-world necessity, it builds on top of foundational web standards—no overengineering, no hype, and no reinventing the wheel. Approaches that worked a decade ago and will still work a decade from now."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Kit"
+    },
+    {
+      "type": "text",
+      "md": "0build ships a cohesive UI kit alongside its styling primitives:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**CSS components:** Semantic `.z-*` components (cards, buttons, badges, alerts, tables, forms, and navigation) styled through `--z-*` custom properties.",
+        "**Interactive Web Components:** Modular `<z-*>` elements delivered via `core`, `essentials`, and opt-in packs with zero required build step.",
+        "**Value-driven utilities and `zRuntime`:** Compact CSS utilities backed by custom properties plus an optional client-side runtime for shorthands and interactive states."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Utilities"
+    },
+    {
+      "type": "text",
+      "md": "Plain CSS and semantic classes come first (for example, `.z-card` or `.z-button-primary`). Write them in a stylesheet the normal way."
+    },
+    {
+      "type": "text",
+      "md": "Utilities are here as an escape hatch and helper—useful for a one-off spacing tweak or a fast prototype—not as the default way to build every page. They are included because modern frontend workflows rely on utility helpers when moving quickly."
+    },
+    {
+      "type": "text",
+      "md": "AI-assisted coding has made writing and maintaining stylesheets dramatically faster than it was a decade ago. Use vanilla CSS on top of the existing design API so the framework works for you instead of getting in your way."
+    },
+    {
+      "type": "note",
+      "variant": "tip",
+      "md": "**The Golden Rule:** Reach for plain CSS when a named class is the clearer choice. Reach for utilities when speed or a genuinely one-off case matters more than pristine clarity."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Let utilities win"
+    },
+    {
+      "type": "text",
+      "md": "0build orders the cascade with explicit CSS layers:"
+    },
+    {
+      "type": "snippet",
+      "file": "introduction/01-layers.css"
+    },
+    {
+      "type": "text",
+      "md": "Component and named classes belong in the lower `@layer components` layer. Keep them intentionally weak so they can be overridden naturally by value-driven styles (`@layer styles`) and utility classes (`@layer utilities`)."
+    },
+    {
+      "type": "text",
+      "md": "Putting components or named classes in a higher layer—or outside `@layer` altogether—makes them hard to override and leads to selector escalation, `!important`, and unnecessary workarounds. Keep them lower in the hierarchy and let the cascade work for you:"
+    },
+    {
+      "type": "snippet",
+      "file": "introduction/02-component-layer.css"
+    },
+    {
+      "type": "snippet",
+      "file": "introduction/03-utility-override.html"
+    },
+    {
+      "type": "text",
+      "md": "The same rule applies when extending built-in components. Place your custom variants inside `@layer components` and override the component's `--z-*` custom properties. As a convention, you can reserve `z-*` (`.z-*`, `--z-*`) for the framework and prefix app-level classes and tokens with `ui-*` (`.ui-*`, `--ui-*`)—or use any naming prefix your project prefers:"
+    },
+    {
+      "type": "snippet",
+      "file": "introduction/04-badge-customization.css"
+    },
+    {
+      "type": "snippet",
+      "file": "introduction/05-badge-customization.html"
+    },
+    {
+      "type": "text",
+      "md": "Use unlayered styles—the highest level of the cascade—only as a last resort when customizing third-party libraries whose CSS you do not control, such as ApexCharts."
+    }
+  ]
+}

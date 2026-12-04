@@ -57,7 +57,7 @@
     }
   ],
   "id": "data-source",
-  "order": 4,
+  "order": 6,
   "summary": "Components read options from a hidden select: groups, values, and data-* configuration.",
   "title": "The data-source Convention"
 }

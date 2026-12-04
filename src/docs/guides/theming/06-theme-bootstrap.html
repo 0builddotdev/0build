@@ -1,0 +1,20 @@
+<script>
+  const htmlElement = document.documentElement;
+
+  const __Z_THEME__ = JSON.parse(
+    localStorage.getItem('__Z_THEME__') || '{}',
+  );
+
+  if (
+    __Z_THEME__.mode === 'dark' ||
+    (!__Z_THEME__.mode &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches)
+  ) {
+    htmlElement.classList.add('dark');
+  } else {
+    htmlElement.classList.remove('dark');
+  }
+
+  htmlElement.classList.add(__Z_THEME__.theme || 'z-theme-emerald');
+  htmlElement.classList.add(__Z_THEME__.layout || 'z-layout-small');
+</script>

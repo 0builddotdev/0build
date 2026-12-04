@@ -130,25 +130,61 @@ Add `multiple` and `active="0, 2"` to open several items at once, and bind butto
 Wrap `<ul class="z-nav z-nav-default">` with `<z-accordion>` to make `.z-parent` items expand and collapse their `.z-nav-sub` lists.
 
 ```html
-<z-accordion multiple>
-  <ul class="z-nav z-nav-default" style="max-width: 16rem">
-    <li class="z-parent z-open">
-      <a href="#getting-started">Getting Started</a>
-      <ul class="z-nav-sub">
-        <li class="z-active"><a href="#install">Installation</a></li>
-        <li><a href="#tokens">Design Tokens</a></li>
-      </ul>
-    </li>
-    <li class="z-parent">
-      <button type="button">Components</button>
-      <ul class="z-nav-sub" hidden>
-        <li><a href="#dialog">Dialog</a></li>
-        <li><a href="#drawer">Drawer</a></li>
-        <li><a href="#accordion">Accordion</a></li>
-      </ul>
-    </li>
-  </ul>
-</z-accordion>
+<div class="max-w-sm">
+  <z-accordion multiple>
+    <ul class="z-nav z-nav-default">
+      <li class="z-parent z-open">
+        <a href="#getting-started">
+          Getting Started
+          <span class="z-nav-parent-icon">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        </a>
+        <ul class="z-nav-sub">
+          <li class="z-active"><a href="#install">Installation</a></li>
+          <li><a href="#tokens">Design Tokens</a></li>
+        </ul>
+      </li>
+      <li class="z-parent">
+        <a href="#components">
+          Components
+          <span class="z-nav-parent-icon">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        </a>
+        <ul class="z-nav-sub" hidden>
+          <li><a href="#dialog">Dialog</a></li>
+          <li><a href="#drawer">Drawer</a></li>
+          <li><a href="#accordion">Accordion</a></li>
+        </ul>
+      </li>
+    </ul>
+  </z-accordion>
+</div>
 ```
 
 ## Attributes
@@ -235,6 +271,8 @@ Default `cls` target: `open`. Default `stl` target: `host-inner`.
 
 ## Guides
 
+- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
+- [Theming](https://next.0build.dev/docs/guides/theming.md)
 - [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
 - [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
 - [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
