@@ -18,7 +18,7 @@
 
 Every documented component runs on 0build's in-house engine — no UIkit script required. Existing UIkit side-by-side pages can keep the engine by loading the opt-in `retired.css` add-on after `kit.css`; retired dependencies are no longer documented.
 
-### Tutorial: loading the retired UIkit files
+### Loading legacy files
 
 The retired engine and stylesheet remain available on the CDN for legacy UIkit-based pages. Both are opt-in: load `retired.min.css` **after** `kit.min.css`, and `uikit.min.js` only if the page still uses the UIkit engine. New projects need neither — use the in-house bundles. This release note is the only place UIkit is mentioned in the docs.
 

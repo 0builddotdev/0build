@@ -11,7 +11,7 @@
     },
     {
       "level": 3,
-      "text": "Tutorial: loading the retired UIkit files",
+      "text": "Loading legacy files",
       "type": "heading"
     },
     {
@@ -21,7 +21,7 @@
     {
       "code": "<!-- 0build kit styles (required) -->\n<link\n  rel=\"stylesheet\"\n  href=\"https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.11/dist/css/kit.min.css\"\n/>\n\n<!-- Retired UIkit-era styles (optional — load AFTER kit.min.css) -->\n<link\n  rel=\"stylesheet\"\n  href=\"https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.11/dist/css/retired.min.css\"\n/>\n\n<!-- Retired UIkit behavior engine (optional — legacy pages only) -->\n<script src=\"https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.11/dist/js/uikit.min.js\"></script>\n",
       "lang": "html",
-      "type": "code"
+      "type": "snippet"
     },
     {
       "level": 2,
