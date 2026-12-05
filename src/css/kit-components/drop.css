@@ -24,6 +24,12 @@
     display: block;
   }
 
+  /* Mixin-driven dropdowns (z-select, z-input-date): Floating UI positions the
+     panel inline but supplies no stacking; default it to the drop layer. */
+  :is(z-select, z-input-date) [data-part='dropdown'] {
+    z-index: var(--z-drop-z-index, 1020);
+  }
+
   .z-drop-stack .z-drop-grid > * {
     width: 100%;
   }

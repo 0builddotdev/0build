@@ -1504,6 +1504,9 @@
   .z-drop.z-open {
     display: block;
   }
+  :is(z-select, z-input-date) [data-part='dropdown'] {
+    z-index: var(--z-drop-z-index, 1020);
+  }
   .z-drop-stack .z-drop-grid > * {
     width: 100%;
   }

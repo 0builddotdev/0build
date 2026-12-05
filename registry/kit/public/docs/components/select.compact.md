@@ -13,10 +13,7 @@
 The custom select component is a web component built from scratch to enhance the native `<select>` tag. To get started, simply use the `<z-select>` markup in your HTML code with one `<select data-fn="data-source" hidden></select>` tag as options reference.
 
 ```html
-<z-select
-  cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
-  stl="dropdown: z-index\: 1020"
->
+<z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full">
   <select data-fn="data-source" hidden>
     <option value="option1">Option 1</option>
     <option value="option2">Option 2</option>
@@ -34,7 +31,6 @@ There are several ways to capture values from the `<z-select>` component. The si
 ```html
 <z-select
   cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
-  stl="dropdown: z-index\: 1020"
   name="option"
 >
   <select data-fn="data-source" hidden>
@@ -52,7 +48,11 @@ There are several ways to capture values from the `<z-select>` component. The si
   <button type="submit">Submit</button>
 </form>
 
-<z-select name="fruit" form="my-form">
+<z-select
+  cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
+  name="fruit"
+  form="my-form"
+>
   <select data-fn="data-source" hidden>
     <option value="apple">Apple</option>
   </select>
@@ -66,7 +66,6 @@ There are several size modifiers available. Just add one of the following classe
 ```html
 <z-select
   cls="button: z-input-fake z-form-xsmall justify-between w-full; dropdown: z-dropdown w-full"
-  stl="dropdown: z-index\: 1020"
 >
   <select data-fn="data-source" hidden>
     <option value="option1">Option 1</option>
@@ -80,7 +79,6 @@ There are several size modifiers available. Just add one of the following classe
 <div class="mt" style="--mt: 4">
   <z-select
     cls="button: z-input-fake z-form-small justify-between w-full; dropdown: z-dropdown w-full"
-    stl="dropdown: z-index\: 1020"
   >
     <select data-fn="data-source" hidden>
       <option value="option1">Option 1</option>
@@ -95,7 +93,6 @@ There are several size modifiers available. Just add one of the following classe
 <div class="mt" style="--mt: 4">
   <z-select
     cls="button: z-input-fake z-form-medium justify-between w-full; dropdown: z-dropdown w-full"
-    stl="dropdown: z-index\: 1020"
   >
     <select data-fn="data-source" hidden>
       <option value="option1">Option 1</option>
@@ -110,7 +107,6 @@ There are several size modifiers available. Just add one of the following classe
 <div class="mt" style="--mt: 4">
   <z-select
     cls="button: z-input-fake z-form-large justify-between w-full; dropdown: z-dropdown w-full"
-    stl="dropdown: z-index\: 1020"
   >
     <select data-fn="data-source" hidden>
       <option value="option1">Option 1</option>
@@ -183,11 +179,7 @@ To add a header to your custom select component, use the `<optgroup>` tag, which
 To enable the selection of multiple values, simply add the `multiple` attribute to the `<z-select>` element. This will allow users to choose multiple options from the dropdown list.
 
 ```html
-<z-select
-  cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
-  stl="dropdown: z-index\: 1020"
-  multiple
->
+<z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full" multiple>
   <select data-fn="data-source" hidden>
     <option value="python">Python Programming Language</option>
     <option value="javascript">JavaScript Programming Language</option>
@@ -209,10 +201,7 @@ There are two ways to prepopulate values from the `<z-select>` component. The si
 <div class="space-y" style="--space-y: 2">
   <label class="z-form-label display-block">Select your planet</label>
   <div class="z-form-controls">
-        <z-select
-      cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
-      stl="dropdown: z-index\: 1020"
-    >
+    <z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full">
       <select data-fn="data-source" hidden>
         <option>Mars</option>
         <option>Jupiter</option>
@@ -226,9 +215,8 @@ There are two ways to prepopulate values from the `<z-select>` component. The si
 <div class="mt space-y" style="--mt: 4; --space-y: 2">
   <label class="z-form-label display-block">Select your cars</label>
   <div class="z-form-controls">
-        <z-select
+    <z-select
       cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
-      stl="dropdown: z-index\: 1020"
       multiple
     >
       <select data-fn="data-source" hidden>
@@ -248,9 +236,8 @@ There are two ways to prepopulate values from the `<z-select>` component. The si
 <div class="space-y" style="--space-y: 2">
   <label class="z-form-label display-block">Select your planet</label>
   <div class="z-form-controls">
-        <z-select
+    <z-select
       cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
-      stl="dropdown: z-index\: 1020"
       value="Earth"
     >
       <select data-fn="data-source" hidden>
@@ -266,9 +253,8 @@ There are two ways to prepopulate values from the `<z-select>` component. The si
 <div class="mt space-y" style="--mt: 4; --space-y: 2">
   <label class="z-form-label display-block">Select your cars</label>
   <div class="z-form-controls">
-        <z-select
+    <z-select
       cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
-      stl="dropdown: z-index\: 1020"
       multiple
       value="Mercedes-Benz,Bentley,Porsche,Lamborghini"
     >
@@ -293,10 +279,7 @@ Similar to the native `<select>` tag, you can disable specific options in the cu
 <div class="space-y" style="--space-y: 2">
   <label class="z-form-label display-block">JavaScript Framework</label>
   <div class="z-form-controls">
-        <z-select
-      cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
-      stl="dropdown: z-index\: 1020"
-    >
+    <z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full">
       <select data-fn="data-source" hidden>
         <option disabled>React</option>
         <option>Angular</option>
@@ -314,11 +297,7 @@ Similar to the native `<select>` tag, you can disable specific options in the cu
 
 <div class="mt space-y" style="--mt: 4; --space-y: 2">
   <label class="z-form-label display-block">Select fruits</label>
-    <z-select
-    cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
-    stl="dropdown: z-index\: 1020"
-    multiple
-  >
+  <z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full" multiple>
     <select data-fn="data-source" hidden>
       <optgroup label="Letter A">
         <option value="apple">Apple</option>
@@ -369,7 +348,7 @@ Similar to the native `<select>` tag, you can disable specific options in the cu
 By default, `<z-select>` is not reactive. Add `data-reactive` to `<select data-fn="data-source">` to watch option updates with `MutationObserver`.
 
 ```html
-<z-select>
+<z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full">
   <select data-fn="data-source" data-reactive hidden>
     <!-- -->
   </select>
@@ -383,7 +362,6 @@ To add a search box, simply add the `searchable` attribute. This will add an inp
 ```html
 <z-select
   cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
-  stl="dropdown: z-index\: 1020"
   placeholder="Select a country"
   searchable
 >
@@ -410,14 +388,11 @@ To add a search box, simply add the `searchable` attribute. This will add an inp
 ```html
 <z-select
   cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
-  stl="dropdown: z-index\: 1020"
   name="option"
   searchable
 >
   <select data-fn="data-source" hidden>
-    <option data-keywords="apple, mango, lemon" value="option1">
-      Option 1
-    </option>
+    <option data-keywords="apple, mango, lemon" value="option1">Option 1</option>
     <option value="option2">Option 2</option>
     <option value="option3">Option 3</option>
     <option value="option4">Option 4</option>
@@ -431,11 +406,7 @@ To add a search box, simply add the `searchable` attribute. This will add an inp
 To prevent user input, add the `disabled` attribute to the `<z-select>` element. This will disable the custom select, making it impossible for users to enter or modify its value.
 
 ```html
-<z-select
-  cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
-  stl="dropdown: z-index\: 1020"
-  disabled
->
+<z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full" disabled>
   <select data-fn="data-source" hidden>
     <option value="apple">Apple</option>
     <option value="apricot">Apricot</option>
@@ -453,10 +424,7 @@ To prevent user input, add the `disabled` attribute to the `<z-select>` element.
 Customize icons locally via `<template data-fn="icons">` (falling back to global `<template id="z-icons">` and built-in defaults).
 
 ```html
-<z-select
-  cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
-  stl="dropdown: z-index\: 1020"
->
+<z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full">
   <template data-fn="icons">
     <svg
       data-key="chevrons-up-down"
@@ -485,10 +453,7 @@ Customize icons locally via `<template data-fn="icons">` (falling back to global
 ```
 
 ```html
-<z-select
-  cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
-  stl="dropdown: z-index\: 1020"
->
+<z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full">
   <template data-fn="icons">
     <svg
       data-key="chevrons-up-down"
@@ -535,16 +500,12 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
 
 ```html
 <div class="space-y" style="--space-y: 2">
-  <label
-    class="z-form-label color display-block"
-    style="--color: var(--z-danger)"
-  >
+  <label class="z-form-label color display-block" style="--color: var(--z-danger)">
     Select an option
   </label>
   <div class="z-form-controls">
     <z-select
       cls="button: z-input-fake z-form-danger justify-between w-full; dropdown: z-dropdown w-full"
-      stl="dropdown: z-index\: 1020"
     >
       <select data-fn="data-source" hidden>
         <option value="option1">Option 1</option>
@@ -555,9 +516,7 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
       </select>
     </z-select>
   </div>
-  <p class="z-form-help color" style="--color: var(--z-danger)">
-    This field is required.
-  </p>
+  <p class="z-form-help color" style="--color: var(--z-danger)">This field is required.</p>
 </div>
 ```
 
@@ -609,7 +568,7 @@ Default `cls` target: `button`. Default `stl` target: `button`.
 | `button` | — | ✓ | ✓ | The combobox trigger button. |
 | `button-text` | — | ✓ | ✓ | Text span inside the trigger showing the selection. |
 | `divider` | `z-hr` | ✓ | ✓ | Divider between option groups (default `z-hr`). |
-| `dropdown` | `z-select-dropdown` | ✓ | ✓ | The floating dropdown panel (default `z-select-dropdown`). |
+| `dropdown` | `z-dropdown` | ✓ | ✓ | The floating dropdown panel (default `z-dropdown`). |
 | `host-inner` | `z-position-relative` | ✓ | ✓ | Rendered root wrapper (default `z-position-relative`). |
 | `icon` | — | ✓ | ✓ | Trigger affordance icon slot. |
 | `item` | — | ✓ | — | One option row. |

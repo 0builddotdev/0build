@@ -1,90 +1,52 @@
 {
   "$schema": "https://next.0build.dev/schema/releases.v1.json",
-  "latest": "0.8.8",
+  "latest": "0.8.11",
   "package": "0build",
   "releases": [
     {
       "blocks": [
         {
           "level": 2,
-          "text": "External `template` attribute on `<z-drawer>`",
+          "text": "UIkit is 100% optional",
           "type": "heading"
         },
         {
-          "md": "HWC components now accept a `template` attribute pointing to an external `<template>` or element selector instead of nesting `<template data-fn=\"template\">` inside every overlay instance:",
+          "md": "Every documented component runs on 0build's in-house engine — no UIkit script required. Existing UIkit side-by-side pages can keep the engine by loading the opt-in `retired.css` add-on after `kit.css`; retired dependencies are no longer documented.",
           "type": "text"
         },
         {
-          "code": "<button class=\"z-button z-button-default\" type=\"button\" data-toggle=\"#release-sidebar\">\n  Open Sidebar Drawer\n</button>\n\n<z-drawer id=\"release-sidebar\" placement=\"left\" template=\"#release-sidebar-tpl\"></z-drawer>\n\n<template id=\"release-sidebar-tpl\">\n  <div class=\"z-modal-header\">\n    <h2 class=\"z-modal-title\">Navigation</h2>\n    <button class=\"z-drawer-close\" type=\"button\" data-close aria-label=\"Close\">\n      <svg\n        width=\"16\"\n        height=\"16\"\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        stroke-width=\"2\"\n        stroke-linecap=\"round\"\n        stroke-linejoin=\"round\"\n        aria-hidden=\"true\"\n      >\n        <path d=\"M18 6 6 18\" />\n        <path d=\"m6 6 12 12\" />\n      </svg>\n    </button>\n  </div>\n  <div class=\"z-modal-body\">\n    <ul class=\"z-nav z-nav-default\">\n      <li class=\"z-active\"><a href=\"#overview\">Overview</a></li>\n      <li><a href=\"#guides\">Guides</a></li>\n      <li><a href=\"#releases\">Releases</a></li>\n    </ul>\n  </div>\n</template>\n",
+          "level": 3,
+          "text": "Tutorial: loading the retired UIkit files",
+          "type": "heading"
+        },
+        {
+          "md": "The retired engine and stylesheet remain available on the CDN for legacy UIkit-based pages. Both are opt-in: load `retired.min.css` **after** `kit.min.css`, and `uikit.min.js` only if the page still uses the UIkit engine. New projects need neither — use the in-house bundles. This release note is the only place UIkit is mentioned in the docs.",
+          "type": "text"
+        },
+        {
+          "code": "<!-- 0build kit styles (required) -->\n<link\n  rel=\"stylesheet\"\n  href=\"https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.11/dist/css/kit.min.css\"\n/>\n\n<!-- Retired UIkit-era styles (optional — load AFTER kit.min.css) -->\n<link\n  rel=\"stylesheet\"\n  href=\"https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.11/dist/css/retired.min.css\"\n/>\n\n<!-- Retired UIkit behavior engine (optional — legacy pages only) -->\n<script src=\"https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.11/dist/js/uikit.min.js\"></script>\n",
           "lang": "html",
           "type": "code"
         },
         {
           "level": 2,
-          "text": "Toast action links",
+          "text": "Dropdown `z-index` workaround is obsolete",
           "type": "heading"
         },
         {
-          "md": "`zToast` action and cancel controls now render native `<a>` elements whenever `href` is set, with optional `target` and `rel` attributes:",
+          "md": "`z-select` and `z-input-date` dropdowns now stack at `1020` by default (themeable via `--z-drop-z-index`). The `stl=\"dropdown: z-index\\: 1020\"` attribute is redundant — agents and users can remove it from existing markup. Keeping it changes nothing: the inline value equals the new default.",
           "type": "text"
-        },
-        {
-          "code": "<button\n  class=\"z-button z-button-primary\"\n  type=\"button\"\n  onclick=\"window.zToast.message('Release v0.8.8 published', { action: { label: 'Read changelog', href: '#changelog', target: '_self' } })\"\n>\n  Notify with Action Link\n</button>\n",
-          "lang": "html",
-          "type": "code"
-        },
-        {
-          "level": 2,
-          "text": "Deprecated utilities & CSS components",
-          "type": "heading"
-        },
-        {
-          "md": "`.z-spinner`, `.z-placeholder`, and `.z-leader` remain available in `kit-components` stylesheets for backwards compatibility, but have been retired from new component docs and public registries.",
-          "type": "text"
-        },
-        {
-          "columns": [
-            "Deprecated",
-            "Replacement in 0.8.8"
-          ],
-          "rows": [
-            [
-              "`.z-spinner` / `data-z-spinner`",
-              "`.animate-spin` utility on `<z-icon>` or an inline `<svg>`"
-            ],
-            [
-              "`.z-placeholder`",
-              "Bordered container utilities (`border-dashed`, padding, background tokens)"
-            ],
-            [
-              "`.z-leader`",
-              "Flex layout with bordered/dotted spacer utilities (`flex-1`, `border-b`, `border-dotted`)"
-            ]
-          ],
-          "type": "table"
-        },
-        {
-          "code": "<!-- Before (deprecated) -->\n<button class=\"z-button z-button-primary gap-x\" style=\"--gap-x: 2\" type=\"button\">\n  <span data-z-spinner></span>\n  <span>Loading</span>\n</button>\n\n<!-- After (0.8.8) -->\n<button class=\"z-button z-button-primary gap-x\" style=\"--gap-x: 2\" type=\"button\">\n  <svg\n    class=\"size animate-spin\"\n    style=\"--size: 4\"\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    stroke-width=\"2\"\n    aria-hidden=\"true\"\n  >\n    <path d=\"M21 12a9 9 0 1 1-6.219-8.56\" />\n  </svg>\n  <span>Loading</span>\n</button>\n",
-          "lang": "html",
-          "type": "snippet"
-        },
-        {
-          "md": "Release notes ship both structured JSON (`/registry/releases.json`) for Astro rendering and compact/full LLM markdown (`/docs/releases.compact.md` and `/llms-releases.txt`).",
-          "type": "note",
-          "variant": "note"
         }
       ],
       "breaking": false,
-      "date": "2026-12-03",
+      "date": "2026-12-05",
       "highlights": [
-        "Added runnable 0.8 recipes across all 48 active components alongside guides and structured release notes JSON.",
-        "Added `template` selector support across `Hwc` components so overlays like `<z-drawer>` can reuse an external `<template>` element.",
-        "Added `href`, `target`, and `rel` support on `zToast` action and cancel buttons, plus toast height fixes.",
-        "Deprecated `.z-spinner`, `.z-placeholder`, and `.z-leader` as backwards-compatible only, removed from public registries and bundles."
+        "UIkit is now 100% optional: every documented component runs on 0build's in-house engine. Legacy zUIkit side-by-side pages keep working by loading the opt-in `retired.css` add-on after `kit.css`.",
+        "The `stl=\"dropdown: z-index\\: 1020\"` workaround on `z-select` / `z-input-date` is unnecessary — dropdown stacking is built in. Agents can remove it from existing markup; leaving it in place is harmless."
       ],
-      "summary": "Introduces the full 48-component recipe registry, external template selection on HWC overlays, native action link support on zToast, and the deprecation of legacy CSS-only placeholders and spinners.",
-      "title": "Documentation Registry, 250 Component Recipes & External Templates",
-      "version": "0.8.8"
+      "summary": "zUIkit is now 100% optional — every documented component runs on 0build's in-house engine. The `stl` z-index workaround on select and date dropdowns is built in and no longer needed.",
+      "title": "UIkit 100% Optional & Built-in Dropdown Stacking",
+      "version": "0.8.11"
     }
   ],
   "schemaVersion": 1

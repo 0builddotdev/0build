@@ -815,7 +815,7 @@
           "type": "text"
         },
         {
-          "code": "<z-input-date\n  cls=\"z-input-fake justify-between\"\n  stl=\"dropdown: z-index\\: 1020\"\n></z-input-date>\n",
+          "code": "<z-input-date cls=\"z-input-fake justify-between\"></z-input-date>\n",
           "lang": "html",
           "type": "code"
         }
@@ -832,7 +832,7 @@
           "type": "text"
         },
         {
-          "code": "<form id=\"my-form\" method=\"POST\" action=\"/submit\">\n  <button type=\"submit\">Submit</button>\n</form>\n\n<z-input-date name=\"date\" form=\"my-form\"></z-input-date>\n",
+          "code": "<form id=\"my-form\" method=\"POST\" action=\"/submit\">\n  <button type=\"submit\">Submit</button>\n</form>\n\n<z-input-date cls=\"z-input-fake justify-between\" name=\"date\" form=\"my-form\"></z-input-date>\n",
           "lang": "html",
           "type": "snippet"
         }
@@ -849,7 +849,7 @@
           "type": "text"
         },
         {
-          "code": "<z-input-date\n  cls=\"z-input-fake justify-between\"\n  stl=\"dropdown: z-index\\: 1020\"\n  value=\"2023-06-30T20:00\"\n  with-time\n></z-input-date>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-date\n    cls=\"z-input-fake justify-between\"\n    stl=\"dropdown: z-index\\: 1020\"\n    today\n    with-time\n  ></z-input-date>\n</div>\n",
+          "code": "<z-input-date cls=\"z-input-fake justify-between\" value=\"2023-06-30T20:00\" with-time></z-input-date>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-date cls=\"z-input-fake justify-between\" today with-time></z-input-date>\n</div>\n",
           "lang": "html",
           "type": "code"
         }
@@ -866,7 +866,7 @@
           "type": "text"
         },
         {
-          "code": "<z-input-date display-format=\"YYYY/MM/DD\"></z-input-date>\n",
+          "code": "<z-input-date cls=\"z-input-fake justify-between\" display-format=\"YYYY/MM/DD\"></z-input-date>\n",
           "lang": "html",
           "type": "code"
         }
@@ -883,7 +883,7 @@
           "type": "text"
         },
         {
-          "code": "<z-input-date\n  cls=\"z-input-fake z-form-xsmall justify-between\"\n  stl=\"dropdown: z-index\\: 1020\"\n></z-input-date>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-date\n    cls=\"z-input-fake z-form-small justify-between\"\n    stl=\"dropdown: z-index\\: 1020\"\n  ></z-input-date>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-date\n    cls=\"z-input-fake z-form-medium justify-between\"\n    stl=\"dropdown: z-index\\: 1020\"\n  ></z-input-date>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-date\n    cls=\"z-input-fake z-form-large justify-between\"\n    stl=\"dropdown: z-index\\: 1020\"\n  ></z-input-date>\n</div>\n",
+          "code": "<z-input-date cls=\"z-input-fake z-form-xsmall justify-between\"></z-input-date>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-date cls=\"z-input-fake z-form-small justify-between\"></z-input-date>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-date cls=\"z-input-fake z-form-medium justify-between\"></z-input-date>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-date cls=\"z-input-fake z-form-large justify-between\"></z-input-date>\n</div>\n",
           "lang": "html",
           "type": "code"
         }
@@ -900,7 +900,7 @@
           "type": "text"
         },
         {
-          "code": "<z-input-date\n  cls=\"z-input-fake justify-between\"\n  stl=\"dropdown: z-index\\: 1020\"\n  disabled\n></z-input-date>\n",
+          "code": "<z-input-date cls=\"z-input-fake justify-between\" disabled></z-input-date>\n",
           "lang": "html",
           "type": "code"
         }
@@ -917,7 +917,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"space-y\" style=\"--space-y: 2\">\n  <label\n    class=\"z-form-label color display-block\"\n    style=\"--color: var(--z-danger)\"\n  >\n    Date\n  </label>\n    <z-input-date\n    cls=\"z-input-fake z-form-danger justify-between\"\n    stl=\"dropdown: z-index\\: 1020\"\n  ></z-input-date>\n  <p class=\"z-form-help color\" style=\"--color: var(--z-danger)\">\n    This field is required.\n  </p>\n</div>\n",
+          "code": "<div class=\"space-y\" style=\"--space-y: 2\">\n  <label class=\"z-form-label color display-block\" style=\"--color: var(--z-danger)\"> Date </label>\n  <z-input-date cls=\"z-input-fake z-form-danger justify-between\"></z-input-date>\n  <p class=\"z-form-help color\" style=\"--color: var(--z-danger)\">This field is required.</p>\n</div>\n",
           "lang": "html",
           "type": "code"
         }

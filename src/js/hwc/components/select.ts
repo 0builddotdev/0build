@@ -49,7 +49,7 @@ export class Select extends BaseSelectMixin(DropdownMixin(InputMixin(Hwc))) {
     'item-icon': 'z-custom-select-item-icon',
     'item-text': 'z-custom-select-item-text',
     search: 'z-custom-select-search',
-    dropdown: 'z-select-dropdown',
+    dropdown: 'z-dropdown',
     divider: 'z-hr',
   };
 

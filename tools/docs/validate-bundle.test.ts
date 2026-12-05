@@ -23,13 +23,13 @@ test('bundle link mapping resolves every llms.txt URL shape', () => {
   assert.ok(resolves(`${config.siteUrl}${config.guidesPath}/gradients.md`));
   assert.ok(resolves(`${config.siteUrl}${config.releasesPath}.compact.md`));
   assert.ok(resolves(`${config.siteUrl}${config.releasesPath}.md`));
-  assert.ok(resolves(`${config.siteUrl}${config.releasesPath}/0.8.8.md`));
+  assert.ok(resolves(`${config.siteUrl}${config.releasesPath}/0.8.11.md`));
   assert.ok(resolves(`${config.siteUrl}/registry/index.json`));
   assert.ok(resolves(`${config.siteUrl}/registry/command.json`));
   assert.ok(resolves(`${config.siteUrl}/registry/guides.json`));
   assert.ok(resolves(`${config.siteUrl}/registry/guides/gradients.json`));
   assert.ok(resolves(`${config.siteUrl}/registry/releases.json`));
-  assert.ok(resolves(`${config.siteUrl}/registry/releases/0.8.8.json`));
+  assert.ok(resolves(`${config.siteUrl}/registry/releases/0.8.11.json`));
   assert.ok(resolves(`${config.siteUrl}/registry/assets.json`));
   assert.ok(resolves(`${config.siteUrl}/boilerplate.txt`));
   assert.ok(resolves(`${config.siteUrl}/boilerplate-minimal.txt`));

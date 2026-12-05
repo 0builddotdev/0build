@@ -949,7 +949,7 @@
         "supportsStl": true
       },
       {
-        "defaultCls": "z-select-dropdown",
+        "defaultCls": "z-dropdown",
         "description": "",
         "foundIn": [
           "$cls",

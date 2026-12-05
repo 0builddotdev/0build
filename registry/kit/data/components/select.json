@@ -977,8 +977,8 @@
         "supportsStl": true
       },
       {
-        "defaultCls": "z-select-dropdown",
-        "description": "The floating dropdown panel (default `z-select-dropdown`).",
+        "defaultCls": "z-dropdown",
+        "description": "The floating dropdown panel (default `z-dropdown`).",
         "foundIn": [
           "$cls",
           "render"
