@@ -1,0 +1,95 @@
+@layer utilities {
+  .z-overflow-hidden {
+    overflow: hidden;
+  }
+  .z-resize {
+    resize: both;
+  }
+  .z-resize-horizontal {
+    resize: horizontal;
+  }
+  .z-resize-vertical {
+    resize: vertical;
+  }
+  .z-inline-clip {
+    overflow: hidden;
+  }
+  .z-inline-clip[class*='z-border-'] {
+    -webkit-transform: translateZ(0);
+  }
+  .z-responsive-width,
+  .z-responsive-height {
+    box-sizing: border-box;
+  }
+  .z-responsive-width {
+    max-width: 100%;
+    height: auto;
+  }
+  .z-responsive-height {
+    max-height: 100%;
+    width: auto;
+    max-width: none;
+  }
+  [z-responsive],
+  [data-z-responsive] {
+    max-width: 100%;
+  }
+  .z-dropcap::first-letter,
+  .z-dropcap > p:first-of-type::first-letter {
+    --z-dropcap-font-size: 4.5em;
+    --z-dropcap-line-height: 1;
+    --z-dropcap-margin-inline-end: 10px;
+    --z-dropcap-margin-block-end: -2px;
+    display: block;
+    margin-inline-end: var(--z-dropcap-margin-inline-end);
+    float: inline-start;
+    font-size: var(--z-dropcap-font-size);
+    line-height: var(--z-dropcap-line-height);
+    margin-block-end: var(--z-dropcap-margin-block-end);
+  }
+  .z-dropcap::first-letter,
+  .z-dropcap > p:first-of-type::first-letter {
+    --z-dropcap-moz-margin-block-start: 1.1%;
+    margin-block-start: var(--z-dropcap-moz-margin-block-start);
+  }
+  .z-transform-center {
+    transform: translate(-50%, -50%);
+  }
+  .z-transform-origin-top-left {
+    transform-origin: 0 0;
+  }
+  .z-transform-origin-top-center {
+    transform-origin: 50% 0;
+  }
+  .z-transform-origin-top-right {
+    transform-origin: 100% 0;
+  }
+  .z-transform-origin-center-left {
+    transform-origin: 0 50%;
+  }
+  .z-transform-origin-center-right {
+    transform-origin: 100% 50%;
+  }
+  .z-transform-origin-bottom-left {
+    transform-origin: 0 100%;
+  }
+  .z-transform-origin-bottom-center {
+    transform-origin: 50% 100%;
+  }
+  .z-transform-origin-bottom-right {
+    transform-origin: 100% 100%;
+  }
+  .z-text-break {
+    overflow-wrap: break-word;
+  }
+  th.z-text-break,
+  td.z-text-break {
+    word-break: break-word;
+  }
+  .z-flex-top {
+    align-items: flex-start;
+  }
+  .z-flex-wrap-top {
+    align-content: flex-start;
+  }
+}

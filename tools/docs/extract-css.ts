@@ -121,7 +121,8 @@ export function extractCssFacts(
 
   const globalDeclarations = new Set<string>();
   for (const file of collectCssFiles(join(repoRoot, 'src/css'))) {
-    if (ownFiles.has(file)) continue;
+    // Skip own files and retired legacy CSS (not part of the documented surface).
+    if (ownFiles.has(file) || file.startsWith(join(repoRoot, 'src/css/retired'))) continue;
     const parsed = postcss.parse(readFileSync(file, 'utf8'));
     parsed.walkDecls(decl => {
       if (decl.prop.startsWith('--')) globalDeclarations.add(decl.prop);

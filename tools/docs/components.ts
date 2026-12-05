@@ -322,18 +322,6 @@ export const components: ComponentSource[] = [
     cssSelectors: ['.z-comment', '.z-comment-*'],
   },
   {
-    id: 'leader',
-    ts: null,
-    css: ['src/css/kit-components/leader.css'],
-    cssSelectors: ['.z-leader', '.z-leader-*'],
-  },
-  {
-    id: 'placeholder',
-    ts: null,
-    css: ['src/css/kit-components/placeholder.css'],
-    cssSelectors: ['.z-placeholder', '.z-placeholder-*'],
-  },
-  {
     id: 'spinner',
     ts: null,
     css: ['src/css/kit-components/spinner.css'],

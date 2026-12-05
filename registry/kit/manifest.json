@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-12-03T23:39:25.568Z",
-  "commit": "48715decd4f395042cd95ec21c1cfe58fb2d819c",
+  "builtAt": "2026-12-05T01:51:48.531Z",
+  "commit": "3f6e4da69f7b8a6755b73707721d654c29389176",
   "dirty": true,
   "files": {
     "data/assets.json": "63de1b60828618264d51e82fa96a065a57b37781aefab65c7d4874cd79b89eed",
@@ -625,7 +625,7 @@
     "data/recipes/tooltip/02-alignment/recipe.json": "81cea326407843c52daf7711e937b6c7156cfe4631bc882f2759b67958b4286d",
     "data/recipes/tooltip/03-delay/code.html": "8438d7a7f8a06fa9bcc7d5cd6d08ce6684302e812c5cc5aa54aa212c0614dab8",
     "data/recipes/tooltip/03-delay/recipe.json": "0b3a7235886ef30cd95510ae8819f263d008fa7c8fe05332ad2cafcb5f301e91",
-    "data/registry.json": "e39396db221cff27811b7d66903869be45321239bf27eca049625203cb41ad0e",
+    "data/registry.json": "10b36d0d2ddf315c915c9b867c7af0ea80a7dda353037a7a14ec05377a3eb7d1",
     "data/releases.json": "d1a986e142c05bee8bd04a046ae980ab981f08c48cfa386fe1137695c68d5a86",
     "data/releases/0.8.8/drawer-template.html": "7d3c4988bcda2fb002b3b817c3ee882573a4ca2a35aacafefb4457f0a5b9dcfc",
     "data/releases/0.8.8/migration-deprecated.html": "880bfed03f6d7c9e59ce7e80ce0d0f8658bc3ea0b57775e467aa9ff59768f45c",
@@ -906,7 +906,7 @@
     "public/registry/guides/triggers.json": "32fefbfc58cc1b5da5aadc71b2ed7d9f8cafedf54fc22515d3b0420d45c60048",
     "public/registry/guides/utilities.json": "75a43e0e34ba2811791ddff480b0edd8e0e09650cb9356c06c569004e4f0046a",
     "public/registry/icon.json": "1b9573c9193f818efc05bb07c0b95e3d413d71a8847b18be0d2d25ab61e26ed0",
-    "public/registry/index.json": "e39396db221cff27811b7d66903869be45321239bf27eca049625203cb41ad0e",
+    "public/registry/index.json": "10b36d0d2ddf315c915c9b867c7af0ea80a7dda353037a7a14ec05377a3eb7d1",
     "public/registry/input-date.json": "485696dbfca671fefeb2e97db5f0276efdf7a339fcafa25186d87dd0c435f2bd",
     "public/registry/input-pin.json": "b81394ced9ca5df1c94917275c988553c7650d1acc534d45aad00e3979fcd958",
     "public/registry/input-range.json": "1e2b88e9d09dd3458feaecd691beb93f73da48cb3cd9a4b981afa38995d4ca81",

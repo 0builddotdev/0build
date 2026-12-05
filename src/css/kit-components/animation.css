@@ -1,6 +1,7 @@
 @layer components {
   /* ============================================
      Animation Component
+     Retired extras (kenburns, shake, stroke, fast, toggle) live in src/css/retired/animation.css.
      ============================================ */
   /* Animations
  ========================================================================== */
@@ -66,46 +67,11 @@
   .z-animation-slide-right-medium {
     animation-name: z-fade, z-slide-right-medium;
   }
-  /*
- * Kenburns
- */
-  .z-animation-kenburns {
-    animation-name: z-kenburns;
-    animation-duration: 15s;
-  }
-  /*
- * Shake
- */
-  .z-animation-shake {
-    animation-name: z-shake;
-  }
-  /*
- * SVG Stroke
- * The `--z-animation-stroke` custom property contains the longest path length.
- * Set it manually or use `z-svg="stroke-animation: true"` to set it automatically.
- * All strokes are animated by the same pace and doesn't end simultaneously.
- * To end simultaneously, `pathLength="1"` could be used, but it's not working in Safari yet.
- */
-  .z-animation-stroke {
-    animation-name: z-stroke;
-    animation-duration: 2s;
-    stroke-dasharray: var(--z-animation-stroke);
-  }
   /* Direction modifier
  ========================================================================== */
   .z-animation-reverse {
     animation-direction: reverse;
     animation-timing-function: ease-in;
-  }
-  /* Duration modifier
- ========================================================================== */
-  .z-animation-fast {
-    animation-duration: 0.1s;
-  }
-  /* Toggle animation based on the State of the Parent Element
- ========================================================================== */
-  .z-animation-toggle:not(:hover):not(:focus) [class*='z-animation-'] {
-    animation-name: none;
   }
   /* Keyframes used by animation classes
  ========================================================================== */
@@ -242,64 +208,6 @@
     }
     100% {
       transform: translateX(0);
-    }
-  }
-  /*
- * Kenburns
- */
-  @keyframes z-kenburns {
-    0% {
-      transform: scale(1);
-    }
-    100% {
-      transform: scale(1.2);
-    }
-  }
-  /*
- * Shake
- */
-  @keyframes z-shake {
-    0%,
-    100% {
-      transform: translateX(0);
-    }
-    10% {
-      transform: translateX(-9px);
-    }
-    20% {
-      transform: translateX(8px);
-    }
-    30% {
-      transform: translateX(-7px);
-    }
-    40% {
-      transform: translateX(6px);
-    }
-    50% {
-      transform: translateX(-5px);
-    }
-    60% {
-      transform: translateX(4px);
-    }
-    70% {
-      transform: translateX(-3px);
-    }
-    80% {
-      transform: translateX(2px);
-    }
-    90% {
-      transform: translateX(-1px);
-    }
-  }
-  /*
- * Stroke
- */
-  @keyframes z-stroke {
-    0% {
-      stroke-dashoffset: var(--z-animation-stroke);
-    }
-    100% {
-      stroke-dashoffset: 0;
     }
   }
 }

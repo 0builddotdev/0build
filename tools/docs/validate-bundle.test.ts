@@ -50,8 +50,6 @@ test('bundle link mapping honors custom siteUrl and rejects external/missing tar
 
 test('deprecated components are excluded from published docs, registry, llms bundles, and manifest', () => {
   const deprecatedIds = components.filter(c => isDeprecatedComponent(c.id)).map(c => c.id);
-  assert.ok(deprecatedIds.includes('leader'));
-  assert.ok(deprecatedIds.includes('placeholder'));
   assert.ok(deprecatedIds.includes('spinner'));
 
   const registryIndex = readJsonFile<{
