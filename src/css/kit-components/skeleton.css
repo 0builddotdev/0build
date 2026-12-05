@@ -33,19 +33,27 @@
     animation: z-skeleton-pulse 1.5s ease-in-out infinite;
   }
 
-  :is(z-select, z-input-date, z-input-pin, z-input-time):not(:has(> [data-host-inner]))[cls*='z-form-xsmall'] {
+  :is(z-select, z-input-date, z-input-pin, z-input-time):not(
+      :has(> [data-host-inner])
+    )[cls*='z-form-xsmall'] {
     --z-interactive-height-multiplier: 2;
   }
 
-  :is(z-select, z-input-date, z-input-pin, z-input-time):not(:has(> [data-host-inner]))[cls*='z-form-small'] {
+  :is(z-select, z-input-date, z-input-pin, z-input-time):not(
+      :has(> [data-host-inner])
+    )[cls*='z-form-small'] {
     --z-interactive-height-multiplier: 2.25;
   }
 
-  :is(z-select, z-input-date, z-input-pin, z-input-time):not(:has(> [data-host-inner]))[cls*='z-form-medium'] {
+  :is(z-select, z-input-date, z-input-pin, z-input-time):not(
+      :has(> [data-host-inner])
+    )[cls*='z-form-medium'] {
     --z-interactive-height-multiplier: 2.75;
   }
 
-  :is(z-select, z-input-date, z-input-pin, z-input-time):not(:has(> [data-host-inner]))[cls*='z-form-large'] {
+  :is(z-select, z-input-date, z-input-pin, z-input-time):not(
+      :has(> [data-host-inner])
+    )[cls*='z-form-large'] {
     --z-interactive-height-multiplier: 3;
   }
 
@@ -54,7 +62,8 @@
     --z-skeleton-pin-count: 6;
 
     width: calc(
-      var(--z-skeleton-height) * var(--z-skeleton-pin-count) - 1px * (var(--z-skeleton-pin-count) - 1)
+      var(--z-skeleton-height) * var(--z-skeleton-pin-count) - 1px *
+        (var(--z-skeleton-pin-count) - 1)
     );
     max-width: 100%;
   }
@@ -99,9 +108,184 @@
     animation: z-skeleton-pulse 1.5s ease-in-out infinite;
   }
 
+  /* ============================================
+     Autogrowing components (kv, input-tag, rte)
+     They only grow on user input; their first-render height is derived from
+     the light DOM. The host becomes an inline-size container pre-mount so the
+     ::before block can switch formulas at the same widths the real layout does.
+     ============================================ */
+  z-kv,
+  z-input-tag,
+  z-rte {
+    display: block;
+  }
+
+  :is(z-kv, z-input-tag, z-rte):not(:has(> [data-host-inner])) {
+    --z-skeleton-height: calc(var(--z-global-font-size) * var(--z-interactive-height-multiplier));
+
+    container-type: inline-size;
+  }
+
+  :is(z-kv, z-input-tag, z-rte):not(:has(> [data-host-inner]))::before {
+    content: '';
+    display: block;
+    box-sizing: border-box;
+    border-radius: var(--z-global-radius);
+    background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
+    animation: z-skeleton-pulse 1.5s ease-in-out infinite;
+  }
+
+  /* Input Tag: one line (tags wrapping onto more lines is width-dependent) */
+  z-input-tag:not(:has(> [data-host-inner]))::before {
+    height: calc(1.75rem + 1rem + 2px);
+  }
+
+  /* Key-Value: padding + header + rows (+ textarea extra) + add bar */
+  z-kv:not(:has(> [data-host-inner])) {
+    --z-skeleton-kv-count: 0;
+    --z-skeleton-kv-min: 1;
+    --z-skeleton-kv-textareas: 0;
+    --z-skeleton-kv-add: 1;
+    --z-skeleton-kv-gap: 0.75rem;
+    --z-skeleton-kv-rows: max(var(--z-skeleton-kv-count), var(--z-skeleton-kv-min));
+    --z-skeleton-kv-textarea-extra: calc(
+      3 * var(--z-global-line-height) + 1.25rem + 2px - var(--z-skeleton-height)
+    );
+    --z-skeleton-kv-add-height: calc(
+      var(--z-skeleton-kv-add) * (var(--z-skeleton-kv-gap) + var(--z-skeleton-height))
+    );
+  }
+
+  z-kv:not(:has(> [data-host-inner])):has(> select[data-fn='data-source'] option:nth-of-type(1)) {
+    --z-skeleton-kv-count: 1;
+  }
+
+  z-kv:not(:has(> [data-host-inner])):has(> select[data-fn='data-source'] option:nth-of-type(2)) {
+    --z-skeleton-kv-count: 2;
+  }
+
+  z-kv:not(:has(> [data-host-inner])):has(> select[data-fn='data-source'] option:nth-of-type(3)) {
+    --z-skeleton-kv-count: 3;
+  }
+
+  z-kv:not(:has(> [data-host-inner])):has(> select[data-fn='data-source'] option:nth-of-type(4)) {
+    --z-skeleton-kv-count: 4;
+  }
+
+  z-kv:not(:has(> [data-host-inner])):has(> select[data-fn='data-source'] option:nth-of-type(5)) {
+    --z-skeleton-kv-count: 5;
+  }
+
+  z-kv:not(:has(> [data-host-inner])):has(> select[data-fn='data-source'] option:nth-of-type(6)) {
+    --z-skeleton-kv-count: 6;
+  }
+
+  z-kv:not(:has(> [data-host-inner])):has(> select[data-fn='data-source'] option:nth-of-type(7)) {
+    --z-skeleton-kv-count: 7;
+  }
+
+  z-kv:not(:has(> [data-host-inner])):has(> select[data-fn='data-source'] option:nth-of-type(8)) {
+    --z-skeleton-kv-count: 8;
+  }
+
+  z-kv:not(:has(> [data-host-inner])):has(
+      > select[data-fn='data-source']
+        option:is([data-textarea]:not([data-textarea='false']), [data-type='textarea'])
+    ) {
+    --z-skeleton-kv-textareas: 1;
+  }
+
+  z-kv:not(:has(> [data-host-inner])):has(
+      > select[data-fn='data-source']
+        option:is([data-textarea]:not([data-textarea='false']), [data-type='textarea'])
+        ~ option:is([data-textarea]:not([data-textarea='false']), [data-type='textarea'])
+    ) {
+    --z-skeleton-kv-textareas: 2;
+  }
+
+  z-kv:not(:has(> [data-host-inner])):has(
+      > select[data-fn='data-source']
+        option:is([data-textarea]:not([data-textarea='false']), [data-type='textarea'])
+        ~ option:is([data-textarea]:not([data-textarea='false']), [data-type='textarea'])
+        ~ option:is([data-textarea]:not([data-textarea='false']), [data-type='textarea'])
+    ) {
+    --z-skeleton-kv-textareas: 3;
+  }
+
+  z-kv[noninsertable]:not(:has(> [data-host-inner])) {
+    --z-skeleton-kv-add: 0;
+  }
+
+  @supports (width: attr(min type(<number>), 1)) {
+    z-kv[min]:not(:has(> [data-host-inner])) {
+      --z-skeleton-kv-min: attr(min type(<number>), 1);
+    }
+  }
+
+  z-kv:not(:has(> [data-host-inner]))::before {
+    height: calc(
+      2 * var(--z-kv-padding, 1.25rem) + 2px + var(--z-global-line-height-small) +
+        var(--z-skeleton-kv-rows) * (var(--z-skeleton-kv-gap) + var(--z-skeleton-height)) +
+        var(--z-skeleton-kv-textareas) * var(--z-skeleton-kv-textarea-extra) +
+        var(--z-skeleton-kv-add-height)
+    );
+  }
+
+  /* Mirrors the stacked layout in keyval.css: header hidden, key above value */
+  @container (max-width: 32rem) {
+    z-kv:not(:has(> [data-host-inner]))::before {
+      height: calc(
+        2 * var(--z-kv-padding, 1.25rem) + 2px + var(--z-skeleton-kv-rows) *
+          (2 * var(--z-skeleton-height) + 0.5rem) + (var(--z-skeleton-kv-rows) - 1) *
+          var(--z-skeleton-kv-gap) + var(--z-skeleton-kv-textareas) *
+          var(--z-skeleton-kv-textarea-extra) + var(--z-skeleton-kv-add-height)
+      );
+    }
+  }
+
+  /* RTE: toolbar + one-line editor + word-count footer (content is in an inert <template>) */
+  z-rte:not(:has(> [data-host-inner])) {
+    --z-skeleton-rte-toolbar: 1;
+    --z-skeleton-rte-toolbar-rows: 1;
+  }
+
+  z-rte:is([toolbar='none'], [toolbar='false'], [toolbar='[]']):not(:has(> [data-host-inner])) {
+    --z-skeleton-rte-toolbar: 0;
+  }
+
+  z-rte:not(:has(> [data-host-inner]))::before {
+    height: calc(
+      var(--z-skeleton-rte-toolbar) *
+        (
+          1rem + 1px + var(--z-skeleton-rte-toolbar-rows) * 2rem +
+            (var(--z-skeleton-rte-toolbar-rows) - 1) * 0.25rem
+        ) +
+        var(--z-global-line-height) + 1rem + 2px + 2rem + 1px
+    );
+  }
+
+  /* Default toolbar (5 groups, 17 buttons) wraps at these container widths */
+  @container (max-width: 40rem) {
+    z-rte:is(:not([toolbar]), [toolbar='']):not(:has(> [data-host-inner]))::before {
+      --z-skeleton-rte-toolbar-rows: 2;
+    }
+  }
+
+  @container (max-width: 26rem) {
+    z-rte:is(:not([toolbar]), [toolbar='']):not(:has(> [data-host-inner]))::before {
+      --z-skeleton-rte-toolbar-rows: 3;
+    }
+  }
+
+  @container (max-width: 14.5rem) {
+    z-rte:is(:not([toolbar]), [toolbar='']):not(:has(> [data-host-inner]))::before {
+      --z-skeleton-rte-toolbar-rows: 4;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     :is(z-select, z-input-date, z-input-pin, z-input-time):not(:has(> [data-host-inner])),
-    z-input-range:not(:has(> [data-host-inner]))::before {
+    :is(z-input-range, z-kv, z-input-tag, z-rte):not(:has(> [data-host-inner]))::before {
       animation: none;
     }
   }

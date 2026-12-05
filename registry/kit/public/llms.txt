@@ -41,7 +41,7 @@
 - [Date Input](https://next.0build.dev/docs/components/input-date.md): Date picker combining a trigger button with the calendar dropdown, optional time selection, and formatted display values.
 - [Time Input](https://next.0build.dev/docs/components/input-time.md): Segmented hour/minute time field with 12h/24h clocks, meridiem toggle, and min/max validation.
 - [Icon](https://next.0build.dev/docs/components/icon.md): Renders a Lucide icon as inline SVG with sizing, coloring, and accessible labeling.
-- [Key-Value Editor](https://next.0build.dev/docs/components/keyval.md): Editable key/value table with add/remove rows, value masking, random value generation, and row limits.
+- [Key-Value Editor](https://next.0build.dev/docs/components/keyval.md): Editable key/value grid with add/remove rows, value masking, opt-in random value generation, and row limits.
 - [Chart](https://next.0build.dev/docs/components/chart.md): ApexCharts wrapper configured through a JSON config script, with loading/error states and live option/series updates.
 - [Rich Text Editor](https://next.0build.dev/docs/components/rte.md): TipTap-based rich text editor with a configurable grouped toolbar, word counter, and HTML value submission.
 - [Theme Toggle](https://next.0build.dev/docs/components/lsh.md): Button that applies a theme/group value as a class on the document root, persisted in localStorage and synced across instances.

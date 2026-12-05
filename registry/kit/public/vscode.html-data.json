@@ -1874,7 +1874,7 @@
           "name": "stl"
         }
       ],
-      "description": "Editable key/value table with add/remove rows, value masking, random value generation, and row limits.",
+      "description": "Editable key/value grid with add/remove rows, value masking, opt-in random value generation, and row limits.",
       "name": "z-kv"
     },
     {

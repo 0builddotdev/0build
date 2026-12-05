@@ -891,7 +891,8 @@
   "methods": [],
   "notes": [
     "Tags are committed on delimiter characters, Enter, or blur (when `add-on-blur`); clicking a tag's text edits it in place.",
-    "Length, duplicate, and count violations show the matching i18n error and block the commit."
+    "Length, duplicate, and count violations show the matching i18n error and block the commit.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed. It reserves one line; preloaded tags that wrap onto more lines still grow the field on mount."
   ],
   "parts": {
     "defaultClsTarget": "wrapper",
@@ -1153,23 +1154,6 @@
       "id": "10-error-state",
       "order": 10,
       "title": "Error state"
-    },
-    {
-      "blocks": [
-        {
-          "md": "When loading Web Components, a brief delay may cause a flash of unstyled content. To mitigate this issue, consider setting a predefined height on the parent element to prevent layout shift and ensure a smooth user experience.",
-          "type": "text"
-        },
-        {
-          "code": "<div class=\"[min-h]\" style=\"--min-h: 2.875rem\">\n  <z-input-tag></z-input-tag>\n</div>\n",
-          "lang": "html",
-          "type": "code"
-        }
-      ],
-      "description": "When loading Web Components, a brief delay may cause a flash of unstyled content. To mitigate this issue, consider setting a predefined height on the parent element to prevent layout shift and ensure a smooth user experience.",
-      "id": "11-preventing-layout-shift",
-      "order": 11,
-      "title": "Preventing layout shift"
     }
   ],
   "related": [

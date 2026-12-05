@@ -338,7 +338,7 @@
       "id": "keyval",
       "kind": "hwc",
       "path": "/docs/components/keyval",
-      "summary": "Editable key/value table with add/remove rows, value masking, random value generation, and row limits.",
+      "summary": "Editable key/value grid with add/remove rows, value masking, opt-in random value generation, and row limits.",
       "tag": "z-kv",
       "title": "Key-Value Editor"
     },
@@ -2681,12 +2681,82 @@
     },
     {
       "component": "keyval",
+      "name": "--z-kv-add-border-color",
+      "scope": ".z-kv-add-button"
+    },
+    {
+      "component": "keyval",
+      "name": "--z-kv-add-border-color-o",
+      "scope": ".z-kv-add-button"
+    },
+    {
+      "component": "keyval",
       "name": "--z-kv-border-color",
       "scope": ".z-kv"
     },
     {
       "component": "keyval",
       "name": "--z-kv-border-color-o",
+      "scope": ".z-kv"
+    },
+    {
+      "component": "keyval",
+      "name": "--z-kv-column-gap",
+      "scope": ".z-kv"
+    },
+    {
+      "component": "keyval",
+      "name": "--z-kv-field-actions-gap",
+      "scope": ".z-kv-field"
+    },
+    {
+      "component": "keyval",
+      "name": "--z-kv-field-actions-padding",
+      "scope": ".z-kv-field"
+    },
+    {
+      "component": "keyval",
+      "name": "--z-kv-field-border-color",
+      "scope": ".z-kv-field"
+    },
+    {
+      "component": "keyval",
+      "name": "--z-kv-field-border-color-o",
+      "scope": ".z-kv-field"
+    },
+    {
+      "component": "keyval",
+      "name": "--z-kv-field-focus-ring-color",
+      "scope": ".z-kv-field"
+    },
+    {
+      "component": "keyval",
+      "name": "--z-kv-field-focus-ring-color-o",
+      "scope": ".z-kv-field"
+    },
+    {
+      "component": "keyval",
+      "name": "--z-kv-field-height",
+      "scope": ".z-kv"
+    },
+    {
+      "component": "keyval",
+      "name": "--z-kv-key-column",
+      "scope": ".z-kv"
+    },
+    {
+      "component": "keyval",
+      "name": "--z-kv-padding",
+      "scope": ".z-kv"
+    },
+    {
+      "component": "keyval",
+      "name": "--z-kv-row-gap",
+      "scope": ".z-kv"
+    },
+    {
+      "component": "keyval",
+      "name": "--z-kv-value-column",
       "scope": ".z-kv"
     },
     {
@@ -3435,7 +3505,7 @@
       "scope": ".z-tag"
     }
   ],
-  "generatedAt": "2026-12-05T13:34:25+08:00",
+  "generatedAt": "2026-12-05T13:41:30+08:00",
   "icons": [
     {
       "key": "arrow-down",
