@@ -62,6 +62,7 @@ export class Keyval extends Hwc {
     'add-row-label': 'Add row',
     'remove-row-label': 'Remove row {index}',
     'toggle-visibility-label': 'Toggle visibility for row {index}',
+    'generate-button-text': 'Generate',
     'generate-random-label': 'Generate random value for row {index}',
     'table-label': 'Key-value pairs',
     'actions-label': 'Actions',
@@ -76,19 +77,26 @@ export class Keyval extends Hwc {
   @state()
   protected $cls: Record<string, string> = {
     'host-inner': 'z-kv',
-    table: 'z-table z-table-divider z-table-responsive',
-    'header-actions': 'z-table-shrink',
+    table: 'z-kv-table',
+    'header-row': 'z-kv-header',
+    'header-actions': 'z-kv-header-actions',
+    row: 'z-kv-row',
+    'data-key': 'z-kv-key',
+    'data-value': 'z-kv-value',
+    'data-actions': 'z-kv-row-actions',
     input: 'z-input',
     textarea: 'z-textarea',
-    'value-wrapper': 'z-kv-value-wrapper',
+    'value-wrapper': 'z-kv-field',
     'value-input': 'z-input',
     'value-textarea': 'z-textarea',
-    'data-actions': 'z-table-shrink',
+    'field-actions': 'z-kv-field-actions',
     actions: 'z-kv-actions',
-    button: 'z-button z-button-default z-button-icon',
-    'remove-button': 'z-button z-button-danger z-button-outline z-button-icon',
+    button: 'z-button z-button-ghost z-button-icon',
+    'random-button': 'z-button z-button-ghost z-button-xsmall',
+    'toggle-button': 'z-button z-button-ghost z-button-icon z-button-xsmall',
+    'remove-button': 'z-button z-button-ghost z-button-icon',
     'add-wrapper': 'z-kv-add-wrapper',
-    'add-button': 'z-button z-button-default',
+    'add-button': 'z-button z-kv-add-button',
   };
 
   connectedCallback(): void {
@@ -244,6 +252,16 @@ export class Keyval extends Hwc {
     }
 
     return this.getOptionData(option, 'type') === 'password';
+  }
+
+  /**
+   * Checks if a row opts into the random-value generator via `data-generate`.
+   * @protected
+   */
+  protected isRowGeneratable(index: number): boolean {
+    const option = this.$data.__?.options?.[index];
+
+    return this.parseDataBoolean(this.getOptionData(option, 'generate'), false);
   }
 
   /**
@@ -473,7 +491,7 @@ export class Keyval extends Hwc {
 
     if (
       !option ||
-      !this.isRowSensitive(index) ||
+      !this.isRowGeneratable(index) ||
       this.isValueDisabled(index) ||
       this.isValueReadonly(index) ||
       !!option.value
@@ -542,42 +560,37 @@ export class Keyval extends Hwc {
     const actionsLabel = this.getI18nText('actions-label', this.$defaultI18n);
 
     return html`
-      <thead>
-        <tr
-          data-part="header-row"
-          class="${this.$cls['header-row']}"
-          style=${this.partStyle('header-row')}
-          role="row"
+      <div
+        data-part="header-row"
+        class="${this.$cls['header-row']}"
+        style=${this.partStyle('header-row')}
+        role="row"
+      >
+        <div
+          data-part="header-key"
+          class="${this.$cls['header-key']}"
+          style=${this.partStyle('header-key')}
+          role="columnheader"
         >
-          <th
-            data-part="header-key"
-            class="${this.$cls['header-key']}"
-            style=${this.partStyle('header-key')}
-            role="columnheader"
-            scope="col"
-          >
-            ${headerKey}
-          </th>
-          <th
-            data-part="header-value"
-            class="${this.$cls['header-value']}"
-            style=${this.partStyle('header-value')}
-            role="columnheader"
-            scope="col"
-          >
-            ${headerValue}
-          </th>
-          <th
-            data-part="header-actions"
-            class="${this.$cls['header-actions']}"
-            style=${this.partStyle('header-actions')}
-            role="columnheader"
-            scope="col"
-          >
-            ${actionsLabel}
-          </th>
-        </tr>
-      </thead>
+          ${headerKey}
+        </div>
+        <div
+          data-part="header-value"
+          class="${this.$cls['header-value']}"
+          style=${this.partStyle('header-value')}
+          role="columnheader"
+        >
+          ${headerValue}
+        </div>
+        <div
+          data-part="header-actions"
+          class="${this.$cls['header-actions']}"
+          style=${this.partStyle('header-actions')}
+          role="columnheader"
+        >
+          ${actionsLabel}
+        </div>
+      </div>
     `;
   }
 
@@ -595,7 +608,7 @@ export class Keyval extends Hwc {
         : this.getI18nText('placeholder-key', this.$defaultI18n);
 
     return html`
-      <td
+      <div
         data-part="data-key"
         class="${this.$cls['data-key']}"
         style=${this.partStyle('data-key')}
@@ -604,7 +617,7 @@ export class Keyval extends Hwc {
         <input
           data-part="key-input"
           class="${this.$cls['key-input'] || this.$cls['input']}"
-          style=${(this.$stl['key-input'] || this.$stl['input']) || nothing}
+          style=${this.$stl['key-input'] || this.$stl['input'] || nothing}
           autocomplete="off"
           type="text"
           placeholder="${placeholderKey}"
@@ -615,8 +628,72 @@ export class Keyval extends Hwc {
           ?disabled="${isKeyDisabled}"
           @input=${(e: Event) => this.handleKeyChange(index, e)}
         />
-      </td>
+      </div>
     `;
+  }
+
+  /**
+   * Renders the inline controls that live inside the value field:
+   * the opt-in Generate button and the visibility toggle for sensitive rows.
+   * @protected
+   */
+  protected renderFieldActions(option: OptionItem, index: number): TemplateResult | typeof nothing {
+    const rowNum = String(index + 1);
+    const isSensitive = this.isRowSensitive(index);
+    const isVisible = this.getPasswordVisibility(index);
+    const isValueReadonly = this.isValueReadonly(index);
+    const isValueDisabled = this.isValueDisabled(index);
+    const showGenerate = this.isRowGeneratable(index) && !isValueReadonly && !option.value;
+
+    if (!showGenerate && !isSensitive) {
+      return nothing;
+    }
+
+    const randomLabel = this.getI18nText('generate-random-label', this.$defaultI18n, {
+      index: rowNum,
+    });
+    const generateText = this.getI18nText('generate-button-text', this.$defaultI18n);
+    const toggleLabel = this.getI18nText('toggle-visibility-label', this.$defaultI18n, {
+      index: rowNum,
+    });
+
+    return html`<div
+      data-part="field-actions"
+      class="${this.$cls['field-actions']}"
+      style=${this.partStyle('field-actions')}
+    >
+      ${showGenerate
+        ? html`
+            <button
+              data-part="random-button"
+              class="${this.$cls['random-button'] || this.$cls['button']}"
+              style=${this.$stl['random-button'] || this.$stl['button'] || nothing}
+              type="button"
+              aria-label="${randomLabel}"
+              ?disabled="${isValueDisabled}"
+              @click=${() => this.setRandomValue(index)}
+            >
+              ${this.$icons('wand')}
+              <span>${generateText}</span>
+            </button>
+          `
+        : nothing}${isSensitive
+        ? html`
+            <button
+              data-part="toggle-button"
+              class="${this.$cls['toggle-button'] || this.$cls['button']}"
+              style=${this.$stl['toggle-button'] || this.$stl['button'] || nothing}
+              type="button"
+              aria-label="${toggleLabel}"
+              aria-pressed="${isVisible ? 'true' : 'false'}"
+              ?disabled="${isValueDisabled}"
+              @click=${() => this.togglePasswordVisibility(index)}
+            >
+              ${isVisible ? this.$icons('eye-off') : this.$icons('eye')}
+            </button>
+          `
+        : nothing}
+    </div>`;
   }
 
   protected renderValueCell(option: OptionItem, index: number): TemplateResult {
@@ -628,9 +705,6 @@ export class Keyval extends Hwc {
     const isValueDisabled = this.isValueDisabled(index);
 
     const valueLabel = this.getI18nText('value-label', this.$defaultI18n, { index: rowNum });
-    const randomLabel = this.getI18nText('generate-random-label', this.$defaultI18n, {
-      index: rowNum,
-    });
     const customPlaceholder =
       this.getOptionData(option, 'valuePlaceholder', 'value-placeholder') ??
       this.getOptionData(option, 'placeholderValue', 'placeholder-value') ??
@@ -649,7 +723,7 @@ export class Keyval extends Hwc {
       .join(' ');
 
     return html`
-      <td
+      <div
         data-part="data-value"
         class="${this.$cls['data-value']}"
         style=${this.partStyle('data-value')}
@@ -660,21 +734,6 @@ export class Keyval extends Hwc {
           class="${this.$cls['value-wrapper']}"
           style=${this.partStyle('value-wrapper')}
         >
-          ${isSensitive
-            ? html`
-                <button
-                  data-part="random-button"
-                  class="${this.$cls['random-button'] || this.$cls['button']}"
-                  style=${(this.$stl['random-button'] || this.$stl['button']) || nothing}
-                  type="button"
-                  aria-label="${randomLabel}"
-                  ?disabled="${isValueDisabled || isValueReadonly || !!option.value}"
-                  @click=${() => this.setRandomValue(index)}
-                >
-                  ${this.$icons('wand')}
-                </button>
-              `
-            : nothing}
           ${isTextarea
             ? html`
                 <textarea
@@ -698,7 +757,7 @@ export class Keyval extends Hwc {
                 <input
                   data-part="value-input"
                   class="${this.$cls['value-input'] || this.$cls['input']}"
-                  style=${(this.$stl['value-input'] || this.$stl['input']) || nothing}
+                  style=${this.$stl['value-input'] || this.$stl['input'] || nothing}
                   autocomplete="off"
                   type="${this.getInputType(index)}"
                   placeholder="${placeholderValue}"
@@ -711,26 +770,21 @@ export class Keyval extends Hwc {
                   @input=${(e: Event) => this.handleValueChange(index, e)}
                 />
               `}
+          ${this.renderFieldActions(option, index)}
         </div>
-      </td>
+      </div>
     `;
   }
 
   protected renderActionsCell(_option: OptionItem, index: number): TemplateResult {
     const rowNum = String(index + 1);
-    const isSensitive = this.isRowSensitive(index);
-    const isVisible = this.getPasswordVisibility(index);
-    const isValueDisabled = this.isValueDisabled(index);
     const canRemove = this.canRemoveRow() && this.isRowRemovable(index);
 
     const actionsLabel = this.getI18nText('actions-label', this.$defaultI18n);
     const removeLabel = this.getI18nText('remove-row-label', this.$defaultI18n, { index: rowNum });
-    const toggleLabel = this.getI18nText('toggle-visibility-label', this.$defaultI18n, {
-      index: rowNum,
-    });
 
     return html`
-      <td
+      <div
         data-part="data-actions"
         class="${this.$cls['data-actions']}"
         style=${this.partStyle('data-actions')}
@@ -743,26 +797,10 @@ export class Keyval extends Hwc {
           role="group"
           aria-label="${actionsLabel}"
         >
-          ${isSensitive
-            ? html`
-                <button
-                  data-part="toggle-button"
-                  class="${this.$cls['toggle-button'] || this.$cls['button']}"
-                  style=${(this.$stl['toggle-button'] || this.$stl['button']) || nothing}
-                  type="button"
-                  aria-label="${toggleLabel}"
-                  aria-pressed="${isVisible ? 'true' : 'false'}"
-                  ?disabled="${isValueDisabled}"
-                  @click=${() => this.togglePasswordVisibility(index)}
-                >
-                  ${isVisible ? this.$icons('eye-off') : this.$icons('eye')}
-                </button>
-              `
-            : nothing}
           <button
             data-part="remove-button"
             class="${this.$cls['remove-button'] || this.$cls['button']}"
-            style=${(this.$stl['remove-button'] || this.$stl['button']) || nothing}
+            style=${this.$stl['remove-button'] || this.$stl['button'] || nothing}
             type="button"
             aria-label="${removeLabel}"
             ?disabled="${!canRemove}"
@@ -771,13 +809,13 @@ export class Keyval extends Hwc {
             ${this.$icons('trash-2')}
           </button>
         </div>
-      </td>
+      </div>
     `;
   }
 
   protected renderRow(option: OptionItem, index: number): TemplateResult {
     return html`
-      <tr
+      <div
         data-part="row"
         class="${this.$cls['row']}"
         style=${this.partStyle('row')}
@@ -786,7 +824,7 @@ export class Keyval extends Hwc {
       >
         ${this.renderKeyCell(option, index)} ${this.renderValueCell(option, index)}
         ${this.renderActionsCell(option, index)}
-      </tr>
+      </div>
     `;
   }
 
@@ -799,59 +837,41 @@ export class Keyval extends Hwc {
     const addButtonText = this.getI18nText('add-button-text', this.$defaultI18n);
 
     return html`
-      <tr
-        data-part="add-row"
-        class="${this.$cls['add-row']}"
-        style=${this.partStyle('add-row')}
-        role="row"
+      <div
+        data-part="add-wrapper"
+        class="${this.$cls['add-wrapper']}"
+        style=${this.partStyle('add-wrapper')}
       >
-        <td
-          data-part="add-cell"
-          class="${this.$cls['add-cell']}"
-          style=${this.partStyle('add-cell')}
-          colspan="3"
-          role="cell"
+        <button
+          data-part="add-button"
+          class="${this.$cls['add-button']}"
+          style=${this.partStyle('add-button')}
+          type="button"
+          data-action="add"
+          aria-label="${addRowLabel}"
+          ?disabled="${!this.canAddRow()}"
+          @click=${() => this.addRow()}
         >
-          <div
-            data-part="add-wrapper"
-            class="${this.$cls['add-wrapper']}"
-            style=${this.partStyle('add-wrapper')}
-          >
-            <button
-              data-part="add-button"
-              class="${this.$cls['add-button']}"
-              style=${this.partStyle('add-button')}
-              type="button"
-              data-action="add"
-              aria-label="${addRowLabel}"
-              ?disabled="${!this.canAddRow()}"
-              @click=${() => this.addRow()}
-            >
-              ${this.$icons('plus')}
-              <span>${addButtonText}</span>
-            </button>
-          </div>
-        </td>
-      </tr>
+          ${this.$icons('plus')}
+          <span>${addButtonText}</span>
+        </button>
+      </div>
     `;
   }
 
-  protected renderBody(): TemplateResult {
+  protected renderBody(): TemplateResult | typeof nothing {
     const options = this.$data.__?.options;
 
-    return html`
-      <tbody>
-        ${options ? options.map((option, index) => this.renderRow(option, index)) : nothing}
-        ${this.renderAddRow()}
-      </tbody>
-    `;
+    return options
+      ? html`${options.map((option, index) => this.renderRow(option, index))}`
+      : nothing;
   }
 
   protected renderTable(): TemplateResult {
     const tableLabel = this['aria-label'] || this.getI18nText('table-label', this.$defaultI18n);
 
     return html`
-      <table
+      <div
         data-part="table"
         class="${this.$cls['table']}"
         style=${this.partStyle('table')}
@@ -859,7 +879,7 @@ export class Keyval extends Hwc {
         aria-label="${tableLabel}"
       >
         ${this.renderHeader()} ${this.renderBody()}
-      </table>
+      </div>
     `;
   }
 
@@ -872,7 +892,7 @@ export class Keyval extends Hwc {
         style=${this.partStyle('host-inner')}
         @keydown="${this.handleKeyDown}"
       >
-        ${this.renderTable()}
+        ${this.renderTable()} ${this.renderAddRow()}
       </div>
     `;
   }

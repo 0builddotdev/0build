@@ -3,12 +3,12 @@
   "id": "03-row-features",
   "component": "keyval",
   "title": "Row features",
-  "description": "When an <option> has data-sensitive (or data-type=\"password\"), that specific row masks its value and renders two additional controls.",
+  "description": "When an <option> has data-sensitive (or data-type=\"password\"), that row masks its value and shows a visibility toggle inside the value field. Add data-generate to also show a Generate button while the value is empty.",
   "order": 3,
   "blocks": [
     {
       "type": "text",
-      "md": "When an `<option>` has `data-sensitive` (or `data-type=\"password\"`), that specific row masks its value and renders two additional controls."
+      "md": "When an `<option>` has `data-sensitive` (or `data-type=\"password\"`), that row masks its value and shows a visibility toggle inside the value field. Add `data-generate` (opt-in, independent of `data-sensitive`) to show a **Generate** button that fills a random value while the field is empty."
     },
     {
       "type": "code",

@@ -3,7 +3,7 @@
   "id": "keyval",
   "title": "Key-Value Editor",
   "category": "inputs",
-  "summary": "Editable key/value table with add/remove rows, value masking, random value generation, and row limits.",
+  "summary": "Editable key/value grid with add/remove rows, value masking, opt-in random value generation, and row limits.",
   "descriptions": {
     "attributes": {
       "noninsertable": "Hides the add-row affordances and blocks inserting rows.",
@@ -13,33 +13,32 @@
     },
     "parts": {
       "host-inner": "Editor root (default `z-kv`); the default `cls`/`stl` target.",
-      "table": "The key/value table (default `z-table z-table-divider z-table-responsive`).",
-      "header-row": "Row holding the column headers.",
+      "table": "The key/value grid (default `z-kv-table`, `role=\"table\"`).",
+      "header-row": "Row holding the column headers (default `z-kv-header`).",
       "header-key": "Key column header.",
       "header-value": "Value column header.",
-      "header-actions": "Actions column header.",
-      "row": "One data row.",
-      "data-key": "Key cell.",
-      "data-value": "Value cell.",
-      "data-actions": "Row actions cell.",
+      "header-actions": "Actions column header, visually hidden (default `z-kv-header-actions`).",
+      "row": "One data row (default `z-kv-row`).",
+      "data-key": "Key cell (default `z-kv-key`).",
+      "data-value": "Value cell (default `z-kv-value`).",
+      "data-actions": "Row actions cell (default `z-kv-row-actions`).",
       "key-input": "Key text input.",
       "value-input": "Value text input.",
       "value-textarea": "Value textarea (multiline values).",
-      "value-wrapper": "Value field wrapper (default `z-kv-value-wrapper`).",
+      "value-wrapper": "Value field shell that carries the input chrome and hosts inline actions (default `z-kv-field`).",
       "input": "Shared input styling class (default `z-input`).",
       "textarea": "Shared textarea styling class (default `z-textarea`).",
-      "button": "Base row-action button styling.",
-      "toggle-button": "Value visibility toggle button.",
-      "random-button": "Random value generator button.",
-      "remove-button": "Row remove button (default danger outline icon button).",
+      "button": "Fallback button class for row buttons (default `z-button z-button-ghost z-button-icon`).",
+      "toggle-button": "Value visibility toggle inside the value field (default ghost xsmall icon button).",
+      "random-button": "Generate button inside the value field; rendered only for `data-generate` rows while the value is empty (default `z-button z-button-ghost z-button-xsmall`).",
+      "remove-button": "Row remove button (default ghost icon button).",
       "actions": "Row actions group (default `z-kv-actions`).",
-      "add-wrapper": "Add-row wrapper (default `z-kv-add-wrapper`).",
-      "add-row": "Add-row table row.",
-      "add-cell": "Add-row table cell.",
-      "add-button": "Add-row button (default `z-button z-button-default`)."
+      "add-wrapper": "Add-row wrapper below the grid (default `z-kv-add-wrapper`).",
+      "add-button": "Full-width dashed add-row button (default `z-button z-kv-add-button`).",
+      "field-actions": "Inline actions inside the value field: Generate and visibility toggle (default `z-kv-field-actions`). Not rendered when the row has neither."
     },
     "i18n": {
-      "table-label": "Accessible label of the table.",
+      "table-label": "Accessible label of the grid.",
       "header-key": "Key column header text.",
       "header-value": "Value column header text.",
       "actions-label": "Accessible label of the actions group.",
@@ -51,18 +50,19 @@
       "add-row-label": "Accessible label of the add button.",
       "remove-row-label": "Accessible label of remove buttons.",
       "generate-random-label": "Accessible label of random-value buttons.",
-      "toggle-visibility-label": "Accessible label of visibility toggles."
+      "toggle-visibility-label": "Accessible label of visibility toggles.",
+      "generate-button-text": "Visible text of the Generate button."
     },
     "icons": {
       "plus": "Add-row button icon.",
       "trash-2": "Remove-row button icon.",
-      "wand": "Random-value button icon.",
+      "wand": "Generate button icon.",
       "eye": "Show-value toggle icon.",
       "eye-off": "Hide-value toggle icon."
     },
     "children": {
       "data-source>optgroup>option@data-key": "Explicit key for this row; defaults to the option text when it differs from the value.",
-      "data-source>optgroup>option@data-sensitive": "Masks the value input as a password field with a visibility toggle.",
+      "data-source>optgroup>option@data-sensitive": "Masks the value input as a password field with a visibility toggle inside the value field.",
       "data-source>optgroup>option@data-type": "Row value field type override (`password` for sensitive masking or `textarea` for multiline).",
       "data-source>optgroup>option@data-textarea": "Renders the value cell as a multiline `<textarea>` instead of a single-line input.",
       "data-source>optgroup>option@data-rows": "Number of visible text rows when the value cell renders as a `<textarea>` (default 3).",
@@ -82,7 +82,7 @@
       "data-source>optgroup>option@data-placeholder-value": "Alias of `data-value-placeholder`; placeholder text for this row's value field.",
       "data-source>optgroup>option@data-placeholder": "Fallback placeholder text for this row's value field.",
       "data-source>option@data-key": "Explicit key for this row; defaults to the option text when it differs from the value.",
-      "data-source>option@data-sensitive": "Masks the value input as a password field with a visibility toggle.",
+      "data-source>option@data-sensitive": "Masks the value input as a password field with a visibility toggle inside the value field.",
       "data-source>option@data-type": "Row value field type override (`password` for sensitive masking or `textarea` for multiline).",
       "data-source>option@data-textarea": "Renders the value cell as a multiline `<textarea>` instead of a single-line input.",
       "data-source>option@data-rows": "Number of visible text rows when the value cell renders as a `<textarea>` (default 3).",
@@ -100,7 +100,9 @@
       "data-source>option@data-placeholder-key": "Alias of `data-key-placeholder`; placeholder text for this row's key input.",
       "data-source>option@data-value-placeholder": "Placeholder text for this row's value field.",
       "data-source>option@data-placeholder-value": "Alias of `data-value-placeholder`; placeholder text for this row's value field.",
-      "data-source>option@data-placeholder": "Fallback placeholder text for this row's value field."
+      "data-source>option@data-placeholder": "Fallback placeholder text for this row's value field.",
+      "data-source>optgroup>option@data-generate": "Shows a Generate button inside the value field that fills a random value while the value is empty. Opt-in; independent of `data-sensitive`.",
+      "data-source>option@data-generate": "Shows a Generate button inside the value field that fills a random value while the value is empty. Opt-in; independent of `data-sensitive`."
     },
     "dataHooks": {
       "data-row-index": "Set by the component on each row to its index.",
@@ -109,20 +111,41 @@
       "data-part": "Marks the add button in adopted server-rendered DOM (`data-part=\"add-button\"`)."
     },
     "cssClasses": {
-      ".z-kv": "Root class of the editor.",
+      ".z-kv": "Root class of the editor (card chrome, container for the narrow layout).",
+      ".z-kv-table": "Three-column grid (key, value, actions).",
+      ".z-kv-header": "Header row (subgrid).",
+      ".z-kv-header-actions": "Visually hidden actions header.",
+      ".z-kv-row": "Data row (subgrid).",
+      ".z-kv-key": "Key cell.",
+      ".z-kv-value": "Value cell.",
+      ".z-kv-row-actions": "Row actions cell.",
       ".z-kv-actions": "Row actions group layout.",
+      ".z-kv-field": "Value field shell: border, radius, focus ring; the inner input/textarea is borderless.",
+      ".z-kv-field-actions": "Inline actions inside the value field.",
       ".z-kv-add-wrapper": "Add-row wrapper layout.",
-      ".z-kv-value-wrapper": "Value field wrapper layout.",
-      ".z-input": "Input styling applied to key/value fields.",
-      ".z-textarea": "Textarea styling applied to multiline values."
+      ".z-kv-add-button": "Full-width dashed add button."
     },
     "cssVars": {
       "--z-kv-border-color": "Border base color, mixed with transparency using `--z-kv-border-color-o`.",
-      "--z-kv-border-color-o": "Border opacity percentage used in the border color mix."
+      "--z-kv-border-color-o": "Border opacity percentage used in the border color mix.",
+      "--z-kv-padding": "Inner padding of the editor.",
+      "--z-kv-row-gap": "Vertical gap between rows.",
+      "--z-kv-column-gap": "Horizontal gap between columns.",
+      "--z-kv-key-column": "Grid track size of the key column.",
+      "--z-kv-value-column": "Grid track size of the value column.",
+      "--z-kv-field-height": "Single-line field height used to align row actions.",
+      "--z-kv-field-border-color": "Value field border base color.",
+      "--z-kv-field-border-color-o": "Value field border opacity.",
+      "--z-kv-field-focus-ring-color": "Value field focus ring base color (switches to danger when the inner field has `z-form-danger`).",
+      "--z-kv-field-focus-ring-color-o": "Value field focus ring opacity.",
+      "--z-kv-field-actions-gap": "Gap between inline field actions.",
+      "--z-kv-field-actions-padding": "End padding of the inline field actions.",
+      "--z-kv-add-border-color": "Add button dashed border base color.",
+      "--z-kv-add-border-color-o": "Add button dashed border opacity."
     },
     "aria": {
       "host-inner": "Editor root; no static ARIA attributes.",
-      "table": "Table: `role=\"table\"` labeled by `table-label`.",
+      "table": "Grid: `role=\"table\"` labeled by `table-label`.",
       "header-row": "Header row: `role=\"row\"`.",
       "header-key": "Key header: `role=\"columnheader\"`.",
       "header-value": "Value header: `role=\"columnheader\"`.",
@@ -134,21 +157,34 @@
       "key-input": "Key input labeled by `key-label`.",
       "value-input": "Value input labeled by `value-label`.",
       "value-textarea": "Value textarea labeled by `value-label`.",
-      "value-wrapper": "Value wrapper; no ARIA attributes.",
+      "value-wrapper": "Value field shell; no ARIA attributes.",
       "actions": "Actions group: `role=\"group\"` labeled by `actions-label`.",
       "toggle-button": "Visibility toggle labeled by `toggle-visibility-label`, `aria-pressed` reflects visibility.",
       "random-button": "Random-value button labeled by `generate-random-label`.",
       "remove-button": "Remove button labeled by `remove-row-label`.",
       "add-wrapper": "Add-row wrapper; no ARIA attributes.",
-      "add-row": "Add row: `role=\"row\"`.",
-      "add-cell": "Add cell: `role=\"cell\"`.",
-      "add-button": "Add button labeled by `add-row-label`."
+      "add-button": "Add button labeled by `add-row-label`.",
+      "field-actions": "Inline field actions; no ARIA attributes."
     }
   },
   "syntaxOverrides": {
     "cssVars": {
       "--z-kv-border-color": "<color>",
-      "--z-kv-border-color-o": "<percentage>"
+      "--z-kv-border-color-o": "<percentage>",
+      "--z-kv-padding": "<length>",
+      "--z-kv-row-gap": "<length>",
+      "--z-kv-column-gap": "<length>",
+      "--z-kv-key-column": "<track-size>",
+      "--z-kv-value-column": "<track-size>",
+      "--z-kv-field-height": "<length>",
+      "--z-kv-field-border-color": "<color>",
+      "--z-kv-field-border-color-o": "<percentage>",
+      "--z-kv-field-focus-ring-color": "<color>",
+      "--z-kv-field-focus-ring-color-o": "<percentage>",
+      "--z-kv-field-actions-gap": "<length>",
+      "--z-kv-field-actions-padding": "<length>",
+      "--z-kv-add-border-color": "<color>",
+      "--z-kv-add-border-color-o": "<percentage>"
     }
   },
   "keyboard": [
@@ -158,11 +194,12 @@
     }
   ],
   "accessibilityNotes": [
-    "The editor is a labeled ARIA table; every input and action button carries an i18n-backed label."
+    "The editor is a labeled ARIA table built from divs; every input and action button carries an i18n-backed label. The actions column header is visually hidden but exposed to assistive tech."
   ],
   "notes": [
     "Initial rows come from the shared `data-source` select: the option text is the key and the option value is the value.",
-    "Masked values toggle between password-style and plain text per row; the wand button fills a random value."
+    "Masked values toggle between password-style and plain text per row; `data-generate` rows show a Generate button while the value is empty.",
+    "Below a 32rem container width the key and remove button share a line and the value field moves underneath."
   ],
   "related": ["input-tag", "table"]
 }

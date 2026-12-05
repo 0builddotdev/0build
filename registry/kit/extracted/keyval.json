@@ -26,26 +26,6 @@
         "part": "add-button"
       },
       {
-        "attributes": [
-          {
-            "name": "role",
-            "value": "cell"
-          }
-        ],
-        "description": "",
-        "part": "add-cell"
-      },
-      {
-        "attributes": [
-          {
-            "name": "role",
-            "value": "row"
-          }
-        ],
-        "description": "",
-        "part": "add-row"
-      },
-      {
         "attributes": [],
         "description": "",
         "part": "add-wrapper"
@@ -79,6 +59,11 @@
         ],
         "description": "",
         "part": "data-value"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "field-actions"
       },
       {
         "attributes": [
@@ -443,6 +428,12 @@
                 },
                 {
                   "description": "",
+                  "name": "data-generate",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
                   "name": "data-key",
                   "required": false,
                   "type": "string"
@@ -594,6 +585,12 @@
             {
               "description": "",
               "name": "data-disabled-value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-generate",
               "required": false,
               "type": "string"
             },
@@ -781,12 +778,6 @@
   ],
   "cssClasses": [
     {
-      "appliesTo": ".z-kv",
-      "class": ".z-input",
-      "description": "",
-      "role": "state"
-    },
-    {
       "appliesTo": "z-kv",
       "class": ".z-kv",
       "description": "",
@@ -800,24 +791,96 @@
     },
     {
       "appliesTo": ".z-kv",
+      "class": ".z-kv-add-button",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-kv",
       "class": ".z-kv-add-wrapper",
       "description": "",
       "role": "state"
     },
     {
       "appliesTo": ".z-kv",
-      "class": ".z-kv-value-wrapper",
+      "class": ".z-kv-field",
       "description": "",
       "role": "state"
     },
     {
       "appliesTo": ".z-kv",
-      "class": ".z-textarea",
+      "class": ".z-kv-field-actions",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-kv-header",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-kv-header-actions",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-kv-key",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-kv-row",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-kv-row-actions",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-kv-table",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-kv-value",
       "description": "",
       "role": "state"
     }
   ],
   "cssVars": [
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-input)",
+      "description": "",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-add-border-color",
+      "scope": ".z-kv-add-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-input-o)",
+      "description": "",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-add-border-color-o",
+      "scope": ".z-kv-add-button",
+      "syntax": ""
+    },
     {
       "affects": [
         "border-color"
@@ -839,6 +902,152 @@
       "file": "src/css/kit-components/keyval.css",
       "kind": "base",
       "name": "--z-kv-border-color-o",
+      "scope": ".z-kv",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "gap"
+      ],
+      "default": "0.75rem",
+      "description": "",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-column-gap",
+      "scope": ".z-kv",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "column-gap"
+      ],
+      "default": "0.25rem",
+      "description": "",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-field-actions-gap",
+      "scope": ".z-kv-field",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding-inline-end"
+      ],
+      "default": "0.25rem",
+      "description": "",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-field-actions-padding",
+      "scope": ".z-kv-field",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-input)",
+      "description": "",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-field-border-color",
+      "scope": ".z-kv-field",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-input-o)",
+      "description": "",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-field-border-color-o",
+      "scope": ".z-kv-field",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "outline-color"
+      ],
+      "default": "var(--z-focus)",
+      "description": "",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-field-focus-ring-color",
+      "scope": ".z-kv-field",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "outline-color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-field-focus-ring-color-o",
+      "scope": ".z-kv-field",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height",
+        "min-height"
+      ],
+      "default": "calc(var(--z-global-font-size) * var(--z-interactive-height-multiplier))",
+      "description": "",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-field-height",
+      "scope": ".z-kv",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "grid-template-columns"
+      ],
+      "default": "minmax(0, 1fr)",
+      "description": "",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-key-column",
+      "scope": ".z-kv",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "1.25rem",
+      "description": "",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-padding",
+      "scope": ".z-kv",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "gap",
+        "margin-top"
+      ],
+      "default": "0.75rem",
+      "description": "",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-row-gap",
+      "scope": ".z-kv",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "grid-template-columns"
+      ],
+      "default": "minmax(0, 2fr)",
+      "description": "",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-value-column",
       "scope": ".z-kv",
       "syntax": ""
     }
@@ -922,6 +1131,15 @@
       "placeholders": [],
       "usedIn": [
         "add-button"
+      ]
+    },
+    {
+      "default": "",
+      "description": "",
+      "key": "generate-button-text",
+      "placeholders": [],
+      "usedIn": [
+        "random-button"
       ]
     },
     {
@@ -1087,33 +1305,13 @@
         "supportsStl": true
       },
       {
-        "defaultCls": "z-button z-button-default",
+        "defaultCls": "z-button z-kv-add-button",
         "description": "",
         "foundIn": [
           "$cls",
           "render"
         ],
         "key": "add-button",
-        "supportsCls": true,
-        "supportsStl": true
-      },
-      {
-        "defaultCls": "",
-        "description": "",
-        "foundIn": [
-          "render"
-        ],
-        "key": "add-cell",
-        "supportsCls": true,
-        "supportsStl": true
-      },
-      {
-        "defaultCls": "",
-        "description": "",
-        "foundIn": [
-          "render"
-        ],
-        "key": "add-row",
         "supportsCls": true,
         "supportsStl": true
       },
@@ -1129,7 +1327,7 @@
         "supportsStl": true
       },
       {
-        "defaultCls": "z-button z-button-default z-button-icon",
+        "defaultCls": "z-button z-button-ghost z-button-icon",
         "description": "",
         "foundIn": [
           "$cls",
@@ -1140,7 +1338,7 @@
         "supportsStl": false
       },
       {
-        "defaultCls": "z-table-shrink",
+        "defaultCls": "z-kv-row-actions",
         "description": "",
         "foundIn": [
           "$cls",
@@ -1151,9 +1349,10 @@
         "supportsStl": true
       },
       {
-        "defaultCls": "",
+        "defaultCls": "z-kv-key",
         "description": "",
         "foundIn": [
+          "$cls",
           "render"
         ],
         "key": "data-key",
@@ -1161,9 +1360,10 @@
         "supportsStl": true
       },
       {
-        "defaultCls": "",
+        "defaultCls": "z-kv-value",
         "description": "",
         "foundIn": [
+          "$cls",
           "render"
         ],
         "key": "data-value",
@@ -1171,7 +1371,18 @@
         "supportsStl": true
       },
       {
-        "defaultCls": "z-table-shrink",
+        "defaultCls": "z-kv-field-actions",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "field-actions",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-kv-header-actions",
         "description": "",
         "foundIn": [
           "$cls",
@@ -1192,9 +1403,10 @@
         "supportsStl": true
       },
       {
-        "defaultCls": "",
+        "defaultCls": "z-kv-header",
         "description": "",
         "foundIn": [
+          "$cls",
           "render"
         ],
         "key": "header-row",
@@ -1244,9 +1456,10 @@
         "supportsStl": false
       },
       {
-        "defaultCls": "",
+        "defaultCls": "z-button z-button-ghost z-button-xsmall",
         "description": "",
         "foundIn": [
+          "$cls",
           "render"
         ],
         "key": "random-button",
@@ -1254,7 +1467,7 @@
         "supportsStl": false
       },
       {
-        "defaultCls": "z-button z-button-danger z-button-outline z-button-icon",
+        "defaultCls": "z-button z-button-ghost z-button-icon",
         "description": "",
         "foundIn": [
           "$cls",
@@ -1265,9 +1478,10 @@
         "supportsStl": false
       },
       {
-        "defaultCls": "",
+        "defaultCls": "z-kv-row",
         "description": "",
         "foundIn": [
+          "$cls",
           "render"
         ],
         "key": "row",
@@ -1275,7 +1489,7 @@
         "supportsStl": true
       },
       {
-        "defaultCls": "z-table z-table-divider z-table-responsive",
+        "defaultCls": "z-kv-table",
         "description": "",
         "foundIn": [
           "$cls",
@@ -1297,9 +1511,10 @@
         "supportsStl": false
       },
       {
-        "defaultCls": "",
+        "defaultCls": "z-button z-button-ghost z-button-icon z-button-xsmall",
         "description": "",
         "foundIn": [
+          "$cls",
           "render"
         ],
         "key": "toggle-button",
@@ -1329,7 +1544,7 @@
         "supportsStl": false
       },
       {
-        "defaultCls": "z-kv-value-wrapper",
+        "defaultCls": "z-kv-field",
         "description": "",
         "foundIn": [
           "$cls",
