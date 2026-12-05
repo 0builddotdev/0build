@@ -3,10 +3,13 @@
     <!-- Standard plain-text row -->
     <option data-key="PUBLIC_URL" value="https://example.com"></option>
 
-    <!-- Sensitive row with empty value (wand button enabled) -->
+    <!-- Sensitive row: masked value + visibility toggle -->
     <option data-key="WEBHOOK_SECRET" value="" data-sensitive></option>
 
-    <!-- Sensitive row with existing value (masked by default, wand disabled) -->
+    <!-- Opt-in generator: Generate button shows while the value is empty -->
+    <option data-key="SESSION_SECRET" value="" data-sensitive data-generate></option>
+
+    <!-- Sensitive row with existing value (masked by default) -->
     <option data-key="STRIPE_KEY" value="sk_live_987654321" data-sensitive></option>
   </select>
 </z-kv>

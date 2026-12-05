@@ -1365,7 +1365,7 @@
           "type": "text"
         },
         {
-          "code": "<!-- Basic key-value table (starts with 1 empty row by default) -->\n<z-kv></z-kv>\n\n<!-- With form integration and pre-populated rows -->\n<form method=\"POST\" action=\"/save-settings\">\n  <z-kv aria-label=\"Environment Variables\">\n    <select data-fn=\"data-source\" hidden>\n      <option data-key=\"APP_ENV\" value=\"production\"></option>\n      <option data-key=\"API_SECRET\" value=\"\" data-sensitive></option>\n    </select>\n  </z-kv>\n  <button type=\"submit\">Save</button>\n</form>\n",
+          "code": "<!-- Basic key-value editor (starts with 1 empty row by default) -->\n<z-kv></z-kv>\n\n<!-- With form integration and pre-populated rows -->\n<form method=\"POST\" action=\"/save-settings\">\n  <z-kv aria-label=\"Environment Variables\">\n    <select data-fn=\"data-source\" hidden>\n      <option data-key=\"APP_ENV\" value=\"production\"></option>\n      <option data-key=\"API_SECRET\" value=\"\" data-sensitive data-generate></option>\n      <option data-key=\"WEBHOOK_PAYLOAD\" value='{\"event\": \"user.created\"}' data-textarea data-rows=\"4\"></option>\n      <option data-key=\"SSH_PRIVATE_KEY\" value=\"\" data-textarea data-rows=\"4\" data-sensitive data-generate></option>\n    </select>\n  </z-kv>\n  <button type=\"submit\">Save</button>\n</form>\n",
           "lang": "html",
           "type": "code"
         }
@@ -1405,16 +1405,16 @@
     {
       "blocks": [
         {
-          "md": "When an `<option>` has `data-sensitive` (or `data-type=\"password\"`), that specific row masks its value and renders two additional controls.",
+          "md": "When an `<option>` has `data-sensitive` (or `data-type=\"password\"`), that row masks its value and shows a visibility toggle inside the value field. Add `data-generate` (opt-in, independent of `data-sensitive`) to show a **Generate** button that fills a random value while the field is empty.",
           "type": "text"
         },
         {
-          "code": "<z-kv>\n  <select data-fn=\"data-source\" hidden>\n    <!-- Standard plain-text row -->\n    <option data-key=\"PUBLIC_URL\" value=\"https://example.com\"></option>\n\n    <!-- Sensitive row with empty value (wand button enabled) -->\n    <option data-key=\"WEBHOOK_SECRET\" value=\"\" data-sensitive></option>\n\n    <!-- Sensitive row with existing value (masked by default, wand disabled) -->\n    <option data-key=\"STRIPE_KEY\" value=\"sk_live_987654321\" data-sensitive></option>\n  </select>\n</z-kv>\n",
+          "code": "<z-kv>\n  <select data-fn=\"data-source\" hidden>\n    <!-- Standard plain-text row -->\n    <option data-key=\"PUBLIC_URL\" value=\"https://example.com\"></option>\n\n    <!-- Sensitive row: masked value + visibility toggle -->\n    <option data-key=\"WEBHOOK_SECRET\" value=\"\" data-sensitive></option>\n\n    <!-- Opt-in generator: Generate button shows while the value is empty -->\n    <option data-key=\"SESSION_SECRET\" value=\"\" data-sensitive data-generate></option>\n\n    <!-- Sensitive row with existing value (masked by default) -->\n    <option data-key=\"STRIPE_KEY\" value=\"sk_live_987654321\" data-sensitive></option>\n  </select>\n</z-kv>\n",
           "lang": "html",
           "type": "code"
         },
         {
-          "code": "<z-kv>\n  <select data-fn=\"data-source\" hidden>\n    <option\n      data-key=\"WEBHOOK_PAYLOAD\"\n      value='{\"event\": \"user.created\"}'\n      data-textarea\n      data-rows=\"4\"\n    ></option>\n    <option\n      data-key=\"SSH_PRIVATE_KEY\"\n      value=\"\"\n      data-textarea\n      data-rows=\"5\"\n      data-sensitive\n    ></option>\n  </select>\n</z-kv>\n",
+          "code": "<z-kv>\n  <select data-fn=\"data-source\" hidden>\n    <option\n      data-key=\"WEBHOOK_PAYLOAD\"\n      value='{\"event\": \"user.created\"}'\n      data-textarea\n      data-rows=\"4\"\n    ></option>\n    <option\n      data-key=\"SSH_PRIVATE_KEY\"\n      value=\"\"\n      data-textarea\n      data-rows=\"5\"\n      data-sensitive\n      data-generate\n    ></option>\n  </select>\n</z-kv>\n",
           "lang": "html",
           "type": "code"
         },
@@ -1429,7 +1429,7 @@
           "type": "code"
         }
       ],
-      "description": "When an <option> has data-sensitive (or data-type=\"password\"), that specific row masks its value and renders two additional controls.",
+      "description": "When an <option> has data-sensitive (or data-type=\"password\"), that row masks its value and shows a visibility toggle inside the value field. Add data-generate to also show a Generate button while the value is empty.",
       "id": "03-row-features",
       "order": 3,
       "title": "Row features"

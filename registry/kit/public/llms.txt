@@ -139,7 +139,7 @@
 
 - [Starter Boilerplate (annotated)](https://next.0build.dev/boilerplate.txt): full HTML starter with load order, pack cheat sheet, theme bootstrap, and pinned CDN assets.
 - [Starter Boilerplate (minimal)](https://next.0build.dev/boilerplate-minimal.txt): minimal HTML starter with CSS/JS tags and bootstrap scripts.
-- [Assets Manifest JSON](https://next.0build.dev/registry/assets.json): machine-readable CSS/JS asset manifest pinned to v0.8.11.
+- [Assets Manifest JSON](https://next.0build.dev/registry/assets.json): machine-readable CSS/JS asset manifest pinned to v0.8.12.
 
 ## Guides
 
@@ -158,9 +158,10 @@
 
 ## Releases
 
-- [Release Notes (compact)](https://next.0build.dev/docs/releases.compact.md): token-efficient version index and highlights (latest v0.8.11).
+- [Release Notes (compact)](https://next.0build.dev/docs/releases.compact.md): token-efficient version index and highlights (latest v0.8.12).
 - [Release Notes (full)](https://next.0build.dev/docs/releases.md): complete changelog and migration examples.
 - [Releases JSON](https://next.0build.dev/registry/releases.json): structured release notes for Astro and tooling.
+- [v0.8.12](https://next.0build.dev/docs/releases/0.8.12.md) (2026-12-05): `z-kv` drops the table markup for a CSS grid, moves the visibility toggle and a new Generate button inside the value field, and makes value generation opt-in via `data-generate`. Breaking for custom `cls` overrides and CSS that targeted the old table structure.
 - [v0.8.11](https://next.0build.dev/docs/releases/0.8.11.md) (2026-12-05): zUIkit is now 100% optional — every documented component runs on 0build's in-house engine. The `stl` z-index workaround on select and date dropdowns is built in and no longer needed.
 
 ## Registry

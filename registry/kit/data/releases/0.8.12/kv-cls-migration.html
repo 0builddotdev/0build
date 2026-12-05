@@ -1,0 +1,11 @@
+<!-- Before (0.8.11): table-era overrides -->
+<z-kv cls="table: z-table z-table-divider z-table-striped; add-row: my-add-row"></z-kv>
+
+<!-- After (0.8.12): the grid lives on z-kv-table; add-row/add-cell no longer exist -->
+<z-kv cls="table: z-kv-table my-grid; add-wrapper: z-kv-add-wrapper my-add"></z-kv>
+
+<!-- Restore the 0.8.11 look for the row buttons -->
+<z-kv
+  cls="random-button: z-button z-button-default z-button-xsmall;
+       remove-button: z-button z-button-danger z-button-outline z-button-icon"
+></z-kv>

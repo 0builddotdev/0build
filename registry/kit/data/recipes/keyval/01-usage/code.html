@@ -1,4 +1,4 @@
-<!-- Basic key-value table (starts with 1 empty row by default) -->
+<!-- Basic key-value editor (starts with 1 empty row by default) -->
 <z-kv></z-kv>
 
 <!-- With form integration and pre-populated rows -->
@@ -6,7 +6,9 @@
   <z-kv aria-label="Environment Variables">
     <select data-fn="data-source" hidden>
       <option data-key="APP_ENV" value="production"></option>
-      <option data-key="API_SECRET" value="" data-sensitive></option>
+      <option data-key="API_SECRET" value="" data-sensitive data-generate></option>
+      <option data-key="WEBHOOK_PAYLOAD" value='{"event": "user.created"}' data-textarea data-rows="4"></option>
+      <option data-key="SSH_PRIVATE_KEY" value="" data-textarea data-rows="4" data-sensitive data-generate></option>
     </select>
   </z-kv>
   <button type="submit">Save</button>

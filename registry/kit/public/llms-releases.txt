@@ -1,6 +1,103 @@
 # Release Notes
 
-> Release notes and migration examples for 0build (latest: `v0.8.11`).
+> Release notes and migration examples for 0build (latest: `v0.8.12`).
+
+## v0.8.12 — Key-Value Editor Redesign
+
+> `z-kv` drops the table markup for a CSS grid, moves the visibility toggle and a new Generate button inside the value field, and makes value generation opt-in via `data-generate`. Breaking for custom `cls` overrides and CSS that targeted the old table structure.
+
+- **Version:** `v0.8.12`
+- **Date:** 2026-12-05
+- **Breaking changes:** yes
+
+## Highlights
+
+- `z-kv` renders a `div` grid (`z-kv-table`) with ARIA table roles instead of `<table>`/`<tr>`/`<td>`. CSS targeting `.z-kv table`, `tr` or `td` no longer matches.
+- Generation is opt-in: add `data-generate` to an `<option>` to get a Generate button. `data-sensitive` alone no longer shows it.
+- The visibility toggle and Generate button now sit inside the value field; only the remove button stays in the actions column.
+- Default `cls` values changed for most parts; `add-row` and `add-cell` are removed, `field-actions` is new.
+
+## Key-Value Editor (`z-kv`)
+
+The editor is restructured to keep controls inside the inputs: a three-column grid (key, value, actions) with a value field shell (`z-kv-field`) that carries the input border and focus ring, and hosts the inline Generate and visibility buttons. The data API is unchanged: `data-source`, every `data-*` row attribute, `min`, `max`, `noninsertable` and the `name` binding behave as before.
+
+### Generation is opt-in
+
+In 0.8.11 every `data-sensitive` row rendered a generator button automatically. It now renders only for rows with `data-generate`, which is independent of `data-sensitive`. The button shows visible **Generate** text (i18n `generate-button-text`) and is hidden — not disabled — once the value is non-empty.
+
+```html
+<!-- Before (0.8.11): every sensitive row got a generator button automatically -->
+<option data-key="API_SECRET" value="" data-sensitive></option>
+
+<!-- After (0.8.12): opt in per row with data-generate -->
+<option data-key="API_SECRET" value="" data-sensitive data-generate></option>
+
+<!-- data-generate no longer requires data-sensitive -->
+<option data-key="INVITE_CODE" value="" data-generate></option>
+```
+
+### Markup changes
+
+- `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>` and `<td>` are replaced by `<div>`s with `role="table"`, `row`, `columnheader` and `cell`.
+- The add button renders after the grid inside `add-wrapper`, not in a table row.
+- `toggle-button` moved from the actions cell into the value field (`field-actions`).
+- `random-button` moved from before the input to after it, inside `field-actions`.
+- `field-actions` is not rendered when a row has neither a toggle nor a Generate button.
+- The actions column header is visually hidden but still exposed to assistive tech.
+
+### `cls` parts
+
+Part names are unchanged except for the removals and the addition below. Default values changed for the parts listed; an override that replaced one of them keeps working, but an override that relied on the old `z-table*` defaults should be updated.
+
+| Part | 0.8.11 default | 0.8.12 default |
+| --- | --- | --- |
+| `table` | `z-table z-table-divider z-table-responsive` | `z-kv-table` |
+| `header-row` | — | `z-kv-header` |
+| `header-actions` | `z-table-shrink` | `z-kv-header-actions` (visually hidden) |
+| `row` | — | `z-kv-row` |
+| `data-key` | — | `z-kv-key` |
+| `data-value` | — | `z-kv-value` |
+| `data-actions` | `z-table-shrink` | `z-kv-row-actions` |
+| `value-wrapper` | `z-kv-value-wrapper` | `z-kv-field` |
+| `field-actions` | — (new part) | `z-kv-field-actions` |
+| `button` | `z-button z-button-default z-button-icon` | `z-button z-button-ghost z-button-icon` |
+| `random-button` | — (fell back to `button`) | `z-button z-button-ghost z-button-xsmall` |
+| `toggle-button` | — (fell back to `button`) | `z-button z-button-ghost z-button-icon z-button-xsmall` |
+| `remove-button` | `z-button z-button-danger z-button-outline z-button-icon` | `z-button z-button-ghost z-button-icon` |
+| `add-button` | `z-button z-button-default` | `z-button z-kv-add-button` (full-width, dashed) |
+| `add-row` | table row | removed |
+| `add-cell` | table cell | removed |
+
+```html
+<!-- Before (0.8.11): table-era overrides -->
+<z-kv cls="table: z-table z-table-divider z-table-striped; add-row: my-add-row"></z-kv>
+
+<!-- After (0.8.12): the grid lives on z-kv-table; add-row/add-cell no longer exist -->
+<z-kv cls="table: z-kv-table my-grid; add-wrapper: z-kv-add-wrapper my-add"></z-kv>
+
+<!-- Restore the 0.8.11 look for the row buttons -->
+<z-kv
+  cls="random-button: z-button z-button-default z-button-xsmall;
+       remove-button: z-button z-button-danger z-button-outline z-button-icon"
+></z-kv>
+```
+
+### CSS
+
+- Removed: `.z-kv-value-wrapper` (use `.z-kv-field`).
+- Added: `.z-kv-table`, `.z-kv-header`, `.z-kv-header-actions`, `.z-kv-row`, `.z-kv-key`, `.z-kv-value`, `.z-kv-row-actions`, `.z-kv-field`, `.z-kv-field-actions`, `.z-kv-add-button`.
+- `.z-kv` now has inner padding (`--z-kv-padding`, default `1.25rem`) and `container-type: inline-size`.
+- New variables: `--z-kv-padding`, `--z-kv-row-gap`, `--z-kv-column-gap`, `--z-kv-key-column`, `--z-kv-value-column`, `--z-kv-field-height`, `--z-kv-field-border-color(-o)`, `--z-kv-field-focus-ring-color(-o)`, `--z-kv-field-actions-gap`, `--z-kv-field-actions-padding`, `--z-kv-add-border-color(-o)`.
+- Value textareas no longer resize (`resize: none`).
+- Below a 32rem container width, the key and remove button share a line and the value field moves underneath.
+
+> **Tip:** Error styling still works through `cls`: `z-form-danger` on `value-input`/`value-textarea` turns the field shell focus ring red.
+
+## Build: `@container` support
+
+The CSS compiler now preserves `@container` blocks in component sources. Previously they were flattened into base rules, overriding the non-query styles.
+
+---
 
 ## v0.8.11 — UIkit 100% Optional & Built-in Dropdown Stacking
 
