@@ -27,26 +27,6 @@
         "part": "add-button"
       },
       {
-        "attributes": [
-          {
-            "name": "role",
-            "value": "cell"
-          }
-        ],
-        "description": "Add cell: `role=\"cell\"`.",
-        "part": "add-cell"
-      },
-      {
-        "attributes": [
-          {
-            "name": "role",
-            "value": "row"
-          }
-        ],
-        "description": "Add row: `role=\"row\"`.",
-        "part": "add-row"
-      },
-      {
         "attributes": [],
         "description": "Add-row wrapper; no ARIA attributes.",
         "part": "add-wrapper"
@@ -80,6 +60,11 @@
         ],
         "description": "Value cell: `role=\"cell\"`.",
         "part": "data-value"
+      },
+      {
+        "attributes": [],
+        "description": "Inline field actions; no ARIA attributes.",
+        "part": "field-actions"
       },
       {
         "attributes": [
@@ -177,7 +162,7 @@
             "value": "table"
           }
         ],
-        "description": "Table: `role=\"table\"` labeled by `table-label`.",
+        "description": "Grid: `role=\"table\"` labeled by `table-label`.",
         "part": "table"
       },
       {
@@ -216,12 +201,12 @@
       },
       {
         "attributes": [],
-        "description": "Value wrapper; no ARIA attributes.",
+        "description": "Value field shell; no ARIA attributes.",
         "part": "value-wrapper"
       }
     ],
     "notes": [
-      "The editor is a labeled ARIA table; every input and action button carries an i18n-backed label."
+      "The editor is a labeled ARIA table built from divs; every input and action button carries an i18n-backed label. The actions column header is visually hidden but exposed to assistive tech."
     ]
   },
   "attributes": [
@@ -446,6 +431,12 @@
                   "type": "string"
                 },
                 {
+                  "description": "Shows a Generate button inside the value field that fills a random value while the value is empty. Opt-in; independent of `data-sensitive`.",
+                  "name": "data-generate",
+                  "required": false,
+                  "type": "string"
+                },
+                {
                   "description": "Explicit key for this row; defaults to the option text when it differs from the value.",
                   "name": "data-key",
                   "required": false,
@@ -518,7 +509,7 @@
                   "type": "string"
                 },
                 {
-                  "description": "Masks the value input as a password field with a visibility toggle.",
+                  "description": "Masks the value input as a password field with a visibility toggle inside the value field.",
                   "name": "data-sensitive",
                   "required": false,
                   "type": "string"
@@ -602,6 +593,12 @@
               "type": "string"
             },
             {
+              "description": "Shows a Generate button inside the value field that fills a random value while the value is empty. Opt-in; independent of `data-sensitive`.",
+              "name": "data-generate",
+              "required": false,
+              "type": "string"
+            },
+            {
               "description": "Explicit key for this row; defaults to the option text when it differs from the value.",
               "name": "data-key",
               "required": false,
@@ -674,7 +671,7 @@
               "type": "string"
             },
             {
-              "description": "Masks the value input as a password field with a visibility toggle.",
+              "description": "Masks the value input as a password field with a visibility toggle inside the value field.",
               "name": "data-sensitive",
               "required": false,
               "type": "string"
@@ -785,15 +782,9 @@
   ],
   "cssClasses": [
     {
-      "appliesTo": ".z-kv",
-      "class": ".z-input",
-      "description": "Input styling applied to key/value fields.",
-      "role": "state"
-    },
-    {
       "appliesTo": "z-kv",
       "class": ".z-kv",
-      "description": "Root class of the editor.",
+      "description": "Root class of the editor (card chrome, container for the narrow layout).",
       "role": "root"
     },
     {
@@ -804,24 +795,96 @@
     },
     {
       "appliesTo": ".z-kv",
+      "class": ".z-kv-add-button",
+      "description": "Full-width dashed add button.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-kv",
       "class": ".z-kv-add-wrapper",
       "description": "Add-row wrapper layout.",
       "role": "state"
     },
     {
       "appliesTo": ".z-kv",
-      "class": ".z-kv-value-wrapper",
-      "description": "Value field wrapper layout.",
+      "class": ".z-kv-field",
+      "description": "Value field shell: border, radius, focus ring; the inner input/textarea is borderless.",
       "role": "state"
     },
     {
       "appliesTo": ".z-kv",
-      "class": ".z-textarea",
-      "description": "Textarea styling applied to multiline values.",
+      "class": ".z-kv-field-actions",
+      "description": "Inline actions inside the value field.",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-kv-header",
+      "description": "Header row (subgrid).",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-kv-header-actions",
+      "description": "Visually hidden actions header.",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-kv-key",
+      "description": "Key cell.",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-kv-row",
+      "description": "Data row (subgrid).",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-kv-row-actions",
+      "description": "Row actions cell.",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-kv-table",
+      "description": "Three-column grid (key, value, actions).",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-kv",
+      "class": ".z-kv-value",
+      "description": "Value cell.",
       "role": "state"
     }
   ],
   "cssVars": [
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-input)",
+      "description": "Add button dashed border base color.",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-add-border-color",
+      "scope": ".z-kv-add-button",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-input-o)",
+      "description": "Add button dashed border opacity.",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-add-border-color-o",
+      "scope": ".z-kv-add-button",
+      "syntax": "<percentage>"
+    },
     {
       "affects": [
         "border-color"
@@ -845,6 +908,152 @@
       "name": "--z-kv-border-color-o",
       "scope": ".z-kv",
       "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "gap"
+      ],
+      "default": "0.75rem",
+      "description": "Horizontal gap between columns.",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-column-gap",
+      "scope": ".z-kv",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "column-gap"
+      ],
+      "default": "0.25rem",
+      "description": "Gap between inline field actions.",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-field-actions-gap",
+      "scope": ".z-kv-field",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "padding-inline-end"
+      ],
+      "default": "0.25rem",
+      "description": "End padding of the inline field actions.",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-field-actions-padding",
+      "scope": ".z-kv-field",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-input)",
+      "description": "Value field border base color.",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-field-border-color",
+      "scope": ".z-kv-field",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-input-o)",
+      "description": "Value field border opacity.",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-field-border-color-o",
+      "scope": ".z-kv-field",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "outline-color"
+      ],
+      "default": "var(--z-focus)",
+      "description": "Value field focus ring base color (switches to danger when the inner field has `z-form-danger`).",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-field-focus-ring-color",
+      "scope": ".z-kv-field",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "outline-color"
+      ],
+      "default": "100%",
+      "description": "Value field focus ring opacity.",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-field-focus-ring-color-o",
+      "scope": ".z-kv-field",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "height",
+        "min-height"
+      ],
+      "default": "calc(var(--z-global-font-size) * var(--z-interactive-height-multiplier))",
+      "description": "Single-line field height used to align row actions.",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-field-height",
+      "scope": ".z-kv",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "grid-template-columns"
+      ],
+      "default": "minmax(0, 1fr)",
+      "description": "Grid track size of the key column.",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-key-column",
+      "scope": ".z-kv",
+      "syntax": "<track-size>"
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "1.25rem",
+      "description": "Inner padding of the editor.",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-padding",
+      "scope": ".z-kv",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "gap",
+        "margin-top"
+      ],
+      "default": "0.75rem",
+      "description": "Vertical gap between rows.",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-row-gap",
+      "scope": ".z-kv",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "grid-template-columns"
+      ],
+      "default": "minmax(0, 2fr)",
+      "description": "Grid track size of the value column.",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-value-column",
+      "scope": ".z-kv",
+      "syntax": "<track-size>"
     }
   ],
   "dataHooks": [
@@ -930,6 +1139,15 @@
     },
     {
       "default": "",
+      "description": "Visible text of the Generate button.",
+      "key": "generate-button-text",
+      "placeholders": [],
+      "usedIn": [
+        "random-button"
+      ]
+    },
+    {
+      "default": "",
       "description": "Accessible label of random-value buttons.",
       "key": "generate-random-label",
       "placeholders": [],
@@ -994,7 +1212,7 @@
     },
     {
       "default": "",
-      "description": "Accessible label of the table.",
+      "description": "Accessible label of the grid.",
       "key": "table-label",
       "placeholders": [],
       "usedIn": [
@@ -1061,7 +1279,7 @@
     {
       "builtin": true,
       "configuredBy": null,
-      "description": "Random-value button icon.",
+      "description": "Generate button icon.",
       "key": "wand",
       "usedIn": [
         "random-button"
@@ -1085,7 +1303,9 @@
   "methods": [],
   "notes": [
     "Initial rows come from the shared `data-source` select: the option text is the key and the option value is the value.",
-    "Masked values toggle between password-style and plain text per row; the wand button fills a random value."
+    "Masked values toggle between password-style and plain text per row; `data-generate` rows show a Generate button while the value is empty.",
+    "Below a 32rem container width the key and remove button share a line and the value field moves underneath.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed. Its height is derived from the `data-source` options (up to 8 rows and 3 textarea rows, each assumed 3 lines), `min` (where typed `attr()` is supported), `noninsertable`, and the stacked layout below 32rem."
   ],
   "parts": {
     "defaultClsTarget": "host-inner",
@@ -1103,8 +1323,8 @@
         "supportsStl": true
       },
       {
-        "defaultCls": "z-button z-button-default",
-        "description": "Add-row button (default `z-button z-button-default`).",
+        "defaultCls": "z-button z-kv-add-button",
+        "description": "Full-width dashed add-row button (default `z-button z-kv-add-button`).",
         "foundIn": [
           "$cls",
           "render"
@@ -1114,28 +1334,8 @@
         "supportsStl": true
       },
       {
-        "defaultCls": "",
-        "description": "Add-row table cell.",
-        "foundIn": [
-          "render"
-        ],
-        "key": "add-cell",
-        "supportsCls": true,
-        "supportsStl": true
-      },
-      {
-        "defaultCls": "",
-        "description": "Add-row table row.",
-        "foundIn": [
-          "render"
-        ],
-        "key": "add-row",
-        "supportsCls": true,
-        "supportsStl": true
-      },
-      {
         "defaultCls": "z-kv-add-wrapper",
-        "description": "Add-row wrapper (default `z-kv-add-wrapper`).",
+        "description": "Add-row wrapper below the grid (default `z-kv-add-wrapper`).",
         "foundIn": [
           "$cls",
           "render"
@@ -1145,8 +1345,8 @@
         "supportsStl": true
       },
       {
-        "defaultCls": "z-button z-button-default z-button-icon",
-        "description": "Base row-action button styling.",
+        "defaultCls": "z-button z-button-ghost z-button-icon",
+        "description": "Fallback button class for row buttons (default `z-button z-button-ghost z-button-icon`).",
         "foundIn": [
           "$cls",
           "render"
@@ -1156,8 +1356,8 @@
         "supportsStl": false
       },
       {
-        "defaultCls": "z-table-shrink",
-        "description": "Row actions cell.",
+        "defaultCls": "z-kv-row-actions",
+        "description": "Row actions cell (default `z-kv-row-actions`).",
         "foundIn": [
           "$cls",
           "render"
@@ -1167,9 +1367,10 @@
         "supportsStl": true
       },
       {
-        "defaultCls": "",
-        "description": "Key cell.",
+        "defaultCls": "z-kv-key",
+        "description": "Key cell (default `z-kv-key`).",
         "foundIn": [
+          "$cls",
           "render"
         ],
         "key": "data-key",
@@ -1177,9 +1378,10 @@
         "supportsStl": true
       },
       {
-        "defaultCls": "",
-        "description": "Value cell.",
+        "defaultCls": "z-kv-value",
+        "description": "Value cell (default `z-kv-value`).",
         "foundIn": [
+          "$cls",
           "render"
         ],
         "key": "data-value",
@@ -1187,8 +1389,19 @@
         "supportsStl": true
       },
       {
-        "defaultCls": "z-table-shrink",
-        "description": "Actions column header.",
+        "defaultCls": "z-kv-field-actions",
+        "description": "Inline actions inside the value field: Generate and visibility toggle (default `z-kv-field-actions`). Not rendered when the row has neither.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "field-actions",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-kv-header-actions",
+        "description": "Actions column header, visually hidden (default `z-kv-header-actions`).",
         "foundIn": [
           "$cls",
           "render"
@@ -1208,9 +1421,10 @@
         "supportsStl": true
       },
       {
-        "defaultCls": "",
-        "description": "Row holding the column headers.",
+        "defaultCls": "z-kv-header",
+        "description": "Row holding the column headers (default `z-kv-header`).",
         "foundIn": [
+          "$cls",
           "render"
         ],
         "key": "header-row",
@@ -1260,9 +1474,10 @@
         "supportsStl": false
       },
       {
-        "defaultCls": "",
-        "description": "Random value generator button.",
+        "defaultCls": "z-button z-button-ghost z-button-xsmall",
+        "description": "Generate button inside the value field; rendered only for `data-generate` rows while the value is empty (default `z-button z-button-ghost z-button-xsmall`).",
         "foundIn": [
+          "$cls",
           "render"
         ],
         "key": "random-button",
@@ -1270,8 +1485,8 @@
         "supportsStl": false
       },
       {
-        "defaultCls": "z-button z-button-danger z-button-outline z-button-icon",
-        "description": "Row remove button (default danger outline icon button).",
+        "defaultCls": "z-button z-button-ghost z-button-icon",
+        "description": "Row remove button (default ghost icon button).",
         "foundIn": [
           "$cls",
           "render"
@@ -1281,9 +1496,10 @@
         "supportsStl": false
       },
       {
-        "defaultCls": "",
-        "description": "One data row.",
+        "defaultCls": "z-kv-row",
+        "description": "One data row (default `z-kv-row`).",
         "foundIn": [
+          "$cls",
           "render"
         ],
         "key": "row",
@@ -1291,8 +1507,8 @@
         "supportsStl": true
       },
       {
-        "defaultCls": "z-table z-table-divider z-table-responsive",
-        "description": "The key/value table (default `z-table z-table-divider z-table-responsive`).",
+        "defaultCls": "z-kv-table",
+        "description": "The key/value grid (default `z-kv-table`, `role=\"table\"`).",
         "foundIn": [
           "$cls",
           "render"
@@ -1313,9 +1529,10 @@
         "supportsStl": false
       },
       {
-        "defaultCls": "",
-        "description": "Value visibility toggle button.",
+        "defaultCls": "z-button z-button-ghost z-button-icon z-button-xsmall",
+        "description": "Value visibility toggle inside the value field (default ghost xsmall icon button).",
         "foundIn": [
+          "$cls",
           "render"
         ],
         "key": "toggle-button",
@@ -1345,8 +1562,8 @@
         "supportsStl": false
       },
       {
-        "defaultCls": "z-kv-value-wrapper",
-        "description": "Value field wrapper (default `z-kv-value-wrapper`).",
+        "defaultCls": "z-kv-field",
+        "description": "Value field shell that carries the input chrome and hosts inline actions (default `z-kv-field`).",
         "foundIn": [
           "$cls",
           "render"
@@ -1372,7 +1589,7 @@
     ],
     "ts": "src/js/hwc/components/keyval.ts"
   },
-  "summary": "Editable key/value table with add/remove rows, value masking, random value generation, and row limits.",
+  "summary": "Editable key/value grid with add/remove rows, value masking, opt-in random value generation, and row limits.",
   "tag": "z-kv",
   "title": "Key-Value Editor"
 }

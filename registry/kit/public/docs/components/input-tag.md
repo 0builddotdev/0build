@@ -190,16 +190,6 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
 </form>
 ```
 
-### Preventing layout shift
-
-When loading Web Components, a brief delay may cause a flash of unstyled content. To mitigate this issue, consider setting a predefined height on the parent element to prevent layout shift and ensure a smooth user experience.
-
-```html
-<div class="[min-h]" style="--min-h: 2.875rem">
-  <z-input-tag></z-input-tag>
-</div>
-```
-
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -403,6 +393,7 @@ Default `cls` target: `wrapper`. Default `stl` target: `wrapper`.
 
 - Tags are committed on delimiter characters, Enter, or blur (when `add-on-blur`); clicking a tag's text edits it in place.
 - Length, duplicate, and count violations show the matching i18n error and block the commit.
+- Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed. It reserves one line; preloaded tags that wrap onto more lines still grow the field on mount.
 
 ## Guides
 

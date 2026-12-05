@@ -199,7 +199,8 @@
   "notes": [
     "Initial rows come from the shared `data-source` select: the option text is the key and the option value is the value.",
     "Masked values toggle between password-style and plain text per row; `data-generate` rows show a Generate button while the value is empty.",
-    "Below a 32rem container width the key and remove button share a line and the value field moves underneath."
+    "Below a 32rem container width the key and remove button share a line and the value field moves underneath.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed. Its height is derived from the `data-source` options (up to 8 rows and 3 textarea rows, each assumed 3 lines), `min` (where typed `attr()` is supported), `noninsertable`, and the stacked layout below 32rem."
   ],
   "related": ["input-tag", "table"]
 }

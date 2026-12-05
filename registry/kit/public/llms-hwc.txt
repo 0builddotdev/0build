@@ -3910,16 +3910,6 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
 </form>
 ```
 
-### Preventing layout shift
-
-When loading Web Components, a brief delay may cause a flash of unstyled content. To mitigate this issue, consider setting a predefined height on the parent element to prevent layout shift and ensure a smooth user experience.
-
-```html
-<div class="[min-h]" style="--min-h: 2.875rem">
-  <z-input-tag></z-input-tag>
-</div>
-```
-
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -4123,6 +4113,7 @@ Default `cls` target: `wrapper`. Default `stl` target: `wrapper`.
 
 - Tags are committed on delimiter characters, Enter, or blur (when `add-on-blur`); clicking a tag's text edits it in place.
 - Length, duplicate, and count violations show the matching i18n error and block the commit.
+- Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed. It reserves one line; preloaded tags that wrap onto more lines still grow the field on mount.
 
 ## Guides
 
@@ -5561,7 +5552,7 @@ Default `cls` target: `svg`. Default `stl` target: `svg`.
 
 # Key-Value Editor (`<z-kv>`)
 
-> Editable key/value table with add/remove rows, value masking, random value generation, and row limits.
+> Editable key/value grid with add/remove rows, value masking, opt-in random value generation, and row limits.
 
 - **Kind:** hwc
 - **Category:** inputs
@@ -5578,16 +5569,31 @@ Use `<z-kv>` for structured key-value pair inputs such as configuration panels a
 <z-kv></z-kv>
 
 <!-- With form integration and pre-populated rows -->
-<form method="POST" action="/save-settings">
+<form class="mt" style="--mt: 4" method="POST" action="/save-settings">
   <z-kv aria-label="Environment Variables">
     <select data-fn="data-source" hidden>
       <option data-key="APP_ENV" value="production"></option>
       <option data-key="API_SECRET" value="" data-sensitive data-generate></option>
-      <option data-key="WEBHOOK_PAYLOAD" value='{"event": "user.created"}' data-textarea data-rows="4"></option>
-      <option data-key="SSH_PRIVATE_KEY" value="" data-textarea data-rows="4" data-sensitive data-generate></option>
+      <option
+        data-key="WEBHOOK_PAYLOAD"
+        value='{"event": "user.created"}'
+        data-textarea
+        data-rows="4"
+      ></option>
+      <option
+        data-key="SSH_PRIVATE_KEY"
+        value=""
+        data-textarea
+        data-rows="4"
+        data-sensitive
+        data-generate
+      ></option>
     </select>
   </z-kv>
-  <button type="submit">Save</button>
+
+  <div class="mt" style="--mt: 4">
+    <button class="z-button z-button-primary" type="submit">Save</button>
+  </div>
 </form>
 ```
 
@@ -5733,16 +5739,6 @@ To indicate a validation error state on the component or specific inputs, apply 
 ></z-kv>
 ```
 
-### Preventing layout shift
-
-When loading Web Components, a brief delay before hydration may cause a flash of unstyled content. Reserve vertical space on a wrapper element or use `force-prevent-rerender` when pre-rendering `[data-host-inner]` on the server.
-
-```html
-<div style="min-height: 140px;">
-  <z-kv></z-kv>
-</div>
-```
-
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -5775,37 +5771,50 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 | Key | Default class | cls | stl | Description |
 | --- | --- | --- | --- | --- |
 | `actions` | `z-kv-actions` | ✓ | ✓ | Row actions group (default `z-kv-actions`). |
-| `add-button` | `z-button z-button-default` | ✓ | ✓ | Add-row button (default `z-button z-button-default`). |
-| `add-cell` | — | ✓ | ✓ | Add-row table cell. |
-| `add-row` | — | ✓ | ✓ | Add-row table row. |
-| `add-wrapper` | `z-kv-add-wrapper` | ✓ | ✓ | Add-row wrapper (default `z-kv-add-wrapper`). |
-| `button` | `z-button z-button-default z-button-icon` | ✓ | — | Base row-action button styling. |
-| `data-actions` | `z-table-shrink` | ✓ | ✓ | Row actions cell. |
-| `data-key` | — | ✓ | ✓ | Key cell. |
-| `data-value` | — | ✓ | ✓ | Value cell. |
-| `header-actions` | `z-table-shrink` | ✓ | ✓ | Actions column header. |
+| `add-button` | `z-button z-kv-add-button` | ✓ | ✓ | Full-width dashed add-row button (default `z-button z-kv-add-button`). |
+| `add-wrapper` | `z-kv-add-wrapper` | ✓ | ✓ | Add-row wrapper below the grid (default `z-kv-add-wrapper`). |
+| `button` | `z-button z-button-ghost z-button-icon` | ✓ | — | Fallback button class for row buttons (default `z-button z-button-ghost z-button-icon`). |
+| `data-actions` | `z-kv-row-actions` | ✓ | ✓ | Row actions cell (default `z-kv-row-actions`). |
+| `data-key` | `z-kv-key` | ✓ | ✓ | Key cell (default `z-kv-key`). |
+| `data-value` | `z-kv-value` | ✓ | ✓ | Value cell (default `z-kv-value`). |
+| `field-actions` | `z-kv-field-actions` | ✓ | ✓ | Inline actions inside the value field: Generate and visibility toggle (default `z-kv-field-actions`). Not rendered when the row has neither. |
+| `header-actions` | `z-kv-header-actions` | ✓ | ✓ | Actions column header, visually hidden (default `z-kv-header-actions`). |
 | `header-key` | — | ✓ | ✓ | Key column header. |
-| `header-row` | — | ✓ | ✓ | Row holding the column headers. |
+| `header-row` | `z-kv-header` | ✓ | ✓ | Row holding the column headers (default `z-kv-header`). |
 | `header-value` | — | ✓ | ✓ | Value column header. |
 | `host-inner` | `z-kv` | ✓ | ✓ | Editor root (default `z-kv`); the default `cls`/`stl` target. |
 | `input` | `z-input` | ✓ | — | Shared input styling class (default `z-input`). |
 | `key-input` | — | ✓ | — | Key text input. |
-| `random-button` | — | ✓ | — | Random value generator button. |
-| `remove-button` | `z-button z-button-danger z-button-outline z-button-icon` | ✓ | — | Row remove button (default danger outline icon button). |
-| `row` | — | ✓ | ✓ | One data row. |
-| `table` | `z-table z-table-divider z-table-responsive` | ✓ | ✓ | The key/value table (default `z-table z-table-divider z-table-responsive`). |
+| `random-button` | `z-button z-button-ghost z-button-xsmall` | ✓ | — | Generate button inside the value field; rendered only for `data-generate` rows while the value is empty (default `z-button z-button-ghost z-button-xsmall`). |
+| `remove-button` | `z-button z-button-ghost z-button-icon` | ✓ | — | Row remove button (default ghost icon button). |
+| `row` | `z-kv-row` | ✓ | ✓ | One data row (default `z-kv-row`). |
+| `table` | `z-kv-table` | ✓ | ✓ | The key/value grid (default `z-kv-table`, `role="table"`). |
 | `textarea` | `z-textarea` | ✓ | — | Shared textarea styling class (default `z-textarea`). |
-| `toggle-button` | — | ✓ | — | Value visibility toggle button. |
+| `toggle-button` | `z-button z-button-ghost z-button-icon z-button-xsmall` | ✓ | — | Value visibility toggle inside the value field (default ghost xsmall icon button). |
 | `value-input` | `z-input` | ✓ | — | Value text input. |
 | `value-textarea` | `z-textarea` | ✓ | — | Value textarea (multiline values). |
-| `value-wrapper` | `z-kv-value-wrapper` | ✓ | ✓ | Value field wrapper (default `z-kv-value-wrapper`). |
+| `value-wrapper` | `z-kv-field` | ✓ | ✓ | Value field shell that carries the input chrome and hosts inline actions (default `z-kv-field`). |
 
 ## CSS Variables
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |
+| `--z-kv-add-border-color` | `var(--z-input)` | `.z-kv-add-button` | `border-color` | Add button dashed border base color. |
+| `--z-kv-add-border-color-o` | `var(--z-input-o)` | `.z-kv-add-button` | `border-color` | Add button dashed border opacity. |
 | `--z-kv-border-color` | `var(--z-border)` | `.z-kv` | `border-color` | Border base color, mixed with transparency using `--z-kv-border-color-o`. |
 | `--z-kv-border-color-o` | `10%` | `.z-kv` | `border-color` | Border opacity percentage used in the border color mix. |
+| `--z-kv-column-gap` | `0.75rem` | `.z-kv` | `gap` | Horizontal gap between columns. |
+| `--z-kv-field-actions-gap` | `0.25rem` | `.z-kv-field` | `column-gap` | Gap between inline field actions. |
+| `--z-kv-field-actions-padding` | `0.25rem` | `.z-kv-field` | `padding-inline-end` | End padding of the inline field actions. |
+| `--z-kv-field-border-color` | `var(--z-input)` | `.z-kv-field` | `border-color` | Value field border base color. |
+| `--z-kv-field-border-color-o` | `var(--z-input-o)` | `.z-kv-field` | `border-color` | Value field border opacity. |
+| `--z-kv-field-focus-ring-color` | `var(--z-focus)` | `.z-kv-field` | `outline-color` | Value field focus ring base color (switches to danger when the inner field has `z-form-danger`). |
+| `--z-kv-field-focus-ring-color-o` | `100%` | `.z-kv-field` | `outline-color` | Value field focus ring opacity. |
+| `--z-kv-field-height` | `calc(var(--z-global-font-size) * var(--z-interactive-height-multiplier))` | `.z-kv` | `height`, `min-height` | Single-line field height used to align row actions. |
+| `--z-kv-key-column` | `minmax(0, 1fr)` | `.z-kv` | `grid-template-columns` | Grid track size of the key column. |
+| `--z-kv-padding` | `1.25rem` | `.z-kv` | `padding` | Inner padding of the editor. |
+| `--z-kv-row-gap` | `0.75rem` | `.z-kv` | `gap`, `margin-top` | Vertical gap between rows. |
+| `--z-kv-value-column` | `minmax(0, 2fr)` | `.z-kv` | `grid-template-columns` | Grid track size of the value column. |
 
 ## i18n Keys
 
@@ -5814,6 +5823,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 | `actions-label` | `` | Accessible label of the actions group. |
 | `add-button-text` | `` | Add-row button text. |
 | `add-row-label` | `` | Accessible label of the add button. |
+| `generate-button-text` | `` | Visible text of the Generate button. |
 | `generate-random-label` | `` | Accessible label of random-value buttons. |
 | `header-key` | `` | Key column header text. |
 | `header-value` | `` | Value column header text. |
@@ -5821,7 +5831,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 | `placeholder-key` | `` | Placeholder of key inputs. |
 | `placeholder-value` | `` | Placeholder of value inputs. |
 | `remove-row-label` | `` | Accessible label of remove buttons. |
-| `table-label` | `` | Accessible label of the table. |
+| `table-label` | `` | Accessible label of the grid. |
 | `toggle-visibility-label` | `` | Accessible label of visibility toggles. |
 | `value-label` | `` | Accessible label of value inputs. |
 
@@ -5833,7 +5843,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 | `eye-off` | `toggle-button` | Hide-value toggle icon. |
 | `plus` | `add-button` | Add-row button icon. |
 | `trash-2` | `remove-button` | Remove-row button icon. |
-| `wand` | `random-button` | Random-value button icon. |
+| `wand` | `random-button` | Generate button icon. |
 
 ## Data Hooks
 
@@ -5881,6 +5891,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
       | `data-keywords` | — | `comma-separated string` | Extra search terms, comma-separated; searched alongside the label and value. |
       | `data-disabled-key` | — | `string` | Alias of `data-key-disabled`; disables only the key input for this row. |
       | `data-disabled-value` | — | `string` | Alias of `data-value-disabled`; disables only the value field for this row. |
+      | `data-generate` | — | `string` | Shows a Generate button inside the value field that fills a random value while the value is empty. Opt-in; independent of `data-sensitive`. |
       | `data-key` | — | `string` | Explicit key for this row; defaults to the option text when it differs from the value. |
       | `data-key-disabled` | — | `string` | Disables only the key input for this row. |
       | `data-key-placeholder` | — | `string` | Placeholder text for this row's key input. |
@@ -5893,7 +5904,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
       | `data-readonly-value` | — | `string` | Alias of `data-value-readonly`; makes only the value field read-only for this row. |
       | `data-removable` | — | `string` | Set to `false` to prevent removing this row. |
       | `data-rows` | — | `string` | Number of visible text rows when the value cell renders as a `<textarea>` (default 3). |
-      | `data-sensitive` | — | `string` | Masks the value input as a password field with a visibility toggle. |
+      | `data-sensitive` | — | `string` | Masks the value input as a password field with a visibility toggle inside the value field. |
       | `data-textarea` | — | `string` | Renders the value cell as a multiline `<textarea>` instead of a single-line input. |
       | `data-type` | — | `string` | Row value field type override (`password` for sensitive masking or `textarea` for multiline). |
       | `data-value-disabled` | — | `string` | Disables only the value field for this row. |
@@ -5910,6 +5921,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
     | `data-keywords` | — | `comma-separated string` | Extra search terms, comma-separated. |
     | `data-disabled-key` | — | `string` | Alias of `data-key-disabled`; disables only the key input for this row. |
     | `data-disabled-value` | — | `string` | Alias of `data-value-disabled`; disables only the value field for this row. |
+    | `data-generate` | — | `string` | Shows a Generate button inside the value field that fills a random value while the value is empty. Opt-in; independent of `data-sensitive`. |
     | `data-key` | — | `string` | Explicit key for this row; defaults to the option text when it differs from the value. |
     | `data-key-disabled` | — | `string` | Disables only the key input for this row. |
     | `data-key-placeholder` | — | `string` | Placeholder text for this row's key input. |
@@ -5922,7 +5934,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
     | `data-readonly-value` | — | `string` | Alias of `data-value-readonly`; makes only the value field read-only for this row. |
     | `data-removable` | — | `string` | Set to `false` to prevent removing this row. |
     | `data-rows` | — | `string` | Number of visible text rows when the value cell renders as a `<textarea>` (default 3). |
-    | `data-sensitive` | — | `string` | Masks the value input as a password field with a visibility toggle. |
+    | `data-sensitive` | — | `string` | Masks the value input as a password field with a visibility toggle inside the value field. |
     | `data-textarea` | — | `string` | Renders the value cell as a multiline `<textarea>` instead of a single-line input. |
     | `data-type` | — | `string` | Row value field type override (`password` for sensitive masking or `textarea` for multiline). |
     | `data-value-disabled` | — | `string` | Disables only the value field for this row. |
@@ -5953,12 +5965,19 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |
-| `.z-input` | `state` | `.z-kv` | Input styling applied to key/value fields. |
-| `.z-kv` | `root` | `z-kv` | Root class of the editor. |
+| `.z-kv` | `root` | `z-kv` | Root class of the editor (card chrome, container for the narrow layout). |
 | `.z-kv-actions` | `state` | `.z-kv` | Row actions group layout. |
+| `.z-kv-add-button` | `element` | `.z-kv` | Full-width dashed add button. |
 | `.z-kv-add-wrapper` | `state` | `.z-kv` | Add-row wrapper layout. |
-| `.z-kv-value-wrapper` | `state` | `.z-kv` | Value field wrapper layout. |
-| `.z-textarea` | `state` | `.z-kv` | Textarea styling applied to multiline values. |
+| `.z-kv-field` | `state` | `.z-kv` | Value field shell: border, radius, focus ring; the inner input/textarea is borderless. |
+| `.z-kv-field-actions` | `state` | `.z-kv` | Inline actions inside the value field. |
+| `.z-kv-header` | `state` | `.z-kv` | Header row (subgrid). |
+| `.z-kv-header-actions` | `state` | `.z-kv` | Visually hidden actions header. |
+| `.z-kv-key` | `state` | `.z-kv` | Key cell. |
+| `.z-kv-row` | `state` | `.z-kv` | Data row (subgrid). |
+| `.z-kv-row-actions` | `state` | `.z-kv` | Row actions cell. |
+| `.z-kv-table` | `state` | `.z-kv` | Three-column grid (key, value, actions). |
+| `.z-kv-value` | `state` | `.z-kv` | Value cell. |
 
 ## Keyboard
 
@@ -5972,12 +5991,11 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 | --- | --- | --- |
 | `actions` | `aria-label="${actionsLabel}"`, `role="group"` | Actions group: `role="group"` labeled by `actions-label`. |
 | `add-button` | `aria-label="${addRowLabel}"` | Add button labeled by `add-row-label`. |
-| `add-cell` | `role="cell"` | Add cell: `role="cell"`. |
-| `add-row` | `role="row"` | Add row: `role="row"`. |
 | `add-wrapper` | — | Add-row wrapper; no ARIA attributes. |
 | `data-actions` | `role="cell"` | Actions cell: `role="cell"`. |
 | `data-key` | `role="cell"` | Key cell: `role="cell"`. |
 | `data-value` | `role="cell"` | Value cell: `role="cell"`. |
+| `field-actions` | — | Inline field actions; no ARIA attributes. |
 | `header-actions` | `role="columnheader"` | Actions header: `role="columnheader"`. |
 | `header-key` | `role="columnheader"` | Key header: `role="columnheader"`. |
 | `header-row` | `role="row"` | Header row: `role="row"`. |
@@ -5987,18 +6005,20 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 | `random-button` | `aria-label="${randomLabel}"` | Random-value button labeled by `generate-random-label`. |
 | `remove-button` | `aria-label="${removeLabel}"` | Remove button labeled by `remove-row-label`. |
 | `row` | `role="row"` | Data row: `role="row"`. |
-| `table` | `aria-label="${tableLabel}"`, `role="table"` | Table: `role="table"` labeled by `table-label`. |
+| `table` | `aria-label="${tableLabel}"`, `role="table"` | Grid: `role="table"` labeled by `table-label`. |
 | `toggle-button` | `aria-label="${toggleLabel}"`, `aria-pressed="${isVisible ? 'true' : 'false'}"` | Visibility toggle labeled by `toggle-visibility-label`, `aria-pressed` reflects visibility. |
 | `value-input` | `aria-label="${valueLabel}"` | Value input labeled by `value-label`. |
 | `value-textarea` | `aria-label="${valueLabel}"` | Value textarea labeled by `value-label`. |
-| `value-wrapper` | — | Value wrapper; no ARIA attributes. |
+| `value-wrapper` | — | Value field shell; no ARIA attributes. |
 
-> The editor is a labeled ARIA table; every input and action button carries an i18n-backed label.
+> The editor is a labeled ARIA table built from divs; every input and action button carries an i18n-backed label. The actions column header is visually hidden but exposed to assistive tech.
 
 ## Notes
 
 - Initial rows come from the shared `data-source` select: the option text is the key and the option value is the value.
-- Masked values toggle between password-style and plain text per row; the wand button fills a random value.
+- Masked values toggle between password-style and plain text per row; `data-generate` rows show a Generate button while the value is empty.
+- Below a 32rem container width the key and remove button share a line and the value field moves underneath.
+- Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed. Its height is derived from the `data-source` options (up to 8 rows and 3 textarea rows, each assumed 3 lines), `min` (where typed `attr()` is supported), `noninsertable`, and the stacked layout below 32rem.
 
 ## Guides
 
@@ -6951,16 +6971,6 @@ When a `name` attribute is provided, the component automatically renders and syn
 <z-rte name="blog_content" form="my-form" placeholder="Write your blog post..."></z-rte>
 ```
 
-### Preventing layout shift
-
-When loading Web Components, a brief delay may cause a flash of unstyled content. To mitigate this issue, consider setting a predefined height on the parent element to prevent layout shift and ensure a smooth user experience.
-
-```html
-<div style="min-height: 250px;">
-  <z-rte name="content"></z-rte>
-</div>
-```
-
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -7149,6 +7159,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 - TipTap is an optional dependency loaded by the editor pack; there is no kit CSS layer — style via the parts.
 - Toolbar buttons carry `data-tooltip`, so the shared tooltip singleton shows their labels on hover/focus.
+- Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`). It reserves the toolbar (wrapping like the default toolbar at narrow widths; one row for a custom `toolbar`, none for `toolbar="none"`), a one-line editor and the footer. Initial content lives in an inert `<template>`, so longer content still grows the editor on mount; reserve extra height on a wrapper if that matters.
 
 ## Guides
 

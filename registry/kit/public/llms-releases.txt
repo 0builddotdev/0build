@@ -2,7 +2,7 @@
 
 > Release notes and migration examples for 0build (latest: `v0.8.12`).
 
-## v0.8.12 — Key-Value Editor Redesign
+## v0.8.12 — Key-Value Editor Redesign & Autogrowing Skeletons
 
 > `z-kv` drops the table markup for a CSS grid, moves the visibility toggle and a new Generate button inside the value field, and makes value generation opt-in via `data-generate`. Breaking for custom `cls` overrides and CSS that targeted the old table structure.
 
@@ -16,6 +16,7 @@
 - Generation is opt-in: add `data-generate` to an `<option>` to get a Generate button. `data-sensitive` alone no longer shows it.
 - The visibility toggle and Generate button now sit inside the value field; only the remove button stays in the actions column.
 - Default `cls` values changed for most parts; `add-row` and `add-cell` are removed, `field-actions` is new.
+- `z-kv`, `z-input-tag` and `z-rte` get built-in CSS skeletons sized from their markup; the manual-height wrapper recipes are removed.
 
 ## Key-Value Editor (`z-kv`)
 
@@ -93,9 +94,17 @@ Part names are unchanged except for the removals and the addition below. Default
 
 > **Tip:** Error styling still works through `cls`: `z-form-danger` on `value-input`/`value-textarea` turns the field shell focus ring red.
 
-## Build: `@container` support
+## Skeletons for autogrowing components
 
-The CSS compiler now preserves `@container` blocks in component sources. Previously they were flattened into base rules, overriding the non-query styles.
+`z-kv`, `z-input-tag` and `z-rte` only grow on user input, so their first-render height is predictable from the light DOM. `skeleton.css` now reserves it before JS upgrades, like `z-select` and `z-input-date`. Remove manual `min-height` wrappers around them.
+
+- `z-kv`: padding, header, one bar per `data-source` option (up to 8, at least `min`), extra height per textarea row (up to 3, assumed 3 lines), and the add bar unless `noninsertable`. Follows the stacked layout below 32rem.
+- `z-input-tag`: one line. Preloaded tags that wrap still grow it on mount.
+- `z-rte`: toolbar (wrapping like the default toolbar at narrow widths, one row for a custom `toolbar`, none for `toolbar="none"`), a one-line editor and the footer. Initial content sits in an inert `<template>`, so long content still grows it on mount.
+
+## Fix: `z-input-pin` skeleton width
+
+The `z-input-pin` skeleton read its cell count from `length` via typed `attr()` in every browser, so where typed `attr()` is unsupported the skeleton fell back to the default width. The override now applies only where it is supported; elsewhere the skeleton assumes 6 cells.
 
 ---
 

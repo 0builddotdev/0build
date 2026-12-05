@@ -4,9 +4,16 @@
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |
-| `.z-input` | `state` | `.z-kv` | Input styling applied to key/value fields. |
-| `.z-kv` | `root` | `z-kv` | Root class of the editor. |
+| `.z-kv` | `root` | `z-kv` | Root class of the editor (card chrome, container for the narrow layout). |
 | `.z-kv-actions` | `state` | `.z-kv` | Row actions group layout. |
+| `.z-kv-add-button` | `element` | `.z-kv` | Full-width dashed add button. |
 | `.z-kv-add-wrapper` | `state` | `.z-kv` | Add-row wrapper layout. |
-| `.z-kv-value-wrapper` | `state` | `.z-kv` | Value field wrapper layout. |
-| `.z-textarea` | `state` | `.z-kv` | Textarea styling applied to multiline values. |
+| `.z-kv-field` | `state` | `.z-kv` | Value field shell: border, radius, focus ring; the inner input/textarea is borderless. |
+| `.z-kv-field-actions` | `state` | `.z-kv` | Inline actions inside the value field. |
+| `.z-kv-header` | `state` | `.z-kv` | Header row (subgrid). |
+| `.z-kv-header-actions` | `state` | `.z-kv` | Visually hidden actions header. |
+| `.z-kv-key` | `state` | `.z-kv` | Key cell. |
+| `.z-kv-row` | `state` | `.z-kv` | Data row (subgrid). |
+| `.z-kv-row-actions` | `state` | `.z-kv` | Row actions cell. |
+| `.z-kv-table` | `state` | `.z-kv` | Three-column grid (key, value, actions). |
+| `.z-kv-value` | `state` | `.z-kv` | Value cell. |

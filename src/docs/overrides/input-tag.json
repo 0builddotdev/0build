@@ -111,7 +111,8 @@
   ],
   "notes": [
     "Tags are committed on delimiter characters, Enter, or blur (when `add-on-blur`); clicking a tag's text edits it in place.",
-    "Length, duplicate, and count violations show the matching i18n error and block the commit."
+    "Length, duplicate, and count violations show the matching i18n error and block the commit.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`); no manual height wrapper is needed. It reserves one line; preloaded tags that wrap onto more lines still grow the field on mount."
   ],
   "related": ["select", "input-pin"]
 }

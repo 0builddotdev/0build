@@ -164,16 +164,6 @@ When a `name` attribute is provided, the component automatically renders and syn
 <z-rte name="blog_content" form="my-form" placeholder="Write your blog post..."></z-rte>
 ```
 
-### Preventing layout shift
-
-When loading Web Components, a brief delay may cause a flash of unstyled content. To mitigate this issue, consider setting a predefined height on the parent element to prevent layout shift and ensure a smooth user experience.
-
-```html
-<div style="min-height: 250px;">
-  <z-rte name="content"></z-rte>
-</div>
-```
-
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -362,6 +352,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 - TipTap is an optional dependency loaded by the editor pack; there is no kit CSS layer — style via the parts.
 - Toolbar buttons carry `data-tooltip`, so the shared tooltip singleton shows their labels on hover/focus.
+- Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`). It reserves the toolbar (wrapping like the default toolbar at narrow widths; one row for a custom `toolbar`, none for `toolbar="none"`), a one-line editor and the footer. Initial content lives in an inert `<template>`, so longer content still grows the editor on mount; reserve extra height on a wrapper if that matters.
 
 ## Guides
 
