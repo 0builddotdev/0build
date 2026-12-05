@@ -11,8 +11,26 @@
       "md": "Add `.z-tab-left` or `.z-tab-right` to align tabs vertically on the left or right, and pass `media=\"sm\"` to `<z-switcher>` to switch back to horizontal on narrower viewports."
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Left and right"
+    },
+    {
+      "type": "text",
+      "md": "`.z-tab-left` and `.z-tab-right` stack the tabs vertically."
+    },
+    {
       "type": "code",
       "file": "code.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Responsive"
+    },
+    {
+      "type": "text",
+      "md": "With `media=\"sm\"`, the tabs stay horizontal on small screens and switch to vertical at the `sm` breakpoint."
     },
     {
       "type": "code",

@@ -11,8 +11,26 @@
       "md": "You use an icon from the Icon component inside a form. Add the `.z-form-icon` class to a `<span>` element."
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Decorative icon"
+    },
+    {
+      "type": "text",
+      "md": "A `<span class=\"z-form-icon\">` sits inside the input. Add `.z-form-icon-flip` to move it to the right."
+    },
+    {
       "type": "code",
       "file": "code.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Clickable icon"
+    },
+    {
+      "type": "text",
+      "md": "Use an `<a>` instead of a `<span>` when the icon should act as a link or button."
     },
     {
       "type": "code",

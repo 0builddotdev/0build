@@ -11,8 +11,26 @@
       "md": "Add `.z-nav-alt` class to give the nav a more distinct styling."
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Basic"
+    },
+    {
+      "type": "text",
+      "md": "`.z-nav-alt` combined with an accordion."
+    },
+    {
       "type": "code",
       "file": "code.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Custom colors"
+    },
+    {
+      "type": "text",
+      "md": "Override the `--z-nav-item-active-*`, `--z-nav-item-hover-*` and `--z-nav-sub-active-bg` variables to restyle the active and hover states."
     },
     {
       "type": "code",

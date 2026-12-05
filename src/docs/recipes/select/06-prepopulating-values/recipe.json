@@ -11,8 +11,26 @@
       "md": "There are two ways to prepopulate values from the `<z-select>` component. The simplest approach is to add a `selected` attribute to one or more of your `<option>` tags."
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Using `selected`"
+    },
+    {
+      "type": "text",
+      "md": "Mark one or more `<option>` tags as `selected`."
+    },
+    {
       "type": "code",
       "file": "code.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Using `value`"
+    },
+    {
+      "type": "text",
+      "md": "Or set `value` on `<z-select>`. Separate multiple values with commas."
     },
     {
       "type": "code",

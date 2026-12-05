@@ -231,6 +231,10 @@ Define labels and controls and apply a stacked layout to form elements. Layout m
 
 You use an icon from the Icon component inside a form. Add the `.z-form-icon` class to a `<span>` element.
 
+### Decorative icon
+
+A `<span class="z-form-icon">` sits inside the input. Add `.z-form-icon-flip` to move it to the right.
+
 ```html
 <form class="space-y" style="--space-y: 4">
   <div class="">
@@ -252,6 +256,10 @@ You use an icon from the Icon component inside a form. Add the `.z-form-icon` cl
   </div>
 </form>
 ```
+
+### Clickable icon
+
+Use an `<a>` instead of a `<span>` when the icon should act as a link or button.
 
 ```html
 <form class="space-y" style="--space-y: 4">
@@ -358,6 +366,10 @@ Use the following toggle switch component to ask for a yes or no type of input f
 
 Radio card provides styled selectable card labels for radio button groups.
 
+### Basic
+
+Wrap each `.z-radio` in a `.z-radio-card` label. The whole card selects the option.
+
 ```html
 <fieldset class="z-fieldset" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; border: 0; padding: 0;">
   <label class="z-radio-card">
@@ -380,6 +392,10 @@ Radio card provides styled selectable card labels for radio button groups.
   </label>
 </fieldset>
 ```
+
+### Sizes
+
+Size modifiers such as `.z-form-xsmall` and `.z-form-large` scale the card padding and text.
 
 ```html
 <div style="display: grid; gap: 0.5rem;">
@@ -404,6 +420,10 @@ Radio card provides styled selectable card labels for radio button groups.
 </div>
 ```
 
+### Destructive
+
+Add `.z-form-danger` to mark a choice that needs attention.
+
 ```html
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
   <label class="z-radio-card z-form-danger">
@@ -427,17 +447,9 @@ Radio card provides styled selectable card labels for radio button groups.
 </div>
 ```
 
-```html
-<label class="z-radio-card">
-  <div class="z-radio-card-control">
-    <input type="radio" class="z-radio" name="story-type" value="series" disabled />
-  </div>
-  <div class="z-radio-card-body">
-    <div class="z-radio-card-label">Series</div>
-    <div class="z-radio-card-description">Written chapter by chapter</div>
-  </div>
-</label>
-```
+### Disabled
+
+A disabled radio dims the whole card and stops it from being selected.
 
 ```html
 <label class="z-radio-card">
@@ -455,29 +467,9 @@ Radio card provides styled selectable card labels for radio button groups.
 
 Toggle field pairs labels, descriptions, and controls inside clickable bordered rows.
 
-```html
-<label class="z-toggle-field">
-  <div class="z-toggle-field-body">
-    <div class="z-toggle-field-label" id="published-label">Publish now</div>
-    <div class="z-toggle-field-description" id="published-help">
-      Make your page live and accessible to everyone.
-    </div>
-  </div>
-  <div class="z-toggle-field-control">
-    <input type="hidden" name="published" value="0" />
-    <input
-      class="z-toggle-switch z-toggle-switch-primary"
-      name="published"
-      type="checkbox"
-      value="1"
-      role="switch"
-      aria-labelledby="published-label"
-      aria-describedby="published-help"
-      checked
-    />
-  </div>
-</label>
-```
+### With description
+
+Add a `.z-toggle-field-description` under the label and point `aria-describedby` at it. The hidden input sends `0` when the switch is off.
 
 ```html
 <label class="z-toggle-field">
@@ -503,21 +495,9 @@ Toggle field pairs labels, descriptions, and controls inside clickable bordered 
 </label>
 ```
 
-```html
-<label class="z-toggle-field">
-  <div class="z-toggle-field-body">
-    <div class="z-toggle-field-label" id="featured-label">Featured</div>
-  </div>
-  <div class="z-toggle-field-control">
-    <input
-      class="z-toggle-switch z-toggle-switch-primary"
-      type="checkbox"
-      role="switch"
-      aria-labelledby="featured-label"
-    />
-  </div>
-</label>
-```
+### Label only
+
+Leave out the description for a compact, single-line row.
 
 ```html
 <label class="z-toggle-field">
@@ -535,23 +515,9 @@ Toggle field pairs labels, descriptions, and controls inside clickable bordered 
 </label>
 ```
 
-```html
-<label class="z-toggle-field">
-  <div class="z-toggle-field-body">
-    <div class="z-toggle-field-label" id="locked-label">Publish now</div>
-    <div class="z-toggle-field-description">Publishing is locked for this page.</div>
-  </div>
-  <div class="z-toggle-field-control">
-    <input
-      class="z-toggle-switch z-toggle-switch-primary"
-      type="checkbox"
-      role="switch"
-      aria-labelledby="locked-label"
-      disabled
-    />
-  </div>
-</label>
-```
+### Disabled
+
+A disabled switch dims the whole row, label and description included.
 
 ```html
 <label class="z-toggle-field">

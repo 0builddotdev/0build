@@ -49,6 +49,10 @@ Use `<z-kv>` for structured key-value pair inputs such as configuration panels a
 
 Initial rows and fine-grained per-row behaviors are configured using a hidden `<select data-fn="data-source">` element inside `<z-kv>`. Each `<option>` represents a single row in the table.
 
+### Key and value
+
+Put the key in `data-key` and the value in `value`.
+
 ```html
 <z-kv>
   <select data-fn="data-source" hidden>
@@ -58,6 +62,10 @@ Initial rows and fine-grained per-row behaviors are configured using a hidden `<
 </z-kv>
 ```
 
+### Key as option text
+
+Without `data-key`, the option text becomes the key when it differs from `value`.
+
 ```html
 <z-kv>
   <select data-fn="data-source" hidden>
@@ -65,6 +73,10 @@ Initial rows and fine-grained per-row behaviors are configured using a hidden `<
   </select>
 </z-kv>
 ```
+
+### Reactive data source
+
+Add `data-reactive` to the `<select>` to pick up options that are added or changed later.
 
 ```html
 <z-kv>
@@ -77,6 +89,10 @@ Initial rows and fine-grained per-row behaviors are configured using a hidden `<
 ### Row features
 
 When an `<option>` has `data-sensitive` (or `data-type="password"`), that row masks its value and shows a visibility toggle inside the value field. Add `data-generate` (opt-in, independent of `data-sensitive`) to show a **Generate** button that fills a random value while the field is empty.
+
+### Sensitive and generated values
+
+`data-sensitive` masks the value behind a visibility toggle. `data-generate` adds a **Generate** button while the field is empty.
 
 ```html
 <z-kv>
@@ -95,6 +111,10 @@ When an `<option>` has `data-sensitive` (or `data-type="password"`), that row ma
   </select>
 </z-kv>
 ```
+
+### Multi-line values
+
+`data-textarea` swaps the value input for a textarea, and `data-rows` sets its height. It combines with `data-sensitive` and `data-generate`.
 
 ```html
 <z-kv>
@@ -116,6 +136,10 @@ When an `<option>` has `data-sensitive` (or `data-type="password"`), that row ma
   </select>
 </z-kv>
 ```
+
+### Locked and disabled rows
+
+`data-key-readonly` locks the key only, `data-readonly` locks the key and value, and `data-removable="false"` hides the delete button. A `disabled` option disables the whole row.
 
 ```html
 <z-kv>
@@ -146,6 +170,10 @@ When an `<option>` has `data-sensitive` (or `data-type="password"`), that row ma
   </select>
 </z-kv>
 ```
+
+### Row limits
+
+`noninsertable` stops new rows from being added. `min` and `max` set how many rows the table must have.
 
 ```html
 <!-- Fixed schema table: cannot add new rows, cannot delete existing rows -->

@@ -533,9 +533,27 @@
           "type": "text"
         },
         {
+          "level": 3,
+          "text": "Horizontal scroll",
+          "type": "heading"
+        },
+        {
+          "md": "A wide table inside `.z-overflow-auto` scrolls sideways.",
+          "type": "text"
+        },
+        {
           "code": "<div class=\"z-overflow-auto\">\n  <table class=\"z-table-small z-table z-table-divider\">\n    <thead>\n      <tr>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n        <th>Table Heading</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n      </tr>\n      <tr>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n      </tr>\n      <tr>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n        <td>Table Data</td>\n      </tr>\n    </tbody>\n  </table>\n</div>\n",
           "lang": "html",
           "type": "code"
+        },
+        {
+          "level": 3,
+          "text": "Stacked cells",
+          "type": "heading"
+        },
+        {
+          "md": "On small screens, `.z-table-responsive.z-table-responsive-stack` shows each cell on its own line. The cell's `data-label` appears above its value.",
+          "type": "text"
         },
         {
           "code": "<table\n  class=\"z-table z-table-divider z-table-responsive z-table-responsive-stack\"\n>\n  <thead>\n    <tr>\n      <th>Table Heading</th>\n      <th>Table Heading</th>\n      <th>Table Heading</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td data-label=\"Product Name\">Table Data</td>\n      <td data-label=\"Product Name\">Table Data</td>\n      <td data-label=\"Product Name\">Table Data</td>\n    </tr>\n    <tr>\n      <td data-label=\"Product Name\">Table Data</td>\n      <td data-label=\"Product Name\">Table Data</td>\n      <td data-label=\"Product Name\">Table Data</td>\n    </tr>\n    <tr>\n      <td data-label=\"Product Name\">Table Data</td>\n      <td data-label=\"Product Name\">Table Data</td>\n      <td data-label=\"Product Name\">Table Data</td>\n    </tr>\n  </tbody>\n</table>\n",

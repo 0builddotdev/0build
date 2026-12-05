@@ -11,16 +11,52 @@
       "md": "When an `<option>` has `data-sensitive` (or `data-type=\"password\"`), that row masks its value and shows a visibility toggle inside the value field. Add `data-generate` (opt-in, independent of `data-sensitive`) to show a **Generate** button that fills a random value while the field is empty."
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Sensitive and generated values"
+    },
+    {
+      "type": "text",
+      "md": "`data-sensitive` masks the value behind a visibility toggle. `data-generate` adds a **Generate** button while the field is empty."
+    },
+    {
       "type": "code",
       "file": "code.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Multi-line values"
+    },
+    {
+      "type": "text",
+      "md": "`data-textarea` swaps the value input for a textarea, and `data-rows` sets its height. It combines with `data-sensitive` and `data-generate`."
     },
     {
       "type": "code",
       "file": "code-2.html"
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Locked and disabled rows"
+    },
+    {
+      "type": "text",
+      "md": "`data-key-readonly` locks the key only, `data-readonly` locks the key and value, and `data-removable=\"false\"` hides the delete button. A `disabled` option disables the whole row."
+    },
+    {
       "type": "code",
       "file": "code-3.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Row limits"
+    },
+    {
+      "type": "text",
+      "md": "`noninsertable` stops new rows from being added. `min` and `max` set how many rows the table must have."
     },
     {
       "type": "code",

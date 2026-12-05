@@ -11,8 +11,26 @@
       "md": "To add a search box, simply add the `searchable` attribute. This will add an input field within the dropdown menu, enabling users to search for specific options."
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Basic"
+    },
+    {
+      "type": "text",
+      "md": "The search box filters options by their label."
+    },
+    {
       "type": "code",
       "file": "code.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Search keywords"
+    },
+    {
+      "type": "text",
+      "md": "Add `data-keywords` to an option so it also matches terms that are not in its label. Typing \"mango\" here finds Option 1."
     },
     {
       "type": "code",

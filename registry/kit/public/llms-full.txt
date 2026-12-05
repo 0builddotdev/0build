@@ -1666,6 +1666,10 @@ To add a border around your avatar, include the `.z-avatar-bordered` class along
 
 Add a status dot using `.z-avatar-dot`, reposition it with `.z-avatar-dot-*` modifiers, and customize its color or size.
 
+### Position
+
+Use a `.z-avatar-dot-*` position modifier to move the dot around the edge. The second row shows the same positions on `.z-avatar-rounded`.
+
 ```html
 <div class="gap-x display-flex flex-wrap items-center" style="--gap-x: 4">
   <div>
@@ -1761,6 +1765,10 @@ Add a status dot using `.z-avatar-dot`, reposition it with `.z-avatar-dot-*` mod
 </div>
 ```
 
+### Color
+
+Status modifiers `-danger`, `-warning`, `-success`, `-info` and `-muted` change the dot color.
+
 ```html
 <div class="gap-x display-flex flex-wrap items-center" style="--gap-x: 4">
   <div>
@@ -1790,6 +1798,10 @@ Add a status dot using `.z-avatar-dot`, reposition it with `.z-avatar-dot-*` mod
   </div>
 </div>
 ```
+
+### Size
+
+Set `--z-avatar-dot-size` on the avatar to make the dot smaller or larger.
 
 ```html
 <div class="mt gap-x display-flex items-center" style="--mt: 4; --gap-x: 4">
@@ -3054,6 +3066,10 @@ To vertically center table content, just add the `.z-table-middle` class. You ca
 
 If your table happens to be wider than its container element or would eventually get too big on a specific viewport width, just wrap it inside a `<div>` element and add the `.z-overflow-auto` class. This creates a container that provides a horizontal scrollbar whenever the elements inside it are wider than the container itself.
 
+### Horizontal scroll
+
+A wide table inside `.z-overflow-auto` scrolls sideways.
+
 ```html
 <div class="z-overflow-auto">
   <table class="z-table-small z-table z-table-divider">
@@ -3120,6 +3136,10 @@ If your table happens to be wider than its container element or would eventually
   </table>
 </div>
 ```
+
+### Stacked cells
+
+On small screens, `.z-table-responsive.z-table-responsive-stack` shows each cell on its own line. The cell's `data-label` appears above its value.
 
 ```html
 <table
@@ -3745,6 +3765,10 @@ Add the `.z-tab-bottom` class to flip tab items to the bottom.
 
 Add `.z-tab-left` or `.z-tab-right` to align tabs vertically on the left or right, and pass `media="sm"` to `<z-switcher>` to switch back to horizontal on narrower viewports.
 
+### Left and right
+
+`.z-tab-left` and `.z-tab-right` stack the tabs vertically.
+
 ```html
 <div class="display-grid grid-cols gap" style="--grid-cols: 2; --gap: 4">
   <z-switcher no-connect>
@@ -3766,6 +3790,10 @@ Add `.z-tab-left` or `.z-tab-right` to align tabs vertically on the left or righ
   </z-switcher>
 </div>
 ```
+
+### Responsive
+
+With `media="sm"`, the tabs stay horizontal on small screens and switch to vertical at the `sm` breakpoint.
 
 ```html
 <z-switcher no-connect media="sm">
@@ -4656,6 +4684,10 @@ Define labels and controls and apply a stacked layout to form elements. Layout m
 
 You use an icon from the Icon component inside a form. Add the `.z-form-icon` class to a `<span>` element.
 
+### Decorative icon
+
+A `<span class="z-form-icon">` sits inside the input. Add `.z-form-icon-flip` to move it to the right.
+
 ```html
 <form class="space-y" style="--space-y: 4">
   <div class="">
@@ -4677,6 +4709,10 @@ You use an icon from the Icon component inside a form. Add the `.z-form-icon` cl
   </div>
 </form>
 ```
+
+### Clickable icon
+
+Use an `<a>` instead of a `<span>` when the icon should act as a link or button.
 
 ```html
 <form class="space-y" style="--space-y: 4">
@@ -4783,6 +4819,10 @@ Use the following toggle switch component to ask for a yes or no type of input f
 
 Radio card provides styled selectable card labels for radio button groups.
 
+### Basic
+
+Wrap each `.z-radio` in a `.z-radio-card` label. The whole card selects the option.
+
 ```html
 <fieldset class="z-fieldset" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; border: 0; padding: 0;">
   <label class="z-radio-card">
@@ -4805,6 +4845,10 @@ Radio card provides styled selectable card labels for radio button groups.
   </label>
 </fieldset>
 ```
+
+### Sizes
+
+Size modifiers such as `.z-form-xsmall` and `.z-form-large` scale the card padding and text.
 
 ```html
 <div style="display: grid; gap: 0.5rem;">
@@ -4829,6 +4873,10 @@ Radio card provides styled selectable card labels for radio button groups.
 </div>
 ```
 
+### Destructive
+
+Add `.z-form-danger` to mark a choice that needs attention.
+
 ```html
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
   <label class="z-radio-card z-form-danger">
@@ -4852,17 +4900,9 @@ Radio card provides styled selectable card labels for radio button groups.
 </div>
 ```
 
-```html
-<label class="z-radio-card">
-  <div class="z-radio-card-control">
-    <input type="radio" class="z-radio" name="story-type" value="series" disabled />
-  </div>
-  <div class="z-radio-card-body">
-    <div class="z-radio-card-label">Series</div>
-    <div class="z-radio-card-description">Written chapter by chapter</div>
-  </div>
-</label>
-```
+### Disabled
+
+A disabled radio dims the whole card and stops it from being selected.
 
 ```html
 <label class="z-radio-card">
@@ -4880,29 +4920,9 @@ Radio card provides styled selectable card labels for radio button groups.
 
 Toggle field pairs labels, descriptions, and controls inside clickable bordered rows.
 
-```html
-<label class="z-toggle-field">
-  <div class="z-toggle-field-body">
-    <div class="z-toggle-field-label" id="published-label">Publish now</div>
-    <div class="z-toggle-field-description" id="published-help">
-      Make your page live and accessible to everyone.
-    </div>
-  </div>
-  <div class="z-toggle-field-control">
-    <input type="hidden" name="published" value="0" />
-    <input
-      class="z-toggle-switch z-toggle-switch-primary"
-      name="published"
-      type="checkbox"
-      value="1"
-      role="switch"
-      aria-labelledby="published-label"
-      aria-describedby="published-help"
-      checked
-    />
-  </div>
-</label>
-```
+### With description
+
+Add a `.z-toggle-field-description` under the label and point `aria-describedby` at it. The hidden input sends `0` when the switch is off.
 
 ```html
 <label class="z-toggle-field">
@@ -4928,21 +4948,9 @@ Toggle field pairs labels, descriptions, and controls inside clickable bordered 
 </label>
 ```
 
-```html
-<label class="z-toggle-field">
-  <div class="z-toggle-field-body">
-    <div class="z-toggle-field-label" id="featured-label">Featured</div>
-  </div>
-  <div class="z-toggle-field-control">
-    <input
-      class="z-toggle-switch z-toggle-switch-primary"
-      type="checkbox"
-      role="switch"
-      aria-labelledby="featured-label"
-    />
-  </div>
-</label>
-```
+### Label only
+
+Leave out the description for a compact, single-line row.
 
 ```html
 <label class="z-toggle-field">
@@ -4960,23 +4968,9 @@ Toggle field pairs labels, descriptions, and controls inside clickable bordered 
 </label>
 ```
 
-```html
-<label class="z-toggle-field">
-  <div class="z-toggle-field-body">
-    <div class="z-toggle-field-label" id="locked-label">Publish now</div>
-    <div class="z-toggle-field-description">Publishing is locked for this page.</div>
-  </div>
-  <div class="z-toggle-field-control">
-    <input
-      class="z-toggle-switch z-toggle-switch-primary"
-      type="checkbox"
-      role="switch"
-      aria-labelledby="locked-label"
-      disabled
-    />
-  </div>
-</label>
-```
+### Disabled
+
+A disabled switch dims the whole row, label and description included.
 
 ```html
 <label class="z-toggle-field">
@@ -9367,6 +9361,10 @@ To enable the selection of multiple values, simply add the `multiple` attribute 
 
 There are two ways to prepopulate values from the `<z-select>` component. The simplest approach is to add a `selected` attribute to one or more of your `<option>` tags.
 
+### Using `selected`
+
+Mark one or more `<option>` tags as `selected`.
+
 ```html
 <div class="space-y" style="--space-y: 2">
   <label class="z-form-label display-block">Select your planet</label>
@@ -9401,6 +9399,10 @@ There are two ways to prepopulate values from the `<z-select>` component. The si
   </div>
 </div>
 ```
+
+### Using `value`
+
+Or set `value` on `<z-select>`. Separate multiple values with commas.
 
 ```html
 <div class="space-y" style="--space-y: 2">
@@ -9529,6 +9531,10 @@ By default, `<z-select>` is not reactive. Add `data-reactive` to `<select data-f
 
 To add a search box, simply add the `searchable` attribute. This will add an input field within the dropdown menu, enabling users to search for specific options.
 
+### Basic
+
+The search box filters options by their label.
+
 ```html
 <z-select
   cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
@@ -9554,6 +9560,10 @@ To add a search box, simply add the `searchable` attribute. This will add an inp
   </select>
 </z-select>
 ```
+
+### Search keywords
+
+Add `data-keywords` to an option so it also matches terms that are not in its label. Typing "mango" here finds Option 1.
 
 ```html
 <z-select
@@ -9593,6 +9603,10 @@ To prevent user input, add the `disabled` attribute to the `<z-select>` element.
 
 Customize icons locally via `<template data-fn="icons">` (falling back to global `<template id="z-icons">` and built-in defaults).
 
+### Override one icon
+
+The template replaces only the dropdown chevron. The option icons (`circle`) fall back to the global or built-in set.
+
 ```html
 <z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full">
   <template data-fn="icons">
@@ -9621,6 +9635,10 @@ Customize icons locally via `<template data-fn="icons">` (falling back to global
   </select>
 </z-select>
 ```
+
+### Override option icons
+
+Add an SVG with a matching `data-key` to the template to replace the icon an option names in `data-icon`.
 
 ```html
 <z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full">
@@ -10715,6 +10733,10 @@ Prepopulating the Input Range component is straightforward. Simply pass a value 
 
 The `label` attribute allows you to display a label on each knob of the slider. This label can be used to show the current numeric value, or a custom text concatenated with the value.
 
+### Value label
+
+A bare `label` attribute shows the number. Give it text, such as `label="kg"`, to add a unit after the number.
+
 ```html
 <z-input-range label></z-input-range>
 
@@ -10722,6 +10744,10 @@ The `label` attribute allows you to display a label on each knob of the slider. 
   <z-input-range label="kg"></z-input-range>
 </div>
 ```
+
+### Label position
+
+Labels sit above the knob by default. Set `label-position="bottom"` to put them underneath.
 
 ```html
 <z-input-range label="kg"></z-input-range>
@@ -11827,6 +11853,10 @@ Use `<z-kv>` for structured key-value pair inputs such as configuration panels a
 
 Initial rows and fine-grained per-row behaviors are configured using a hidden `<select data-fn="data-source">` element inside `<z-kv>`. Each `<option>` represents a single row in the table.
 
+### Key and value
+
+Put the key in `data-key` and the value in `value`.
+
 ```html
 <z-kv>
   <select data-fn="data-source" hidden>
@@ -11836,6 +11866,10 @@ Initial rows and fine-grained per-row behaviors are configured using a hidden `<
 </z-kv>
 ```
 
+### Key as option text
+
+Without `data-key`, the option text becomes the key when it differs from `value`.
+
 ```html
 <z-kv>
   <select data-fn="data-source" hidden>
@@ -11843,6 +11877,10 @@ Initial rows and fine-grained per-row behaviors are configured using a hidden `<
   </select>
 </z-kv>
 ```
+
+### Reactive data source
+
+Add `data-reactive` to the `<select>` to pick up options that are added or changed later.
 
 ```html
 <z-kv>
@@ -11855,6 +11893,10 @@ Initial rows and fine-grained per-row behaviors are configured using a hidden `<
 ### Row features
 
 When an `<option>` has `data-sensitive` (or `data-type="password"`), that row masks its value and shows a visibility toggle inside the value field. Add `data-generate` (opt-in, independent of `data-sensitive`) to show a **Generate** button that fills a random value while the field is empty.
+
+### Sensitive and generated values
+
+`data-sensitive` masks the value behind a visibility toggle. `data-generate` adds a **Generate** button while the field is empty.
 
 ```html
 <z-kv>
@@ -11873,6 +11915,10 @@ When an `<option>` has `data-sensitive` (or `data-type="password"`), that row ma
   </select>
 </z-kv>
 ```
+
+### Multi-line values
+
+`data-textarea` swaps the value input for a textarea, and `data-rows` sets its height. It combines with `data-sensitive` and `data-generate`.
 
 ```html
 <z-kv>
@@ -11894,6 +11940,10 @@ When an `<option>` has `data-sensitive` (or `data-type="password"`), that row ma
   </select>
 </z-kv>
 ```
+
+### Locked and disabled rows
+
+`data-key-readonly` locks the key only, `data-readonly` locks the key and value, and `data-removable="false"` hides the delete button. A `disabled` option disables the whole row.
 
 ```html
 <z-kv>
@@ -11924,6 +11974,10 @@ When an `<option>` has `data-sensitive` (or `data-type="password"`), that row ma
   </select>
 </z-kv>
 ```
+
+### Row limits
+
+`noninsertable` stops new rows from being added. `min` and `max` set how many rows the table must have.
 
 ```html
 <!-- Fixed schema table: cannot add new rows, cannot delete existing rows -->
@@ -12289,6 +12343,12 @@ By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn
 
 ### Area Chart
 
+An area chart is a `<z-chart>` with `"type": "area"` in its ApexCharts config.
+
+### Single series
+
+One series with a smooth curve.
+
 ```html
 <div class="z-card max-w-md">
   <div class="p" style="--p: 4">
@@ -12381,10 +12441,14 @@ By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn
 </div>
 ```
 
+### Multiple series
+
+Add more entries to `series` and a matching color for each in `colors`.
+
 ```html
 <div class="z-card max-w-md">
   <div class="p" style="--p: 4">
-    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-card-title">Area Chart - Multiple</div>
     <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
   </div>
 
@@ -12482,10 +12546,16 @@ By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn
 
 ### Line Chart
 
+A line chart is a `<z-chart>` with `"type": "line"` in its ApexCharts config. `stroke.curve` controls how points are joined.
+
+### Smooth
+
+`"curve": "smooth"` draws a curved line through the points.
+
 ```html
 <div class="z-card max-w-md">
   <div class="p" style="--p: 4">
-    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-card-title">Line Chart - Smooth</div>
     <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
   </div>
 
@@ -12574,10 +12644,14 @@ By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn
 </div>
 ```
 
+### Straight
+
+`"curve": "straight"` joins the points with straight segments.
+
 ```html
 <div class="z-card max-w-md">
   <div class="p" style="--p: 4">
-    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-card-title">Line Chart - Straight</div>
     <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
   </div>
 
@@ -12666,10 +12740,14 @@ By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn
 </div>
 ```
 
+### Step
+
+`"curve": "stepline"` draws horizontal and vertical steps between points.
+
 ```html
 <div class="z-card max-w-md">
   <div class="p" style="--p: 4">
-    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-card-title">Line Chart - Step</div>
     <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
   </div>
 
@@ -12763,10 +12841,14 @@ By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn
 </div>
 ```
 
+### Multiple series
+
+Add more entries to `series` and a matching color for each in `colors`.
+
 ```html
 <div class="z-card max-w-md">
   <div class="p" style="--p: 4">
-    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-card-title">Line Chart - Multiple</div>
     <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
   </div>
 
@@ -13153,13 +13235,25 @@ Set initial HTML content strictly using a `<template data-fn="value">` element i
 
 Customize which formatting controls appear in the toolbar or set `toolbar="none"` to hide it.
 
+### Grouped controls
+
+Nested brackets in `toolbar` define the groups of buttons.
+
 ```html
 <z-rte toolbar="[[bold, italic, underline], [list, list-ordered], [blockquote]]"></z-rte>
 ```
 
+### Pipe-separated groups
+
+Separate groups with `|`. This is shorthand for the bracket form.
+
 ```html
 <z-rte toolbar="bold, italic | h1, h2 | list, list-ordered"></z-rte>
 ```
+
+### JSON config
+
+Set `toolbar` in a `<script data-fn="config">` block when the layout is generated or long.
 
 ```html
 <z-rte>
@@ -13173,6 +13267,10 @@ Customize which formatting controls appear in the toolbar or set `toolbar="none"
   </script>
 </z-rte>
 ```
+
+### No toolbar
+
+`toolbar="none"` hides the toolbar. Keyboard shortcuts still work.
 
 ```html
 <z-rte toolbar="none" placeholder="Write a comment..."></z-rte>
@@ -13905,6 +14003,10 @@ Add the `.z-parent` class to an item to turn it into a parent. Add the `.z-nav-s
 
 By default, child menu items are always visible. Wrap a `.z-nav` list in `<z-accordion>` (with optional `multiple` attribute) to add collapsible accordion behavior.
 
+### Basic
+
+Child lists marked `hidden` start collapsed. Opening one parent closes the others.
+
 ```html
 <div class="max-w-sm">
   <z-accordion>
@@ -13934,6 +14036,10 @@ By default, child menu items are always visible. Wrap a `.z-nav` list in `<z-acc
   </z-accordion>
 </div>
 ```
+
+### With toggle icon
+
+Add a `.z-nav-parent-icon` inside the parent link to show a chevron.
 
 ```html
 <div class="max-w-sm">
@@ -13998,6 +14104,10 @@ By default, child menu items are always visible. Wrap a `.z-nav` list in `<z-acc
   </z-accordion>
 </div>
 ```
+
+### Multiple open
+
+Add `multiple` to `<z-accordion>` to keep several parents open at once.
 
 ```html
 <div class="max-w-sm">
@@ -14220,6 +14330,10 @@ Add the `.z-nav-default` class to give the nav its default style. You can place 
 
 Add `.z-nav-alt` class to give the nav a more distinct styling.
 
+### Basic
+
+`.z-nav-alt` combined with an accordion.
+
 ```html
 <div class="max-w-sm">
   <z-accordion>
@@ -14278,6 +14392,10 @@ Add `.z-nav-alt` class to give the nav a more distinct styling.
   </z-accordion>
 </div>
 ```
+
+### Custom colors
+
+Override the `--z-nav-item-active-*`, `--z-nav-item-hover-*` and `--z-nav-sub-active-bg` variables to restyle the active and hover states.
 
 ```html
 <div class="max-w-sm">

@@ -1599,14 +1599,41 @@
           "type": "text"
         },
         {
+          "level": 3,
+          "text": "Key and value",
+          "type": "heading"
+        },
+        {
+          "md": "Put the key in `data-key` and the value in `value`.",
+          "type": "text"
+        },
+        {
           "code": "<z-kv>\n  <select data-fn=\"data-source\" hidden>\n    <option data-key=\"SITE_NAME\" value=\"Acme Corp\"></option>\n    <option data-key=\"SUPPORT_EMAIL\" value=\"help@acme.com\"></option>\n  </select>\n</z-kv>\n",
           "lang": "html",
           "type": "code"
         },
         {
+          "level": 3,
+          "text": "Key as option text",
+          "type": "heading"
+        },
+        {
+          "md": "Without `data-key`, the option text becomes the key when it differs from `value`.",
+          "type": "text"
+        },
+        {
           "code": "<z-kv>\n  <select data-fn=\"data-source\" hidden>\n    <option value=\"Acme Corp\">SITE_NAME</option>\n  </select>\n</z-kv>\n",
           "lang": "html",
           "type": "code"
+        },
+        {
+          "level": 3,
+          "text": "Reactive data source",
+          "type": "heading"
+        },
+        {
+          "md": "Add `data-reactive` to the `<select>` to pick up options that are added or changed later.",
+          "type": "text"
         },
         {
           "code": "<z-kv>\n  <select data-fn=\"data-source\" data-reactive hidden>\n    <option data-key=\"FEATURE_FLAG\" value=\"true\"></option>\n  </select>\n</z-kv>\n",
@@ -1626,9 +1653,27 @@
           "type": "text"
         },
         {
+          "level": 3,
+          "text": "Sensitive and generated values",
+          "type": "heading"
+        },
+        {
+          "md": "`data-sensitive` masks the value behind a visibility toggle. `data-generate` adds a **Generate** button while the field is empty.",
+          "type": "text"
+        },
+        {
           "code": "<z-kv>\n  <select data-fn=\"data-source\" hidden>\n    <!-- Standard plain-text row -->\n    <option data-key=\"PUBLIC_URL\" value=\"https://example.com\"></option>\n\n    <!-- Sensitive row: masked value + visibility toggle -->\n    <option data-key=\"WEBHOOK_SECRET\" value=\"\" data-sensitive></option>\n\n    <!-- Opt-in generator: Generate button shows while the value is empty -->\n    <option data-key=\"SESSION_SECRET\" value=\"\" data-sensitive data-generate></option>\n\n    <!-- Sensitive row with existing value (masked by default) -->\n    <option data-key=\"STRIPE_KEY\" value=\"sk_live_987654321\" data-sensitive></option>\n  </select>\n</z-kv>\n",
           "lang": "html",
           "type": "code"
+        },
+        {
+          "level": 3,
+          "text": "Multi-line values",
+          "type": "heading"
+        },
+        {
+          "md": "`data-textarea` swaps the value input for a textarea, and `data-rows` sets its height. It combines with `data-sensitive` and `data-generate`.",
+          "type": "text"
         },
         {
           "code": "<z-kv>\n  <select data-fn=\"data-source\" hidden>\n    <option\n      data-key=\"WEBHOOK_PAYLOAD\"\n      value='{\"event\": \"user.created\"}'\n      data-textarea\n      data-rows=\"4\"\n    ></option>\n    <option\n      data-key=\"SSH_PRIVATE_KEY\"\n      value=\"\"\n      data-textarea\n      data-rows=\"5\"\n      data-sensitive\n      data-generate\n    ></option>\n  </select>\n</z-kv>\n",
@@ -1636,9 +1681,27 @@
           "type": "code"
         },
         {
+          "level": 3,
+          "text": "Locked and disabled rows",
+          "type": "heading"
+        },
+        {
+          "md": "`data-key-readonly` locks the key only, `data-readonly` locks the key and value, and `data-removable=\"false\"` hides the delete button. A `disabled` option disables the whole row.",
+          "type": "text"
+        },
+        {
           "code": "<z-kv>\n  <select data-fn=\"data-source\" hidden>\n    <!-- Strict key: user can edit the value, but cannot rename or delete the row -->\n    <option\n      data-key=\"meta-description\"\n      value=\"Default page description\"\n      data-key-readonly\n      data-textarea\n      data-removable=\"false\"\n    ></option>\n\n    <!-- Fully locked system row: neither key nor value can be edited or removed -->\n    <option\n      data-key=\"SYSTEM_ID\"\n      value=\"sys_01HXYZ\"\n      data-readonly\n      data-removable=\"false\"\n    ></option>\n\n    <!-- Disabled legacy row -->\n    <option\n      data-key=\"LEGACY_TOKEN\"\n      value=\"deprecated_val\"\n      disabled\n    ></option>\n  </select>\n</z-kv>\n",
           "lang": "html",
           "type": "code"
+        },
+        {
+          "level": 3,
+          "text": "Row limits",
+          "type": "heading"
+        },
+        {
+          "md": "`noninsertable` stops new rows from being added. `min` and `max` set how many rows the table must have.",
+          "type": "text"
         },
         {
           "code": "<!-- Fixed schema table: cannot add new rows, cannot delete existing rows -->\n<z-kv noninsertable>\n  <select data-fn=\"data-source\" hidden>\n    <option data-key=\"meta-title\" value=\"\" data-key-readonly data-removable=\"false\"></option>\n    <option data-key=\"meta-description\" value=\"\" data-key-readonly data-textarea data-removable=\"false\"></option>\n  </select>\n</z-kv>\n\n<!-- Dynamic table allowing between 2 and 5 rows -->\n<z-kv min=\"2\" max=\"5\"></z-kv>\n",

@@ -284,6 +284,10 @@ To vertically center table content, just add the `.z-table-middle` class. You ca
 
 If your table happens to be wider than its container element or would eventually get too big on a specific viewport width, just wrap it inside a `<div>` element and add the `.z-overflow-auto` class. This creates a container that provides a horizontal scrollbar whenever the elements inside it are wider than the container itself.
 
+### Horizontal scroll
+
+A wide table inside `.z-overflow-auto` scrolls sideways.
+
 ```html
 <div class="z-overflow-auto">
   <table class="z-table-small z-table z-table-divider">
@@ -350,6 +354,10 @@ If your table happens to be wider than its container element or would eventually
   </table>
 </div>
 ```
+
+### Stacked cells
+
+On small screens, `.z-table-responsive.z-table-responsive-stack` shows each cell on its own line. The cell's `data-label` appears above its value.
 
 ```html
 <table

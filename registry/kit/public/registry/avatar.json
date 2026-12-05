@@ -277,14 +277,41 @@
           "type": "text"
         },
         {
+          "level": 3,
+          "text": "Position",
+          "type": "heading"
+        },
+        {
+          "md": "Use a `.z-avatar-dot-*` position modifier to move the dot around the edge. The second row shows the same positions on `.z-avatar-rounded`.",
+          "type": "text"
+        },
+        {
           "code": "<div class=\"gap-x display-flex flex-wrap items-center\" style=\"--gap-x: 4\">\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-top-left\">\n      <img src=\"https://i.pravatar.cc/150?img=5\" alt=\"Top Left\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-top\">\n      <img src=\"https://i.pravatar.cc/150?img=6\" alt=\"Top\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-top-right\">\n      <img src=\"https://i.pravatar.cc/150?img=7\" alt=\"Top Right\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-right\">\n      <img src=\"https://i.pravatar.cc/150?img=8\" alt=\"Right\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-bottom-right\">\n      <img src=\"https://i.pravatar.cc/150?img=9\" alt=\"Bottom Right\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-bottom\">\n      <img src=\"https://i.pravatar.cc/150?img=10\" alt=\"Bottom\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-bottom-left\">\n      <img src=\"https://i.pravatar.cc/150?img=11\" alt=\"Bottom Left\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-left\">\n      <img src=\"https://i.pravatar.cc/150?img=12\" alt=\"Left\" />\n    </div>\n  </div>\n</div>\n\n<div\n  class=\"mt gap-x display-flex flex-wrap items-center\"\n  style=\"--mt: 4; --gap-x: 4\"\n>\n  <div>\n    <div class=\"z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-top-left\">\n      <img src=\"https://i.pravatar.cc/150?img=13\" alt=\"Top Left\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-top\">\n      <img src=\"https://i.pravatar.cc/150?img=14\" alt=\"Top\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-top-right\">\n      <img src=\"https://i.pravatar.cc/150?img=15\" alt=\"Top Right\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-right\">\n      <img src=\"https://i.pravatar.cc/150?img=16\" alt=\"Right\" />\n    </div>\n  </div>\n  <div>\n    <div\n      class=\"z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-bottom-right\"\n    >\n      <img src=\"https://i.pravatar.cc/150?img=17\" alt=\"Bottom Right\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-bottom\">\n      <img src=\"https://i.pravatar.cc/150?img=18\" alt=\"Bottom\" />\n    </div>\n  </div>\n  <div>\n    <div\n      class=\"z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-bottom-left\"\n    >\n      <img src=\"https://i.pravatar.cc/150?img=19\" alt=\"Bottom Left\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-rounded z-avatar-dot z-avatar-dot-left\">\n      <img src=\"https://i.pravatar.cc/150?img=20\" alt=\"Left\" />\n    </div>\n  </div>\n</div>\n",
           "lang": "html",
           "type": "code"
         },
         {
+          "level": 3,
+          "text": "Color",
+          "type": "heading"
+        },
+        {
+          "md": "Status modifiers `-danger`, `-warning`, `-success`, `-info` and `-muted` change the dot color.",
+          "type": "text"
+        },
+        {
           "code": "<div class=\"gap-x display-flex flex-wrap items-center\" style=\"--gap-x: 4\">\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-danger\">\n      <img src=\"https://i.pravatar.cc/150?img=22\" alt=\"Danger\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-warning\">\n      <img src=\"https://i.pravatar.cc/150?img=23\" alt=\"Warning\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-success\">\n      <img src=\"https://i.pravatar.cc/150?img=24\" alt=\"Success\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-info\">\n      <img src=\"https://i.pravatar.cc/150?img=25\" alt=\"Info\" />\n    </div>\n  </div>\n  <div>\n    <div class=\"z-avatar z-avatar-dot z-avatar-dot-muted\">\n      <img src=\"https://i.pravatar.cc/150?img=26\" alt=\"Muted\" />\n    </div>\n  </div>\n</div>\n",
           "lang": "html",
           "type": "code"
+        },
+        {
+          "level": 3,
+          "text": "Size",
+          "type": "heading"
+        },
+        {
+          "md": "Set `--z-avatar-dot-size` on the avatar to make the dot smaller or larger.",
+          "type": "text"
         },
         {
           "code": "<div class=\"mt gap-x display-flex items-center\" style=\"--mt: 4; --gap-x: 4\">\n  <div class=\"z-avatar z-avatar-dot\" style=\"--z-avatar-dot-size: 0.75rem\">\n    <img src=\"https://i.pravatar.cc/150?img=33\" alt=\"Small dot\" />\n  </div>\n  <div class=\"z-avatar z-avatar-dot\" style=\"--z-avatar-dot-size: 1.25rem\">\n    <img src=\"https://i.pravatar.cc/150?img=35\" alt=\"Large dot\" />\n  </div>\n</div>\n",

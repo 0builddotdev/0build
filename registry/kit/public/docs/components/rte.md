@@ -120,13 +120,25 @@ Set initial HTML content strictly using a `<template data-fn="value">` element i
 
 Customize which formatting controls appear in the toolbar or set `toolbar="none"` to hide it.
 
+### Grouped controls
+
+Nested brackets in `toolbar` define the groups of buttons.
+
 ```html
 <z-rte toolbar="[[bold, italic, underline], [list, list-ordered], [blockquote]]"></z-rte>
 ```
 
+### Pipe-separated groups
+
+Separate groups with `|`. This is shorthand for the bracket form.
+
 ```html
 <z-rte toolbar="bold, italic | h1, h2 | list, list-ordered"></z-rte>
 ```
+
+### JSON config
+
+Set `toolbar` in a `<script data-fn="config">` block when the layout is generated or long.
 
 ```html
 <z-rte>
@@ -140,6 +152,10 @@ Customize which formatting controls appear in the toolbar or set `toolbar="none"
   </script>
 </z-rte>
 ```
+
+### No toolbar
+
+`toolbar="none"` hides the toolbar. Keyboard shortcuts still work.
 
 ```html
 <z-rte toolbar="none" placeholder="Write a comment..."></z-rte>

@@ -7,16 +7,56 @@
   "order": 3,
   "blocks": [
     {
+      "type": "text",
+      "md": "A line chart is a `<z-chart>` with `\"type\": \"line\"` in its ApexCharts config. `stroke.curve` controls how points are joined."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Smooth"
+    },
+    {
+      "type": "text",
+      "md": "`\"curve\": \"smooth\"` draws a curved line through the points."
+    },
+    {
       "type": "code",
       "file": "code.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Straight"
+    },
+    {
+      "type": "text",
+      "md": "`\"curve\": \"straight\"` joins the points with straight segments."
     },
     {
       "type": "code",
       "file": "code-2.html"
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Step"
+    },
+    {
+      "type": "text",
+      "md": "`\"curve\": \"stepline\"` draws horizontal and vertical steps between points."
+    },
+    {
       "type": "code",
       "file": "code-3.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Multiple series"
+    },
+    {
+      "type": "text",
+      "md": "Add more entries to `series` and a matching color for each in `colors`."
     },
     {
       "type": "code",

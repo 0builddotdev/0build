@@ -7,8 +7,30 @@
   "order": 2,
   "blocks": [
     {
+      "type": "text",
+      "md": "An area chart is a `<z-chart>` with `\"type\": \"area\"` in its ApexCharts config."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Single series"
+    },
+    {
+      "type": "text",
+      "md": "One series with a smooth curve."
+    },
+    {
       "type": "code",
       "file": "code.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Multiple series"
+    },
+    {
+      "type": "text",
+      "md": "Add more entries to `series` and a matching color for each in `colors`."
     },
     {
       "type": "code",

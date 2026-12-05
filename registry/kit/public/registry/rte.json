@@ -856,9 +856,27 @@
           "type": "text"
         },
         {
+          "level": 3,
+          "text": "Grouped controls",
+          "type": "heading"
+        },
+        {
+          "md": "Nested brackets in `toolbar` define the groups of buttons.",
+          "type": "text"
+        },
+        {
           "code": "<z-rte toolbar=\"[[bold, italic, underline], [list, list-ordered], [blockquote]]\"></z-rte>\n",
           "lang": "html",
           "type": "code"
+        },
+        {
+          "level": 3,
+          "text": "Pipe-separated groups",
+          "type": "heading"
+        },
+        {
+          "md": "Separate groups with `|`. This is shorthand for the bracket form.",
+          "type": "text"
         },
         {
           "code": "<z-rte toolbar=\"bold, italic | h1, h2 | list, list-ordered\"></z-rte>\n",
@@ -866,9 +884,27 @@
           "type": "code"
         },
         {
+          "level": 3,
+          "text": "JSON config",
+          "type": "heading"
+        },
+        {
+          "md": "Set `toolbar` in a `<script data-fn=\"config\">` block when the layout is generated or long.",
+          "type": "text"
+        },
+        {
           "code": "<z-rte>\n  <script type=\"application/json\" data-fn=\"config\">\n    {\n      \"toolbar\": [\n        [\"bold\", \"italic\"],\n        [\"h1\", \"h2\", \"blockquote\"]\n      ]\n    }\n  </script>\n</z-rte>\n",
           "lang": "html",
           "type": "code"
+        },
+        {
+          "level": 3,
+          "text": "No toolbar",
+          "type": "heading"
+        },
+        {
+          "md": "`toolbar=\"none\"` hides the toolbar. Keyboard shortcuts still work.",
+          "type": "text"
         },
         {
           "code": "<z-rte toolbar=\"none\" placeholder=\"Write a comment...\"></z-rte>\n",

@@ -1031,9 +1031,27 @@
           "type": "text"
         },
         {
+          "level": 3,
+          "text": "Value label",
+          "type": "heading"
+        },
+        {
+          "md": "A bare `label` attribute shows the number. Give it text, such as `label=\"kg\"`, to add a unit after the number.",
+          "type": "text"
+        },
+        {
           "code": "<z-input-range label></z-input-range>\n\n<div class=\"mt\" style=\"--mt: 10\">\n  <z-input-range label=\"kg\"></z-input-range>\n</div>\n",
           "lang": "html",
           "type": "code"
+        },
+        {
+          "level": 3,
+          "text": "Label position",
+          "type": "heading"
+        },
+        {
+          "md": "Labels sit above the knob by default. Set `label-position=\"bottom\"` to put them underneath.",
+          "type": "text"
         },
         {
           "code": "<z-input-range label=\"kg\"></z-input-range>\n\n<div class=\"mt\" style=\"--mt: 10\">\n  <z-input-range label=\"kg\" label-position=\"bottom\"></z-input-range>\n</div>\n",

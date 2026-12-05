@@ -423,9 +423,27 @@
           "type": "text"
         },
         {
+          "level": 3,
+          "text": "Left and right",
+          "type": "heading"
+        },
+        {
+          "md": "`.z-tab-left` and `.z-tab-right` stack the tabs vertically.",
+          "type": "text"
+        },
+        {
           "code": "<div class=\"display-grid grid-cols gap\" style=\"--grid-cols: 2; --gap: 4\">\n  <z-switcher no-connect>\n    <ul class=\"z-tab z-tab-left flex-col\">\n      <li class=\"z-active\"><a class=\"py\" style=\"--py: 2\" href=\"#\">Left</a></li>\n      <li><a class=\"py\" style=\"--py: 2\" href=\"#\">Item</a></li>\n      <li><a class=\"py\" style=\"--py: 2\" href=\"#\">Item</a></li>\n    </ul>\n  </z-switcher>\n\n  <z-switcher no-connect>\n    <ul class=\"z-tab z-tab-right\">\n      <li class=\"z-active\">\n        <a class=\"px py\" style=\"--px: 4; --py: 2\" href=\"#\">Right</a>\n      </li>\n      <li><a class=\"px py\" style=\"--px: 4; --py: 2\" href=\"#\">Item</a></li>\n      <li><a class=\"px py\" style=\"--px: 4; --py: 2\" href=\"#\">Item</a></li>\n    </ul>\n  </z-switcher>\n</div>\n",
           "lang": "html",
           "type": "code"
+        },
+        {
+          "level": 3,
+          "text": "Responsive",
+          "type": "heading"
+        },
+        {
+          "md": "With `media=\"sm\"`, the tabs stay horizontal on small screens and switch to vertical at the `sm` breakpoint.",
+          "type": "text"
         },
         {
           "code": "<z-switcher no-connect media=\"sm\">\n  <ul class=\"z-tab z-tab-left\">\n    <li class=\"z-active\"><a href=\"#\">Left</a></li>\n    <li><a href=\"#\">Item</a></li>\n    <li><a href=\"#\">Item</a></li>\n  </ul>\n</z-switcher>\n",

@@ -197,6 +197,10 @@ To enable the selection of multiple values, simply add the `multiple` attribute 
 
 There are two ways to prepopulate values from the `<z-select>` component. The simplest approach is to add a `selected` attribute to one or more of your `<option>` tags.
 
+### Using `selected`
+
+Mark one or more `<option>` tags as `selected`.
+
 ```html
 <div class="space-y" style="--space-y: 2">
   <label class="z-form-label display-block">Select your planet</label>
@@ -231,6 +235,10 @@ There are two ways to prepopulate values from the `<z-select>` component. The si
   </div>
 </div>
 ```
+
+### Using `value`
+
+Or set `value` on `<z-select>`. Separate multiple values with commas.
 
 ```html
 <div class="space-y" style="--space-y: 2">
@@ -359,6 +367,10 @@ By default, `<z-select>` is not reactive. Add `data-reactive` to `<select data-f
 
 To add a search box, simply add the `searchable` attribute. This will add an input field within the dropdown menu, enabling users to search for specific options.
 
+### Basic
+
+The search box filters options by their label.
+
 ```html
 <z-select
   cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
@@ -384,6 +396,10 @@ To add a search box, simply add the `searchable` attribute. This will add an inp
   </select>
 </z-select>
 ```
+
+### Search keywords
+
+Add `data-keywords` to an option so it also matches terms that are not in its label. Typing "mango" here finds Option 1.
 
 ```html
 <z-select
@@ -423,6 +439,10 @@ To prevent user input, add the `disabled` attribute to the `<z-select>` element.
 
 Customize icons locally via `<template data-fn="icons">` (falling back to global `<template id="z-icons">` and built-in defaults).
 
+### Override one icon
+
+The template replaces only the dropdown chevron. The option icons (`circle`) fall back to the global or built-in set.
+
 ```html
 <z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full">
   <template data-fn="icons">
@@ -451,6 +471,10 @@ Customize icons locally via `<template data-fn="icons">` (falling back to global
   </select>
 </z-select>
 ```
+
+### Override option icons
+
+Add an SVG with a matching `data-key` to the template to replace the icon an option names in `data-icon`.
 
 ```html
 <z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full">

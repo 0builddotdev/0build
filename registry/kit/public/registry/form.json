@@ -982,9 +982,27 @@
           "type": "text"
         },
         {
+          "level": 3,
+          "text": "Decorative icon",
+          "type": "heading"
+        },
+        {
+          "md": "A `<span class=\"z-form-icon\">` sits inside the input. Add `.z-form-icon-flip` to move it to the right.",
+          "type": "text"
+        },
+        {
           "code": "<form class=\"space-y\" style=\"--space-y: 4\">\n  <div class=\"\">\n    <div class=\"z-inline\">\n      <span class=\"z-form-icon\">\n        <z-icon icon=\"user\"></z-icon>\n      </span>\n      <input class=\"z-input\" type=\"text\" aria-label=\"Not clickable icon\" />\n    </div>\n  </div>\n\n  <div class=\"\">\n    <div class=\"z-inline\">\n      <span class=\"z-form-icon z-form-icon-flip\">\n        <z-icon icon=\"user\"></z-icon>\n      </span>\n      <input class=\"z-input\" type=\"text\" aria-label=\"Not clickable icon\" />\n    </div>\n  </div>\n</form>\n",
           "lang": "html",
           "type": "code"
+        },
+        {
+          "level": 3,
+          "text": "Clickable icon",
+          "type": "heading"
+        },
+        {
+          "md": "Use an `<a>` instead of a `<span>` when the icon should act as a link or button.",
+          "type": "text"
         },
         {
           "code": "<form class=\"space-y\" style=\"--space-y: 4\">\n  <div class=\"\">\n    <div class=\"z-inline\">\n      <a class=\"z-form-icon\" href=\"#\">\n        <z-icon icon=\"file-pen-line\"></z-icon>\n      </a>\n      <input class=\"z-input\" type=\"text\" aria-label=\"Clickable icon\" />\n    </div>\n  </div>\n\n  <div class=\"\">\n    <div class=\"z-inline\">\n      <a class=\"z-form-icon z-form-icon-flip\" href=\"#\">\n        <z-icon icon=\"link\"></z-icon>\n      </a>\n      <input class=\"z-input\" type=\"text\" aria-label=\"Clickable icon\" />\n    </div>\n  </div>\n</form>\n",
@@ -1038,9 +1056,27 @@
           "type": "text"
         },
         {
+          "level": 3,
+          "text": "Basic",
+          "type": "heading"
+        },
+        {
+          "md": "Wrap each `.z-radio` in a `.z-radio-card` label. The whole card selects the option.",
+          "type": "text"
+        },
+        {
           "code": "<fieldset class=\"z-fieldset\" style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; border: 0; padding: 0;\">\n  <label class=\"z-radio-card\">\n    <div class=\"z-radio-card-control\">\n      <input type=\"radio\" class=\"z-radio\" name=\"story-type\" value=\"one-shot\" checked />\n    </div>\n    <div class=\"z-radio-card-body\">\n      <div class=\"z-radio-card-label\">One-shot</div>\n      <div class=\"z-radio-card-description\">A single, complete story</div>\n    </div>\n  </label>\n  <label class=\"z-radio-card\">\n    <div class=\"z-radio-card-control\">\n      <input type=\"radio\" class=\"z-radio\" name=\"story-type\" value=\"series\" />\n    </div>\n    <div class=\"z-radio-card-body\">\n      <div class=\"z-radio-card-label\">Series</div>\n      <div class=\"z-radio-card-description\">Written chapter by chapter</div>\n    </div>\n  </label>\n</fieldset>\n",
           "lang": "html",
           "type": "code"
+        },
+        {
+          "level": 3,
+          "text": "Sizes",
+          "type": "heading"
+        },
+        {
+          "md": "Size modifiers such as `.z-form-xsmall` and `.z-form-large` scale the card padding and text.",
+          "type": "text"
         },
         {
           "code": "<div style=\"display: grid; gap: 0.5rem;\">\n  <label class=\"z-radio-card z-form-xsmall\">\n    <div class=\"z-radio-card-control\">\n      <input type=\"radio\" class=\"z-radio\" name=\"size-demo\" value=\"xsmall\" checked />\n    </div>\n    <div class=\"z-radio-card-body\">\n      <div class=\"z-radio-card-label\">Extra small</div>\n      <div class=\"z-radio-card-description\">Compact card</div>\n    </div>\n  </label>\n  <label class=\"z-radio-card z-form-large\">\n    <div class=\"z-radio-card-control\">\n      <input type=\"radio\" class=\"z-radio\" name=\"size-demo\" value=\"large\" />\n    </div>\n    <div class=\"z-radio-card-body\">\n      <div class=\"z-radio-card-label\">Large</div>\n      <div class=\"z-radio-card-description\">Spacious card</div>\n    </div>\n  </label>\n</div>\n",
@@ -1048,14 +1084,27 @@
           "type": "code"
         },
         {
+          "level": 3,
+          "text": "Destructive",
+          "type": "heading"
+        },
+        {
+          "md": "Add `.z-form-danger` to mark a choice that needs attention.",
+          "type": "text"
+        },
+        {
           "code": "<div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;\">\n  <label class=\"z-radio-card z-form-danger\">\n    <div class=\"z-radio-card-control\">\n      <input type=\"radio\" class=\"z-radio\" name=\"danger-demo\" value=\"one-shot\" checked />\n    </div>\n    <div class=\"z-radio-card-body\">\n      <div class=\"z-radio-card-label\">One-shot</div>\n      <div class=\"z-radio-card-description\">A single, complete story</div>\n    </div>\n  </label>\n  <label class=\"z-radio-card z-form-danger\">\n    <div class=\"z-radio-card-control\">\n      <input type=\"radio\" class=\"z-radio\" name=\"danger-demo\" value=\"series\" />\n    </div>\n    <div class=\"z-radio-card-body\">\n      <div class=\"z-radio-card-label\">Series</div>\n      <div class=\"z-radio-card-description\">Written chapter by chapter</div>\n    </div>\n  </label>\n</div>\n",
           "lang": "html",
           "type": "code"
         },
         {
-          "code": "<label class=\"z-radio-card\">\n  <div class=\"z-radio-card-control\">\n    <input type=\"radio\" class=\"z-radio\" name=\"story-type\" value=\"series\" disabled />\n  </div>\n  <div class=\"z-radio-card-body\">\n    <div class=\"z-radio-card-label\">Series</div>\n    <div class=\"z-radio-card-description\">Written chapter by chapter</div>\n  </div>\n</label>\n",
-          "lang": "html",
-          "type": "code"
+          "level": 3,
+          "text": "Disabled",
+          "type": "heading"
+        },
+        {
+          "md": "A disabled radio dims the whole card and stops it from being selected.",
+          "type": "text"
         },
         {
           "code": "<label class=\"z-radio-card\">\n  <div class=\"z-radio-card-control\">\n    <input type=\"radio\" class=\"z-radio\" name=\"disabled-demo\" value=\"series\" disabled />\n  </div>\n  <div class=\"z-radio-card-body\">\n    <div class=\"z-radio-card-label\">Series</div>\n    <div class=\"z-radio-card-description\">Written chapter by chapter</div>\n  </div>\n</label>\n",
@@ -1075,9 +1124,13 @@
           "type": "text"
         },
         {
-          "code": "<label class=\"z-toggle-field\">\n  <div class=\"z-toggle-field-body\">\n    <div class=\"z-toggle-field-label\" id=\"published-label\">Publish now</div>\n    <div class=\"z-toggle-field-description\" id=\"published-help\">\n      Make your page live and accessible to everyone.\n    </div>\n  </div>\n  <div class=\"z-toggle-field-control\">\n    <input type=\"hidden\" name=\"published\" value=\"0\" />\n    <input\n      class=\"z-toggle-switch z-toggle-switch-primary\"\n      name=\"published\"\n      type=\"checkbox\"\n      value=\"1\"\n      role=\"switch\"\n      aria-labelledby=\"published-label\"\n      aria-describedby=\"published-help\"\n      checked\n    />\n  </div>\n</label>\n",
-          "lang": "html",
-          "type": "code"
+          "level": 3,
+          "text": "With description",
+          "type": "heading"
+        },
+        {
+          "md": "Add a `.z-toggle-field-description` under the label and point `aria-describedby` at it. The hidden input sends `0` when the switch is off.",
+          "type": "text"
         },
         {
           "code": "<label class=\"z-toggle-field\">\n  <div class=\"z-toggle-field-body\">\n    <div class=\"z-toggle-field-label\" id=\"published-label\">Publish now</div>\n    <div class=\"z-toggle-field-description\" id=\"published-help\">\n      Make your page live and accessible to everyone.\n    </div>\n  </div>\n  <div class=\"z-toggle-field-control\">\n    <input type=\"hidden\" name=\"published\" value=\"0\" />\n    <input\n      class=\"z-toggle-switch z-toggle-switch-primary\"\n      name=\"published\"\n      type=\"checkbox\"\n      value=\"1\"\n      role=\"switch\"\n      aria-labelledby=\"published-label\"\n      aria-describedby=\"published-help\"\n      checked\n    />\n  </div>\n</label>\n",
@@ -1085,9 +1138,13 @@
           "type": "code"
         },
         {
-          "code": "<label class=\"z-toggle-field\">\n  <div class=\"z-toggle-field-body\">\n    <div class=\"z-toggle-field-label\" id=\"featured-label\">Featured</div>\n  </div>\n  <div class=\"z-toggle-field-control\">\n    <input\n      class=\"z-toggle-switch z-toggle-switch-primary\"\n      type=\"checkbox\"\n      role=\"switch\"\n      aria-labelledby=\"featured-label\"\n    />\n  </div>\n</label>\n",
-          "lang": "html",
-          "type": "code"
+          "level": 3,
+          "text": "Label only",
+          "type": "heading"
+        },
+        {
+          "md": "Leave out the description for a compact, single-line row.",
+          "type": "text"
         },
         {
           "code": "<label class=\"z-toggle-field\">\n  <div class=\"z-toggle-field-body\">\n    <div class=\"z-toggle-field-label\" id=\"featured-label\">Featured</div>\n  </div>\n  <div class=\"z-toggle-field-control\">\n    <input\n      class=\"z-toggle-switch z-toggle-switch-primary\"\n      type=\"checkbox\"\n      role=\"switch\"\n      aria-labelledby=\"featured-label\"\n    />\n  </div>\n</label>\n",
@@ -1095,9 +1152,13 @@
           "type": "code"
         },
         {
-          "code": "<label class=\"z-toggle-field\">\n  <div class=\"z-toggle-field-body\">\n    <div class=\"z-toggle-field-label\" id=\"locked-label\">Publish now</div>\n    <div class=\"z-toggle-field-description\">Publishing is locked for this page.</div>\n  </div>\n  <div class=\"z-toggle-field-control\">\n    <input\n      class=\"z-toggle-switch z-toggle-switch-primary\"\n      type=\"checkbox\"\n      role=\"switch\"\n      aria-labelledby=\"locked-label\"\n      disabled\n    />\n  </div>\n</label>\n",
-          "lang": "html",
-          "type": "code"
+          "level": 3,
+          "text": "Disabled",
+          "type": "heading"
+        },
+        {
+          "md": "A disabled switch dims the whole row, label and description included.",
+          "type": "text"
         },
         {
           "code": "<label class=\"z-toggle-field\">\n  <div class=\"z-toggle-field-body\">\n    <div class=\"z-toggle-field-label\" id=\"locked-label\">Publish now</div>\n    <div class=\"z-toggle-field-description\">Publishing is locked for this page.</div>\n  </div>\n  <div class=\"z-toggle-field-control\">\n    <input\n      class=\"z-toggle-switch z-toggle-switch-primary\"\n      type=\"checkbox\"\n      role=\"switch\"\n      aria-labelledby=\"locked-label\"\n      disabled\n    />\n  </div>\n</label>\n",

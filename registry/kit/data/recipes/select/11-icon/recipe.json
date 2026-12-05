@@ -11,8 +11,26 @@
       "md": "Customize icons locally via `<template data-fn=\"icons\">` (falling back to global `<template id=\"z-icons\">` and built-in defaults)."
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Override one icon"
+    },
+    {
+      "type": "text",
+      "md": "The template replaces only the dropdown chevron. The option icons (`circle`) fall back to the global or built-in set."
+    },
+    {
       "type": "code",
       "file": "code.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Override option icons"
+    },
+    {
+      "type": "text",
+      "md": "Add an SVG with a matching `data-key` to the template to replace the icon an option names in `data-icon`."
     },
     {
       "type": "code",

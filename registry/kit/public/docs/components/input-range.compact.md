@@ -52,6 +52,10 @@ Prepopulating the Input Range component is straightforward. Simply pass a value 
 
 The `label` attribute allows you to display a label on each knob of the slider. This label can be used to show the current numeric value, or a custom text concatenated with the value.
 
+### Value label
+
+A bare `label` attribute shows the number. Give it text, such as `label="kg"`, to add a unit after the number.
+
 ```html
 <z-input-range label></z-input-range>
 
@@ -59,6 +63,10 @@ The `label` attribute allows you to display a label on each knob of the slider. 
   <z-input-range label="kg"></z-input-range>
 </div>
 ```
+
+### Label position
+
+Labels sit above the knob by default. Set `label-position="bottom"` to put them underneath.
 
 ```html
 <z-input-range label="kg"></z-input-range>

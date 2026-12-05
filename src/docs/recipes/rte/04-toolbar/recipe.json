@@ -11,16 +11,52 @@
       "md": "Customize which formatting controls appear in the toolbar or set `toolbar=\"none\"` to hide it."
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Grouped controls"
+    },
+    {
+      "type": "text",
+      "md": "Nested brackets in `toolbar` define the groups of buttons."
+    },
+    {
       "type": "code",
       "file": "code.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Pipe-separated groups"
+    },
+    {
+      "type": "text",
+      "md": "Separate groups with `|`. This is shorthand for the bracket form."
     },
     {
       "type": "code",
       "file": "code-2.html"
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "JSON config"
+    },
+    {
+      "type": "text",
+      "md": "Set `toolbar` in a `<script data-fn=\"config\">` block when the layout is generated or long."
+    },
+    {
       "type": "code",
       "file": "code-3.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "No toolbar"
+    },
+    {
+      "type": "text",
+      "md": "`toolbar=\"none\"` hides the toolbar. Keyboard shortcuts still work."
     },
     {
       "type": "code",

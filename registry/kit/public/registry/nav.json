@@ -790,14 +790,41 @@
           "type": "text"
         },
         {
+          "level": 3,
+          "text": "Basic",
+          "type": "heading"
+        },
+        {
+          "md": "Child lists marked `hidden` start collapsed. Opening one parent closes the others.",
+          "type": "text"
+        },
+        {
           "code": "<div class=\"max-w-sm\">\n  <z-accordion>\n    <ul class=\"z-nav z-nav-default\">\n      <li class=\"z-active\"><a href=\"#\">Active</a></li>\n      <li class=\"z-parent\">\n        <a href=\"#\">Parent</a>\n        <ul class=\"z-nav-sub\" hidden>\n          <li><a href=\"#\">Sub item</a></li>\n          <li>\n            <a href=\"#\">Sub item</a>\n            <ul>\n              <li><a href=\"#\">Sub item</a></li>\n              <li><a href=\"#\">Sub item</a></li>\n            </ul>\n          </li>\n        </ul>\n      </li>\n      <li class=\"z-parent\">\n        <a href=\"#\">Parent</a>\n        <ul class=\"z-nav-sub\" hidden>\n          <li><a href=\"#\">Sub item</a></li>\n          <li><a href=\"#\">Sub item</a></li>\n        </ul>\n      </li>\n    </ul>\n  </z-accordion>\n</div>\n",
           "lang": "html",
           "type": "code"
         },
         {
+          "level": 3,
+          "text": "With toggle icon",
+          "type": "heading"
+        },
+        {
+          "md": "Add a `.z-nav-parent-icon` inside the parent link to show a chevron.",
+          "type": "text"
+        },
+        {
           "code": "<div class=\"max-w-sm\">\n  <z-accordion>\n    <ul class=\"z-nav z-nav-default\">\n      <li class=\"z-active\"><a href=\"#\">Active</a></li>\n      <li class=\"z-parent\">\n        <a href=\"#\">\n          Parent\n          <span class=\"z-nav-parent-icon\">\n            <svg\n              width=\"16\"\n              height=\"16\"\n              viewBox=\"0 0 24 24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              stroke-width=\"2\"\n              stroke-linecap=\"round\"\n              stroke-linejoin=\"round\"\n              aria-hidden=\"true\"\n            >\n              <path d=\"m6 9 6 6 6-6\" />\n            </svg>\n          </span>\n        </a>\n        <ul class=\"z-nav-sub\" hidden>\n          <li><a href=\"#\">Sub item</a></li>\n          <li>\n            <a href=\"#\">Sub item</a>\n            <ul>\n              <li><a href=\"#\">Sub item</a></li>\n              <li><a href=\"#\">Sub item</a></li>\n            </ul>\n          </li>\n        </ul>\n      </li>\n      <li class=\"z-parent\">\n        <a href=\"#\">\n          Parent\n          <span class=\"z-nav-parent-icon\">\n            <svg\n              width=\"16\"\n              height=\"16\"\n              viewBox=\"0 0 24 24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              stroke-width=\"2\"\n              stroke-linecap=\"round\"\n              stroke-linejoin=\"round\"\n              aria-hidden=\"true\"\n            >\n              <path d=\"m6 9 6 6 6-6\" />\n            </svg>\n          </span>\n        </a>\n        <ul class=\"z-nav-sub\" hidden>\n          <li><a href=\"#\">Sub item</a></li>\n          <li><a href=\"#\">Sub item</a></li>\n        </ul>\n      </li>\n    </ul>\n  </z-accordion>\n</div>\n",
           "lang": "html",
           "type": "code"
+        },
+        {
+          "level": 3,
+          "text": "Multiple open",
+          "type": "heading"
+        },
+        {
+          "md": "Add `multiple` to `<z-accordion>` to keep several parents open at once.",
+          "type": "text"
         },
         {
           "code": "<div class=\"max-w-sm\">\n  <z-accordion multiple>\n    <ul class=\"z-nav z-nav-default\">\n      <li class=\"z-active\"><a href=\"#\">Active</a></li>\n      <li class=\"z-parent\">\n        <a href=\"#\">\n          Parent\n          <span class=\"z-nav-parent-icon\">\n            <svg\n              width=\"16\"\n              height=\"16\"\n              viewBox=\"0 0 24 24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              stroke-width=\"2\"\n              stroke-linecap=\"round\"\n              stroke-linejoin=\"round\"\n              aria-hidden=\"true\"\n            >\n              <path d=\"m6 9 6 6 6-6\" />\n            </svg>\n          </span>\n        </a>\n        <ul class=\"z-nav-sub\" hidden>\n          <li><a href=\"#\">Sub item</a></li>\n          <li>\n            <a href=\"#\">Sub item</a>\n            <ul>\n              <li><a href=\"#\">Sub item</a></li>\n              <li><a href=\"#\">Sub item</a></li>\n            </ul>\n          </li>\n        </ul>\n      </li>\n      <li class=\"z-parent\">\n        <a href=\"#\">\n          Parent\n          <span class=\"z-nav-parent-icon\">\n            <svg\n              width=\"16\"\n              height=\"16\"\n              viewBox=\"0 0 24 24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              stroke-width=\"2\"\n              stroke-linecap=\"round\"\n              stroke-linejoin=\"round\"\n              aria-hidden=\"true\"\n            >\n              <path d=\"m6 9 6 6 6-6\" />\n            </svg>\n          </span>\n        </a>\n        <ul class=\"z-nav-sub\" hidden>\n          <li><a href=\"#\">Sub item</a></li>\n          <li><a href=\"#\">Sub item</a></li>\n        </ul>\n      </li>\n    </ul>\n  </z-accordion>\n</div>\n",
@@ -868,9 +895,27 @@
           "type": "text"
         },
         {
+          "level": 3,
+          "text": "Basic",
+          "type": "heading"
+        },
+        {
+          "md": "`.z-nav-alt` combined with an accordion.",
+          "type": "text"
+        },
+        {
           "code": "<div class=\"max-w-sm\">\n  <z-accordion>\n    <ul class=\"z-nav z-nav-alt\">\n      <li class=\"z-active\"><a href=\"#\">Active</a></li>\n      <li class=\"z-parent\">\n        <a href=\"#\">\n          Parent\n          <span class=\"z-nav-parent-icon\">\n            <svg\n              width=\"16\"\n              height=\"16\"\n              viewBox=\"0 0 24 24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              stroke-width=\"2\"\n              stroke-linecap=\"round\"\n              stroke-linejoin=\"round\"\n              aria-hidden=\"true\"\n            >\n              <path d=\"m6 9 6 6 6-6\" />\n            </svg>\n          </span>\n        </a>\n        <ul class=\"z-nav-sub\" hidden>\n          <li><a href=\"#\">Sub item</a></li>\n          <li><a href=\"#\">Sub item</a></li>\n        </ul>\n      </li>\n      <li class=\"z-parent\">\n        <a href=\"#\">\n          Parent\n          <span class=\"z-nav-parent-icon\">\n            <svg\n              width=\"16\"\n              height=\"16\"\n              viewBox=\"0 0 24 24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              stroke-width=\"2\"\n              stroke-linecap=\"round\"\n              stroke-linejoin=\"round\"\n              aria-hidden=\"true\"\n            >\n              <path d=\"m6 9 6 6 6-6\" />\n            </svg>\n          </span>\n        </a>\n        <ul class=\"z-nav-sub\" hidden>\n          <li><a href=\"#\">Sub item</a></li>\n          <li><a href=\"#\">Sub item</a></li>\n        </ul>\n      </li>\n      <li><a href=\"#\">Item</a></li>\n    </ul>\n  </z-accordion>\n</div>\n",
           "lang": "html",
           "type": "code"
+        },
+        {
+          "level": 3,
+          "text": "Custom colors",
+          "type": "heading"
+        },
+        {
+          "md": "Override the `--z-nav-item-active-*`, `--z-nav-item-hover-*` and `--z-nav-sub-active-bg` variables to restyle the active and hover states.",
+          "type": "text"
         },
         {
           "code": "<div class=\"max-w-sm\">\n  <ul\n    class=\"z-nav z-nav-alt\"\n    style=\"\n      --z-nav-item-active-bg: var(--color-purple-500);\n      --z-nav-item-active-bg-o: 100%;\n      --z-nav-item-active-color: var(--color-white);\n\n      --z-nav-item-hover-bg: var(--color-purple-600);\n      --z-nav-item-hover-bg-o: 100%;\n      --z-nav-item-hover-color: var(--color-purple-100);\n    \"\n  >\n    <li class=\"z-active\">\n      <a href=\"#\">Custom Purple</a>\n      <ul\n        class=\"z-nav-sub\"\n        style=\"--z-nav-sub-active-bg: var(--color-green-400)\"\n      >\n        <li class=\"z-active\">\n          <a href=\"#\">Active with green indicator</a>\n        </li>\n        <li><a href=\"#\">Another item</a></li>\n      </ul>\n    </li>\n    <li><a href=\"#\">Regular Item</a></li>\n  </ul>\n</div>\n",

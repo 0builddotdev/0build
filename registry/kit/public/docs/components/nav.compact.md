@@ -50,6 +50,10 @@ Add the `.z-parent` class to an item to turn it into a parent. Add the `.z-nav-s
 
 By default, child menu items are always visible. Wrap a `.z-nav` list in `<z-accordion>` (with optional `multiple` attribute) to add collapsible accordion behavior.
 
+### Basic
+
+Child lists marked `hidden` start collapsed. Opening one parent closes the others.
+
 ```html
 <div class="max-w-sm">
   <z-accordion>
@@ -79,6 +83,10 @@ By default, child menu items are always visible. Wrap a `.z-nav` list in `<z-acc
   </z-accordion>
 </div>
 ```
+
+### With toggle icon
+
+Add a `.z-nav-parent-icon` inside the parent link to show a chevron.
 
 ```html
 <div class="max-w-sm">
@@ -143,6 +151,10 @@ By default, child menu items are always visible. Wrap a `.z-nav` list in `<z-acc
   </z-accordion>
 </div>
 ```
+
+### Multiple open
+
+Add `multiple` to `<z-accordion>` to keep several parents open at once.
 
 ```html
 <div class="max-w-sm">
@@ -365,6 +377,10 @@ Add the `.z-nav-default` class to give the nav its default style. You can place 
 
 Add `.z-nav-alt` class to give the nav a more distinct styling.
 
+### Basic
+
+`.z-nav-alt` combined with an accordion.
+
 ```html
 <div class="max-w-sm">
   <z-accordion>
@@ -423,6 +439,10 @@ Add `.z-nav-alt` class to give the nav a more distinct styling.
   </z-accordion>
 </div>
 ```
+
+### Custom colors
+
+Override the `--z-nav-item-active-*`, `--z-nav-item-hover-*` and `--z-nav-sub-active-bg` variables to restyle the active and hover states.
 
 ```html
 <div class="max-w-sm">

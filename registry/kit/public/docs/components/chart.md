@@ -20,6 +20,12 @@ By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn
 
 ### Area Chart
 
+An area chart is a `<z-chart>` with `"type": "area"` in its ApexCharts config.
+
+### Single series
+
+One series with a smooth curve.
+
 ```html
 <div class="z-card max-w-md">
   <div class="p" style="--p: 4">
@@ -112,10 +118,14 @@ By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn
 </div>
 ```
 
+### Multiple series
+
+Add more entries to `series` and a matching color for each in `colors`.
+
 ```html
 <div class="z-card max-w-md">
   <div class="p" style="--p: 4">
-    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-card-title">Area Chart - Multiple</div>
     <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
   </div>
 
@@ -213,10 +223,16 @@ By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn
 
 ### Line Chart
 
+A line chart is a `<z-chart>` with `"type": "line"` in its ApexCharts config. `stroke.curve` controls how points are joined.
+
+### Smooth
+
+`"curve": "smooth"` draws a curved line through the points.
+
 ```html
 <div class="z-card max-w-md">
   <div class="p" style="--p: 4">
-    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-card-title">Line Chart - Smooth</div>
     <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
   </div>
 
@@ -305,10 +321,14 @@ By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn
 </div>
 ```
 
+### Straight
+
+`"curve": "straight"` joins the points with straight segments.
+
 ```html
 <div class="z-card max-w-md">
   <div class="p" style="--p: 4">
-    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-card-title">Line Chart - Straight</div>
     <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
   </div>
 
@@ -397,10 +417,14 @@ By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn
 </div>
 ```
 
+### Step
+
+`"curve": "stepline"` draws horizontal and vertical steps between points.
+
 ```html
 <div class="z-card max-w-md">
   <div class="p" style="--p: 4">
-    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-card-title">Line Chart - Step</div>
     <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
   </div>
 
@@ -494,10 +518,14 @@ By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn
 </div>
 ```
 
+### Multiple series
+
+Add more entries to `series` and a matching color for each in `colors`.
+
 ```html
 <div class="z-card max-w-md">
   <div class="p" style="--p: 4">
-    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-card-title">Line Chart - Multiple</div>
     <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
   </div>
 

@@ -11,8 +11,26 @@
       "md": "The `label` attribute allows you to display a label on each knob of the slider. This label can be used to show the current numeric value, or a custom text concatenated with the value."
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Value label"
+    },
+    {
+      "type": "text",
+      "md": "A bare `label` attribute shows the number. Give it text, such as `label=\"kg\"`, to add a unit after the number."
+    },
+    {
       "type": "code",
       "file": "code.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Label position"
+    },
+    {
+      "type": "text",
+      "md": "Labels sit above the knob by default. Set `label-position=\"bottom\"` to put them underneath."
     },
     {
       "type": "code",

@@ -1256,9 +1256,27 @@
           "type": "text"
         },
         {
+          "level": 3,
+          "text": "Using `selected`",
+          "type": "heading"
+        },
+        {
+          "md": "Mark one or more `<option>` tags as `selected`.",
+          "type": "text"
+        },
+        {
           "code": "<div class=\"space-y\" style=\"--space-y: 2\">\n  <label class=\"z-form-label display-block\">Select your planet</label>\n  <div class=\"z-form-controls\">\n    <z-select cls=\"button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full\">\n      <select data-fn=\"data-source\" hidden>\n        <option>Mars</option>\n        <option>Jupiter</option>\n        <option>Saturn</option>\n        <option selected>Earth</option>\n      </select>\n    </z-select>\n  </div>\n</div>\n\n<div class=\"mt space-y\" style=\"--mt: 4; --space-y: 2\">\n  <label class=\"z-form-label display-block\">Select your cars</label>\n  <div class=\"z-form-controls\">\n    <z-select\n      cls=\"button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full\"\n      multiple\n    >\n      <select data-fn=\"data-source\" hidden>\n        <option selected>Mercedes-Benz</option>\n        <option selected>Bentley</option>\n        <option>Audi</option>\n        <option selected>Porsche</option>\n        <option selected>Lamborghini</option>\n        <option>Ferrari</option>\n      </select>\n    </z-select>\n  </div>\n</div>\n",
           "lang": "html",
           "type": "code"
+        },
+        {
+          "level": 3,
+          "text": "Using `value`",
+          "type": "heading"
+        },
+        {
+          "md": "Or set `value` on `<z-select>`. Separate multiple values with commas.",
+          "type": "text"
         },
         {
           "code": "<div class=\"space-y\" style=\"--space-y: 2\">\n  <label class=\"z-form-label display-block\">Select your planet</label>\n  <div class=\"z-form-controls\">\n    <z-select\n      cls=\"button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full\"\n      value=\"Earth\"\n    >\n      <select data-fn=\"data-source\" hidden>\n        <option>Mars</option>\n        <option>Jupiter</option>\n        <option>Saturn</option>\n        <option>Earth</option>\n      </select>\n    </z-select>\n  </div>\n</div>\n\n<div class=\"mt space-y\" style=\"--mt: 4; --space-y: 2\">\n  <label class=\"z-form-label display-block\">Select your cars</label>\n  <div class=\"z-form-controls\">\n    <z-select\n      cls=\"button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full\"\n      multiple\n      value=\"Mercedes-Benz,Bentley,Porsche,Lamborghini\"\n    >\n      <select data-fn=\"data-source\" hidden>\n        <option>Mercedes-Benz</option>\n        <option>Bentley</option>\n        <option>Audi</option>\n        <option>Porsche</option>\n        <option>Lamborghini</option>\n        <option>Ferrari</option>\n      </select>\n    </z-select>\n  </div>\n</div>\n",
@@ -1312,9 +1330,27 @@
           "type": "text"
         },
         {
+          "level": 3,
+          "text": "Basic",
+          "type": "heading"
+        },
+        {
+          "md": "The search box filters options by their label.",
+          "type": "text"
+        },
+        {
           "code": "<z-select\n  cls=\"button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full\"\n  placeholder=\"Select a country\"\n  searchable\n>\n  <select data-fn=\"data-source\" hidden>\n    <option value=\"Argentina\">Argentina</option>\n    <option value=\"Australia\">Australia</option>\n    <option value=\"Brazil\">Brazil</option>\n    <option value=\"Canada\">Canada</option>\n    <option value=\"Egypt\">Egypt</option>\n    <option value=\"France\">France</option>\n    <option value=\"Germany\">Germany</option>\n    <option value=\"India\">India</option>\n    <option value=\"Japan\">Japan</option>\n    <option value=\"Mexico\">Mexico</option>\n    <option value=\"Nigeria\">Nigeria</option>\n    <option value=\"Philippines\">Philippines</option>\n    <option value=\"Spain\">Spain</option>\n    <option value=\"United Kingdom\">United Kingdom</option>\n    <option value=\"United States\">United States</option>\n  </select>\n</z-select>\n",
           "lang": "html",
           "type": "code"
+        },
+        {
+          "level": 3,
+          "text": "Search keywords",
+          "type": "heading"
+        },
+        {
+          "md": "Add `data-keywords` to an option so it also matches terms that are not in its label. Typing \"mango\" here finds Option 1.",
+          "type": "text"
         },
         {
           "code": "<z-select\n  cls=\"button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full\"\n  name=\"option\"\n  searchable\n>\n  <select data-fn=\"data-source\" hidden>\n    <option data-keywords=\"apple, mango, lemon\" value=\"option1\">Option 1</option>\n    <option value=\"option2\">Option 2</option>\n    <option value=\"option3\">Option 3</option>\n    <option value=\"option4\">Option 4</option>\n    <option value=\"option5\">Option 5</option>\n  </select>\n</z-select>\n",
@@ -1351,9 +1387,27 @@
           "type": "text"
         },
         {
+          "level": 3,
+          "text": "Override one icon",
+          "type": "heading"
+        },
+        {
+          "md": "The template replaces only the dropdown chevron. The option icons (`circle`) fall back to the global or built-in set.",
+          "type": "text"
+        },
+        {
           "code": "<z-select cls=\"button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full\">\n  <template data-fn=\"icons\">\n    <svg\n      data-key=\"chevrons-up-down\"\n      xmlns=\"http://www.w3.org/2000/svg\"\n      width=\"16\"\n      height=\"16\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      stroke-width=\"2\"\n      stroke-linecap=\"round\"\n      stroke-linejoin=\"round\"\n    >\n      <path d=\"m6 9 6 6 6-6\" />\n    </svg>\n  </template>\n\n  <select data-fn=\"data-source\" hidden>\n    <option data-icon=\"circle\" value=\"option1\">Option 1</option>\n    <option data-icon=\"circle\" value=\"option2\">Option 2</option>\n    <option data-icon=\"circle\" value=\"option3\">Option 3</option>\n    <option data-icon=\"circle\" value=\"option4\">Option 4</option>\n    <option data-icon=\"circle\" value=\"option5\">Option 5</option>\n  </select>\n</z-select>\n",
           "lang": "html",
           "type": "code"
+        },
+        {
+          "level": 3,
+          "text": "Override option icons",
+          "type": "heading"
+        },
+        {
+          "md": "Add an SVG with a matching `data-key` to the template to replace the icon an option names in `data-icon`.",
+          "type": "text"
         },
         {
           "code": "<z-select cls=\"button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full\">\n  <template data-fn=\"icons\">\n    <svg\n      data-key=\"chevrons-up-down\"\n      xmlns=\"http://www.w3.org/2000/svg\"\n      width=\"16\"\n      height=\"16\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      stroke-width=\"2\"\n      stroke-linecap=\"round\"\n      stroke-linejoin=\"round\"\n    >\n      <path d=\"m6 9 6 6 6-6\" />\n    </svg>\n    <svg\n      data-key=\"circle\"\n      xmlns=\"http://www.w3.org/2000/svg\"\n      width=\"16\"\n      height=\"16\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      stroke-width=\"2\"\n      stroke-linecap=\"round\"\n      stroke-linejoin=\"round\"\n    >\n      <circle cx=\"12\" cy=\"12\" r=\"10\" />\n    </svg>\n  </template>\n  <select data-fn=\"data-source\" hidden>\n    <option data-icon=\"circle\" value=\"option1\">Option 1</option>\n    <option data-icon=\"circle\" value=\"option2\">Option 2</option>\n    <option data-icon=\"circle\" value=\"option3\">Option 3</option>\n    <option data-icon=\"circle\" value=\"option4\">Option 4</option>\n    <option data-icon=\"circle\" value=\"option5\">Option 5</option>\n  </select>\n</z-select>\n",

@@ -11,12 +11,39 @@
       "md": "Initial rows and fine-grained per-row behaviors are configured using a hidden `<select data-fn=\"data-source\">` element inside `<z-kv>`. Each `<option>` represents a single row in the table."
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Key and value"
+    },
+    {
+      "type": "text",
+      "md": "Put the key in `data-key` and the value in `value`."
+    },
+    {
       "type": "code",
       "file": "code.html"
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Key as option text"
+    },
+    {
+      "type": "text",
+      "md": "Without `data-key`, the option text becomes the key when it differs from `value`."
+    },
+    {
       "type": "code",
       "file": "code-2.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Reactive data source"
+    },
+    {
+      "type": "text",
+      "md": "Add `data-reactive` to the `<select>` to pick up options that are added or changed later."
     },
     {
       "type": "code",

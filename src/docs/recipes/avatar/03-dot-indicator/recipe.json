@@ -11,12 +11,39 @@
       "md": "Add a status dot using `.z-avatar-dot`, reposition it with `.z-avatar-dot-*` modifiers, and customize its color or size."
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Position"
+    },
+    {
+      "type": "text",
+      "md": "Use a `.z-avatar-dot-*` position modifier to move the dot around the edge. The second row shows the same positions on `.z-avatar-rounded`."
+    },
+    {
       "type": "code",
       "file": "code.html"
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Color"
+    },
+    {
+      "type": "text",
+      "md": "Status modifiers `-danger`, `-warning`, `-success`, `-info` and `-muted` change the dot color."
+    },
+    {
       "type": "code",
       "file": "code-2.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Size"
+    },
+    {
+      "type": "text",
+      "md": "Set `--z-avatar-dot-size` on the avatar to make the dot smaller or larger."
     },
     {
       "type": "code",

@@ -53,6 +53,10 @@ To add a border around your avatar, include the `.z-avatar-bordered` class along
 
 Add a status dot using `.z-avatar-dot`, reposition it with `.z-avatar-dot-*` modifiers, and customize its color or size.
 
+### Position
+
+Use a `.z-avatar-dot-*` position modifier to move the dot around the edge. The second row shows the same positions on `.z-avatar-rounded`.
+
 ```html
 <div class="gap-x display-flex flex-wrap items-center" style="--gap-x: 4">
   <div>
@@ -148,6 +152,10 @@ Add a status dot using `.z-avatar-dot`, reposition it with `.z-avatar-dot-*` mod
 </div>
 ```
 
+### Color
+
+Status modifiers `-danger`, `-warning`, `-success`, `-info` and `-muted` change the dot color.
+
 ```html
 <div class="gap-x display-flex flex-wrap items-center" style="--gap-x: 4">
   <div>
@@ -177,6 +185,10 @@ Add a status dot using `.z-avatar-dot`, reposition it with `.z-avatar-dot-*` mod
   </div>
 </div>
 ```
+
+### Size
+
+Set `--z-avatar-dot-size` on the avatar to make the dot smaller or larger.
 
 ```html
 <div class="mt gap-x display-flex items-center" style="--mt: 4; --gap-x: 4">

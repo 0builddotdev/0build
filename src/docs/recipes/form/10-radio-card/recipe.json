@@ -11,24 +11,56 @@
       "md": "Radio card provides styled selectable card labels for radio button groups."
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Basic"
+    },
+    {
+      "type": "text",
+      "md": "Wrap each `.z-radio` in a `.z-radio-card` label. The whole card selects the option."
+    },
+    {
       "type": "code",
       "file": "code.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Sizes"
+    },
+    {
+      "type": "text",
+      "md": "Size modifiers such as `.z-form-xsmall` and `.z-form-large` scale the card padding and text."
     },
     {
       "type": "code",
       "file": "code-2.html"
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Destructive"
+    },
+    {
+      "type": "text",
+      "md": "Add `.z-form-danger` to mark a choice that needs attention."
+    },
+    {
       "type": "code",
       "file": "code-3.html"
     },
     {
-      "type": "code",
-      "file": "code-4.html"
+      "type": "heading",
+      "level": 3,
+      "text": "Disabled"
+    },
+    {
+      "type": "text",
+      "md": "A disabled radio dims the whole card and stops it from being selected."
     },
     {
       "type": "code",
-      "file": "code-5.html"
+      "file": "code-4.html"
     }
   ]
 }

@@ -53,6 +53,10 @@ Add the `.z-tab-bottom` class to flip tab items to the bottom.
 
 Add `.z-tab-left` or `.z-tab-right` to align tabs vertically on the left or right, and pass `media="sm"` to `<z-switcher>` to switch back to horizontal on narrower viewports.
 
+### Left and right
+
+`.z-tab-left` and `.z-tab-right` stack the tabs vertically.
+
 ```html
 <div class="display-grid grid-cols gap" style="--grid-cols: 2; --gap: 4">
   <z-switcher no-connect>
@@ -74,6 +78,10 @@ Add `.z-tab-left` or `.z-tab-right` to align tabs vertically on the left or righ
   </z-switcher>
 </div>
 ```
+
+### Responsive
+
+With `media="sm"`, the tabs stay horizontal on small screens and switch to vertical at the `sm` breakpoint.
 
 ```html
 <z-switcher no-connect media="sm">

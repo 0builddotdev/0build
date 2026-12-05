@@ -11,12 +11,39 @@
       "md": "By default, child menu items are always visible. Wrap a `.z-nav` list in `<z-accordion>` (with optional `multiple` attribute) to add collapsible accordion behavior."
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Basic"
+    },
+    {
+      "type": "text",
+      "md": "Child lists marked `hidden` start collapsed. Opening one parent closes the others."
+    },
+    {
       "type": "code",
       "file": "code.html"
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "With toggle icon"
+    },
+    {
+      "type": "text",
+      "md": "Add a `.z-nav-parent-icon` inside the parent link to show a chevron."
+    },
+    {
       "type": "code",
       "file": "code-2.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Multiple open"
+    },
+    {
+      "type": "text",
+      "md": "Add `multiple` to `<z-accordion>` to keep several parents open at once."
     },
     {
       "type": "code",

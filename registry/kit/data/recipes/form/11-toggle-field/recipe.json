@@ -11,28 +11,43 @@
       "md": "Toggle field pairs labels, descriptions, and controls inside clickable bordered rows."
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "With description"
+    },
+    {
+      "type": "text",
+      "md": "Add a `.z-toggle-field-description` under the label and point `aria-describedby` at it. The hidden input sends `0` when the switch is off."
+    },
+    {
       "type": "code",
       "file": "code.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Label only"
+    },
+    {
+      "type": "text",
+      "md": "Leave out the description for a compact, single-line row."
     },
     {
       "type": "code",
       "file": "code-2.html"
     },
     {
+      "type": "heading",
+      "level": 3,
+      "text": "Disabled"
+    },
+    {
+      "type": "text",
+      "md": "A disabled switch dims the whole row, label and description included."
+    },
+    {
       "type": "code",
       "file": "code-3.html"
-    },
-    {
-      "type": "code",
-      "file": "code-4.html"
-    },
-    {
-      "type": "code",
-      "file": "code-5.html"
-    },
-    {
-      "type": "code",
-      "file": "code-6.html"
     }
   ]
 }

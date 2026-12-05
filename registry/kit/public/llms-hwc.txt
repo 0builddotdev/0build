@@ -3141,6 +3141,10 @@ To enable the selection of multiple values, simply add the `multiple` attribute 
 
 There are two ways to prepopulate values from the `<z-select>` component. The simplest approach is to add a `selected` attribute to one or more of your `<option>` tags.
 
+### Using `selected`
+
+Mark one or more `<option>` tags as `selected`.
+
 ```html
 <div class="space-y" style="--space-y: 2">
   <label class="z-form-label display-block">Select your planet</label>
@@ -3175,6 +3179,10 @@ There are two ways to prepopulate values from the `<z-select>` component. The si
   </div>
 </div>
 ```
+
+### Using `value`
+
+Or set `value` on `<z-select>`. Separate multiple values with commas.
 
 ```html
 <div class="space-y" style="--space-y: 2">
@@ -3303,6 +3311,10 @@ By default, `<z-select>` is not reactive. Add `data-reactive` to `<select data-f
 
 To add a search box, simply add the `searchable` attribute. This will add an input field within the dropdown menu, enabling users to search for specific options.
 
+### Basic
+
+The search box filters options by their label.
+
 ```html
 <z-select
   cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
@@ -3328,6 +3340,10 @@ To add a search box, simply add the `searchable` attribute. This will add an inp
   </select>
 </z-select>
 ```
+
+### Search keywords
+
+Add `data-keywords` to an option so it also matches terms that are not in its label. Typing "mango" here finds Option 1.
 
 ```html
 <z-select
@@ -3367,6 +3383,10 @@ To prevent user input, add the `disabled` attribute to the `<z-select>` element.
 
 Customize icons locally via `<template data-fn="icons">` (falling back to global `<template id="z-icons">` and built-in defaults).
 
+### Override one icon
+
+The template replaces only the dropdown chevron. The option icons (`circle`) fall back to the global or built-in set.
+
 ```html
 <z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full">
   <template data-fn="icons">
@@ -3395,6 +3415,10 @@ Customize icons locally via `<template data-fn="icons">` (falling back to global
   </select>
 </z-select>
 ```
+
+### Override option icons
+
+Add an SVG with a matching `data-key` to the template to replace the icon an option names in `data-icon`.
 
 ```html
 <z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full">
@@ -4489,6 +4513,10 @@ Prepopulating the Input Range component is straightforward. Simply pass a value 
 
 The `label` attribute allows you to display a label on each knob of the slider. This label can be used to show the current numeric value, or a custom text concatenated with the value.
 
+### Value label
+
+A bare `label` attribute shows the number. Give it text, such as `label="kg"`, to add a unit after the number.
+
 ```html
 <z-input-range label></z-input-range>
 
@@ -4496,6 +4524,10 @@ The `label` attribute allows you to display a label on each knob of the slider. 
   <z-input-range label="kg"></z-input-range>
 </div>
 ```
+
+### Label position
+
+Labels sit above the knob by default. Set `label-position="bottom"` to put them underneath.
 
 ```html
 <z-input-range label="kg"></z-input-range>
@@ -5601,6 +5633,10 @@ Use `<z-kv>` for structured key-value pair inputs such as configuration panels a
 
 Initial rows and fine-grained per-row behaviors are configured using a hidden `<select data-fn="data-source">` element inside `<z-kv>`. Each `<option>` represents a single row in the table.
 
+### Key and value
+
+Put the key in `data-key` and the value in `value`.
+
 ```html
 <z-kv>
   <select data-fn="data-source" hidden>
@@ -5610,6 +5646,10 @@ Initial rows and fine-grained per-row behaviors are configured using a hidden `<
 </z-kv>
 ```
 
+### Key as option text
+
+Without `data-key`, the option text becomes the key when it differs from `value`.
+
 ```html
 <z-kv>
   <select data-fn="data-source" hidden>
@@ -5617,6 +5657,10 @@ Initial rows and fine-grained per-row behaviors are configured using a hidden `<
   </select>
 </z-kv>
 ```
+
+### Reactive data source
+
+Add `data-reactive` to the `<select>` to pick up options that are added or changed later.
 
 ```html
 <z-kv>
@@ -5629,6 +5673,10 @@ Initial rows and fine-grained per-row behaviors are configured using a hidden `<
 ### Row features
 
 When an `<option>` has `data-sensitive` (or `data-type="password"`), that row masks its value and shows a visibility toggle inside the value field. Add `data-generate` (opt-in, independent of `data-sensitive`) to show a **Generate** button that fills a random value while the field is empty.
+
+### Sensitive and generated values
+
+`data-sensitive` masks the value behind a visibility toggle. `data-generate` adds a **Generate** button while the field is empty.
 
 ```html
 <z-kv>
@@ -5647,6 +5695,10 @@ When an `<option>` has `data-sensitive` (or `data-type="password"`), that row ma
   </select>
 </z-kv>
 ```
+
+### Multi-line values
+
+`data-textarea` swaps the value input for a textarea, and `data-rows` sets its height. It combines with `data-sensitive` and `data-generate`.
 
 ```html
 <z-kv>
@@ -5668,6 +5720,10 @@ When an `<option>` has `data-sensitive` (or `data-type="password"`), that row ma
   </select>
 </z-kv>
 ```
+
+### Locked and disabled rows
+
+`data-key-readonly` locks the key only, `data-readonly` locks the key and value, and `data-removable="false"` hides the delete button. A `disabled` option disables the whole row.
 
 ```html
 <z-kv>
@@ -5698,6 +5754,10 @@ When an `<option>` has `data-sensitive` (or `data-type="password"`), that row ma
   </select>
 </z-kv>
 ```
+
+### Row limits
+
+`noninsertable` stops new rows from being added. `min` and `max` set how many rows the table must have.
 
 ```html
 <!-- Fixed schema table: cannot add new rows, cannot delete existing rows -->
@@ -6063,6 +6123,12 @@ By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn
 
 ### Area Chart
 
+An area chart is a `<z-chart>` with `"type": "area"` in its ApexCharts config.
+
+### Single series
+
+One series with a smooth curve.
+
 ```html
 <div class="z-card max-w-md">
   <div class="p" style="--p: 4">
@@ -6155,10 +6221,14 @@ By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn
 </div>
 ```
 
+### Multiple series
+
+Add more entries to `series` and a matching color for each in `colors`.
+
 ```html
 <div class="z-card max-w-md">
   <div class="p" style="--p: 4">
-    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-card-title">Area Chart - Multiple</div>
     <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
   </div>
 
@@ -6256,10 +6326,16 @@ By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn
 
 ### Line Chart
 
+A line chart is a `<z-chart>` with `"type": "line"` in its ApexCharts config. `stroke.curve` controls how points are joined.
+
+### Smooth
+
+`"curve": "smooth"` draws a curved line through the points.
+
 ```html
 <div class="z-card max-w-md">
   <div class="p" style="--p: 4">
-    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-card-title">Line Chart - Smooth</div>
     <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
   </div>
 
@@ -6348,10 +6424,14 @@ By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn
 </div>
 ```
 
+### Straight
+
+`"curve": "straight"` joins the points with straight segments.
+
 ```html
 <div class="z-card max-w-md">
   <div class="p" style="--p: 4">
-    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-card-title">Line Chart - Straight</div>
     <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
   </div>
 
@@ -6440,10 +6520,14 @@ By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn
 </div>
 ```
 
+### Step
+
+`"curve": "stepline"` draws horizontal and vertical steps between points.
+
 ```html
 <div class="z-card max-w-md">
   <div class="p" style="--p: 4">
-    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-card-title">Line Chart - Step</div>
     <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
   </div>
 
@@ -6537,10 +6621,14 @@ By default, `<z-chart>` is not reactive. Add `data-reactive` to `<script data-fn
 </div>
 ```
 
+### Multiple series
+
+Add more entries to `series` and a matching color for each in `colors`.
+
 ```html
 <div class="z-card max-w-md">
   <div class="p" style="--p: 4">
-    <div class="z-card-title">Area Chart - Smooth</div>
+    <div class="z-card-title">Line Chart - Multiple</div>
     <div class="z-text-small mt" style="--mt: 2">January - June 2024</div>
   </div>
 
@@ -6927,13 +7015,25 @@ Set initial HTML content strictly using a `<template data-fn="value">` element i
 
 Customize which formatting controls appear in the toolbar or set `toolbar="none"` to hide it.
 
+### Grouped controls
+
+Nested brackets in `toolbar` define the groups of buttons.
+
 ```html
 <z-rte toolbar="[[bold, italic, underline], [list, list-ordered], [blockquote]]"></z-rte>
 ```
 
+### Pipe-separated groups
+
+Separate groups with `|`. This is shorthand for the bracket form.
+
 ```html
 <z-rte toolbar="bold, italic | h1, h2 | list, list-ordered"></z-rte>
 ```
+
+### JSON config
+
+Set `toolbar` in a `<script data-fn="config">` block when the layout is generated or long.
 
 ```html
 <z-rte>
@@ -6947,6 +7047,10 @@ Customize which formatting controls appear in the toolbar or set `toolbar="none"
   </script>
 </z-rte>
 ```
+
+### No toolbar
+
+`toolbar="none"` hides the toolbar. Keyboard shortcuts still work.
 
 ```html
 <z-rte toolbar="none" placeholder="Write a comment..."></z-rte>
