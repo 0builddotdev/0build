@@ -992,7 +992,7 @@
           "type": "text"
         },
         {
-          "code": "<form class=\"[min-h]\" style=\"--min-h: 2.875rem\">\n  <z-input-tag placeholder=\"Add a fruit\"></z-input-tag>\n</form>\n",
+          "code": "<z-input-tag placeholder=\"Add a fruit\"></z-input-tag>\n",
           "lang": "html",
           "type": "code"
         }
@@ -1009,7 +1009,7 @@
           "type": "text"
         },
         {
-          "code": "<form>\n  <div class=\"[min-h]\" style=\"--min-h: 2.875rem\">\n    <z-input-tag\n      cls=\"tag: z-tag z-tag-primary\"\n      placeholder=\"Add a tag\"\n      value=\"Featured,Recommended,Verified\"\n    ></z-input-tag>\n  </div>\n\n  <div class=\"mt [min-h]\" style=\"--mt: 4; --min-h: 2.875rem\">\n    <z-input-tag\n      cls=\"tag: z-tag z-tag-secondary\"\n      placeholder=\"Add a tag\"\n      value=\"Category,Topic,Tag,Label,Filter\"\n    ></z-input-tag>\n  </div>\n\n  <div class=\"mt [min-h]\" style=\"--mt: 4; --min-h: 2.875rem\">\n    <z-input-tag\n      cls=\"tag: z-tag z-tag-danger\"\n      placeholder=\"Add a tag\"\n      value=\"Deprecated,Error,Unsupported\"\n    ></z-input-tag>\n  </div>\n\n  <div class=\"mt [min-h]\" style=\"--mt: 4; --min-h: 2.875rem\">\n    <z-input-tag\n      cls=\"tag: z-tag z-tag-success\"\n      placeholder=\"Add a tag\"\n      value=\"Approved,Completed,Solved,Paid\"\n    ></z-input-tag>\n  </div>\n\n  <div class=\"mt [min-h]\" style=\"--mt: 4; --min-h: 2.875rem\">\n    <z-input-tag\n      cls=\"tag: z-tag z-tag-warning\"\n      placeholder=\"Add a tag\"\n      value=\"Pending,Review,Beta,Hold\"\n    ></z-input-tag>\n  </div>\n\n  <div class=\"mt [min-h]\" style=\"--mt: 4; --min-h: 2.875rem\">\n    <z-input-tag\n      cls=\"tag: z-tag z-tag-info\"\n      placeholder=\"Add a tag\"\n      value=\"Note,Documentation,Help,Update\"\n    ></z-input-tag>\n  </div>\n\n  <div class=\"mt [min-h]\" style=\"--mt: 4; --min-h: 2.875rem\">\n    <z-input-tag\n      cls=\"tag: z-tag z-tag-muted\"\n      placeholder=\"Add a tag\"\n      value=\"Archived,Hidden,Ignored,Draft\"\n    ></z-input-tag>\n  </div>\n</form>\n",
+          "code": "<z-input-tag\n  cls=\"tag: z-tag z-tag-primary\"\n  placeholder=\"Add a tag\"\n  value=\"Featured,Recommended,Verified\"\n></z-input-tag>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-tag\n    cls=\"tag: z-tag z-tag-secondary\"\n    placeholder=\"Add a tag\"\n    value=\"Category,Topic,Tag,Label,Filter\"\n  ></z-input-tag>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-tag\n    cls=\"tag: z-tag z-tag-danger\"\n    placeholder=\"Add a tag\"\n    value=\"Deprecated,Error,Unsupported\"\n  ></z-input-tag>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-tag\n    cls=\"tag: z-tag z-tag-success\"\n    placeholder=\"Add a tag\"\n    value=\"Approved,Completed,Solved,Paid\"\n  ></z-input-tag>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-tag\n    cls=\"tag: z-tag z-tag-warning\"\n    placeholder=\"Add a tag\"\n    value=\"Pending,Review,Beta,Hold\"\n  ></z-input-tag>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-tag\n    cls=\"tag: z-tag z-tag-info\"\n    placeholder=\"Add a tag\"\n    value=\"Note,Documentation,Help,Update\"\n  ></z-input-tag>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-tag\n    cls=\"tag: z-tag z-tag-muted\"\n    placeholder=\"Add a tag\"\n    value=\"Archived,Hidden,Ignored,Draft\"\n  ></z-input-tag>\n</div>\n",
           "lang": "html",
           "type": "code"
         }
@@ -1043,7 +1043,7 @@
           "type": "text"
         },
         {
-          "code": "<form class=\"[min-h]\" style=\"--min-h: 2.875rem\">\n  <z-input-tag\n    placeholder=\"Add a fruit\"\n    value=\"Apple,Mango,Lemon\"\n  ></z-input-tag>\n</form>\n",
+          "code": "<z-input-tag\n  placeholder=\"Add a fruit\"\n  value=\"Apple,Mango,Lemon\"\n></z-input-tag>\n",
           "lang": "html",
           "type": "code"
         }
@@ -1060,7 +1060,7 @@
           "type": "text"
         },
         {
-          "code": "<form class=\"[min-h]\" style=\"--min-h: 2.875rem\">\n  <z-input-tag allow-duplicates placeholder=\"Add a fruit\"></z-input-tag>\n</form>\n",
+          "code": "<z-input-tag allow-duplicates placeholder=\"Add a fruit\"></z-input-tag>\n",
           "lang": "html",
           "type": "code"
         }
@@ -1077,7 +1077,7 @@
           "type": "text"
         },
         {
-          "code": "<form class=\"[min-h]\" style=\"--min-h: 2.875rem\">\n  <z-input-tag max-tags=\"3\" placeholder=\"Add a fruit\"></z-input-tag>\n</form>\n",
+          "code": "<z-input-tag max-tags=\"3\" placeholder=\"Add a fruit\"></z-input-tag>\n",
           "lang": "html",
           "type": "code"
         }
@@ -1107,16 +1107,16 @@
     {
       "blocks": [
         {
-          "md": "By default, user-submitted tags will be added exactly as they are entered. ), simply add the `slugify` attribute to the `<z-input-tag>` element.",
+          "md": "By default, user-submitted tags will be added exactly as they are entered. To convert them into slugs, simply add the `slugify` attribute to the `<z-input-tag>` element.",
           "type": "text"
         },
         {
-          "code": "<form class=\"[min-h]\" style=\"--min-h: 2.875rem\">\n  <z-input-tag\n    placeholder=\"Add a tag\"\n    slugify\n    value=\"fan-fiction\"\n  ></z-input-tag>\n</form>\n",
+          "code": "<z-input-tag\n  placeholder=\"Add a tag\"\n  slugify\n  value=\"fan-fiction\"\n></z-input-tag>\n",
           "lang": "html",
           "type": "code"
         }
       ],
-      "description": "By default, user-submitted tags will be added exactly as they are entered. ), simply add the slugify attribute to the <z-input-tag> element.",
+      "description": "By default, user-submitted tags will be added exactly as they are entered. To convert them into slugs, simply add the slugify attribute to the <z-input-tag> element.",
       "id": "08-slugifying-tags",
       "order": 8,
       "title": "Slugifying tags"
@@ -1128,7 +1128,7 @@
           "type": "text"
         },
         {
-          "code": "<form class=\"[min-h]\" style=\"--min-h: 2.875rem\">\n  <z-input-tag\n    placeholder=\"Add a tag\"\n    slugify\n    value=\"Verified,Exclusive\"\n    cls=\"tag: z-tag z-tag-primary\"\n    disabled\n  ></z-input-tag>\n</form>\n",
+          "code": "<z-input-tag\n  placeholder=\"Add a tag\"\n  slugify\n  value=\"Verified,Exclusive\"\n  cls=\"tag: z-tag z-tag-primary\"\n  disabled\n></z-input-tag>\n",
           "lang": "html",
           "type": "code"
         }
@@ -1145,7 +1145,7 @@
           "type": "text"
         },
         {
-          "code": "<form class=\"space-y\" style=\"--space-y: 2\">\n  <label\n    class=\"z-form-label color display-block\"\n    style=\"--color: var(--z-danger)\"\n  >\n    Tags\n  </label>\n  <div class=\"z-form-controls [min-h]\" style=\"--min-h: 2.875rem\">\n    <z-input-tag\n      cls=\"z-input-tag z-form-danger\"\n      placeholder=\"Add a tag\"\n    ></z-input-tag>\n  </div>\n  <p class=\"z-form-help color\" style=\"--color: var(--z-danger)\">\n    This field is required.\n  </p>\n</form>\n",
+          "code": "<form class=\"space-y\" style=\"--space-y: 2\">\n  <label\n    class=\"z-form-label color display-block\"\n    style=\"--color: var(--z-danger)\"\n  >\n    Tags\n  </label>\n  <div class=\"z-form-controls\">\n    <z-input-tag\n      cls=\"z-input-tag z-form-danger\"\n      placeholder=\"Add a tag\"\n    ></z-input-tag>\n  </div>\n  <p class=\"z-form-help color\" style=\"--color: var(--z-danger)\">\n    This field is required.\n  </p>\n</form>\n",
           "lang": "html",
           "type": "code"
         }

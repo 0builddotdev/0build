@@ -13,9 +13,7 @@
 Use `<z-input-tag>` to let users create and manage a list of tags or keywords.
 
 ```html
-<form class="[min-h]" style="--min-h: 2.875rem">
-  <z-input-tag placeholder="Add a fruit"></z-input-tag>
-</form>
+<z-input-tag placeholder="Add a fruit"></z-input-tag>
 ```
 
 ### Tag states
@@ -23,63 +21,59 @@ Use `<z-input-tag>` to let users create and manage a list of tags or keywords.
 You can use the `cls` attribute to customize tag styling. This allows you to add visual cues to your tags, making it easier to convey different types of information or categorizations.
 
 ```html
-<form>
-  <div class="[min-h]" style="--min-h: 2.875rem">
-    <z-input-tag
-      cls="tag: z-tag z-tag-primary"
-      placeholder="Add a tag"
-      value="Featured,Recommended,Verified"
-    ></z-input-tag>
-  </div>
+<z-input-tag
+  cls="tag: z-tag z-tag-primary"
+  placeholder="Add a tag"
+  value="Featured,Recommended,Verified"
+></z-input-tag>
 
-  <div class="mt [min-h]" style="--mt: 4; --min-h: 2.875rem">
-    <z-input-tag
-      cls="tag: z-tag z-tag-secondary"
-      placeholder="Add a tag"
-      value="Category,Topic,Tag,Label,Filter"
-    ></z-input-tag>
-  </div>
+<div class="mt" style="--mt: 4">
+  <z-input-tag
+    cls="tag: z-tag z-tag-secondary"
+    placeholder="Add a tag"
+    value="Category,Topic,Tag,Label,Filter"
+  ></z-input-tag>
+</div>
 
-  <div class="mt [min-h]" style="--mt: 4; --min-h: 2.875rem">
-    <z-input-tag
-      cls="tag: z-tag z-tag-danger"
-      placeholder="Add a tag"
-      value="Deprecated,Error,Unsupported"
-    ></z-input-tag>
-  </div>
+<div class="mt" style="--mt: 4">
+  <z-input-tag
+    cls="tag: z-tag z-tag-danger"
+    placeholder="Add a tag"
+    value="Deprecated,Error,Unsupported"
+  ></z-input-tag>
+</div>
 
-  <div class="mt [min-h]" style="--mt: 4; --min-h: 2.875rem">
-    <z-input-tag
-      cls="tag: z-tag z-tag-success"
-      placeholder="Add a tag"
-      value="Approved,Completed,Solved,Paid"
-    ></z-input-tag>
-  </div>
+<div class="mt" style="--mt: 4">
+  <z-input-tag
+    cls="tag: z-tag z-tag-success"
+    placeholder="Add a tag"
+    value="Approved,Completed,Solved,Paid"
+  ></z-input-tag>
+</div>
 
-  <div class="mt [min-h]" style="--mt: 4; --min-h: 2.875rem">
-    <z-input-tag
-      cls="tag: z-tag z-tag-warning"
-      placeholder="Add a tag"
-      value="Pending,Review,Beta,Hold"
-    ></z-input-tag>
-  </div>
+<div class="mt" style="--mt: 4">
+  <z-input-tag
+    cls="tag: z-tag z-tag-warning"
+    placeholder="Add a tag"
+    value="Pending,Review,Beta,Hold"
+  ></z-input-tag>
+</div>
 
-  <div class="mt [min-h]" style="--mt: 4; --min-h: 2.875rem">
-    <z-input-tag
-      cls="tag: z-tag z-tag-info"
-      placeholder="Add a tag"
-      value="Note,Documentation,Help,Update"
-    ></z-input-tag>
-  </div>
+<div class="mt" style="--mt: 4">
+  <z-input-tag
+    cls="tag: z-tag z-tag-info"
+    placeholder="Add a tag"
+    value="Note,Documentation,Help,Update"
+  ></z-input-tag>
+</div>
 
-  <div class="mt [min-h]" style="--mt: 4; --min-h: 2.875rem">
-    <z-input-tag
-      cls="tag: z-tag z-tag-muted"
-      placeholder="Add a tag"
-      value="Archived,Hidden,Ignored,Draft"
-    ></z-input-tag>
-  </div>
-</form>
+<div class="mt" style="--mt: 4">
+  <z-input-tag
+    cls="tag: z-tag z-tag-muted"
+    placeholder="Add a tag"
+    value="Archived,Hidden,Ignored,Draft"
+  ></z-input-tag>
+</div>
 ```
 
 ### Capturing values
@@ -99,12 +93,10 @@ There are several ways to capture values from the `<z-input-tag>` component. The
 To prepopulate the Input Tag component with existing values, simply pass the `value` attribute with a comma-separated list of tag values. This allows you to initialize the component with a set of default tags, making it easier for users to build upon or edit existing data.
 
 ```html
-<form class="[min-h]" style="--min-h: 2.875rem">
-  <z-input-tag
-    placeholder="Add a fruit"
-    value="Apple,Mango,Lemon"
-  ></z-input-tag>
-</form>
+<z-input-tag
+  placeholder="Add a fruit"
+  value="Apple,Mango,Lemon"
+></z-input-tag>
 ```
 
 ### Allow duplicates
@@ -112,9 +104,7 @@ To prepopulate the Input Tag component with existing values, simply pass the `va
 By default, duplicate tags are prevented. Add the `allow-duplicates` attribute to permit repeated tag values.
 
 ```html
-<form class="[min-h]" style="--min-h: 2.875rem">
-  <z-input-tag allow-duplicates placeholder="Add a fruit"></z-input-tag>
-</form>
+<z-input-tag allow-duplicates placeholder="Add a fruit"></z-input-tag>
 ```
 
 ### Maximum tags
@@ -122,9 +112,7 @@ By default, duplicate tags are prevented. Add the `allow-duplicates` attribute t
 Limit the number of tags that can be added with the `max-tags` attribute. Set to 0 for unlimited (default).
 
 ```html
-<form class="[min-h]" style="--min-h: 2.875rem">
-  <z-input-tag max-tags="3" placeholder="Add a fruit"></z-input-tag>
-</form>
+<z-input-tag max-tags="3" placeholder="Add a fruit"></z-input-tag>
 ```
 
 ### Custom delimiters
@@ -138,16 +126,14 @@ By default, tags are created when pressing <kbd>Enter</kbd> or comma (`,`). Cust
 
 ### Slugifying tags
 
-By default, user-submitted tags will be added exactly as they are entered. ), simply add the `slugify` attribute to the `<z-input-tag>` element.
+By default, user-submitted tags will be added exactly as they are entered. To convert them into slugs, simply add the `slugify` attribute to the `<z-input-tag>` element.
 
 ```html
-<form class="[min-h]" style="--min-h: 2.875rem">
-  <z-input-tag
-    placeholder="Add a tag"
-    slugify
-    value="fan-fiction"
-  ></z-input-tag>
-</form>
+<z-input-tag
+  placeholder="Add a tag"
+  slugify
+  value="fan-fiction"
+></z-input-tag>
 ```
 
 ### Disable input
@@ -155,15 +141,13 @@ By default, user-submitted tags will be added exactly as they are entered. ), si
 To prevent user input, add the `disabled` attribute to the `<z-input-tag>` element. This will disable input field, prevent tags editing and removal.
 
 ```html
-<form class="[min-h]" style="--min-h: 2.875rem">
-  <z-input-tag
-    placeholder="Add a tag"
-    slugify
-    value="Verified,Exclusive"
-    cls="tag: z-tag z-tag-primary"
-    disabled
-  ></z-input-tag>
-</form>
+<z-input-tag
+  placeholder="Add a tag"
+  slugify
+  value="Verified,Exclusive"
+  cls="tag: z-tag z-tag-primary"
+  disabled
+></z-input-tag>
 ```
 
 ### Error state
@@ -178,7 +162,7 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
   >
     Tags
   </label>
-  <div class="z-form-controls [min-h]" style="--min-h: 2.875rem">
+  <div class="z-form-controls">
     <z-input-tag
       cls="z-input-tag z-form-danger"
       placeholder="Add a tag"

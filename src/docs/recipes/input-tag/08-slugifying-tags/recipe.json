@@ -3,12 +3,12 @@
   "id": "08-slugifying-tags",
   "component": "input-tag",
   "title": "Slugifying tags",
-  "description": "By default, user-submitted tags will be added exactly as they are entered. ), simply add the slugify attribute to the <z-input-tag> element.",
+  "description": "By default, user-submitted tags will be added exactly as they are entered. To convert them into slugs, simply add the slugify attribute to the <z-input-tag> element.",
   "order": 8,
   "blocks": [
     {
       "type": "text",
-      "md": "By default, user-submitted tags will be added exactly as they are entered. ), simply add the `slugify` attribute to the `<z-input-tag>` element."
+      "md": "By default, user-submitted tags will be added exactly as they are entered. To convert them into slugs, simply add the `slugify` attribute to the `<z-input-tag>` element."
     },
     {
       "type": "code",
