@@ -480,6 +480,8 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 - Dates are parsed and emitted in UTC (YYYY-MM-DD) to prevent timezone off-by-one shifts.
 - Selecting an outside-month day steps the view to that month.
+- The grid always renders 6 weeks, so the height stays fixed across months.
+- Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`): header, weekday row and 6 weeks, including the `z-cal-divider` variant when it is set through `cls`.
 
 ## Guides
 

@@ -480,6 +480,8 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 - Dates are parsed and emitted in UTC (YYYY-MM-DD) to prevent timezone off-by-one shifts.
 - Selecting an outside-month day steps the view to that month.
+- The grid always renders 6 weeks, so the height stays fixed across months.
+- Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`): header, weekday row and 6 weeks, including the `z-cal-divider` variant when it is set through `cls`.
 
 ## Guides
 
@@ -2150,6 +2152,50 @@ Set `stretch="trigger"` to match the trigger element's width, or `stretch="fill"
 </div>
 ```
 
+### Opening a dialog from a menu
+
+Give a menu item `data-open` (or `data-toggle`) pointing at a `<z-dialog>`. When the dialog opens, it closes every open drop whose trigger is outside the dialog and takes the drop's trigger button as its own, so closing the dialog returns focus to the menu button rather than to the removed menu item. No extra script is needed.
+
+```html
+<button class="z-button z-button-default" data-toggle="#drop-item-actions" type="button">
+  Actions
+  <span class="z-drop-parent-icon">▾</span>
+</button>
+
+<z-drop id="drop-item-actions" dropdown>
+  <template data-fn="template">
+    <ul class="z-nav z-dropdown-nav">
+      <li class="z-nav-header">Item Actions</li>
+      <li><a href="#rename" role="menuitem">Rename</a></li>
+      <li><a href="#duplicate" role="menuitem">Duplicate</a></li>
+      <li class="z-nav-divider"></li>
+      <li><a href="#" role="menuitem" data-open="#dlg-delete-item">Delete…</a></li>
+    </ul>
+  </template>
+</z-drop>
+
+<z-dialog id="dlg-delete-item" center dialog-role="alertdialog">
+  <template data-fn="template">
+    <div class="z-modal-header">
+      <h2 class="z-modal-title">Delete item?</h2>
+    </div>
+    <div class="z-modal-body">
+      <p>
+        The menu closed when this dialog opened. Closing it returns focus to the Actions button.
+      </p>
+    </div>
+    <div class="z-modal-footer z-text-right">
+      <button class="z-button z-button-default mr" style="--mr: 2" data-close type="button">
+        Cancel
+      </button>
+      <button class="z-button z-button-danger" data-close type="button">Delete</button>
+    </div>
+  </template>
+</z-dialog>
+```
+
+> **Tip:** Drops anchored inside the dialog stay open and close with it. The handoff happens in `show()`, so it also applies when you call `dialog.show()` yourself.
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -2346,6 +2392,7 @@ Default `cls` target: `drop`. Default `stl` target: `drop`.
 - The panel teleports to `document.body` unless `inline` is set, and is kept positioned with Floating UI `autoUpdate`.
 - Hover mode keeps the drop open while the pointer travels between trigger and panel; the follow-up click after a drag is suppressed.
 - Drops stack above open modals by computing a z-index over `.z-modal.z-open`.
+- Opening a `<z-dialog>` closes open drops whose trigger is outside it and hands the drop's trigger to the dialog for focus return, so menu items can open dialogs with `data-open` and no extra script.
 
 ## Guides
 

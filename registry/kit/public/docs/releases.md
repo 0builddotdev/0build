@@ -2,7 +2,7 @@
 
 > Release notes and migration examples for 0build (latest: `v0.8.12`).
 
-## v0.8.12 — Key-Value Editor Redesign & Autogrowing Skeletons
+## v0.8.12 — Key-Value Editor Redesign & Skeletons
 
 > `z-kv` drops the table markup for a CSS grid, moves the visibility toggle and a new Generate button inside the value field, and makes value generation opt-in via `data-generate`. Breaking for custom `cls` overrides and CSS that targeted the old table structure.
 
@@ -17,6 +17,7 @@
 - The visibility toggle and Generate button now sit inside the value field; only the remove button stays in the actions column.
 - Default `cls` values changed for most parts; `add-row` and `add-cell` are removed, `field-actions` is new.
 - `z-kv`, `z-input-tag` and `z-rte` get built-in CSS skeletons sized from their markup; the manual-height wrapper recipes are removed.
+- `z-calendar` always renders 6 weeks and gets a built-in CSS skeleton.
 
 ## Key-Value Editor (`z-kv`)
 
@@ -101,6 +102,12 @@ Part names are unchanged except for the removals and the addition below. Default
 - `z-kv`: padding, header, one bar per `data-source` option (up to 8, at least `min`), extra height per textarea row (up to 3, assumed 3 lines), and the add bar unless `noninsertable`. Follows the stacked layout below 32rem.
 - `z-input-tag`: one line. Preloaded tags that wrap still grow it on mount.
 - `z-rte`: toolbar (wrapping like the default toolbar at narrow widths, one row for a custom `toolbar`, none for `toolbar="none"`), a one-line editor and the footer. Initial content sits in an inert `<template>`, so long content still grows it on mount.
+
+## Calendar: fixed 6-week grid and skeleton
+
+`z-calendar` used to render 5 or 6 week rows depending on the month, so its height changed by one row as you navigated and could not be predicted before mount. The grid now always renders 6 weeks, filling the tail with next-month days, and `skeleton.css` reserves the exact height (header, weekday row, 6 weeks) before JS upgrades. The `z-cal-divider` variant is detected from `cls`.
+
+> **Warning:** Months that fit in 5 weeks now show an extra row of next-month days. CSS or tests that counted rows should expect 6.
 
 ## Fix: `z-input-pin` skeleton width
 

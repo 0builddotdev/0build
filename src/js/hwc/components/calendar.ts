@@ -335,6 +335,7 @@ export class Calendar extends BaseCalendarMixin(InputMixin(Hwc)) {
     let prevMonthDay = daysInPrevMonth - startingDay + 1;
     let nextMonthDay = 1;
 
+    // Always 6 weeks: keeps the height fixed across months (skeleton.css relies on it)
     for (let week = 0; week < 6; week++) {
       const weekDays: Day[] = [];
 
@@ -374,10 +375,6 @@ export class Calendar extends BaseCalendarMixin(InputMixin(Hwc)) {
       }
 
       grid.push(weekDays);
-
-      if (currentMonthDay > daysInMonth && week >= 4) {
-        break;
-      }
     }
 
     return grid;

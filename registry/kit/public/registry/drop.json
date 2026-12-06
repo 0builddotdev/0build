@@ -978,7 +978,8 @@
   "notes": [
     "The panel teleports to `document.body` unless `inline` is set, and is kept positioned with Floating UI `autoUpdate`.",
     "Hover mode keeps the drop open while the pointer travels between trigger and panel; the follow-up click after a drag is suppressed.",
-    "Drops stack above open modals by computing a z-index over `.z-modal.z-open`."
+    "Drops stack above open modals by computing a z-index over `.z-modal.z-open`.",
+    "Opening a `<z-dialog>` closes open drops whose trigger is outside it and hands the drop's trigger to the dialog for focus return, so menu items can open dialogs with `data-open` and no extra script."
   ],
   "parts": {
     "defaultClsTarget": "drop",
@@ -1082,6 +1083,28 @@
       "id": "05-stretch",
       "order": 5,
       "title": "Stretch sizing"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Give a menu item `data-open` (or `data-toggle`) pointing at a `<z-dialog>`. When the dialog opens, it closes every open drop whose trigger is outside the dialog and takes the drop's trigger button as its own, so closing the dialog returns focus to the menu button rather than to the removed menu item. No extra script is needed.",
+          "type": "text"
+        },
+        {
+          "code": "<button class=\"z-button z-button-default\" data-toggle=\"#drop-item-actions\" type=\"button\">\n  Actions\n  <span class=\"z-drop-parent-icon\">▾</span>\n</button>\n\n<z-drop id=\"drop-item-actions\" dropdown>\n  <template data-fn=\"template\">\n    <ul class=\"z-nav z-dropdown-nav\">\n      <li class=\"z-nav-header\">Item Actions</li>\n      <li><a href=\"#rename\" role=\"menuitem\">Rename</a></li>\n      <li><a href=\"#duplicate\" role=\"menuitem\">Duplicate</a></li>\n      <li class=\"z-nav-divider\"></li>\n      <li><a href=\"#\" role=\"menuitem\" data-open=\"#dlg-delete-item\">Delete…</a></li>\n    </ul>\n  </template>\n</z-drop>\n\n<z-dialog id=\"dlg-delete-item\" center dialog-role=\"alertdialog\">\n  <template data-fn=\"template\">\n    <div class=\"z-modal-header\">\n      <h2 class=\"z-modal-title\">Delete item?</h2>\n    </div>\n    <div class=\"z-modal-body\">\n      <p>\n        The menu closed when this dialog opened. Closing it returns focus to the Actions button.\n      </p>\n    </div>\n    <div class=\"z-modal-footer z-text-right\">\n      <button class=\"z-button z-button-default mr\" style=\"--mr: 2\" data-close type=\"button\">\n        Cancel\n      </button>\n      <button class=\"z-button z-button-danger\" data-close type=\"button\">Delete</button>\n    </div>\n  </template>\n</z-dialog>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "md": "Drops anchored inside the dialog stay open and close with it. The handoff happens in `show()`, so it also applies when you call `dialog.show()` yourself.",
+          "type": "note",
+          "variant": "tip"
+        }
+      ],
+      "description": "Point a menu item at a <z-dialog> with data-open; the drop closes and focus returns to the menu button.",
+      "id": "06-opening-a-dialog",
+      "order": 6,
+      "title": "Opening a dialog from a menu"
     }
   ],
   "related": [

@@ -11927,6 +11927,30 @@
     background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
     animation: z-skeleton-pulse 1.5s ease-in-out infinite;
   }
+  z-calendar {
+    display: block;
+  }
+  z-calendar:not(:has(> [data-host-inner])) {
+    --z-skeleton-cal-cell: 2.5rem;
+    --z-skeleton-cal-row: var(--z-skeleton-cal-cell);
+    --z-skeleton-cal-row-gap: 0.5rem;
+    --z-skeleton-cal-borders: 0px;
+    box-sizing: border-box;
+    width: calc(var(--z-skeleton-cal-cell) * 7);
+    max-width: 100%;
+    height: calc(
+      var(--z-global-font-size) * 2.25 + 0.5rem + 1lh + 0.5rem + 6 * var(--z-skeleton-cal-row) + 5 *
+        var(--z-skeleton-cal-row-gap) + var(--z-skeleton-cal-borders)
+    );
+    border-radius: var(--z-global-radius);
+    background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
+    animation: z-skeleton-pulse 1.5s ease-in-out infinite;
+  }
+  z-calendar:not(:has(> [data-host-inner]))[cls*='z-cal-divider'] {
+    --z-skeleton-cal-row: calc(var(--z-skeleton-cal-cell) + 0.25rem);
+    --z-skeleton-cal-row-gap: 0.25rem;
+    --z-skeleton-cal-borders: 5px;
+  }
   z-kv,
   z-input-tag,
   z-rte {
@@ -13079,7 +13103,9 @@
     .z-tooltip.z-active[data-side] {
       animation-duration: 0.01ms;
     }
-    :is(z-select, z-input-date, z-input-pin, z-input-time):not(:has(> [data-host-inner])),
+    :is(z-select, z-input-date, z-input-pin, z-input-time, z-calendar):not(
+      :has(> [data-host-inner])
+    ),
     :is(z-input-range, z-kv, z-input-tag, z-rte):not(:has(> [data-host-inner]))::before {
       animation: none;
     }

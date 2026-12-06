@@ -3505,7 +3505,7 @@
       "scope": ".z-tag"
     }
   ],
-  "generatedAt": "2026-12-05T20:33:17+08:00",
+  "generatedAt": "2026-12-06T09:09:07+08:00",
   "icons": [
     {
       "key": "arrow-down",
@@ -3595,5 +3595,5 @@
   ],
   "package": "0build",
   "schemaVersion": 1,
-  "version": "0.8.12"
+  "version": "0.8.13"
 }

@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-opening-a-dialog",
+  "component": "drop",
+  "title": "Opening a dialog from a menu",
+  "description": "Point a menu item at a <z-dialog> with data-open; the drop closes and focus returns to the menu button.",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Give a menu item `data-open` (or `data-toggle`) pointing at a `<z-dialog>`. When the dialog opens, it closes every open drop whose trigger is outside the dialog and takes the drop's trigger button as its own, so closing the dialog returns focus to the menu button rather than to the removed menu item. No extra script is needed."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "note",
+      "variant": "tip",
+      "md": "Drops anchored inside the dialog stay open and close with it. The handoff happens in `show()`, so it also applies when you call `dialog.show()` yourself."
+    }
+  ]
+}
