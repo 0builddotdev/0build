@@ -109,8 +109,8 @@ To position the thumbnav on top of an element or the Slideshow component for exa
 
 ## Reference inventories
 
-- [CSS Variables (6)](https://next.0build.dev/docs/components/thumbnav/css-vars.md)
-- [CSS Classes (2)](https://next.0build.dev/docs/components/thumbnav/css-classes.md)
+- [CSS Variables (6)](https://0build.dev/docs/components/thumbnav/css-vars.md)
+- [CSS Classes (2)](https://0build.dev/docs/components/thumbnav/css-classes.md)
 
 ## Notes
 
@@ -118,19 +118,19 @@ To position the thumbnav on top of an element or the Slideshow component for exa
 
 ## Guides
 
-- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
-- [Theming](https://next.0build.dev/docs/guides/theming.md)
-- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
-- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
-- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
-- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
-- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
-- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
-- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
-- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
-- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
+- [Introduction](https://0build.dev/docs/guides/introduction.md)
+- [Theming](https://0build.dev/docs/guides/theming.md)
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://0build.dev/docs/guides/utilities.md)
+- [Runtime](https://0build.dev/docs/guides/runtime.md)
+- [Gradients](https://0build.dev/docs/guides/gradients.md)
 
 ## Related
 
-- [Lightbox](https://next.0build.dev/docs/components/lightbox.md)
-- [Dot Nav](https://next.0build.dev/docs/components/dotnav.md)
+- [Lightbox](https://0build.dev/docs/components/lightbox.md)
+- [Dot Nav](https://0build.dev/docs/components/dotnav.md)

@@ -2,9 +2,9 @@
 
 > Table border collapse, border spacing, caption placement, and layout algorithm.
 
-- Compact index: [utilities.compact.md](https://next.0build.dev/docs/utilities.compact.md)
-- Full reference: [utilities.md](https://next.0build.dev/docs/utilities.md)
-- JSON: [utilities/tables.json](https://next.0build.dev/registry/utilities/tables.json)
+- Compact index: [utilities.compact.md](https://0build.dev/docs/utilities.compact.md)
+- Full reference: [utilities.md](https://0build.dev/docs/utilities.md)
+- JSON: [utilities/tables.json](https://0build.dev/registry/utilities/tables.json)
 
 ## Border Collapse
 

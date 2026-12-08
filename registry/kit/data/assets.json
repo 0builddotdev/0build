@@ -1,5 +1,5 @@
 {
-  "$schema": "https://next.0build.dev/schema/assets.v1.json",
+  "$schema": "https://0build.dev/schema/assets.v1.json",
   "cdnBase": "https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist",
   "css": [
     {

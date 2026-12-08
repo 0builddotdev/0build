@@ -1,6 +1,6 @@
 # Avatar — CSS Variables
 
-> Part of the [Avatar](https://next.0build.dev/docs/components/avatar.md) reference.
+> Part of the [Avatar](https://0build.dev/docs/components/avatar.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

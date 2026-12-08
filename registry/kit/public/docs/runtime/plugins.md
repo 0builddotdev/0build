@@ -1,6 +1,6 @@
 # zRuntime — Plugins & Hooks
 
-> Part of the [zRuntime](https://next.0build.dev/docs/runtime.md) reference ([compact](https://next.0build.dev/docs/runtime.compact.md)).
+> Part of the [zRuntime](https://0build.dev/docs/runtime.md) reference ([compact](https://0build.dev/docs/runtime.compact.md)).
 
 ## Built-in Plugins (Execution Order)
 

@@ -2,9 +2,9 @@
 
 > 2D/3D transforms: translate, rotate, scale, skew, perspective, transform origin, and backface visibility.
 
-- Compact index: [utilities.compact.md](https://next.0build.dev/docs/utilities.compact.md)
-- Full reference: [utilities.md](https://next.0build.dev/docs/utilities.md)
-- JSON: [utilities/transforms.json](https://next.0build.dev/registry/utilities/transforms.json)
+- Compact index: [utilities.compact.md](https://0build.dev/docs/utilities.compact.md)
+- Full reference: [utilities.md](https://0build.dev/docs/utilities.md)
+- JSON: [utilities/transforms.json](https://0build.dev/registry/utilities/transforms.json)
 
 ## Backface Visibility
 

@@ -1,6 +1,6 @@
 # Theme Toggle — Accessibility
 
-> Part of the [Theme Toggle](https://next.0build.dev/docs/components/lsh.md) reference.
+> Part of the [Theme Toggle](https://0build.dev/docs/components/lsh.md) reference.
 
 | Part | Attributes | Description |
 | --- | --- | --- |

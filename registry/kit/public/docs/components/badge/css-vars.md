@@ -1,6 +1,6 @@
 # Badge — CSS Variables
 
-> Part of the [Badge](https://next.0build.dev/docs/components/badge.md) reference.
+> Part of the [Badge](https://0build.dev/docs/components/badge.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # zRuntime Reference
 
-> Extracted directly from `src/js/runtime/` and `registry/runtime/`. For token-efficient AI consumption, start with [runtime.compact.md](https://next.0build.dev/docs/runtime.compact.md).
+> Extracted directly from `src/js/runtime/` and `registry/runtime/`. For token-efficient AI consumption, start with [runtime.compact.md](https://0build.dev/docs/runtime.compact.md).
 
 ## `window.zRuntime` API
 

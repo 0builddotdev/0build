@@ -2,9 +2,9 @@
 
 > CSS animations and transition property, duration, delay, timing function, and behavior.
 
-- Compact index: [utilities.compact.md](https://next.0build.dev/docs/utilities.compact.md)
-- Full reference: [utilities.md](https://next.0build.dev/docs/utilities.md)
-- JSON: [utilities/transitions-animation.json](https://next.0build.dev/registry/utilities/transitions-animation.json)
+- Compact index: [utilities.compact.md](https://0build.dev/docs/utilities.compact.md)
+- Full reference: [utilities.md](https://0build.dev/docs/utilities.md)
+- JSON: [utilities/transitions-animation.json](https://0build.dev/registry/utilities/transitions-animation.json)
 
 ## Animate
 

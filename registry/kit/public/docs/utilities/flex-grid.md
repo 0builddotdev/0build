@@ -2,9 +2,9 @@
 
 > Flexbox direction, wrapping, grow/shrink, grid tracks, gaps, alignment, and ordering.
 
-- Compact index: [utilities.compact.md](https://next.0build.dev/docs/utilities.compact.md)
-- Full reference: [utilities.md](https://next.0build.dev/docs/utilities.md)
-- JSON: [utilities/flex-grid.json](https://next.0build.dev/registry/utilities/flex-grid.json)
+- Compact index: [utilities.compact.md](https://0build.dev/docs/utilities.compact.md)
+- Full reference: [utilities.md](https://0build.dev/docs/utilities.md)
+- JSON: [utilities/flex-grid.json](https://0build.dev/registry/utilities/flex-grid.json)
 
 ## Align Content
 

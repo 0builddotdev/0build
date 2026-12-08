@@ -4,224 +4,224 @@
 
 ## Components
 
-- [Accordion](https://next.0build.dev/docs/components/accordion.md): Collapsible content panels with single or multiple open items, animated height transitions, and keyboard navigation.
-- [Button](https://next.0build.dev/docs/components/button.md): Styled button classes with color schemes, outline/ghost/text variants, four sizes, and icon-only and grouped layouts.
-- [Calendar](https://next.0build.dev/docs/components/calendar.md): Accessible date grid with keyboard navigation, a month/year jumper, marked and disabled dates, and i18n/icon overrides.
-- [Command](https://next.0build.dev/docs/components/command.md): Lazy-mounted modal command palette with live multi-token search, grouped actions, descriptions, and keycap hints.
-- [Avatar](https://next.0build.dev/docs/components/avatar.md): Image or initials avatar with rounded and bordered variants and a positionable status dot.
-- [Badge](https://next.0build.dev/docs/components/badge.md): Small pill for counts and short statuses with four semantic color schemes.
-- [Breadcrumb](https://next.0build.dev/docs/components/breadcrumb.md): Hierarchical navigation trail with automatic dividers and an emphasized current page.
-- [Card](https://next.0build.dev/docs/components/card.md): Content container with header, body, and footer regions and seven color schemes.
-- [Label](https://next.0build.dev/docs/components/label.md): Compact solid-filled pill label with seven color schemes.
-- [Divider](https://next.0build.dev/docs/components/divider.md): Horizontal rules and small or vertical dividers for separating content.
-- [Link](https://next.0build.dev/docs/components/link.md): Link styles: underlined, muted, hover-only underline, reset, and parent toggle.
-- [List](https://next.0build.dev/docs/components/list.md): List spacing and markers: style types, marker colors, divider and striped variants.
-- [Progress](https://next.0build.dev/docs/components/progress.md): Styled native progress bar with an animated value track.
-- [Table](https://next.0build.dev/docs/components/table.md): Table styling with divider, striped, hover, and size variants plus a responsive label layout.
-- [Switcher](https://next.0build.dev/docs/components/switcher.md): Tabbed content switcher with a sliding indicator, keyboard navigation, collapsible and manual modes, and animated panel transitions.
-- [Tab](https://next.0build.dev/docs/components/tab.md): Underline and pill tablist styles with horizontal, bottom, and left/right layouts, plus a sliding active indicator driven by the Switcher controller.
-- [Sticky](https://next.0build.dev/docs/components/sticky.md): Sticks an element to the viewport edge on scroll, with start/end boundaries, show-on-up reveal, overflow handling, and native-sticky fallback.
-- [Scrollspy](https://next.0build.dev/docs/components/scrollspy.md): Scroll-driven behavior in two modes: nav highlights links whose sections are in view, and reveal animates elements as they enter the viewport.
-- [Form](https://next.0build.dev/docs/components/form.md): Styling for native form controls: inputs, selects, textareas, radios, checkboxes, ranges, toggle switches, labels, icons, sizes, and selectable card/field layouts.
-- [Alert](https://next.0build.dev/docs/components/alert.md): Dismissible inline message with status variants, styled by CSS and dismissed by the shared close system.
-- [Toast](https://next.0build.dev/docs/components/toast.md): Sonner-style stacked notifications created imperatively through `window.zToast`, grouped by screen position, with swipe dismissal and promise helpers.
-- [Tooltip](https://next.0build.dev/docs/components/tooltip.md): Singleton text hint shown on hover or keyboard focus of any `data-tooltip` element, positioned with Floating UI.
-- [Filter](https://next.0build.dev/docs/components/filter.md): Filters and sorts a list of items from declarative controls, with animated show/hide, grouped filters, and empty-state handling.
-- [Slider](https://next.0build.dev/docs/components/slider.md): Transform-driven carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.
-- [Slideshow](https://next.0build.dev/docs/components/slideshow.md): Full-width deck carousel with slide/fade/scale/pull/push transitions, aspect-ratio sizing, drag/swipe, and autoplay.
-- [Sortable](https://next.0build.dev/docs/components/sortable.md): Drag-and-drop reordering for lists, grids, and tables, with handles, cross-list groups, keyboard grabbing, and animated moves.
-- [Dialog](https://next.0build.dev/docs/components/dialog.md): Modal dialog with a backdrop overlay, centered/contained/full presentations, focus management, and stacked overlays.
-- [Drawer](https://next.0build.dev/docs/components/drawer.md): Panel sliding in from a screen edge with a drag handle, swipe-to-dismiss, and offcanvas-style presentations.
-- [Drop](https://next.0build.dev/docs/components/drop.md): Floating panel positioned against a trigger with Floating UI — dropdowns, dropbars, and hover/click drops with delays and stretch sizing.
-- [Lightbox](https://next.0build.dev/docs/components/lightbox.md): Media viewer overlay for images, videos, YouTube/Vimeo embeds, and iframes, collected from links, with zoom, swipe, captions, and dot/thumb navigation.
-- [Select](https://next.0build.dev/docs/components/select.md): Custom select with a searchable, keyboard-navigable listbox, optional multi-select, insertable options, and remote option insertion.
-- [Tag Input](https://next.0build.dev/docs/components/input-tag.md): Token input that turns typed text into removable, editable tags, with validation, slugify, and duplicate control.
-- [PIN Input](https://next.0build.dev/docs/components/input-pin.md): Segmented one-character fields for verification codes, with auto-advance, paste distribution, and completion events.
-- [Range Slider](https://next.0build.dev/docs/components/input-range.md): Custom slider with a draggable knob, filled track, optional value label, and a two-knob range mode.
-- [Date Input](https://next.0build.dev/docs/components/input-date.md): Date picker combining a trigger button with the calendar dropdown, optional time selection, and formatted display values.
-- [Time Input](https://next.0build.dev/docs/components/input-time.md): Segmented hour/minute time field with 12h/24h clocks, meridiem toggle, and min/max validation.
-- [Icon](https://next.0build.dev/docs/components/icon.md): Renders a Lucide icon as inline SVG with sizing, coloring, and accessible labeling.
-- [Key-Value Editor](https://next.0build.dev/docs/components/keyval.md): Editable key/value grid with add/remove rows, value masking, opt-in random value generation, and row limits.
-- [Chart](https://next.0build.dev/docs/components/chart.md): ApexCharts wrapper configured through a JSON config script, with loading/error states and live option/series updates.
-- [Rich Text Editor](https://next.0build.dev/docs/components/rte.md): TipTap-based rich text editor with a configurable grouped toolbar, word counter, and HTML value submission.
-- [Theme Toggle](https://next.0build.dev/docs/components/lsh.md): Button that applies a theme/group value as a class on the document root, persisted in localStorage and synced across instances.
-- [Nav](https://next.0build.dev/docs/components/nav.md): Vertical and horizontal navigation lists with headers, dividers, nested sub-navs, and dropdown/subnav presentations.
-- [Dot Nav](https://next.0build.dev/docs/components/dotnav.md): Dot-style indicator navigation for slideshows and lightboxes, horizontal or vertical.
-- [Slide Nav](https://next.0build.dev/docs/components/slidenav.md): Arrow-style previous/next buttons for carousels and lightboxes, with a large variant and container positioning.
-- [Thumb Nav](https://next.0build.dev/docs/components/thumbnav.md): Thumbnail navigation for lightboxes and galleries, with an overlay highlight on hover/active.
-- [Pagination](https://next.0build.dev/docs/components/pagination.md): Page navigation list with size and color variants, active/disabled states, and icon-friendly items.
-- [Comment](https://next.0build.dev/docs/components/comment.md): Comment threads with avatar, header, meta, and body sections, nested replies, and a highlighted primary comment.
-- [Tag](https://next.0build.dev/docs/components/tag.md): Compact label chips with status color variants, used standalone or inside the tag input.
+- [Accordion](https://0build.dev/docs/components/accordion.md): Collapsible content panels with single or multiple open items, animated height transitions, and keyboard navigation.
+- [Button](https://0build.dev/docs/components/button.md): Styled button classes with color schemes, outline/ghost/text variants, four sizes, and icon-only and grouped layouts.
+- [Calendar](https://0build.dev/docs/components/calendar.md): Accessible date grid with keyboard navigation, a month/year jumper, marked and disabled dates, and i18n/icon overrides.
+- [Command](https://0build.dev/docs/components/command.md): Lazy-mounted modal command palette with live multi-token search, grouped actions, descriptions, and keycap hints.
+- [Avatar](https://0build.dev/docs/components/avatar.md): Image or initials avatar with rounded and bordered variants and a positionable status dot.
+- [Badge](https://0build.dev/docs/components/badge.md): Small pill for counts and short statuses with four semantic color schemes.
+- [Breadcrumb](https://0build.dev/docs/components/breadcrumb.md): Hierarchical navigation trail with automatic dividers and an emphasized current page.
+- [Card](https://0build.dev/docs/components/card.md): Content container with header, body, and footer regions and seven color schemes.
+- [Label](https://0build.dev/docs/components/label.md): Compact solid-filled pill label with seven color schemes.
+- [Divider](https://0build.dev/docs/components/divider.md): Horizontal rules and small or vertical dividers for separating content.
+- [Link](https://0build.dev/docs/components/link.md): Link styles: underlined, muted, hover-only underline, reset, and parent toggle.
+- [List](https://0build.dev/docs/components/list.md): List spacing and markers: style types, marker colors, divider and striped variants.
+- [Progress](https://0build.dev/docs/components/progress.md): Styled native progress bar with an animated value track.
+- [Table](https://0build.dev/docs/components/table.md): Table styling with divider, striped, hover, and size variants plus a responsive label layout.
+- [Switcher](https://0build.dev/docs/components/switcher.md): Tabbed content switcher with a sliding indicator, keyboard navigation, collapsible and manual modes, and animated panel transitions.
+- [Tab](https://0build.dev/docs/components/tab.md): Underline and pill tablist styles with horizontal, bottom, and left/right layouts, plus a sliding active indicator driven by the Switcher controller.
+- [Sticky](https://0build.dev/docs/components/sticky.md): Sticks an element to the viewport edge on scroll, with start/end boundaries, show-on-up reveal, overflow handling, and native-sticky fallback.
+- [Scrollspy](https://0build.dev/docs/components/scrollspy.md): Scroll-driven behavior in two modes: nav highlights links whose sections are in view, and reveal animates elements as they enter the viewport.
+- [Form](https://0build.dev/docs/components/form.md): Styling for native form controls: inputs, selects, textareas, radios, checkboxes, ranges, toggle switches, labels, icons, sizes, and selectable card/field layouts.
+- [Alert](https://0build.dev/docs/components/alert.md): Dismissible inline message with status variants, styled by CSS and dismissed by the shared close system.
+- [Toast](https://0build.dev/docs/components/toast.md): Sonner-style stacked notifications created imperatively through `window.zToast`, grouped by screen position, with swipe dismissal and promise helpers.
+- [Tooltip](https://0build.dev/docs/components/tooltip.md): Singleton text hint shown on hover or keyboard focus of any `data-tooltip` element, positioned with Floating UI.
+- [Filter](https://0build.dev/docs/components/filter.md): Filters and sorts a list of items from declarative controls, with animated show/hide, grouped filters, and empty-state handling.
+- [Slider](https://0build.dev/docs/components/slider.md): Transform-driven carousel for variable-width items, with drag/swipe, seamless looping, set-based paging, centered mode, and autoplay.
+- [Slideshow](https://0build.dev/docs/components/slideshow.md): Full-width deck carousel with slide/fade/scale/pull/push transitions, aspect-ratio sizing, drag/swipe, and autoplay.
+- [Sortable](https://0build.dev/docs/components/sortable.md): Drag-and-drop reordering for lists, grids, and tables, with handles, cross-list groups, keyboard grabbing, and animated moves.
+- [Dialog](https://0build.dev/docs/components/dialog.md): Modal dialog with a backdrop overlay, centered/contained/full presentations, focus management, and stacked overlays.
+- [Drawer](https://0build.dev/docs/components/drawer.md): Panel sliding in from a screen edge with a drag handle, swipe-to-dismiss, and offcanvas-style presentations.
+- [Drop](https://0build.dev/docs/components/drop.md): Floating panel positioned against a trigger with Floating UI — dropdowns, dropbars, and hover/click drops with delays and stretch sizing.
+- [Lightbox](https://0build.dev/docs/components/lightbox.md): Media viewer overlay for images, videos, YouTube/Vimeo embeds, and iframes, collected from links, with zoom, swipe, captions, and dot/thumb navigation.
+- [Select](https://0build.dev/docs/components/select.md): Custom select with a searchable, keyboard-navigable listbox, optional multi-select, insertable options, and remote option insertion.
+- [Tag Input](https://0build.dev/docs/components/input-tag.md): Token input that turns typed text into removable, editable tags, with validation, slugify, and duplicate control.
+- [PIN Input](https://0build.dev/docs/components/input-pin.md): Segmented one-character fields for verification codes, with auto-advance, paste distribution, and completion events.
+- [Range Slider](https://0build.dev/docs/components/input-range.md): Custom slider with a draggable knob, filled track, optional value label, and a two-knob range mode.
+- [Date Input](https://0build.dev/docs/components/input-date.md): Date picker combining a trigger button with the calendar dropdown, optional time selection, and formatted display values.
+- [Time Input](https://0build.dev/docs/components/input-time.md): Segmented hour/minute time field with 12h/24h clocks, meridiem toggle, and min/max validation.
+- [Icon](https://0build.dev/docs/components/icon.md): Renders a Lucide icon as inline SVG with sizing, coloring, and accessible labeling.
+- [Key-Value Editor](https://0build.dev/docs/components/keyval.md): Editable key/value grid with add/remove rows, value masking, opt-in random value generation, and row limits.
+- [Chart](https://0build.dev/docs/components/chart.md): ApexCharts wrapper configured through a JSON config script, with loading/error states and live option/series updates.
+- [Rich Text Editor](https://0build.dev/docs/components/rte.md): TipTap-based rich text editor with a configurable grouped toolbar, word counter, and HTML value submission.
+- [Theme Toggle](https://0build.dev/docs/components/lsh.md): Button that applies a theme/group value as a class on the document root, persisted in localStorage and synced across instances.
+- [Nav](https://0build.dev/docs/components/nav.md): Vertical and horizontal navigation lists with headers, dividers, nested sub-navs, and dropdown/subnav presentations.
+- [Dot Nav](https://0build.dev/docs/components/dotnav.md): Dot-style indicator navigation for slideshows and lightboxes, horizontal or vertical.
+- [Slide Nav](https://0build.dev/docs/components/slidenav.md): Arrow-style previous/next buttons for carousels and lightboxes, with a large variant and container positioning.
+- [Thumb Nav](https://0build.dev/docs/components/thumbnav.md): Thumbnail navigation for lightboxes and galleries, with an overlay highlight on hover/active.
+- [Pagination](https://0build.dev/docs/components/pagination.md): Page navigation list with size and color variants, active/disabled states, and icon-friendly items.
+- [Comment](https://0build.dev/docs/components/comment.md): Comment threads with avatar, header, meta, and body sections, nested replies, and a highlighted primary comment.
+- [Tag](https://0build.dev/docs/components/tag.md): Compact label chips with status color variants, used standalone or inside the tag input.
 
 ## Compact variants
 
-- [Accordion (compact)](https://next.0build.dev/docs/components/accordion.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Button (compact)](https://next.0build.dev/docs/components/button.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Calendar (compact)](https://next.0build.dev/docs/components/calendar.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Command (compact)](https://next.0build.dev/docs/components/command.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Avatar (compact)](https://next.0build.dev/docs/components/avatar.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Badge (compact)](https://next.0build.dev/docs/components/badge.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Breadcrumb (compact)](https://next.0build.dev/docs/components/breadcrumb.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Card (compact)](https://next.0build.dev/docs/components/card.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Label (compact)](https://next.0build.dev/docs/components/label.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Divider (compact)](https://next.0build.dev/docs/components/divider.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Link (compact)](https://next.0build.dev/docs/components/link.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [List (compact)](https://next.0build.dev/docs/components/list.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Progress (compact)](https://next.0build.dev/docs/components/progress.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Table (compact)](https://next.0build.dev/docs/components/table.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Switcher (compact)](https://next.0build.dev/docs/components/switcher.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Tab (compact)](https://next.0build.dev/docs/components/tab.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Sticky (compact)](https://next.0build.dev/docs/components/sticky.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Scrollspy (compact)](https://next.0build.dev/docs/components/scrollspy.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Form (compact)](https://next.0build.dev/docs/components/form.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Alert (compact)](https://next.0build.dev/docs/components/alert.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Toast (compact)](https://next.0build.dev/docs/components/toast.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Tooltip (compact)](https://next.0build.dev/docs/components/tooltip.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Filter (compact)](https://next.0build.dev/docs/components/filter.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Slider (compact)](https://next.0build.dev/docs/components/slider.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Slideshow (compact)](https://next.0build.dev/docs/components/slideshow.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Sortable (compact)](https://next.0build.dev/docs/components/sortable.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Dialog (compact)](https://next.0build.dev/docs/components/dialog.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Drawer (compact)](https://next.0build.dev/docs/components/drawer.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Drop (compact)](https://next.0build.dev/docs/components/drop.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Lightbox (compact)](https://next.0build.dev/docs/components/lightbox.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Select (compact)](https://next.0build.dev/docs/components/select.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Tag Input (compact)](https://next.0build.dev/docs/components/input-tag.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [PIN Input (compact)](https://next.0build.dev/docs/components/input-pin.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Range Slider (compact)](https://next.0build.dev/docs/components/input-range.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Date Input (compact)](https://next.0build.dev/docs/components/input-date.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Time Input (compact)](https://next.0build.dev/docs/components/input-time.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Icon (compact)](https://next.0build.dev/docs/components/icon.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Key-Value Editor (compact)](https://next.0build.dev/docs/components/keyval.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Chart (compact)](https://next.0build.dev/docs/components/chart.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Rich Text Editor (compact)](https://next.0build.dev/docs/components/rte.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Theme Toggle (compact)](https://next.0build.dev/docs/components/lsh.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Nav (compact)](https://next.0build.dev/docs/components/nav.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Dot Nav (compact)](https://next.0build.dev/docs/components/dotnav.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Slide Nav (compact)](https://next.0build.dev/docs/components/slidenav.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Thumb Nav (compact)](https://next.0build.dev/docs/components/thumbnav.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Pagination (compact)](https://next.0build.dev/docs/components/pagination.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Comment (compact)](https://next.0build.dev/docs/components/comment.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
-- [Tag (compact)](https://next.0build.dev/docs/components/tag.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Accordion (compact)](https://0build.dev/docs/components/accordion.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Button (compact)](https://0build.dev/docs/components/button.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Calendar (compact)](https://0build.dev/docs/components/calendar.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Command (compact)](https://0build.dev/docs/components/command.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Avatar (compact)](https://0build.dev/docs/components/avatar.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Badge (compact)](https://0build.dev/docs/components/badge.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Breadcrumb (compact)](https://0build.dev/docs/components/breadcrumb.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Card (compact)](https://0build.dev/docs/components/card.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Label (compact)](https://0build.dev/docs/components/label.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Divider (compact)](https://0build.dev/docs/components/divider.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Link (compact)](https://0build.dev/docs/components/link.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [List (compact)](https://0build.dev/docs/components/list.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Progress (compact)](https://0build.dev/docs/components/progress.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Table (compact)](https://0build.dev/docs/components/table.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Switcher (compact)](https://0build.dev/docs/components/switcher.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Tab (compact)](https://0build.dev/docs/components/tab.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Sticky (compact)](https://0build.dev/docs/components/sticky.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Scrollspy (compact)](https://0build.dev/docs/components/scrollspy.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Form (compact)](https://0build.dev/docs/components/form.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Alert (compact)](https://0build.dev/docs/components/alert.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Toast (compact)](https://0build.dev/docs/components/toast.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Tooltip (compact)](https://0build.dev/docs/components/tooltip.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Filter (compact)](https://0build.dev/docs/components/filter.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Slider (compact)](https://0build.dev/docs/components/slider.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Slideshow (compact)](https://0build.dev/docs/components/slideshow.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Sortable (compact)](https://0build.dev/docs/components/sortable.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Dialog (compact)](https://0build.dev/docs/components/dialog.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Drawer (compact)](https://0build.dev/docs/components/drawer.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Drop (compact)](https://0build.dev/docs/components/drop.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Lightbox (compact)](https://0build.dev/docs/components/lightbox.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Select (compact)](https://0build.dev/docs/components/select.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Tag Input (compact)](https://0build.dev/docs/components/input-tag.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [PIN Input (compact)](https://0build.dev/docs/components/input-pin.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Range Slider (compact)](https://0build.dev/docs/components/input-range.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Date Input (compact)](https://0build.dev/docs/components/input-date.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Time Input (compact)](https://0build.dev/docs/components/input-time.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Icon (compact)](https://0build.dev/docs/components/icon.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Key-Value Editor (compact)](https://0build.dev/docs/components/keyval.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Chart (compact)](https://0build.dev/docs/components/chart.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Rich Text Editor (compact)](https://0build.dev/docs/components/rte.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Theme Toggle (compact)](https://0build.dev/docs/components/lsh.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Nav (compact)](https://0build.dev/docs/components/nav.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Dot Nav (compact)](https://0build.dev/docs/components/dotnav.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Slide Nav (compact)](https://0build.dev/docs/components/slidenav.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Thumb Nav (compact)](https://0build.dev/docs/components/thumbnav.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Pagination (compact)](https://0build.dev/docs/components/pagination.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Comment (compact)](https://0build.dev/docs/components/comment.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Tag (compact)](https://0build.dev/docs/components/tag.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 
 ## Utilities
 
-- [Utilities (compact)](https://next.0build.dev/docs/utilities.compact.md): token-efficient index linking category shards.
-- [Utilities (full)](https://next.0build.dev/docs/utilities.md): complete CSS utility reference.
-- [Utilities JSON](https://next.0build.dev/registry/utilities.json): structured data for tooling and UI.
-- [Utilities — Layout](https://next.0build.dev/docs/utilities/layout.md): Display, positioning, insets, overflow, columns, object fit, visibility, and z-index.
-- [Utilities — Flex & Grid](https://next.0build.dev/docs/utilities/flex-grid.md): Flexbox direction, wrapping, grow/shrink, grid tracks, gaps, alignment, and ordering.
-- [Utilities — Spacing](https://next.0build.dev/docs/utilities/spacing.md): Scaled and raw margin, padding, and child spacing utilities.
-- [Utilities — Sizing](https://next.0build.dev/docs/utilities/sizing.md): Width, height, square size, and min/max dimension utilities.
-- [Utilities — Typography](https://next.0build.dev/docs/utilities/typography.md): Font family, size, weight, text color, decoration, alignment, wrapping, and list styles.
-- [Utilities — Backgrounds](https://next.0build.dev/docs/utilities/backgrounds.md): Background colors, opacity mixes, gradients, images, attachment, clip, origin, position, repeat, and size.
-- [Utilities — Borders](https://next.0build.dev/docs/utilities/borders.md): Border radius, width, color, style, dividers, and outline utilities.
-- [Utilities — Effects](https://next.0build.dev/docs/utilities/effects.md): Box shadows, rings, inset rings, opacity, blend modes, and CSS masks.
-- [Utilities — Filters](https://next.0build.dev/docs/utilities/filters.md): Element filters and backdrop filters (blur, brightness, contrast, grayscale, hue-rotate, invert, saturate, sepia).
-- [Utilities — Tables](https://next.0build.dev/docs/utilities/tables.md): Table border collapse, border spacing, caption placement, and layout algorithm.
-- [Utilities — Transitions & Animation](https://next.0build.dev/docs/utilities/transitions-animation.md): CSS animations and transition property, duration, delay, timing function, and behavior.
-- [Utilities — Transforms](https://next.0build.dev/docs/utilities/transforms.md): 2D/3D transforms: translate, rotate, scale, skew, perspective, transform origin, and backface visibility.
-- [Utilities — Interactivity](https://next.0build.dev/docs/utilities/interactivity.md): Accent/caret colors, appearance, color scheme, cursor, pointer events, resize, scroll snap, touch action, and will-change.
-- [Utilities — SVG](https://next.0build.dev/docs/utilities/svg.md): SVG fill, fill opacity, stroke, stroke opacity, and stroke width utilities.
-- [Utilities — Accessibility](https://next.0build.dev/docs/utilities/accessibility.md): Forced-colors media adjustment utilities.
+- [Utilities (compact)](https://0build.dev/docs/utilities.compact.md): token-efficient index linking category shards.
+- [Utilities (full)](https://0build.dev/docs/utilities.md): complete CSS utility reference.
+- [Utilities JSON](https://0build.dev/registry/utilities.json): structured data for tooling and UI.
+- [Utilities — Layout](https://0build.dev/docs/utilities/layout.md): Display, positioning, insets, overflow, columns, object fit, visibility, and z-index.
+- [Utilities — Flex & Grid](https://0build.dev/docs/utilities/flex-grid.md): Flexbox direction, wrapping, grow/shrink, grid tracks, gaps, alignment, and ordering.
+- [Utilities — Spacing](https://0build.dev/docs/utilities/spacing.md): Scaled and raw margin, padding, and child spacing utilities.
+- [Utilities — Sizing](https://0build.dev/docs/utilities/sizing.md): Width, height, square size, and min/max dimension utilities.
+- [Utilities — Typography](https://0build.dev/docs/utilities/typography.md): Font family, size, weight, text color, decoration, alignment, wrapping, and list styles.
+- [Utilities — Backgrounds](https://0build.dev/docs/utilities/backgrounds.md): Background colors, opacity mixes, gradients, images, attachment, clip, origin, position, repeat, and size.
+- [Utilities — Borders](https://0build.dev/docs/utilities/borders.md): Border radius, width, color, style, dividers, and outline utilities.
+- [Utilities — Effects](https://0build.dev/docs/utilities/effects.md): Box shadows, rings, inset rings, opacity, blend modes, and CSS masks.
+- [Utilities — Filters](https://0build.dev/docs/utilities/filters.md): Element filters and backdrop filters (blur, brightness, contrast, grayscale, hue-rotate, invert, saturate, sepia).
+- [Utilities — Tables](https://0build.dev/docs/utilities/tables.md): Table border collapse, border spacing, caption placement, and layout algorithm.
+- [Utilities — Transitions & Animation](https://0build.dev/docs/utilities/transitions-animation.md): CSS animations and transition property, duration, delay, timing function, and behavior.
+- [Utilities — Transforms](https://0build.dev/docs/utilities/transforms.md): 2D/3D transforms: translate, rotate, scale, skew, perspective, transform origin, and backface visibility.
+- [Utilities — Interactivity](https://0build.dev/docs/utilities/interactivity.md): Accent/caret colors, appearance, color scheme, cursor, pointer events, resize, scroll snap, touch action, and will-change.
+- [Utilities — SVG](https://0build.dev/docs/utilities/svg.md): SVG fill, fill opacity, stroke, stroke opacity, and stroke width utilities.
+- [Utilities — Accessibility](https://0build.dev/docs/utilities/accessibility.md): Forced-colors media adjustment utilities.
 
 ## Runtime
 
-- [zRuntime (compact)](https://next.0build.dev/docs/runtime.compact.md): token-efficient overview linking topic shards.
-- [zRuntime (full)](https://next.0build.dev/docs/runtime.md): complete runtime API, tokens, plugins, and custom rules reference.
-- [zRuntime JSON](https://next.0build.dev/registry/runtime.json): structured data for tooling and UI.
-- [zRuntime — api](https://next.0build.dev/docs/runtime/api.md)
-- [zRuntime — tokens](https://next.0build.dev/docs/runtime/tokens.md)
-- [zRuntime — plugins](https://next.0build.dev/docs/runtime/plugins.md)
-- [zRuntime — custom-rules](https://next.0build.dev/docs/runtime/custom-rules.md)
+- [zRuntime (compact)](https://0build.dev/docs/runtime.compact.md): token-efficient overview linking topic shards.
+- [zRuntime (full)](https://0build.dev/docs/runtime.md): complete runtime API, tokens, plugins, and custom rules reference.
+- [zRuntime JSON](https://0build.dev/registry/runtime.json): structured data for tooling and UI.
+- [zRuntime — api](https://0build.dev/docs/runtime/api.md)
+- [zRuntime — tokens](https://0build.dev/docs/runtime/tokens.md)
+- [zRuntime — plugins](https://0build.dev/docs/runtime/plugins.md)
+- [zRuntime — custom-rules](https://0build.dev/docs/runtime/custom-rules.md)
 
 ## Starter Boilerplates & Assets
 
-- [Starter Boilerplate (annotated)](https://next.0build.dev/boilerplate.txt): full HTML starter with load order, pack cheat sheet, theme bootstrap, and pinned CDN assets.
-- [Starter Boilerplate (minimal)](https://next.0build.dev/boilerplate-minimal.txt): minimal HTML starter with CSS/JS tags and bootstrap scripts.
-- [Assets Manifest JSON](https://next.0build.dev/registry/assets.json): machine-readable CSS/JS asset manifest pinned to v0.8.13.
+- [Starter Boilerplate (annotated)](https://0build.dev/boilerplate.txt): full HTML starter with load order, pack cheat sheet, theme bootstrap, and pinned CDN assets.
+- [Starter Boilerplate (minimal)](https://0build.dev/boilerplate-minimal.txt): minimal HTML starter with CSS/JS tags and bootstrap scripts.
+- [Assets Manifest JSON](https://0build.dev/registry/assets.json): machine-readable CSS/JS asset manifest pinned to v0.8.13.
 
 ## Guides
 
-- [Guides JSON](https://next.0build.dev/registry/guides.json): structured guide data for tooling and UI.
-- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
-- [Theming](https://next.0build.dev/docs/guides/theming.md)
-- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
-- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
-- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
-- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
-- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
-- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
-- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
-- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
-- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
+- [Guides JSON](https://0build.dev/registry/guides.json): structured guide data for tooling and UI.
+- [Introduction](https://0build.dev/docs/guides/introduction.md)
+- [Theming](https://0build.dev/docs/guides/theming.md)
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://0build.dev/docs/guides/utilities.md)
+- [Runtime](https://0build.dev/docs/guides/runtime.md)
+- [Gradients](https://0build.dev/docs/guides/gradients.md)
 
 ## Releases
 
-- [Release Notes (compact)](https://next.0build.dev/docs/releases.compact.md): token-efficient version index and highlights (latest v0.8.12).
-- [Release Notes (full)](https://next.0build.dev/docs/releases.md): complete changelog and migration examples.
-- [Releases JSON](https://next.0build.dev/registry/releases.json): structured release notes for Astro and tooling.
-- [v0.8.12](https://next.0build.dev/docs/releases/0.8.12.md) (2026-12-05): `z-kv` drops the table markup for a CSS grid, moves the visibility toggle and a new Generate button inside the value field, and makes value generation opt-in via `data-generate`. Breaking for custom `cls` overrides and CSS that targeted the old table structure.
-- [v0.8.11](https://next.0build.dev/docs/releases/0.8.11.md) (2026-12-05): zUIkit is now 100% optional — every documented component runs on 0build's in-house engine. The `stl` z-index workaround on select and date dropdowns is built in and no longer needed.
+- [Release Notes (compact)](https://0build.dev/docs/releases.compact.md): token-efficient version index and highlights (latest v0.8.12).
+- [Release Notes (full)](https://0build.dev/docs/releases.md): complete changelog and migration examples.
+- [Releases JSON](https://0build.dev/registry/releases.json): structured release notes for Astro and tooling.
+- [v0.8.12](https://0build.dev/docs/releases/0.8.12.md) (2026-12-05): `z-kv` drops the table markup for a CSS grid, moves the visibility toggle and a new Generate button inside the value field, and makes value generation opt-in via `data-generate`. Breaking for custom `cls` overrides and CSS that targeted the old table structure.
+- [v0.8.11](https://0build.dev/docs/releases/0.8.11.md) (2026-12-05): zUIkit is now 100% optional — every documented component runs on 0build's in-house engine. The `stl` z-index workaround on select and date dropdowns is built in and no longer needed.
 
 ## Registry
 
-- [Registry index](https://next.0build.dev/registry/index.json)
-- [Accordion JSON](https://next.0build.dev/registry/accordion.json)
-- [Button JSON](https://next.0build.dev/registry/button.json)
-- [Calendar JSON](https://next.0build.dev/registry/calendar.json)
-- [Command JSON](https://next.0build.dev/registry/command.json)
-- [Avatar JSON](https://next.0build.dev/registry/avatar.json)
-- [Badge JSON](https://next.0build.dev/registry/badge.json)
-- [Breadcrumb JSON](https://next.0build.dev/registry/breadcrumb.json)
-- [Card JSON](https://next.0build.dev/registry/card.json)
-- [Label JSON](https://next.0build.dev/registry/label.json)
-- [Divider JSON](https://next.0build.dev/registry/divider.json)
-- [Link JSON](https://next.0build.dev/registry/link.json)
-- [List JSON](https://next.0build.dev/registry/list.json)
-- [Progress JSON](https://next.0build.dev/registry/progress.json)
-- [Table JSON](https://next.0build.dev/registry/table.json)
-- [Switcher JSON](https://next.0build.dev/registry/switcher.json)
-- [Tab JSON](https://next.0build.dev/registry/tab.json)
-- [Sticky JSON](https://next.0build.dev/registry/sticky.json)
-- [Scrollspy JSON](https://next.0build.dev/registry/scrollspy.json)
-- [Form JSON](https://next.0build.dev/registry/form.json)
-- [Alert JSON](https://next.0build.dev/registry/alert.json)
-- [Toast JSON](https://next.0build.dev/registry/toast.json)
-- [Tooltip JSON](https://next.0build.dev/registry/tooltip.json)
-- [Filter JSON](https://next.0build.dev/registry/filter.json)
-- [Slider JSON](https://next.0build.dev/registry/slider.json)
-- [Slideshow JSON](https://next.0build.dev/registry/slideshow.json)
-- [Sortable JSON](https://next.0build.dev/registry/sortable.json)
-- [Dialog JSON](https://next.0build.dev/registry/dialog.json)
-- [Drawer JSON](https://next.0build.dev/registry/drawer.json)
-- [Drop JSON](https://next.0build.dev/registry/drop.json)
-- [Lightbox JSON](https://next.0build.dev/registry/lightbox.json)
-- [Select JSON](https://next.0build.dev/registry/select.json)
-- [Tag Input JSON](https://next.0build.dev/registry/input-tag.json)
-- [PIN Input JSON](https://next.0build.dev/registry/input-pin.json)
-- [Range Slider JSON](https://next.0build.dev/registry/input-range.json)
-- [Date Input JSON](https://next.0build.dev/registry/input-date.json)
-- [Time Input JSON](https://next.0build.dev/registry/input-time.json)
-- [Icon JSON](https://next.0build.dev/registry/icon.json)
-- [Key-Value Editor JSON](https://next.0build.dev/registry/keyval.json)
-- [Chart JSON](https://next.0build.dev/registry/chart.json)
-- [Rich Text Editor JSON](https://next.0build.dev/registry/rte.json)
-- [Theme Toggle JSON](https://next.0build.dev/registry/lsh.json)
-- [Nav JSON](https://next.0build.dev/registry/nav.json)
-- [Dot Nav JSON](https://next.0build.dev/registry/dotnav.json)
-- [Slide Nav JSON](https://next.0build.dev/registry/slidenav.json)
-- [Thumb Nav JSON](https://next.0build.dev/registry/thumbnav.json)
-- [Pagination JSON](https://next.0build.dev/registry/pagination.json)
-- [Comment JSON](https://next.0build.dev/registry/comment.json)
-- [Tag JSON](https://next.0build.dev/registry/tag.json)
+- [Registry index](https://0build.dev/registry/index.json)
+- [Accordion JSON](https://0build.dev/registry/accordion.json)
+- [Button JSON](https://0build.dev/registry/button.json)
+- [Calendar JSON](https://0build.dev/registry/calendar.json)
+- [Command JSON](https://0build.dev/registry/command.json)
+- [Avatar JSON](https://0build.dev/registry/avatar.json)
+- [Badge JSON](https://0build.dev/registry/badge.json)
+- [Breadcrumb JSON](https://0build.dev/registry/breadcrumb.json)
+- [Card JSON](https://0build.dev/registry/card.json)
+- [Label JSON](https://0build.dev/registry/label.json)
+- [Divider JSON](https://0build.dev/registry/divider.json)
+- [Link JSON](https://0build.dev/registry/link.json)
+- [List JSON](https://0build.dev/registry/list.json)
+- [Progress JSON](https://0build.dev/registry/progress.json)
+- [Table JSON](https://0build.dev/registry/table.json)
+- [Switcher JSON](https://0build.dev/registry/switcher.json)
+- [Tab JSON](https://0build.dev/registry/tab.json)
+- [Sticky JSON](https://0build.dev/registry/sticky.json)
+- [Scrollspy JSON](https://0build.dev/registry/scrollspy.json)
+- [Form JSON](https://0build.dev/registry/form.json)
+- [Alert JSON](https://0build.dev/registry/alert.json)
+- [Toast JSON](https://0build.dev/registry/toast.json)
+- [Tooltip JSON](https://0build.dev/registry/tooltip.json)
+- [Filter JSON](https://0build.dev/registry/filter.json)
+- [Slider JSON](https://0build.dev/registry/slider.json)
+- [Slideshow JSON](https://0build.dev/registry/slideshow.json)
+- [Sortable JSON](https://0build.dev/registry/sortable.json)
+- [Dialog JSON](https://0build.dev/registry/dialog.json)
+- [Drawer JSON](https://0build.dev/registry/drawer.json)
+- [Drop JSON](https://0build.dev/registry/drop.json)
+- [Lightbox JSON](https://0build.dev/registry/lightbox.json)
+- [Select JSON](https://0build.dev/registry/select.json)
+- [Tag Input JSON](https://0build.dev/registry/input-tag.json)
+- [PIN Input JSON](https://0build.dev/registry/input-pin.json)
+- [Range Slider JSON](https://0build.dev/registry/input-range.json)
+- [Date Input JSON](https://0build.dev/registry/input-date.json)
+- [Time Input JSON](https://0build.dev/registry/input-time.json)
+- [Icon JSON](https://0build.dev/registry/icon.json)
+- [Key-Value Editor JSON](https://0build.dev/registry/keyval.json)
+- [Chart JSON](https://0build.dev/registry/chart.json)
+- [Rich Text Editor JSON](https://0build.dev/registry/rte.json)
+- [Theme Toggle JSON](https://0build.dev/registry/lsh.json)
+- [Nav JSON](https://0build.dev/registry/nav.json)
+- [Dot Nav JSON](https://0build.dev/registry/dotnav.json)
+- [Slide Nav JSON](https://0build.dev/registry/slidenav.json)
+- [Thumb Nav JSON](https://0build.dev/registry/thumbnav.json)
+- [Pagination JSON](https://0build.dev/registry/pagination.json)
+- [Comment JSON](https://0build.dev/registry/comment.json)
+- [Tag JSON](https://0build.dev/registry/tag.json)
 
 ## Bundles
 
-- [llms-full.txt](https://next.0build.dev/llms-full.txt)
-- [llms-css.txt](https://next.0build.dev/llms-css.txt)
-- [llms-controllers.txt](https://next.0build.dev/llms-controllers.txt)
-- [llms-hwc.txt](https://next.0build.dev/llms-hwc.txt)
-- [llms-utilities.txt](https://next.0build.dev/llms-utilities.txt)
-- [llms-runtime.txt](https://next.0build.dev/llms-runtime.txt)
-- [llms-releases.txt](https://next.0build.dev/llms-releases.txt)
+- [llms-full.txt](https://0build.dev/llms-full.txt)
+- [llms-css.txt](https://0build.dev/llms-css.txt)
+- [llms-controllers.txt](https://0build.dev/llms-controllers.txt)
+- [llms-hwc.txt](https://0build.dev/llms-hwc.txt)
+- [llms-utilities.txt](https://0build.dev/llms-utilities.txt)
+- [llms-runtime.txt](https://0build.dev/llms-runtime.txt)
+- [llms-releases.txt](https://0build.dev/llms-releases.txt)

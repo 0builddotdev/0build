@@ -64,7 +64,7 @@ export function loadDocsConfig(argv: string[] = process.argv.slice(2)): DocsConf
   const cli = parseDocsCli(argv);
 
   const siteUrl = stripTrailingSlash(
-    cli.siteUrl ?? process.env.DOCS_SITE_URL ?? raw.siteUrl ?? 'https://next.0build.dev',
+    cli.siteUrl ?? process.env.DOCS_SITE_URL ?? raw.siteUrl ?? 'https://0build.dev',
   );
   const playgroundUrl = stripTrailingSlash(
     cli.playgroundUrl ?? process.env.DOCS_PLAYGROUND_URL ?? raw.playgroundUrl ?? 'https://play.0build.dev',

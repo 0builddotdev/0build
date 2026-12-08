@@ -1,6 +1,6 @@
 # Comment — CSS Classes
 
-> Part of the [Comment](https://next.0build.dev/docs/components/comment.md) reference.
+> Part of the [Comment](https://0build.dev/docs/components/comment.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

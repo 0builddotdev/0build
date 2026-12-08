@@ -1,6 +1,6 @@
 # Table — CSS Variables
 
-> Part of the [Table](https://next.0build.dev/docs/components/table.md) reference.
+> Part of the [Table](https://0build.dev/docs/components/table.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

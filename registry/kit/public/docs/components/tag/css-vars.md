@@ -1,6 +1,6 @@
 # Tag — CSS Variables
 
-> Part of the [Tag](https://next.0build.dev/docs/components/tag.md) reference.
+> Part of the [Tag](https://0build.dev/docs/components/tag.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Dot Nav — CSS Variables
 
-> Part of the [Dot Nav](https://next.0build.dev/docs/components/dotnav.md) reference.
+> Part of the [Dot Nav](https://0build.dev/docs/components/dotnav.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Divider — CSS Variables
 
-> Part of the [Divider](https://next.0build.dev/docs/components/divider.md) reference.
+> Part of the [Divider](https://0build.dev/docs/components/divider.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

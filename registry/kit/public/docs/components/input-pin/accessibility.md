@@ -1,6 +1,6 @@
 # PIN Input — Accessibility
 
-> Part of the [PIN Input](https://next.0build.dev/docs/components/input-pin.md) reference.
+> Part of the [PIN Input](https://0build.dev/docs/components/input-pin.md) reference.
 
 | Part | Attributes | Description |
 | --- | --- | --- |

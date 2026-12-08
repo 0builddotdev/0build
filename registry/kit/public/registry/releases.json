@@ -1,5 +1,5 @@
 {
-  "$schema": "https://next.0build.dev/schema/releases.v1.json",
+  "$schema": "https://0build.dev/schema/releases.v1.json",
   "latest": "0.8.12",
   "package": "0build",
   "releases": [

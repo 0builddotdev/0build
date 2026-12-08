@@ -1,6 +1,6 @@
 # Command — CSS Variables
 
-> Part of the [Command](https://next.0build.dev/docs/components/command.md) reference.
+> Part of the [Command](https://0build.dev/docs/components/command.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Breadcrumb — CSS Classes
 
-> Part of the [Breadcrumb](https://next.0build.dev/docs/components/breadcrumb.md) reference.
+> Part of the [Breadcrumb](https://0build.dev/docs/components/breadcrumb.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

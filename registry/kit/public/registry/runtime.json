@@ -1,5 +1,5 @@
 {
-  "$schema": "https://next.0build.dev/schema/runtime.v1.json",
+  "$schema": "https://0build.dev/schema/runtime.v1.json",
   "api": [
     {
       "description": "Boolean flag enabling per-plugin diagnostics in the browser console during development.",

@@ -1,6 +1,6 @@
 # Drop — CSS Variables
 
-> Part of the [Drop](https://next.0build.dev/docs/components/drop.md) reference.
+> Part of the [Drop](https://0build.dev/docs/components/drop.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

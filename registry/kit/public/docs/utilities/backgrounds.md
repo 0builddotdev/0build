@@ -2,9 +2,9 @@
 
 > Background colors, opacity mixes, gradients, images, attachment, clip, origin, position, repeat, and size.
 
-- Compact index: [utilities.compact.md](https://next.0build.dev/docs/utilities.compact.md)
-- Full reference: [utilities.md](https://next.0build.dev/docs/utilities.md)
-- JSON: [utilities/backgrounds.json](https://next.0build.dev/registry/utilities/backgrounds.json)
+- Compact index: [utilities.compact.md](https://0build.dev/docs/utilities.compact.md)
+- Full reference: [utilities.md](https://0build.dev/docs/utilities.md)
+- JSON: [utilities/backgrounds.json](https://0build.dev/registry/utilities/backgrounds.json)
 
 ## Background Attachment
 

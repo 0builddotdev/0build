@@ -1,6 +1,6 @@
 # Alert — CSS Variables
 
-> Part of the [Alert](https://next.0build.dev/docs/components/alert.md) reference.
+> Part of the [Alert](https://0build.dev/docs/components/alert.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

@@ -2,9 +2,9 @@
 
 > Display, positioning, insets, overflow, columns, object fit, visibility, and z-index.
 
-- Compact index: [utilities.compact.md](https://next.0build.dev/docs/utilities.compact.md)
-- Full reference: [utilities.md](https://next.0build.dev/docs/utilities.md)
-- JSON: [utilities/layout.json](https://next.0build.dev/registry/utilities/layout.json)
+- Compact index: [utilities.compact.md](https://0build.dev/docs/utilities.compact.md)
+- Full reference: [utilities.md](https://0build.dev/docs/utilities.md)
+- JSON: [utilities/layout.json](https://0build.dev/registry/utilities/layout.json)
 
 ## Aspect Ratio
 

@@ -1,6 +1,6 @@
 # Slider — CSS Classes
 
-> Part of the [Slider](https://next.0build.dev/docs/components/slider.md) reference.
+> Part of the [Slider](https://0build.dev/docs/components/slider.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

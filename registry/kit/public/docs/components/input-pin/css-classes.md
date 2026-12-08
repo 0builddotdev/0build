@@ -1,6 +1,6 @@
 # PIN Input — CSS Classes
 
-> Part of the [PIN Input](https://next.0build.dev/docs/components/input-pin.md) reference.
+> Part of the [PIN Input](https://0build.dev/docs/components/input-pin.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

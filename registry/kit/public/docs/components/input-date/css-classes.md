@@ -1,6 +1,6 @@
 # Date Input — CSS Classes
 
-> Part of the [Date Input](https://next.0build.dev/docs/components/input-date.md) reference.
+> Part of the [Date Input](https://0build.dev/docs/components/input-date.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

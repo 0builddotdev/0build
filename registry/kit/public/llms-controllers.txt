@@ -293,17 +293,17 @@ Default `cls` target: `open`. Default `stl` target: `host-inner`.
 
 ## Guides
 
-- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
-- [Theming](https://next.0build.dev/docs/guides/theming.md)
-- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
-- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
-- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
-- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
-- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
-- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
-- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
-- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
-- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
+- [Introduction](https://0build.dev/docs/guides/introduction.md)
+- [Theming](https://0build.dev/docs/guides/theming.md)
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://0build.dev/docs/guides/utilities.md)
+- [Runtime](https://0build.dev/docs/guides/runtime.md)
+- [Gradients](https://0build.dev/docs/guides/gradients.md)
 
 ---
 
@@ -608,21 +608,21 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 
 ## Guides
 
-- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
-- [Theming](https://next.0build.dev/docs/guides/theming.md)
-- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
-- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
-- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
-- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
-- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
-- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
-- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
-- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
-- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
+- [Introduction](https://0build.dev/docs/guides/introduction.md)
+- [Theming](https://0build.dev/docs/guides/theming.md)
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://0build.dev/docs/guides/utilities.md)
+- [Runtime](https://0build.dev/docs/guides/runtime.md)
+- [Gradients](https://0build.dev/docs/guides/gradients.md)
 
 ## Related
 
-- [Tab](https://next.0build.dev/docs/components/tab.md)
+- [Tab](https://0build.dev/docs/components/tab.md)
 
 ---
 
@@ -880,21 +880,21 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 
 ## Guides
 
-- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
-- [Theming](https://next.0build.dev/docs/guides/theming.md)
-- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
-- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
-- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
-- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
-- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
-- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
-- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
-- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
-- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
+- [Introduction](https://0build.dev/docs/guides/introduction.md)
+- [Theming](https://0build.dev/docs/guides/theming.md)
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://0build.dev/docs/guides/utilities.md)
+- [Runtime](https://0build.dev/docs/guides/runtime.md)
+- [Gradients](https://0build.dev/docs/guides/gradients.md)
 
 ## Related
 
-- [Scrollspy](https://next.0build.dev/docs/components/scrollspy.md)
+- [Scrollspy](https://0build.dev/docs/components/scrollspy.md)
 
 ---
 
@@ -1109,21 +1109,21 @@ Default `cls` target: `default`. Default `stl` target: `host-inner`.
 
 ## Guides
 
-- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
-- [Theming](https://next.0build.dev/docs/guides/theming.md)
-- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
-- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
-- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
-- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
-- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
-- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
-- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
-- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
-- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
+- [Introduction](https://0build.dev/docs/guides/introduction.md)
+- [Theming](https://0build.dev/docs/guides/theming.md)
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://0build.dev/docs/guides/utilities.md)
+- [Runtime](https://0build.dev/docs/guides/runtime.md)
+- [Gradients](https://0build.dev/docs/guides/gradients.md)
 
 ## Related
 
-- [Sticky](https://next.0build.dev/docs/components/sticky.md)
+- [Sticky](https://0build.dev/docs/components/sticky.md)
 
 ---
 
@@ -1468,21 +1468,21 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 
 ## Guides
 
-- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
-- [Theming](https://next.0build.dev/docs/guides/theming.md)
-- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
-- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
-- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
-- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
-- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
-- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
-- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
-- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
-- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
+- [Introduction](https://0build.dev/docs/guides/introduction.md)
+- [Theming](https://0build.dev/docs/guides/theming.md)
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://0build.dev/docs/guides/utilities.md)
+- [Runtime](https://0build.dev/docs/guides/runtime.md)
+- [Gradients](https://0build.dev/docs/guides/gradients.md)
 
 ## Related
 
-- [Sortable](https://next.0build.dev/docs/components/sortable.md)
+- [Sortable](https://0build.dev/docs/components/sortable.md)
 
 ---
 
@@ -1893,22 +1893,22 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 
 ## Guides
 
-- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
-- [Theming](https://next.0build.dev/docs/guides/theming.md)
-- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
-- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
-- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
-- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
-- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
-- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
-- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
-- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
-- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
+- [Introduction](https://0build.dev/docs/guides/introduction.md)
+- [Theming](https://0build.dev/docs/guides/theming.md)
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://0build.dev/docs/guides/utilities.md)
+- [Runtime](https://0build.dev/docs/guides/runtime.md)
+- [Gradients](https://0build.dev/docs/guides/gradients.md)
 
 ## Related
 
-- [Slideshow](https://next.0build.dev/docs/components/slideshow.md)
-- [Switcher](https://next.0build.dev/docs/components/switcher.md)
+- [Slideshow](https://0build.dev/docs/components/slideshow.md)
+- [Switcher](https://0build.dev/docs/components/switcher.md)
 
 ---
 
@@ -2288,22 +2288,22 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 
 ## Guides
 
-- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
-- [Theming](https://next.0build.dev/docs/guides/theming.md)
-- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
-- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
-- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
-- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
-- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
-- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
-- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
-- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
-- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
+- [Introduction](https://0build.dev/docs/guides/introduction.md)
+- [Theming](https://0build.dev/docs/guides/theming.md)
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://0build.dev/docs/guides/utilities.md)
+- [Runtime](https://0build.dev/docs/guides/runtime.md)
+- [Gradients](https://0build.dev/docs/guides/gradients.md)
 
 ## Related
 
-- [Slider](https://next.0build.dev/docs/components/slider.md)
-- [Switcher](https://next.0build.dev/docs/components/switcher.md)
+- [Slider](https://0build.dev/docs/components/slider.md)
+- [Switcher](https://0build.dev/docs/components/switcher.md)
 
 ---
 
@@ -2537,18 +2537,18 @@ Default `cls` target: `custom`. Default `stl` target: `host-inner`.
 
 ## Guides
 
-- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
-- [Theming](https://next.0build.dev/docs/guides/theming.md)
-- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
-- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
-- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
-- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
-- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
-- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
-- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
-- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
-- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
+- [Introduction](https://0build.dev/docs/guides/introduction.md)
+- [Theming](https://0build.dev/docs/guides/theming.md)
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://0build.dev/docs/guides/utilities.md)
+- [Runtime](https://0build.dev/docs/guides/runtime.md)
+- [Gradients](https://0build.dev/docs/guides/gradients.md)
 
 ## Related
 
-- [Filter](https://next.0build.dev/docs/components/filter.md)
+- [Filter](https://0build.dev/docs/components/filter.md)

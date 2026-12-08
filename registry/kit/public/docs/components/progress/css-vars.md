@@ -1,6 +1,6 @@
 # Progress — CSS Variables
 
-> Part of the [Progress](https://next.0build.dev/docs/components/progress.md) reference.
+> Part of the [Progress](https://0build.dev/docs/components/progress.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

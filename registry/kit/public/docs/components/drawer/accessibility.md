@@ -1,6 +1,6 @@
 # Drawer — Accessibility
 
-> Part of the [Drawer](https://next.0build.dev/docs/components/drawer.md) reference.
+> Part of the [Drawer](https://0build.dev/docs/components/drawer.md) reference.
 
 | Part | Attributes | Description |
 | --- | --- | --- |

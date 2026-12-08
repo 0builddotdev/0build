@@ -1,6 +1,6 @@
 # Progress — CSS Classes
 
-> Part of the [Progress](https://next.0build.dev/docs/components/progress.md) reference.
+> Part of the [Progress](https://0build.dev/docs/components/progress.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

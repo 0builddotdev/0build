@@ -1,6 +1,6 @@
 # zRuntime — API & Events
 
-> Part of the [zRuntime](https://next.0build.dev/docs/runtime.md) reference ([compact](https://next.0build.dev/docs/runtime.compact.md)).
+> Part of the [zRuntime](https://0build.dev/docs/runtime.md) reference ([compact](https://0build.dev/docs/runtime.compact.md)).
 
 ## `window.zRuntime` API
 

@@ -1,6 +1,6 @@
 # Breadcrumb — CSS Variables
 
-> Part of the [Breadcrumb](https://next.0build.dev/docs/components/breadcrumb.md) reference.
+> Part of the [Breadcrumb](https://0build.dev/docs/components/breadcrumb.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

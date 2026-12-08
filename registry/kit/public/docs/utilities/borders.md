@@ -2,9 +2,9 @@
 
 > Border radius, width, color, style, dividers, and outline utilities.
 
-- Compact index: [utilities.compact.md](https://next.0build.dev/docs/utilities.compact.md)
-- Full reference: [utilities.md](https://next.0build.dev/docs/utilities.md)
-- JSON: [utilities/borders.json](https://next.0build.dev/registry/utilities/borders.json)
+- Compact index: [utilities.compact.md](https://0build.dev/docs/utilities.compact.md)
+- Full reference: [utilities.md](https://0build.dev/docs/utilities.md)
+- JSON: [utilities/borders.json](https://0build.dev/registry/utilities/borders.json)
 
 ## Border Color
 

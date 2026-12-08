@@ -1,6 +1,6 @@
 # Select — CSS Variables
 
-> Part of the [Select](https://next.0build.dev/docs/components/select.md) reference.
+> Part of the [Select](https://0build.dev/docs/components/select.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

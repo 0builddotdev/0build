@@ -2,9 +2,9 @@
 
 > Scaled and raw margin, padding, and child spacing utilities.
 
-- Compact index: [utilities.compact.md](https://next.0build.dev/docs/utilities.compact.md)
-- Full reference: [utilities.md](https://next.0build.dev/docs/utilities.md)
-- JSON: [utilities/spacing.json](https://next.0build.dev/registry/utilities/spacing.json)
+- Compact index: [utilities.compact.md](https://0build.dev/docs/utilities.compact.md)
+- Full reference: [utilities.md](https://0build.dev/docs/utilities.md)
+- JSON: [utilities/spacing.json](https://0build.dev/registry/utilities/spacing.json)
 
 ## Margin
 

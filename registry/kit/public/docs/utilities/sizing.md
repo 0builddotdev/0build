@@ -2,9 +2,9 @@
 
 > Width, height, square size, and min/max dimension utilities.
 
-- Compact index: [utilities.compact.md](https://next.0build.dev/docs/utilities.compact.md)
-- Full reference: [utilities.md](https://next.0build.dev/docs/utilities.md)
-- JSON: [utilities/sizing.json](https://next.0build.dev/registry/utilities/sizing.json)
+- Compact index: [utilities.compact.md](https://0build.dev/docs/utilities.compact.md)
+- Full reference: [utilities.md](https://0build.dev/docs/utilities.md)
+- JSON: [utilities/sizing.json](https://0build.dev/registry/utilities/sizing.json)
 
 ## Height
 

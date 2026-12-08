@@ -1,6 +1,6 @@
 # Tag Input — CSS Variables
 
-> Part of the [Tag Input](https://next.0build.dev/docs/components/input-tag.md) reference.
+> Part of the [Tag Input](https://0build.dev/docs/components/input-tag.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

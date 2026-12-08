@@ -1,6 +1,6 @@
 # Button — CSS Classes
 
-> Part of the [Button](https://next.0build.dev/docs/components/button.md) reference.
+> Part of the [Button](https://0build.dev/docs/components/button.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

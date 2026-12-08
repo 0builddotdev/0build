@@ -101,8 +101,8 @@ Add zebra-striping to a list using the `.z-list-striped` class.
 
 ## Reference inventories
 
-- [CSS Variables (19)](https://next.0build.dev/docs/components/list/css-vars.md)
-- [CSS Classes (11)](https://next.0build.dev/docs/components/list/css-classes.md)
+- [CSS Variables (19)](https://0build.dev/docs/components/list/css-vars.md)
+- [CSS Classes (11)](https://0build.dev/docs/components/list/css-classes.md)
 
 ## Notes
 
@@ -110,14 +110,14 @@ Add zebra-striping to a list using the `.z-list-striped` class.
 
 ## Guides
 
-- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
-- [Theming](https://next.0build.dev/docs/guides/theming.md)
-- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
-- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
-- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
-- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
-- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
-- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
-- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
-- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
-- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
+- [Introduction](https://0build.dev/docs/guides/introduction.md)
+- [Theming](https://0build.dev/docs/guides/theming.md)
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://0build.dev/docs/guides/utilities.md)
+- [Runtime](https://0build.dev/docs/guides/runtime.md)
+- [Gradients](https://0build.dev/docs/guides/gradients.md)

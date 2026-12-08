@@ -1,6 +1,6 @@
 # Calendar — Accessibility
 
-> Part of the [Calendar](https://next.0build.dev/docs/components/calendar.md) reference.
+> Part of the [Calendar](https://0build.dev/docs/components/calendar.md) reference.
 
 | Part | Attributes | Description |
 | --- | --- | --- |

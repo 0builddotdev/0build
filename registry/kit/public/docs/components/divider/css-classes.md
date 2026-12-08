@@ -1,6 +1,6 @@
 # Divider — CSS Classes
 
-> Part of the [Divider](https://next.0build.dev/docs/components/divider.md) reference.
+> Part of the [Divider](https://0build.dev/docs/components/divider.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

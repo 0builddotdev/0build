@@ -1,6 +1,6 @@
 # Utilities Reference
 
-> Complete reference across 15 categories. For smaller AI context windows, start with [utilities.compact.md](https://next.0build.dev/docs/utilities.compact.md).
+> Complete reference across 15 categories. For smaller AI context windows, start with [utilities.compact.md](https://0build.dev/docs/utilities.compact.md).
 
 # Layout
 

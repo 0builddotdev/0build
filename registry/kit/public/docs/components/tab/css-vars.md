@@ -1,6 +1,6 @@
 # Tab — CSS Variables
 
-> Part of the [Tab](https://next.0build.dev/docs/components/tab.md) reference.
+> Part of the [Tab](https://0build.dev/docs/components/tab.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

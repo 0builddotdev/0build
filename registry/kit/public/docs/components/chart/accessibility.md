@@ -1,6 +1,6 @@
 # Chart — Accessibility
 
-> Part of the [Chart](https://next.0build.dev/docs/components/chart.md) reference.
+> Part of the [Chart](https://0build.dev/docs/components/chart.md) reference.
 
 | Part | Attributes | Description |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Label — CSS Variables
 
-> Part of the [Label](https://next.0build.dev/docs/components/label.md) reference.
+> Part of the [Label](https://0build.dev/docs/components/label.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

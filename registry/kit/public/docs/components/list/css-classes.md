@@ -1,6 +1,6 @@
 # List — CSS Classes
 
-> Part of the [List](https://next.0build.dev/docs/components/list.md) reference.
+> Part of the [List](https://0build.dev/docs/components/list.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

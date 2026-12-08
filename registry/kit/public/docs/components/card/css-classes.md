@@ -1,6 +1,6 @@
 # Card — CSS Classes
 
-> Part of the [Card](https://next.0build.dev/docs/components/card.md) reference.
+> Part of the [Card](https://0build.dev/docs/components/card.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Slideshow — CSS Classes
 
-> Part of the [Slideshow](https://next.0build.dev/docs/components/slideshow.md) reference.
+> Part of the [Slideshow](https://0build.dev/docs/components/slideshow.md) reference.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |

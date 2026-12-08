@@ -553,19 +553,19 @@ Default `cls` target: `overlay`. Default `stl` target: `overlay`.
 
 ## Guides
 
-- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
-- [Theming](https://next.0build.dev/docs/guides/theming.md)
-- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
-- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
-- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
-- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
-- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
-- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
-- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
-- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
-- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
+- [Introduction](https://0build.dev/docs/guides/introduction.md)
+- [Theming](https://0build.dev/docs/guides/theming.md)
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://0build.dev/docs/guides/utilities.md)
+- [Runtime](https://0build.dev/docs/guides/runtime.md)
+- [Gradients](https://0build.dev/docs/guides/gradients.md)
 
 ## Related
 
-- [Dialog](https://next.0build.dev/docs/components/dialog.md)
-- [Slider](https://next.0build.dev/docs/components/slider.md)
+- [Dialog](https://0build.dev/docs/components/dialog.md)
+- [Slider](https://0build.dev/docs/components/slider.md)

@@ -1,6 +1,6 @@
 # Nav — CSS Variables
 
-> Part of the [Nav](https://next.0build.dev/docs/components/nav.md) reference.
+> Part of the [Nav](https://0build.dev/docs/components/nav.md) reference.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |

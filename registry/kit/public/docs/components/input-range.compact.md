@@ -160,9 +160,9 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Reference inventories
 
-- [CSS Variables (14)](https://next.0build.dev/docs/components/input-range/css-vars.md)
-- [CSS Classes (7)](https://next.0build.dev/docs/components/input-range/css-classes.md)
-- [Accessibility (5 ARIA parts)](https://next.0build.dev/docs/components/input-range/accessibility.md)
+- [CSS Variables (14)](https://0build.dev/docs/components/input-range/css-vars.md)
+- [CSS Classes (7)](https://0build.dev/docs/components/input-range/css-classes.md)
+- [Accessibility (5 ARIA parts)](https://0build.dev/docs/components/input-range/accessibility.md)
 
 ## i18n Keys
 
@@ -272,19 +272,19 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Guides
 
-- [Introduction](https://next.0build.dev/docs/guides/introduction.md)
-- [Theming](https://next.0build.dev/docs/guides/theming.md)
-- [Styling with cls and stl](https://next.0build.dev/docs/guides/styling.md)
-- [Translating Components](https://next.0build.dev/docs/guides/i18n.md)
-- [Icon Resolution](https://next.0build.dev/docs/guides/icons.md)
-- [The data-source Convention](https://next.0build.dev/docs/guides/data-source.md)
-- [Openers & Triggers](https://next.0build.dev/docs/guides/triggers.md)
-- [Dialog Behavior](https://next.0build.dev/docs/guides/dialogs.md)
-- [Utilities](https://next.0build.dev/docs/guides/utilities.md)
-- [Runtime](https://next.0build.dev/docs/guides/runtime.md)
-- [Gradients](https://next.0build.dev/docs/guides/gradients.md)
+- [Introduction](https://0build.dev/docs/guides/introduction.md)
+- [Theming](https://0build.dev/docs/guides/theming.md)
+- [Styling with cls and stl](https://0build.dev/docs/guides/styling.md)
+- [Translating Components](https://0build.dev/docs/guides/i18n.md)
+- [Icon Resolution](https://0build.dev/docs/guides/icons.md)
+- [The data-source Convention](https://0build.dev/docs/guides/data-source.md)
+- [Openers & Triggers](https://0build.dev/docs/guides/triggers.md)
+- [Dialog Behavior](https://0build.dev/docs/guides/dialogs.md)
+- [Utilities](https://0build.dev/docs/guides/utilities.md)
+- [Runtime](https://0build.dev/docs/guides/runtime.md)
+- [Gradients](https://0build.dev/docs/guides/gradients.md)
 
 ## Related
 
-- [PIN Input](https://next.0build.dev/docs/components/input-pin.md)
-- [Time Input](https://next.0build.dev/docs/components/input-time.md)
+- [PIN Input](https://0build.dev/docs/components/input-pin.md)
+- [Time Input](https://0build.dev/docs/components/input-time.md)
