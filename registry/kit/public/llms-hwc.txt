@@ -4866,7 +4866,31 @@ To prepopulate the Input Date component with an existing value, simply pass the 
 
 ### Customize display format
 
-To customize the display format, you can use the following parsing tokens and pass them to the `display-format` attribute.
+Pass a format string built from these tokens to the `display-format` attribute (default `MMMM DD, YYYY`). Only the displayed text changes; the submitted value stays ISO. Month and weekday names follow `lang`.
+
+| Token | Output | Example |
+| --- | --- | --- |
+| `YYYY` | 4-digit year | 2026 |
+| `YY` | 2-digit year | 26 |
+| `MMMM` | Month name | December |
+| `MMM` | Short month name | Dec |
+| `MM` | Month, zero-padded | 01–12 |
+| `M` | Month | 1–12 |
+| `dddd` | Weekday name | Friday |
+| `ddd` | Short weekday name | Fri |
+| `Do` | Day with ordinal suffix (English `lang` only) | 1st, 22nd |
+| `DD` | Day, zero-padded | 01–31 |
+| `D` | Day | 1–31 |
+| `HH` | Hour, 24h, zero-padded | 00–23 |
+| `H` | Hour, 24h | 0–23 |
+| `hh` | Hour, 12h, zero-padded | 01–12 |
+| `h` | Hour, 12h | 1–12 |
+| `mm` | Minutes, zero-padded | 00–59 |
+| `m` | Minutes | 0–59 |
+| `A` | AM/PM | PM |
+| `a` | am/pm | pm |
+
+Any other character is printed as-is. There is no escape syntax, so literal text containing a token letter (for example the `a` in `at`) is replaced. With `with-time`, the time (`h:mm A` or `HH:mm`, depending on `clock`) is appended automatically, so `display-format` only needs the date part.
 
 ```html
 <z-input-date cls="z-input-fake justify-between" display-format="YYYY/MM/DD"></z-input-date>

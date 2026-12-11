@@ -862,7 +862,7 @@
     {
       "blocks": [
         {
-          "md": "To customize the display format, you can use the following parsing tokens and pass them to the `display-format` attribute.",
+          "md": "Pass a format string built from these tokens to the `display-format` attribute (default `MMMM DD, YYYY`). Only the displayed text changes; the submitted value stays ISO. Month and weekday names follow `lang`.\n\n| Token | Output | Example |\n| --- | --- | --- |\n| `YYYY` | 4-digit year | 2026 |\n| `YY` | 2-digit year | 26 |\n| `MMMM` | Month name | December |\n| `MMM` | Short month name | Dec |\n| `MM` | Month, zero-padded | 01–12 |\n| `M` | Month | 1–12 |\n| `dddd` | Weekday name | Friday |\n| `ddd` | Short weekday name | Fri |\n| `Do` | Day with ordinal suffix (English `lang` only) | 1st, 22nd |\n| `DD` | Day, zero-padded | 01–31 |\n| `D` | Day | 1–31 |\n| `HH` | Hour, 24h, zero-padded | 00–23 |\n| `H` | Hour, 24h | 0–23 |\n| `hh` | Hour, 12h, zero-padded | 01–12 |\n| `h` | Hour, 12h | 1–12 |\n| `mm` | Minutes, zero-padded | 00–59 |\n| `m` | Minutes | 0–59 |\n| `A` | AM/PM | PM |\n| `a` | am/pm | pm |\n\nAny other character is printed as-is. There is no escape syntax, so literal text containing a token letter (for example the `a` in `at`) is replaced. With `with-time`, the time (`h:mm A` or `HH:mm`, depending on `clock`) is appended automatically, so `display-format` only needs the date part.",
           "type": "text"
         },
         {
@@ -871,7 +871,7 @@
           "type": "code"
         }
       ],
-      "description": "To customize the display format, you can use the following parsing tokens and pass them to the display-format attribute.",
+      "description": "Pass a format string built from these tokens to the display-format attribute. The submitted value stays ISO.",
       "id": "04-customize-display-format",
       "order": 4,
       "title": "Customize display format"

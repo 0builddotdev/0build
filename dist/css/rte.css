@@ -8,14 +8,31 @@
     color: var(--z-muted-f);
   }
 
-  /* Editor */
-  .ProseMirror {
+  /* RTE Container: all tokens live here so they can be set on .z-rte */
+  .z-rte {
     /* Base Variables */
+    --z-rte-radius: var(--z-form-input-radius);
     --z-rte-editor-border-color: var(--z-input);
     --z-rte-editor-border-color-o: var(--z-input-o);
     --z-rte-editor-color: var(--z-bg-f);
     --z-rte-editor-color-o: 100%;
+    --z-rte-focus-ring-color: var(--z-focus);
+    --z-rte-focus-ring-color-o: 100%;
+    --z-rte-header-border-color: var(--z-border);
+    --z-rte-header-border-color-o: var(--z-border-o);
+    --z-rte-footer-border-color: var(--z-border);
+    --z-rte-footer-border-color-o: var(--z-border-o);
 
+    box-shadow: var(--z-global-shadow);
+    border-radius: var(--z-rte-radius);
+  }
+
+  .z-rte.z-form-danger {
+    --z-rte-focus-ring-color: var(--z-danger);
+  }
+
+  /* Editor */
+  .ProseMirror {
     /* Computed values */
     --z-rte-editor-border-color-computed: color-mix(
       in srgb,
@@ -36,6 +53,12 @@
     color: var(--z-rte-editor-color-computed);
   }
 
+  /* No toolbar: the editor is the top edge */
+  .z-rte-body:first-child .ProseMirror {
+    border-top-left-radius: var(--z-rte-radius);
+    border-top-right-radius: var(--z-rte-radius);
+  }
+
   .ProseMirror p:first-child {
     margin-top: 0px;
   }
@@ -46,10 +69,6 @@
 
   /* Focus State - Using outline instead of box-shadow */
   .ProseMirror-focused {
-    /* Base Variables */
-    --z-rte-focus-ring-color: var(--z-focus);
-    --z-rte-focus-ring-color-o: 100%;
-
     /* Computed value */
     --z-rte-focus-ring-color-computed: color-mix(
       in srgb,
@@ -63,16 +82,6 @@
     outline-offset: 0px;
   }
 
-  .z-rte.z-form-danger .ProseMirror-focused {
-    --z-rte-focus-ring-color: var(--z-danger);
-  }
-
-  /* RTE Container */
-  .z-rte {
-    box-shadow: var(--z-global-shadow);
-    border-radius: var(--z-radius);
-  }
-
   /* Disabled State */
   .z-rte[data-disabled] .z-rte-body,
   .z-rte[data-disabled] .z-rte-footer {
@@ -82,10 +91,6 @@
 
   /* Header */
   .z-rte-header {
-    /* Base Variables */
-    --z-rte-header-border-color: var(--z-border);
-    --z-rte-header-border-color-o: var(--z-border-o);
-
     /* Computed value */
     --z-rte-header-border-color-computed: color-mix(
       in srgb,
@@ -93,8 +98,8 @@
       transparent
     );
 
-    border-top-left-radius: var(--z-radius);
-    border-top-right-radius: var(--z-radius);
+    border-top-left-radius: var(--z-rte-radius);
+    border-top-right-radius: var(--z-rte-radius);
     display: flex;
     flex-wrap: nowrap;
     overflow: hidden;
@@ -120,10 +125,6 @@
 
   /* Footer */
   .z-rte-footer {
-    /* Base Variables */
-    --z-rte-footer-border-color: var(--z-border);
-    --z-rte-footer-border-color-o: var(--z-border-o);
-
     /* Computed value */
     --z-rte-footer-border-color-computed: color-mix(
       in srgb,
@@ -131,8 +132,8 @@
       transparent
     );
 
-    border-bottom-right-radius: var(--z-radius);
-    border-bottom-left-radius: var(--z-radius);
+    border-bottom-right-radius: var(--z-rte-radius);
+    border-bottom-left-radius: var(--z-rte-radius);
     border-width: 1px;
     border-top-width: 0px;
     border-color: var(--z-rte-footer-border-color-computed);
