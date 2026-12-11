@@ -112,6 +112,31 @@
     },
     {
       "affects": [
+        "height",
+        "min-width"
+      ],
+      "default": "1.25rem",
+      "description": "",
+      "file": "src/css/kit-components/badge.css",
+      "kind": "base",
+      "name": "--z-badge-height",
+      "scope": ".z-badge",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "padding"
+      ],
+      "default": "0 0.375rem",
+      "description": "",
+      "file": "src/css/kit-components/badge.css",
+      "kind": "base",
+      "name": "--z-badge-padding",
+      "scope": ".z-badge",
+      "syntax": ""
+    },
+    {
+      "affects": [
         "box-shadow"
       ],
       "default": "var(--z-global-shadow)",

@@ -63,7 +63,8 @@
       "--z-input-tag-input-padding": "Padding of the inner text input.",
       "--z-input-tag-input-min-height": "Minimum height of the inner text input.",
       "--z-input-tag-input-color": "Text base color of the inner input, mixed with transparency using `--z-input-tag-input-color-o`.",
-      "--z-input-tag-input-color-o": "Text opacity percentage used in the input color mix."
+      "--z-input-tag-input-color-o": "Text opacity percentage used in the input color mix.",
+      "--z-input-tag-bg": "Background of the tag field; defaults to `--z-form-input-bg`."
     },
     "aria": {
       "wrapper": "Tag field wrapper; no ARIA attributes.",

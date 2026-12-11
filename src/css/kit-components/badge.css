@@ -6,6 +6,8 @@
     --z-badge-color-o: 100%;
     --z-badge-border: var(--z-border);
     --z-badge-border-o: var(--z-border-o);
+    --z-badge-height: 1.25rem;
+    --z-badge-padding: 0 0.375rem;
 
     --z-badge-bg-computed: color-mix(
       in srgb,
@@ -26,9 +28,9 @@
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    height: 1.25rem;
-    min-width: 1.25rem;
-    padding: 0 0.375rem;
+    height: var(--z-badge-height);
+    min-width: var(--z-badge-height);
+    padding: var(--z-badge-padding);
     font-size: var(--z-global-font-size-small);
     line-height: var(--z-global-line-height-small);
     font-weight: 600;

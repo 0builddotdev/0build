@@ -9,6 +9,14 @@
     --z-nav-sub-item-padding: 0.25rem 0.5rem;
     --z-nav-sub-item-margin: 0;
     --z-nav-sub-border-w: 1px;
+    --z-nav-item-gap: 0.5rem;
+
+    /* Header (overridden by .z-dropdown-nav) */
+    --z-nav-header-padding: var(--z-nav-item-padding);
+    --z-nav-header-margin: var(--z-nav-item-margin);
+    --z-nav-header-font-size: 1em;
+    --z-nav-header-font-weight: 600;
+    --z-nav-header-color: currentColor;
 
     /* --------------------------------------------------------- */
     /* COLOR UPDATES:                                            */
@@ -81,10 +89,9 @@
      ============================================ */
   /* Nav Header */
   .z-nav-header {
-    --z-nav-header-margin: var(--z-nav-item-margin);
-    --z-nav-header-padding: var(--z-nav-item-padding);
-
-    font-weight: 600;
+    font-size: var(--z-nav-header-font-size);
+    font-weight: var(--z-nav-header-font-weight);
+    color: var(--z-nav-header-color);
     margin: var(--z-nav-header-margin);
     padding: var(--z-nav-header-padding);
   }
@@ -193,6 +200,7 @@
   .z-nav li > a {
     display: flex;
     align-items: center;
+    gap: var(--z-nav-item-gap);
   }
 
   /* Nav Top Level Items */

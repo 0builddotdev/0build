@@ -231,6 +231,8 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Reference inventories
 
+- [CSS Variables (12)](https://0build.dev/docs/components/rte/css-vars.md)
+- [CSS Classes (6)](https://0build.dev/docs/components/rte/css-classes.md)
 - [Accessibility (7 ARIA parts)](https://0build.dev/docs/components/rte/accessibility.md)
 
 ## i18n Keys
@@ -354,7 +356,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Notes
 
-- TipTap is an optional dependency loaded by the editor pack; there is no kit CSS layer — style via the parts.
+- TipTap is an optional dependency loaded by the editor pack. Load `rte.css` alongside it; theme with the `--z-rte-*` tokens on `.z-rte`.
 - Toolbar buttons carry `data-tooltip`, so the shared tooltip singleton shows their labels on hover/focus.
 - Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`). It reserves the toolbar (wrapping like the default toolbar at narrow widths; one row for a custom `toolbar`, none for `toolbar="none"`), a one-line editor and the footer. Initial content lives in an inert `<template>`, so longer content still grows the editor on mount; reserve extra height on a wrapper if that matters.
 

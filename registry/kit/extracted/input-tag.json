@@ -543,6 +543,18 @@
   "cssVars": [
     {
       "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-form-input-bg)",
+      "description": "",
+      "file": "src/css/kit-components/input-tag.css",
+      "kind": "base",
+      "name": "--z-input-tag-bg",
+      "scope": ".z-input-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
         "border-color"
       ],
       "default": "var(--z-input)",

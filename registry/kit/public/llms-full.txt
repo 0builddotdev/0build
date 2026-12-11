@@ -1975,6 +1975,8 @@ You can use CSS variables to customize this component in any way you prefer.
 | `--z-badge-border-o` | `var(--z-border-o)` | `.z-badge` | `border-color` | Opacity applied to the border color. |
 | `--z-badge-color` | `var(--z-bg-f)` | `.z-badge` | `color` | Text color. |
 | `--z-badge-color-o` | `100%` | `.z-badge` | `color` | Opacity applied to the text color. |
+| `--z-badge-height` | `1.25rem` | `.z-badge` | `height`, `min-width` | Height (and minimum width) of the badge. |
+| `--z-badge-padding` | `0 0.375rem` | `.z-badge` | `padding` | Inner padding of the badge. |
 | `--z-badge-shadow` | `var(--z-global-shadow)` | `.z-badge` | `box-shadow` | Box shadow; falls back to the global shadow. |
 
 ## CSS Classes
@@ -5003,7 +5005,7 @@ A disabled switch dims the whole row, label and description included.
 | `--z-form-focus-ring-color` | `var(--z-focus)` | `.z-input:focus, .z-select:focus, .z-textarea:focus, .z-input-fake:focus` | `outline`, `outline-color` | Focus ring color for inputs, selects, textareas, and fake inputs. |
 | `--z-form-focus-ring-color-o` | `100%` | `.z-input:focus, .z-select:focus, .z-textarea:focus, .z-input-fake:focus` | `outline`, `outline-color` | Opacity applied to the focus ring color. |
 | `--z-form-icon-width` | `2.5rem` | `.z-form-icon, .z-input` | `padding-left`, `padding-right`, `width` | Width reserved for a leading or trailing form icon; the input pads itself by this amount. |
-| `--z-form-input-bg` | `transparent` | `.z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card` | `background-color` | Background color of inputs, selects, textareas, fake inputs, and radio cards. |
+| `--z-form-input-bg` | `` | `.z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card` | `background-color` | Background color of inputs, selects, textareas, fake inputs, and radio cards. |
 | `--z-form-input-border-color` | `var(--z-input)` | `.z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card` | `border-color` | Border color of the shared input base. |
 | `--z-form-input-border-color-o` | `var(--z-input-o)` | `.z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card` | `border-color` | Opacity applied to the input border color. |
 | `--z-form-input-color` | `var(--z-bg-f)` | `.z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card` | `color` | Text color of the shared input base. |
@@ -10244,6 +10246,7 @@ Default `cls` target: `wrapper`. Default `stl` target: `wrapper`.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |
+| `--z-input-tag-bg` | `var(--z-form-input-bg)` | `.z-input-tag` | `background-color` | Background of the tag field; defaults to `--z-form-input-bg`. |
 | `--z-input-tag-border-color` | `var(--z-input)` | `.z-input-tag` | `border-color` | Border base color, mixed with transparency using `--z-input-tag-border-color-o`. |
 | `--z-input-tag-border-color-o` | `var(--z-input-o)` | `.z-input-tag` | `border-color` | Border opacity percentage used in the border color mix. |
 | `--z-input-tag-border-width` | `1px` | `.z-input-tag` | `border-width` | Border width of the tag field. |
@@ -10557,6 +10560,7 @@ Default `cls` target: `wrapper`. Default `stl` target: `wrapper`.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |
+| `--z-input-pin-bg` | `var(--z-form-input-bg)` | `.z-input-pin` | `background-color` | Background of each field; defaults to `--z-form-input-bg`. |
 | `--z-input-pin-focus-ring-color` | `var(--z-focus)` | `.z-input-pin` | `outline-color` | Focus ring base color, mixed with transparency using `--z-input-pin-focus-ring-color-o`. |
 | `--z-input-pin-focus-ring-color-o` | `100%` | `.z-input-pin` | `outline-color` | Focus ring opacity percentage used in the mix. |
 | `--z-input-pin-input-border-color` | `var(--z-input)` | `.z-input-pin input` | `border-color` | Field border base color, mixed with transparency using `--z-input-pin-input-border-color-o`. |
@@ -12141,6 +12145,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 | `--z-kv-column-gap` | `0.75rem` | `.z-kv` | `gap` | Horizontal gap between columns. |
 | `--z-kv-field-actions-gap` | `0.25rem` | `.z-kv-field` | `column-gap` | Gap between inline field actions. |
 | `--z-kv-field-actions-padding` | `0.25rem` | `.z-kv-field` | `padding-inline-end` | End padding of the inline field actions. |
+| `--z-kv-field-bg` | `var(--z-form-input-bg)` | `.z-kv-field` | `background-color` | Background of value fields; defaults to `--z-form-input-bg`. |
 | `--z-kv-field-border-color` | `var(--z-input)` | `.z-kv-field` | `border-color` | Value field border base color. |
 | `--z-kv-field-border-color-o` | `var(--z-input-o)` | `.z-kv-field` | `border-color` | Value field border opacity. |
 | `--z-kv-field-focus-ring-color` | `var(--z-focus)` | `.z-kv-field` | `outline-color` | Value field focus ring base color (switches to danger when the inner field has `z-form-danger`). |
@@ -13399,6 +13404,23 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 | `toolbar` | `z-rte-toolbar` | ✓ | ✓ | The toolbar (default `z-rte-toolbar`). |
 | `toolbar-group` | `z-rte-toolbar-group` | ✓ | ✓ | One toolbar button group (default `z-rte-toolbar-group`). |
 
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-rte-bg` | `var(--z-form-input-bg)` | `.z-rte` | `background-color` | Background of the editor; defaults to `--z-form-input-bg`. |
+| `--z-rte-editor-border-color` | `var(--z-input)` | `.z-rte` | — | Editable region border base color, mixed with transparency using `--z-rte-editor-border-color-o`. |
+| `--z-rte-editor-border-color-o` | `var(--z-input-o)` | `.z-rte` | — | Editable region border opacity percentage used in the mix. |
+| `--z-rte-editor-color` | `var(--z-bg-f)` | `.z-rte` | — | Editable region text base color, mixed with transparency using `--z-rte-editor-color-o`. |
+| `--z-rte-editor-color-o` | `100%` | `.z-rte` | — | Editable region text opacity percentage used in the mix. |
+| `--z-rte-focus-ring-color` | `var(--z-focus)` | `.z-rte` | — | Focus ring base color, mixed with transparency using `--z-rte-focus-ring-color-o`. |
+| `--z-rte-focus-ring-color-o` | `100%` | `.z-rte` | — | Focus ring opacity percentage used in the mix. |
+| `--z-rte-footer-border-color` | `var(--z-border)` | `.z-rte` | `border-color` | Footer border base color, mixed with transparency using `--z-rte-footer-border-color-o`. |
+| `--z-rte-footer-border-color-o` | `var(--z-border-o)` | `.z-rte` | `border-color` | Footer border opacity percentage used in the mix. |
+| `--z-rte-header-border-color` | `var(--z-border)` | `.z-rte` | `border-color` | Header border base color, mixed with transparency using `--z-rte-header-border-color-o`. |
+| `--z-rte-header-border-color-o` | `var(--z-border-o)` | `.z-rte` | `border-color` | Header border opacity percentage used in the mix. |
+| `--z-rte-radius` | `var(--z-form-input-radius)` | `.z-rte` | `border-bottom-left-radius`, `border-bottom-right-radius`, `border-radius`, `border-top-left-radius`, `border-top-right-radius` | Corner radius of the editor; defaults to `--z-form-input-radius`. |
+
 ## i18n Keys
 
 | Key | Default | Description |
@@ -13512,6 +13534,17 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
   | `data-fn` | ✓ | `value` | Marks the template as the initial value (value: `value`). |
   | `data-reactive` | — | `boolean` | Re-reads the initial content when the template mutates. |
 
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-rte` | `root` | `z-rte` | Editor root; carries all `--z-rte-*` tokens. |
+| `.z-rte-body` | `state` | `.z-rte` | Wrapper around the editable region. |
+| `.z-rte-footer` | `state` | `.z-rte` | Footer with the word counter. |
+| `.z-rte-header` | `state` | `.z-rte` | Header region holding the toolbar. |
+| `.z-rte-toolbar` | `state` | `.z-rte` | Toolbar row. |
+| `.z-rte-toolbar-group` | `state` | `.z-rte` | One group of toolbar buttons. |
+
 ## Keyboard
 
 | Keys | Action | When |
@@ -13536,7 +13569,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Notes
 
-- TipTap is an optional dependency loaded by the editor pack; there is no kit CSS layer — style via the parts.
+- TipTap is an optional dependency loaded by the editor pack. Load `rte.css` alongside it; theme with the `--z-rte-*` tokens on `.z-rte`.
 - Toolbar buttons carry `data-tooltip`, so the shared tooltip singleton shows their labels on hover/focus.
 - Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`). It reserves the toolbar (wrapping like the default toolbar at narrow widths; one row for a custom `toolbar`, none for `toolbar="none"`), a one-line editor and the footer. Initial content lives in an inert `<template>`, so longer content still grows the editor on mount; reserve extra height on a wrapper if that matters.
 
@@ -14585,7 +14618,7 @@ Place a `.z-nav` inside a `<z-drawer>` panel with no extra drawer-specific nav m
 | `--z-dropdown-nav-divider-margin` | `0` | `.z-dropdown-nav` | — | Margin of dropdown dividers. |
 | `--z-dropdown-nav-header-margin` | `0.25rem` | `.z-dropdown-nav` | `margin` | Margin of dropdown section headers. |
 | `--z-dropdown-nav-header-padding` | `0.375rem 0.25rem` | `.z-dropdown-nav` | `padding` | Padding of dropdown section headers. |
-| `--z-dropdown-nav-header-weight` | `600` | `.z-dropdown-nav` | — | Font weight of dropdown section headers. |
+| `--z-dropdown-nav-header-weight` | `600` | `.z-dropdown-nav` | `font-weight` | Font weight of dropdown section headers. |
 | `--z-dropdown-nav-item-hover-bg` | `var(--z-accent)` | `.z-dropdown-nav` | `background-color` | Dropdown hover background base color, mixed with transparency using `--z-dropdown-nav-item-hover-bg-o`. |
 | `--z-dropdown-nav-item-hover-bg-o` | `var(--z-accent-o)` | `.z-dropdown-nav` | `background-color` | Dropdown hover background opacity percentage used in the mix. |
 | `--z-dropdown-nav-item-hover-color` | `var(--z-accent-f)` | `.z-dropdown-nav` | `color` | Dropdown hover text base color, mixed with transparency using `--z-dropdown-nav-item-hover-color-o`. |
@@ -14594,8 +14627,11 @@ Place a `.z-nav` inside a `<z-drawer>` panel with no extra drawer-specific nav m
 | `--z-dropdown-nav-item-padding` | `0.375rem 0.25rem` | `.z-dropdown-nav` | `padding` | Padding of dropdown nav item links. |
 | `--z-nav-divider-color` | `var(--z-border)` | `.z-nav-divider` | `border-color` | Divider base color, mixed with transparency using `--z-nav-divider-color-o`. |
 | `--z-nav-divider-color-o` | `var(--z-border-o)` | `.z-nav-divider` | `border-color` | Divider opacity percentage used in the mix. |
-| `--z-nav-header-margin` | `var(--z-nav-item-margin)` | `.z-nav-header` | `margin` | Margin of section headers. |
-| `--z-nav-header-padding` | `var(--z-nav-item-padding)` | `.z-nav-header` | `padding` | Padding of section headers. |
+| `--z-nav-header-color` | `currentColor` | `.z-nav` | `color` | Text color of `.z-nav-header` (default `currentColor`). |
+| `--z-nav-header-font-size` | `1em` | `.z-nav` | `font-size` | Font size of `.z-nav-header` (default `1em`). |
+| `--z-nav-header-font-weight` | `600` | `.z-nav` | `font-weight` | Font weight of `.z-nav-header`. |
+| `--z-nav-header-margin` | `var(--z-nav-item-margin)` | `.z-nav` | `margin` | Margin of section headers. |
+| `--z-nav-header-padding` | `var(--z-nav-item-padding)` | `.z-nav` | `padding` | Padding of section headers. |
 | `--z-nav-item-active-bg` | `var(--z-primary)` | `.z-nav-alt` | `background-color` | Active background base color, mixed with transparency using `--z-nav-item-active-bg-o`. |
 | `--z-nav-item-active-bg-o` | `100%` | `.z-nav-alt` | `background-color` | Active background opacity percentage used in the mix. |
 | `--z-nav-item-active-color` | `var(--z-primary-f)` | `.z-nav-alt` | `color` | Active text base color, mixed with transparency using `--z-nav-item-active-color-o`. |
@@ -14606,6 +14642,7 @@ Place a `.z-nav` inside a `<z-drawer>` panel with no extra drawer-specific nav m
 | `--z-nav-item-color` | `var(--z-muted-f)` | `.z-nav` | `color` | Item text base color, mixed with transparency using `--z-nav-item-color-o`. |
 | `--z-nav-item-color-o` | `100%` | `.z-nav` | `color` | Item text opacity percentage used in the mix. |
 | `--z-nav-item-font-weight` | `500` | `.z-nav-default > li.z-active` | — | Font weight of nav item links. |
+| `--z-nav-item-gap` | `0.5rem` | `.z-nav` | `gap` | Gap between an item's icon and label. |
 | `--z-nav-item-hover-bg` | `var(--z-accent)` | `.z-nav-alt` | `background-color` | Hover background base color, mixed with transparency using `--z-nav-item-hover-bg-o`. |
 | `--z-nav-item-hover-bg-o` | `4%` | `.z-nav-alt` | `background-color` | Hover background opacity percentage used in the mix. |
 | `--z-nav-item-hover-color` | `var(--z-bg-f)` | `.z-nav` | `color` | Hover text base color, mixed with transparency using `--z-nav-item-hover-color-o`. |
@@ -15864,6 +15901,9 @@ Combine `.z-tag` with a semantic color modifier to distinguish categories or sta
 | --- | --- | --- | --- | --- |
 | `--z-tag-bg` | `transparent` | `.z-tag` | `background-color` | Background base color, mixed with transparency using `--z-tag-bg-o`. |
 | `--z-tag-bg-o` | `0%` | `.z-tag` | `background-color` | Background opacity percentage used in the mix. |
+| `--z-tag-border-color` | `var(--z-border)` | `.z-tag` | `border` | Border base color, mixed with transparency using `--z-tag-border-color-o`. |
+| `--z-tag-border-color-o` | `var(--z-border-o)` | `.z-tag` | `border` | Border opacity percentage used in the mix. |
+| `--z-tag-border-width` | `0px` | `.z-tag` | `border` | Border width; `0px` by default, set it to draw a ring. |
 | `--z-tag-color` | `var(--z-bg-f)` | `.z-tag` | `color` | Text base color, mixed with transparency using `--z-tag-color-o`. |
 | `--z-tag-color-o` | `100%` | `.z-tag` | `color` | Text opacity percentage used in the mix. |
 | `--z-tag-font-size` | `var(--z-global-font-size-small)` | `.z-tag` | `font-size` | Font size of the tag text. |
@@ -15979,6 +16019,8 @@ The same rule applies when extending built-in components. Place your custom vari
 <!-- Utilities still win when you need a one-off tweak -->
 <div class="z-badge ui-badge-brand px" style="--px: 3">Beta</div>
 ```
+
+Always target the component element, either with a variant class on it or with a scoped selector such as `.ui-page .z-badge { … }`. Component tokens are declared on the component's own selector, so setting `--z-badge-bg` on `.ui-page` alone has no effect. A variant class has the same layer and specificity as the component, so load your stylesheet after `kit.css`.
 
 Use unlayered styles—the highest level of the cascade—only as a last resort when customizing third-party libraries whose CSS you do not control, such as ApexCharts.
 

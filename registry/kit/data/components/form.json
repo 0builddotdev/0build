@@ -315,10 +315,10 @@
       "affects": [
         "background-color"
       ],
-      "default": "transparent",
+      "default": "",
       "description": "Background color of inputs, selects, textareas, fake inputs, and radio cards.",
       "file": "src/css/kit-components/form.css",
-      "kind": "base",
+      "kind": "hook",
       "name": "--z-form-input-bg",
       "scope": ".z-input, .z-select, .z-textarea, .z-input-fake, .z-radio-card",
       "syntax": "<color>"

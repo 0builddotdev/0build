@@ -5,6 +5,7 @@
   .z-input-tag {
     /* Base Variables */
     --z-input-tag-min-height: 2.5rem;
+    --z-input-tag-bg: var(--z-form-input-bg);
     --z-input-tag-padding: 0.5rem;
     --z-input-tag-gap: 0.25rem;
     --z-input-tag-shadow: var(--z-form-input-shadow);
@@ -27,7 +28,7 @@
       transparent
     );
 
-    background-color: transparent;
+    background-color: var(--z-input-tag-bg);
     display: flex;
     min-height: var(--z-input-tag-min-height);
     padding: var(--z-input-tag-padding);

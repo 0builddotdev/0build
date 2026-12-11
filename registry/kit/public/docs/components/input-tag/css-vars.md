@@ -4,6 +4,7 @@
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |
+| `--z-input-tag-bg` | `var(--z-form-input-bg)` | `.z-input-tag` | `background-color` | Background of the tag field; defaults to `--z-form-input-bg`. |
 | `--z-input-tag-border-color` | `var(--z-input)` | `.z-input-tag` | `border-color` | Border base color, mixed with transparency using `--z-input-tag-border-color-o`. |
 | `--z-input-tag-border-color-o` | `var(--z-input-o)` | `.z-input-tag` | `border-color` | Border opacity percentage used in the border color mix. |
 | `--z-input-tag-border-width` | `1px` | `.z-input-tag` | `border-width` | Border width of the tag field. |

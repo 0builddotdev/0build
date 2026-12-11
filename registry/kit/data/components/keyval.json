@@ -947,6 +947,18 @@
     },
     {
       "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-form-input-bg)",
+      "description": "Background of value fields; defaults to `--z-form-input-bg`.",
+      "file": "src/css/kit-components/keyval.css",
+      "kind": "base",
+      "name": "--z-kv-field-bg",
+      "scope": ".z-kv-field",
+      "syntax": ""
+    },
+    {
+      "affects": [
         "border-color"
       ],
       "default": "var(--z-input)",

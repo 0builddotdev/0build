@@ -137,7 +137,9 @@
       "syntax": ""
     },
     {
-      "affects": [],
+      "affects": [
+        "font-weight"
+      ],
       "default": "600",
       "description": "",
       "file": "src/css/kit-components/nav.css",
@@ -244,6 +246,42 @@
     },
     {
       "affects": [
+        "color"
+      ],
+      "default": "currentColor",
+      "description": "",
+      "file": "src/css/kit-components/nav.css",
+      "kind": "base",
+      "name": "--z-nav-header-color",
+      "scope": ".z-nav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "font-size"
+      ],
+      "default": "1em",
+      "description": "",
+      "file": "src/css/kit-components/nav.css",
+      "kind": "base",
+      "name": "--z-nav-header-font-size",
+      "scope": ".z-nav",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "font-weight"
+      ],
+      "default": "600",
+      "description": "",
+      "file": "src/css/kit-components/nav.css",
+      "kind": "base",
+      "name": "--z-nav-header-font-weight",
+      "scope": ".z-nav",
+      "syntax": ""
+    },
+    {
+      "affects": [
         "margin"
       ],
       "default": "var(--z-nav-item-margin)",
@@ -251,7 +289,7 @@
       "file": "src/css/kit-components/nav.css",
       "kind": "base",
       "name": "--z-nav-header-margin",
-      "scope": ".z-nav-header",
+      "scope": ".z-nav",
       "syntax": ""
     },
     {
@@ -263,7 +301,7 @@
       "file": "src/css/kit-components/nav.css",
       "kind": "base",
       "name": "--z-nav-header-padding",
-      "scope": ".z-nav-header",
+      "scope": ".z-nav",
       "syntax": ""
     },
     {
@@ -382,6 +420,18 @@
       "kind": "base",
       "name": "--z-nav-item-font-weight",
       "scope": ".z-nav-default > li.z-active",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "gap"
+      ],
+      "default": "0.5rem",
+      "description": "",
+      "file": "src/css/kit-components/nav.css",
+      "kind": "base",
+      "name": "--z-nav-item-gap",
+      "scope": ".z-nav",
       "syntax": ""
     },
     {

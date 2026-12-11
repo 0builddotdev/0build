@@ -72,7 +72,6 @@
     /* Base Variables */
     --z-form-input-border-color: var(--z-input);
     --z-form-input-border-color-o: var(--z-input-o);
-    --z-form-input-bg: transparent;
     --z-form-input-color: var(--z-bg-f);
     --z-form-input-color-o: 100%;
 

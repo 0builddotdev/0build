@@ -79,6 +79,7 @@
   /* Value field shell: owns the input chrome, hosts inline actions */
   .z-kv-field {
     /* Base Variables */
+    --z-kv-field-bg: var(--z-form-input-bg);
     --z-kv-field-border-color: var(--z-input);
     --z-kv-field-border-color-o: var(--z-input-o);
     --z-kv-field-focus-ring-color: var(--z-focus);
@@ -108,6 +109,7 @@
     border-width: 1px;
     border-style: solid;
     border-color: var(--z-kv-field-border-color-computed);
+    background-color: var(--z-kv-field-bg);
   }
 
   .z-kv-field:has(> :is(input, textarea):focus) {

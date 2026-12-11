@@ -282,6 +282,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 | `--z-kv-column-gap` | `0.75rem` | `.z-kv` | `gap` | Horizontal gap between columns. |
 | `--z-kv-field-actions-gap` | `0.25rem` | `.z-kv-field` | `column-gap` | Gap between inline field actions. |
 | `--z-kv-field-actions-padding` | `0.25rem` | `.z-kv-field` | `padding-inline-end` | End padding of the inline field actions. |
+| `--z-kv-field-bg` | `var(--z-form-input-bg)` | `.z-kv-field` | `background-color` | Background of value fields; defaults to `--z-form-input-bg`. |
 | `--z-kv-field-border-color` | `var(--z-input)` | `.z-kv-field` | `border-color` | Value field border base color. |
 | `--z-kv-field-border-color-o` | `var(--z-input-o)` | `.z-kv-field` | `border-color` | Value field border opacity. |
 | `--z-kv-field-focus-ring-color` | `var(--z-focus)` | `.z-kv-field` | `outline-color` | Value field focus ring base color (switches to danger when the inner field has `z-form-danger`). |

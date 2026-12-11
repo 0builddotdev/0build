@@ -141,7 +141,8 @@
       "--z-kv-field-actions-gap": "Gap between inline field actions.",
       "--z-kv-field-actions-padding": "End padding of the inline field actions.",
       "--z-kv-add-border-color": "Add button dashed border base color.",
-      "--z-kv-add-border-color-o": "Add button dashed border opacity."
+      "--z-kv-add-border-color-o": "Add button dashed border opacity.",
+      "--z-kv-field-bg": "Background of value fields; defaults to `--z-form-input-bg`."
     },
     "aria": {
       "host-inner": "Editor root; no static ARIA attributes.",

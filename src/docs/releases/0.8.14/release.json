@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schema/release.v1.json",
+  "version": "0.8.14",
+  "date": "2026-12-11",
+  "title": "Rich Text Editor Tokens & Missing Component Tokens",
+  "summary": "`z-rte` now honors a radius token and can be themed from `.z-rte`. Badge, nav, tag and the multi-part form fields gain the tokens apps previously had to patch with raw CSS, and one `--z-form-input-bg` now themes every field type.",
+  "breaking": false,
+  "highlights": [
+    "`z-rte` reads `--z-rte-radius` (default `--z-form-input-radius`). It used to read an undefined `--z-radius`, so its corners were always square.",
+    "Every `--z-rte-*` token can now be set on `.z-rte`; no more reaching into `.ProseMirror`.",
+    "New tokens: `--z-badge-height`, `--z-badge-padding`, `--z-nav-item-gap`, `--z-nav-header-font-size` / `-font-weight` / `-color`, `--z-tag-border-width` / `-color` / `-color-o`.",
+    "`--z-input-tag-bg`, `--z-input-pin-bg`, `--z-kv-field-bg` and `--z-rte-bg` default to `--z-form-input-bg`, which now lives on `:root` so it cascades."
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Rich Text Editor (`z-rte`)"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Radius: the container, header and footer read `--z-rte-radius` (default `--z-form-input-radius`). Without a toolbar, the editable region rounds its top corners instead.",
+        "All base tokens (`--z-rte-editor-*`, `--z-rte-focus-ring-*`, `--z-rte-header-*`, `--z-rte-footer-*`) are declared on `.z-rte`, so setting them there works. Rules that set them on `.z-rte-header`, `.z-rte-footer` or `.ProseMirror` keep working.",
+        "The danger focus ring is now set via `.z-rte.z-form-danger`.",
+        "New `--z-rte-bg` for the editor background.",
+        "rte classes and tokens are now listed in the component docs. `rte.css` and `chart.css` are still served from the same `dist/css/` paths."
+      ]
+    },
+    {
+      "type": "note",
+      "variant": "warning",
+      "md": "The editor's corners now follow your form radius instead of staying square. Set `--z-rte-radius: 0px` on `.z-rte` to keep the old look."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "New component tokens"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Badge:** `--z-badge-height` (default `1.25rem`, also the minimum width) and `--z-badge-padding` (default `0 0.375rem`).",
+        "**Nav:** `--z-nav-item-gap` (default `0.5rem`) adds space between an item's icon and label. `--z-nav-header-font-size`, `--z-nav-header-font-weight` and `--z-nav-header-color` style `.z-nav-header` outside dropdowns.",
+        "**Tag:** `--z-tag-border-width` (default `0px`), `--z-tag-border-color` and `--z-tag-border-color-o` draw a border or ring.",
+        "**Field backgrounds:** `--z-input-tag-bg`, `--z-input-pin-bg`, `--z-kv-field-bg` and `--z-rte-bg` all default to `--z-form-input-bg`."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Behavior changes"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "`--z-form-input-bg` moved from the input selectors to `:root`, next to `--z-form-input-radius`. Setting it on an ancestor now themes every field type; presets that set it on `.z-input` still work.",
+        "Nav items with an icon now have an `0.5rem` gap between icon and label. Set `--z-nav-item-gap: 0` to restore the old spacing.",
+        "`.z-nav-header` no longer redeclares its padding and margin, so the dropdown header tokens (`--z-dropdown-nav-header-*`) now apply. Command palette headers shift by about 1px."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Docs"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "`z-input-date`: the display-format recipe lists every format token.",
+        "Introduction: customizing a component means targeting the component element, either with a variant class or a scoped selector, not setting its tokens on an ancestor."
+      ]
+    }
+  ]
+}

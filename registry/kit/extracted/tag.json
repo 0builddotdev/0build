@@ -82,6 +82,42 @@
     },
     {
       "affects": [
+        "border"
+      ],
+      "default": "var(--z-border)",
+      "description": "",
+      "file": "src/css/kit-components/tag.css",
+      "kind": "base",
+      "name": "--z-tag-border-color",
+      "scope": ".z-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "",
+      "file": "src/css/kit-components/tag.css",
+      "kind": "base",
+      "name": "--z-tag-border-color-o",
+      "scope": ".z-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "0px",
+      "description": "",
+      "file": "src/css/kit-components/tag.css",
+      "kind": "base",
+      "name": "--z-tag-border-width",
+      "scope": ".z-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
         "color"
       ],
       "default": "var(--z-bg-f)",

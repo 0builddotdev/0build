@@ -4,6 +4,7 @@
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |
+| `--z-input-pin-bg` | `var(--z-form-input-bg)` | `.z-input-pin` | `background-color` | Background of each field; defaults to `--z-form-input-bg`. |
 | `--z-input-pin-focus-ring-color` | `var(--z-focus)` | `.z-input-pin` | `outline-color` | Focus ring base color, mixed with transparency using `--z-input-pin-focus-ring-color-o`. |
 | `--z-input-pin-focus-ring-color-o` | `100%` | `.z-input-pin` | `outline-color` | Focus ring opacity percentage used in the mix. |
 | `--z-input-pin-input-border-color` | `var(--z-input)` | `.z-input-pin input` | `border-color` | Field border base color, mixed with transparency using `--z-input-pin-input-border-color-o`. |

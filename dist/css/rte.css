@@ -12,6 +12,7 @@
   .z-rte {
     /* Base Variables */
     --z-rte-radius: var(--z-form-input-radius);
+    --z-rte-bg: var(--z-form-input-bg);
     --z-rte-editor-border-color: var(--z-input);
     --z-rte-editor-border-color-o: var(--z-input-o);
     --z-rte-editor-color: var(--z-bg-f);
@@ -25,6 +26,7 @@
 
     box-shadow: var(--z-global-shadow);
     border-radius: var(--z-rte-radius);
+    background-color: var(--z-rte-bg);
   }
 
   .z-rte.z-form-danger {

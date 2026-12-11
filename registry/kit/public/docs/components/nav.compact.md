@@ -569,7 +569,7 @@ Place a `.z-nav` inside a `<z-drawer>` panel with no extra drawer-specific nav m
 
 ## Reference inventories
 
-- [CSS Variables (55)](https://0build.dev/docs/components/nav/css-vars.md)
+- [CSS Variables (59)](https://0build.dev/docs/components/nav/css-vars.md)
 - [CSS Classes (10)](https://0build.dev/docs/components/nav/css-classes.md)
 
 ## Notes

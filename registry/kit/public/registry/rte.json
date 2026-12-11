@@ -461,8 +461,182 @@
       "selector": "template[data-fn=\"value\"]"
     }
   ],
-  "cssClasses": [],
-  "cssVars": [],
+  "cssClasses": [
+    {
+      "appliesTo": "z-rte",
+      "class": ".z-rte",
+      "description": "Editor root; carries all `--z-rte-*` tokens.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-rte",
+      "class": ".z-rte-body",
+      "description": "Wrapper around the editable region.",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-rte",
+      "class": ".z-rte-footer",
+      "description": "Footer with the word counter.",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-rte",
+      "class": ".z-rte-header",
+      "description": "Header region holding the toolbar.",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-rte",
+      "class": ".z-rte-toolbar",
+      "description": "Toolbar row.",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-rte",
+      "class": ".z-rte-toolbar-group",
+      "description": "One group of toolbar buttons.",
+      "role": "state"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-form-input-bg)",
+      "description": "Background of the editor; defaults to `--z-form-input-bg`.",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-bg",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "var(--z-input)",
+      "description": "Editable region border base color, mixed with transparency using `--z-rte-editor-border-color-o`.",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-editor-border-color",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "var(--z-input-o)",
+      "description": "Editable region border opacity percentage used in the mix.",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-editor-border-color-o",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "var(--z-bg-f)",
+      "description": "Editable region text base color, mixed with transparency using `--z-rte-editor-color-o`.",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-editor-color",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "100%",
+      "description": "Editable region text opacity percentage used in the mix.",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-editor-color-o",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "var(--z-focus)",
+      "description": "Focus ring base color, mixed with transparency using `--z-rte-focus-ring-color-o`.",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-focus-ring-color",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "100%",
+      "description": "Focus ring opacity percentage used in the mix.",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-focus-ring-color-o",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border)",
+      "description": "Footer border base color, mixed with transparency using `--z-rte-footer-border-color-o`.",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-footer-border-color",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "Footer border opacity percentage used in the mix.",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-footer-border-color-o",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border)",
+      "description": "Header border base color, mixed with transparency using `--z-rte-header-border-color-o`.",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-header-border-color",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "Header border opacity percentage used in the mix.",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-header-border-color-o",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-bottom-left-radius",
+        "border-bottom-right-radius",
+        "border-radius",
+        "border-top-left-radius",
+        "border-top-right-radius"
+      ],
+      "default": "var(--z-form-input-radius)",
+      "description": "Corner radius of the editor; defaults to `--z-form-input-radius`.",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-radius",
+      "scope": ".z-rte",
+      "syntax": ""
+    }
+  ],
   "dataHooks": [
     {
       "appliesTo": "descendant",
@@ -700,7 +874,7 @@
   "kind": "hwc",
   "methods": [],
   "notes": [
-    "TipTap is an optional dependency loaded by the editor pack; there is no kit CSS layer — style via the parts.",
+    "TipTap is an optional dependency loaded by the editor pack. Load `rte.css` alongside it; theme with the `--z-rte-*` tokens on `.z-rte`.",
     "Toolbar buttons carry `data-tooltip`, so the shared tooltip singleton shows their labels on hover/focus.",
     "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`). It reserves the toolbar (wrapping like the default toolbar at narrow widths; one row for a custom `toolbar`, none for `toolbar=\"none\"`), a one-line editor and the footer. Initial content lives in an inert `<template>`, so longer content still grows the editor on mount; reserve extra height on a wrapper if that matters."
   ],
@@ -945,8 +1119,13 @@
   ],
   "schemaVersion": 1,
   "sources": {
-    "css": [],
-    "cssSelectors": [],
+    "css": [
+      "src/css/kit-components/rte.css"
+    ],
+    "cssSelectors": [
+      ".z-rte",
+      ".z-rte-*"
+    ],
     "ts": "src/js/hwc/components/rte.ts"
   },
   "summary": "TipTap-based rich text editor with a configurable grouped toolbar, word counter, and HTML value submission.",

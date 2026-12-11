@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <title>0build</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist/css/kit.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist/css/chart.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist/css/rte.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.14/dist/css/kit.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.14/dist/css/chart.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.14/dist/css/rte.min.css" />
     <script>
       const htmlElement = document.documentElement;
 
@@ -26,8 +26,8 @@
 
       htmlElement.classList.add(__Z_THEME__.layout || "z-layout-small");
     </script>
-    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist/js/core.iife.js" type="module"></script>
-    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist/js/essentials.iife.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.14/dist/js/core.iife.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.14/dist/js/essentials.iife.js" type="module"></script>
   </head>
   <body class="bg color" style="--bg: var(--z-bg); --color: var(--z-bg-f)">
     <!-- CODE HERE -->
@@ -36,18 +36,18 @@
 
       zRuntime.debug = true;
     </script>
-    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist/js/runtime.iife.js" type="module"></script>
-    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist/js/pack/toast.iife.js" type="module"></script>
-    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist/js/pack/select.iife.js" type="module"></script>
-    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist/js/pack/cmd.iife.js" type="module"></script>
-    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist/js/pack/date.iife.js" type="module"></script>
-    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist/js/pack/inputs.iife.js" type="module"></script>
-    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist/js/pack/carousel.iife.js" type="module"></script>
-    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist/js/pack/lightbox.iife.js" type="module"></script>
-    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist/js/pack/scroll.iife.js" type="module"></script>
-    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist/js/pack/lists.iife.js" type="module"></script>
-    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist/js/pack/icon.iife.js" type="module"></script>
-    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist/js/pack/chart.iife.js" type="module"></script>
-    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.13/dist/js/pack/rte.iife.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.14/dist/js/runtime.iife.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.14/dist/js/pack/toast.iife.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.14/dist/js/pack/select.iife.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.14/dist/js/pack/cmd.iife.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.14/dist/js/pack/date.iife.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.14/dist/js/pack/inputs.iife.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.14/dist/js/pack/carousel.iife.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.14/dist/js/pack/lightbox.iife.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.14/dist/js/pack/scroll.iife.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.14/dist/js/pack/lists.iife.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.14/dist/js/pack/icon.iife.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.14/dist/js/pack/chart.iife.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.14/dist/js/pack/rte.iife.js" type="module"></script>
   </body>
 </html>

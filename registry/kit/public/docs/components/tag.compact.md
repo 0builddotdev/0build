@@ -36,7 +36,7 @@ Combine `.z-tag` with a semantic color modifier to distinguish categories or sta
 
 ## Reference inventories
 
-- [CSS Variables (12)](https://0build.dev/docs/components/tag/css-vars.md)
+- [CSS Variables (15)](https://0build.dev/docs/components/tag/css-vars.md)
 - [CSS Classes (8)](https://0build.dev/docs/components/tag/css-classes.md)
 
 ## Notes

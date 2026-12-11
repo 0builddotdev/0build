@@ -50,7 +50,7 @@ You can use CSS variables to customize this component in any way you prefer.
 
 ## Reference inventories
 
-- [CSS Variables (7)](https://0build.dev/docs/components/badge/css-vars.md)
+- [CSS Variables (9)](https://0build.dev/docs/components/badge/css-vars.md)
 - [CSS Classes (5)](https://0build.dev/docs/components/badge/css-classes.md)
 
 ## Notes

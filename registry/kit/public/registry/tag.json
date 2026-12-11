@@ -84,6 +84,42 @@
     },
     {
       "affects": [
+        "border"
+      ],
+      "default": "var(--z-border)",
+      "description": "Border base color, mixed with transparency using `--z-tag-border-color-o`.",
+      "file": "src/css/kit-components/tag.css",
+      "kind": "base",
+      "name": "--z-tag-border-color",
+      "scope": ".z-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "Border opacity percentage used in the mix.",
+      "file": "src/css/kit-components/tag.css",
+      "kind": "base",
+      "name": "--z-tag-border-color-o",
+      "scope": ".z-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border"
+      ],
+      "default": "0px",
+      "description": "Border width; `0px` by default, set it to draw a ring.",
+      "file": "src/css/kit-components/tag.css",
+      "kind": "base",
+      "name": "--z-tag-border-width",
+      "scope": ".z-tag",
+      "syntax": ""
+    },
+    {
+      "affects": [
         "color"
       ],
       "default": "var(--z-bg-f)",

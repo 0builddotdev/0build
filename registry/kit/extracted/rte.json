@@ -456,8 +456,182 @@
       "selector": "template[data-fn=\"value\"]"
     }
   ],
-  "cssClasses": [],
-  "cssVars": [],
+  "cssClasses": [
+    {
+      "appliesTo": "z-rte",
+      "class": ".z-rte",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-rte",
+      "class": ".z-rte-body",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-rte",
+      "class": ".z-rte-footer",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-rte",
+      "class": ".z-rte-header",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-rte",
+      "class": ".z-rte-toolbar",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-rte",
+      "class": ".z-rte-toolbar-group",
+      "description": "",
+      "role": "state"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-form-input-bg)",
+      "description": "",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-bg",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "var(--z-input)",
+      "description": "",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-editor-border-color",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "var(--z-input-o)",
+      "description": "",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-editor-border-color-o",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "var(--z-bg-f)",
+      "description": "",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-editor-color",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-editor-color-o",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "var(--z-focus)",
+      "description": "",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-focus-ring-color",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-focus-ring-color-o",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border)",
+      "description": "",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-footer-border-color",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-footer-border-color-o",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border)",
+      "description": "",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-header-border-color",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-border-o)",
+      "description": "",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-header-border-color-o",
+      "scope": ".z-rte",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-bottom-left-radius",
+        "border-bottom-right-radius",
+        "border-radius",
+        "border-top-left-radius",
+        "border-top-right-radius"
+      ],
+      "default": "var(--z-form-input-radius)",
+      "description": "",
+      "file": "src/css/kit-components/rte.css",
+      "kind": "base",
+      "name": "--z-rte-radius",
+      "scope": ".z-rte",
+      "syntax": ""
+    }
+  ],
   "dataHooks": [
     {
       "appliesTo": "descendant",
@@ -778,8 +952,13 @@
     ]
   },
   "sources": {
-    "css": [],
-    "cssSelectors": [],
+    "css": [
+      "src/css/kit-components/rte.css"
+    ],
+    "cssSelectors": [
+      ".z-rte",
+      ".z-rte-*"
+    ],
     "ts": "src/js/hwc/components/rte.ts"
   },
   "tag": "z-rte"

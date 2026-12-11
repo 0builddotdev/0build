@@ -577,7 +577,7 @@ Place a `.z-nav` inside a `<z-drawer>` panel with no extra drawer-specific nav m
 | `--z-dropdown-nav-divider-margin` | `0` | `.z-dropdown-nav` | — | Margin of dropdown dividers. |
 | `--z-dropdown-nav-header-margin` | `0.25rem` | `.z-dropdown-nav` | `margin` | Margin of dropdown section headers. |
 | `--z-dropdown-nav-header-padding` | `0.375rem 0.25rem` | `.z-dropdown-nav` | `padding` | Padding of dropdown section headers. |
-| `--z-dropdown-nav-header-weight` | `600` | `.z-dropdown-nav` | — | Font weight of dropdown section headers. |
+| `--z-dropdown-nav-header-weight` | `600` | `.z-dropdown-nav` | `font-weight` | Font weight of dropdown section headers. |
 | `--z-dropdown-nav-item-hover-bg` | `var(--z-accent)` | `.z-dropdown-nav` | `background-color` | Dropdown hover background base color, mixed with transparency using `--z-dropdown-nav-item-hover-bg-o`. |
 | `--z-dropdown-nav-item-hover-bg-o` | `var(--z-accent-o)` | `.z-dropdown-nav` | `background-color` | Dropdown hover background opacity percentage used in the mix. |
 | `--z-dropdown-nav-item-hover-color` | `var(--z-accent-f)` | `.z-dropdown-nav` | `color` | Dropdown hover text base color, mixed with transparency using `--z-dropdown-nav-item-hover-color-o`. |
@@ -586,8 +586,11 @@ Place a `.z-nav` inside a `<z-drawer>` panel with no extra drawer-specific nav m
 | `--z-dropdown-nav-item-padding` | `0.375rem 0.25rem` | `.z-dropdown-nav` | `padding` | Padding of dropdown nav item links. |
 | `--z-nav-divider-color` | `var(--z-border)` | `.z-nav-divider` | `border-color` | Divider base color, mixed with transparency using `--z-nav-divider-color-o`. |
 | `--z-nav-divider-color-o` | `var(--z-border-o)` | `.z-nav-divider` | `border-color` | Divider opacity percentage used in the mix. |
-| `--z-nav-header-margin` | `var(--z-nav-item-margin)` | `.z-nav-header` | `margin` | Margin of section headers. |
-| `--z-nav-header-padding` | `var(--z-nav-item-padding)` | `.z-nav-header` | `padding` | Padding of section headers. |
+| `--z-nav-header-color` | `currentColor` | `.z-nav` | `color` | Text color of `.z-nav-header` (default `currentColor`). |
+| `--z-nav-header-font-size` | `1em` | `.z-nav` | `font-size` | Font size of `.z-nav-header` (default `1em`). |
+| `--z-nav-header-font-weight` | `600` | `.z-nav` | `font-weight` | Font weight of `.z-nav-header`. |
+| `--z-nav-header-margin` | `var(--z-nav-item-margin)` | `.z-nav` | `margin` | Margin of section headers. |
+| `--z-nav-header-padding` | `var(--z-nav-item-padding)` | `.z-nav` | `padding` | Padding of section headers. |
 | `--z-nav-item-active-bg` | `var(--z-primary)` | `.z-nav-alt` | `background-color` | Active background base color, mixed with transparency using `--z-nav-item-active-bg-o`. |
 | `--z-nav-item-active-bg-o` | `100%` | `.z-nav-alt` | `background-color` | Active background opacity percentage used in the mix. |
 | `--z-nav-item-active-color` | `var(--z-primary-f)` | `.z-nav-alt` | `color` | Active text base color, mixed with transparency using `--z-nav-item-active-color-o`. |
@@ -598,6 +601,7 @@ Place a `.z-nav` inside a `<z-drawer>` panel with no extra drawer-specific nav m
 | `--z-nav-item-color` | `var(--z-muted-f)` | `.z-nav` | `color` | Item text base color, mixed with transparency using `--z-nav-item-color-o`. |
 | `--z-nav-item-color-o` | `100%` | `.z-nav` | `color` | Item text opacity percentage used in the mix. |
 | `--z-nav-item-font-weight` | `500` | `.z-nav-default > li.z-active` | — | Font weight of nav item links. |
+| `--z-nav-item-gap` | `0.5rem` | `.z-nav` | `gap` | Gap between an item's icon and label. |
 | `--z-nav-item-hover-bg` | `var(--z-accent)` | `.z-nav-alt` | `background-color` | Hover background base color, mixed with transparency using `--z-nav-item-hover-bg-o`. |
 | `--z-nav-item-hover-bg-o` | `4%` | `.z-nav-alt` | `background-color` | Hover background opacity percentage used in the mix. |
 | `--z-nav-item-hover-color` | `var(--z-bg-f)` | `.z-nav` | `color` | Hover text base color, mixed with transparency using `--z-nav-item-hover-color-o`. |

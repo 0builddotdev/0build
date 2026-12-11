@@ -446,6 +446,18 @@
   "cssVars": [
     {
       "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-form-input-bg)",
+      "description": "Background of each field; defaults to `--z-form-input-bg`.",
+      "file": "src/css/kit-components/input-pin.css",
+      "kind": "base",
+      "name": "--z-input-pin-bg",
+      "scope": ".z-input-pin",
+      "syntax": ""
+    },
+    {
+      "affects": [
         "outline-color"
       ],
       "default": "var(--z-focus)",

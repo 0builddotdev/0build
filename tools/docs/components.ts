@@ -269,8 +269,8 @@ export const components: ComponentSource[] = [
   {
     id: 'rte',
     ts: 'src/js/hwc/components/rte.ts',
-    css: [],
-    cssSelectors: [],
+    css: ['src/css/kit-components/rte.css'],
+    cssSelectors: ['.z-rte', '.z-rte-*'],
   },
   {
     id: 'lsh',

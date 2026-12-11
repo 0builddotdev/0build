@@ -5,6 +5,7 @@
   .z-input-pin {
     /* Base Variables */
     --z-input-pin-radius: var(--z-form-input-radius);
+    --z-input-pin-bg: var(--z-form-input-bg);
     --z-input-pin-shadow: var(--z-form-input-shadow);
     --z-input-pin-focus-ring-color: var(--z-focus);
     --z-input-pin-focus-ring-color-o: 100%;
@@ -43,7 +44,7 @@
     font-size: var(--z-form-input-font-size);
     line-height: var(--z-form-input-line-height);
     text-align: center;
-    background-color: transparent;
+    background-color: var(--z-input-pin-bg);
     outline: none;
     border-width: 1px;
     border-style: solid;

@@ -231,7 +231,7 @@ Default `cls` target: `wrapper`. Default `stl` target: `wrapper`.
 
 ## Reference inventories
 
-- [CSS Variables (15)](https://0build.dev/docs/components/input-tag/css-vars.md)
+- [CSS Variables (16)](https://0build.dev/docs/components/input-tag/css-vars.md)
 - [CSS Classes (2)](https://0build.dev/docs/components/input-tag/css-classes.md)
 - [Accessibility (8 ARIA parts)](https://0build.dev/docs/components/input-tag/accessibility.md)
 

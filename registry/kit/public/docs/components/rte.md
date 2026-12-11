@@ -229,6 +229,23 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 | `toolbar` | `z-rte-toolbar` | ✓ | ✓ | The toolbar (default `z-rte-toolbar`). |
 | `toolbar-group` | `z-rte-toolbar-group` | ✓ | ✓ | One toolbar button group (default `z-rte-toolbar-group`). |
 
+## CSS Variables
+
+| Variable | Default | Scope | Affects | Description |
+| --- | --- | --- | --- | --- |
+| `--z-rte-bg` | `var(--z-form-input-bg)` | `.z-rte` | `background-color` | Background of the editor; defaults to `--z-form-input-bg`. |
+| `--z-rte-editor-border-color` | `var(--z-input)` | `.z-rte` | — | Editable region border base color, mixed with transparency using `--z-rte-editor-border-color-o`. |
+| `--z-rte-editor-border-color-o` | `var(--z-input-o)` | `.z-rte` | — | Editable region border opacity percentage used in the mix. |
+| `--z-rte-editor-color` | `var(--z-bg-f)` | `.z-rte` | — | Editable region text base color, mixed with transparency using `--z-rte-editor-color-o`. |
+| `--z-rte-editor-color-o` | `100%` | `.z-rte` | — | Editable region text opacity percentage used in the mix. |
+| `--z-rte-focus-ring-color` | `var(--z-focus)` | `.z-rte` | — | Focus ring base color, mixed with transparency using `--z-rte-focus-ring-color-o`. |
+| `--z-rte-focus-ring-color-o` | `100%` | `.z-rte` | — | Focus ring opacity percentage used in the mix. |
+| `--z-rte-footer-border-color` | `var(--z-border)` | `.z-rte` | `border-color` | Footer border base color, mixed with transparency using `--z-rte-footer-border-color-o`. |
+| `--z-rte-footer-border-color-o` | `var(--z-border-o)` | `.z-rte` | `border-color` | Footer border opacity percentage used in the mix. |
+| `--z-rte-header-border-color` | `var(--z-border)` | `.z-rte` | `border-color` | Header border base color, mixed with transparency using `--z-rte-header-border-color-o`. |
+| `--z-rte-header-border-color-o` | `var(--z-border-o)` | `.z-rte` | `border-color` | Header border opacity percentage used in the mix. |
+| `--z-rte-radius` | `var(--z-form-input-radius)` | `.z-rte` | `border-bottom-left-radius`, `border-bottom-right-radius`, `border-radius`, `border-top-left-radius`, `border-top-right-radius` | Corner radius of the editor; defaults to `--z-form-input-radius`. |
+
 ## i18n Keys
 
 | Key | Default | Description |
@@ -342,6 +359,17 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
   | `data-fn` | ✓ | `value` | Marks the template as the initial value (value: `value`). |
   | `data-reactive` | — | `boolean` | Re-reads the initial content when the template mutates. |
 
+## CSS Classes
+
+| Class | Role | Applies to | Description |
+| --- | --- | --- | --- |
+| `.z-rte` | `root` | `z-rte` | Editor root; carries all `--z-rte-*` tokens. |
+| `.z-rte-body` | `state` | `.z-rte` | Wrapper around the editable region. |
+| `.z-rte-footer` | `state` | `.z-rte` | Footer with the word counter. |
+| `.z-rte-header` | `state` | `.z-rte` | Header region holding the toolbar. |
+| `.z-rte-toolbar` | `state` | `.z-rte` | Toolbar row. |
+| `.z-rte-toolbar-group` | `state` | `.z-rte` | One group of toolbar buttons. |
+
 ## Keyboard
 
 | Keys | Action | When |
@@ -366,7 +394,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Notes
 
-- TipTap is an optional dependency loaded by the editor pack; there is no kit CSS layer — style via the parts.
+- TipTap is an optional dependency loaded by the editor pack. Load `rte.css` alongside it; theme with the `--z-rte-*` tokens on `.z-rte`.
 - Toolbar buttons carry `data-tooltip`, so the shared tooltip singleton shows their labels on hover/focus.
 - Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`). It reserves the toolbar (wrapping like the default toolbar at narrow widths; one row for a custom `toolbar`, none for `toolbar="none"`), a one-line editor and the footer. Initial content lives in an inert `<template>`, so longer content still grows the editor on mount; reserve extra height on a wrapper if that matters.
 

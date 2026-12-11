@@ -44,7 +44,8 @@
       "--z-input-pin-focus-ring-color": "Focus ring base color, mixed with transparency using `--z-input-pin-focus-ring-color-o`.",
       "--z-input-pin-focus-ring-color-o": "Focus ring opacity percentage used in the mix.",
       "--z-input-pin-separated-gap": "Gap between separated fields.",
-      "--z-input-pin-separated-input-shadow": "Box shadow of each separated field."
+      "--z-input-pin-separated-input-shadow": "Box shadow of each separated field.",
+      "--z-input-pin-bg": "Background of each field; defaults to `--z-form-input-bg`."
     },
     "aria": {
       "wrapper": "Fields wrapper: `role=\"presentation\"`.",

@@ -881,6 +881,16 @@
     },
     {
       "component": "badge",
+      "name": "--z-badge-height",
+      "scope": ".z-badge"
+    },
+    {
+      "component": "badge",
+      "name": "--z-badge-padding",
+      "scope": ".z-badge"
+    },
+    {
+      "component": "badge",
       "name": "--z-badge-shadow",
       "scope": ".z-badge"
     },
@@ -2476,6 +2486,11 @@
     },
     {
       "component": "input-tag",
+      "name": "--z-input-tag-bg",
+      "scope": ".z-input-tag"
+    },
+    {
+      "component": "input-tag",
       "name": "--z-input-tag-border-color",
       "scope": ".z-input-tag"
     },
@@ -2548,6 +2563,11 @@
       "component": "input-tag",
       "name": "--z-input-tag-shadow",
       "scope": ".z-input-tag"
+    },
+    {
+      "component": "input-pin",
+      "name": "--z-input-pin-bg",
+      "scope": ".z-input-pin"
     },
     {
       "component": "input-pin",
@@ -2716,6 +2736,11 @@
     },
     {
       "component": "keyval",
+      "name": "--z-kv-field-bg",
+      "scope": ".z-kv-field"
+    },
+    {
+      "component": "keyval",
       "name": "--z-kv-field-border-color",
       "scope": ".z-kv-field"
     },
@@ -2758,6 +2783,66 @@
       "component": "keyval",
       "name": "--z-kv-value-column",
       "scope": ".z-kv"
+    },
+    {
+      "component": "rte",
+      "name": "--z-rte-bg",
+      "scope": ".z-rte"
+    },
+    {
+      "component": "rte",
+      "name": "--z-rte-editor-border-color",
+      "scope": ".z-rte"
+    },
+    {
+      "component": "rte",
+      "name": "--z-rte-editor-border-color-o",
+      "scope": ".z-rte"
+    },
+    {
+      "component": "rte",
+      "name": "--z-rte-editor-color",
+      "scope": ".z-rte"
+    },
+    {
+      "component": "rte",
+      "name": "--z-rte-editor-color-o",
+      "scope": ".z-rte"
+    },
+    {
+      "component": "rte",
+      "name": "--z-rte-focus-ring-color",
+      "scope": ".z-rte"
+    },
+    {
+      "component": "rte",
+      "name": "--z-rte-focus-ring-color-o",
+      "scope": ".z-rte"
+    },
+    {
+      "component": "rte",
+      "name": "--z-rte-footer-border-color",
+      "scope": ".z-rte"
+    },
+    {
+      "component": "rte",
+      "name": "--z-rte-footer-border-color-o",
+      "scope": ".z-rte"
+    },
+    {
+      "component": "rte",
+      "name": "--z-rte-header-border-color",
+      "scope": ".z-rte"
+    },
+    {
+      "component": "rte",
+      "name": "--z-rte-header-border-color-o",
+      "scope": ".z-rte"
+    },
+    {
+      "component": "rte",
+      "name": "--z-rte-radius",
+      "scope": ".z-rte"
     },
     {
       "component": "nav",
@@ -2836,13 +2921,28 @@
     },
     {
       "component": "nav",
+      "name": "--z-nav-header-color",
+      "scope": ".z-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-header-font-size",
+      "scope": ".z-nav"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-header-font-weight",
+      "scope": ".z-nav"
+    },
+    {
+      "component": "nav",
       "name": "--z-nav-header-margin",
-      "scope": ".z-nav-header"
+      "scope": ".z-nav"
     },
     {
       "component": "nav",
       "name": "--z-nav-header-padding",
-      "scope": ".z-nav-header"
+      "scope": ".z-nav"
     },
     {
       "component": "nav",
@@ -2893,6 +2993,11 @@
       "component": "nav",
       "name": "--z-nav-item-font-weight",
       "scope": ".z-nav-default > li.z-active"
+    },
+    {
+      "component": "nav",
+      "name": "--z-nav-item-gap",
+      "scope": ".z-nav"
     },
     {
       "component": "nav",
@@ -3456,6 +3561,21 @@
     },
     {
       "component": "tag",
+      "name": "--z-tag-border-color",
+      "scope": ".z-tag"
+    },
+    {
+      "component": "tag",
+      "name": "--z-tag-border-color-o",
+      "scope": ".z-tag"
+    },
+    {
+      "component": "tag",
+      "name": "--z-tag-border-width",
+      "scope": ".z-tag"
+    },
+    {
+      "component": "tag",
       "name": "--z-tag-color",
       "scope": ".z-tag"
     },
@@ -3505,7 +3625,7 @@
       "scope": ".z-tag"
     }
   ],
-  "generatedAt": "2026-12-08T11:45:12+08:00",
+  "generatedAt": "2026-12-11T15:04:06+08:00",
   "icons": [
     {
       "key": "arrow-down",
@@ -3595,5 +3715,5 @@
   ],
   "package": "0build",
   "schemaVersion": 1,
-  "version": "0.8.13"
+  "version": "0.8.14"
 }

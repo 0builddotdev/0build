@@ -94,6 +94,7 @@
     /* Base Variables (Static values only) */
     --z-form-input-radius: var(--z-global-radius);
     --z-form-input-shadow: var(--z-global-shadow);
+    --z-form-input-bg: transparent;
     --z-form-input-font-size: var(--z-global-font-size);
     --z-form-input-line-height: var(--z-global-line-height);
     --z-form-toggle-switch-shadow: var(--z-global-shadow-small);

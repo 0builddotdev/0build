@@ -27,7 +27,10 @@
       "--z-tag-color": "Text base color, mixed with transparency using `--z-tag-color-o`.",
       "--z-tag-color-o": "Text opacity percentage used in the mix.",
       "--z-tag-hover-opacity": "Opacity applied while hovered.",
-      "--z-tag-hover-duration": "Duration of the hover transition."
+      "--z-tag-hover-duration": "Duration of the hover transition.",
+      "--z-tag-border-width": "Border width; `0px` by default, set it to draw a ring.",
+      "--z-tag-border-color": "Border base color, mixed with transparency using `--z-tag-border-color-o`.",
+      "--z-tag-border-color-o": "Border opacity percentage used in the mix."
     }
   },
   "syntaxOverrides": {

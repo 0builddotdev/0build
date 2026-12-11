@@ -1,12 +1,17 @@
 # Release Notes
 
-> Token-efficient changelog index for 0build (latest: `v0.8.12`).
+> Token-efficient changelog index for 0build (latest: `v0.8.14`).
 
-- [Full changelog (2)](https://0build.dev/docs/releases.md)
+- [Full changelog (3)](https://0build.dev/docs/releases.md)
 - [Releases JSON](https://0build.dev/registry/releases.json)
 
 ## Versions
 
+- [v0.8.14 — Rich Text Editor Tokens & Missing Component Tokens](https://0build.dev/docs/releases/0.8.14.md) (2026-12-11): `z-rte` now honors a radius token and can be themed from `.z-rte`. Badge, nav, tag and the multi-part form fields gain the tokens apps previously had to patch with raw CSS, and one `--z-form-input-bg` now themes every field type.
+  - `z-rte` reads `--z-rte-radius` (default `--z-form-input-radius`). It used to read an undefined `--z-radius`, so its corners were always square.
+  - Every `--z-rte-*` token can now be set on `.z-rte`; no more reaching into `.ProseMirror`.
+  - New tokens: `--z-badge-height`, `--z-badge-padding`, `--z-nav-item-gap`, `--z-nav-header-font-size` / `-font-weight` / `-color`, `--z-tag-border-width` / `-color` / `-color-o`.
+  - `--z-input-tag-bg`, `--z-input-pin-bg`, `--z-kv-field-bg` and `--z-rte-bg` default to `--z-form-input-bg`, which now lives on `:root` so it cascades.
 - [v0.8.12 — Key-Value Editor Redesign & Skeletons](https://0build.dev/docs/releases/0.8.12.md) (2026-12-05) *(breaking)*: `z-kv` drops the table markup for a CSS grid, moves the visibility toggle and a new Generate button inside the value field, and makes value generation opt-in via `data-generate`. Breaking for custom `cls` overrides and CSS that targeted the old table structure.
   - `z-kv` renders a `div` grid (`z-kv-table`) with ARIA table roles instead of `<table>`/`<tr>`/`<td>`. CSS targeting `.z-kv table`, `tr` or `td` no longer matches.
   - Generation is opt-in: add `data-generate` to an `<option>` to get a Generate button. `data-sensitive` alone no longer shows it.

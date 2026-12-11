@@ -58,6 +58,8 @@ You can use CSS variables to customize this component in any way you prefer.
 | `--z-badge-border-o` | `var(--z-border-o)` | `.z-badge` | `border-color` | Opacity applied to the border color. |
 | `--z-badge-color` | `var(--z-bg-f)` | `.z-badge` | `color` | Text color. |
 | `--z-badge-color-o` | `100%` | `.z-badge` | `color` | Opacity applied to the text color. |
+| `--z-badge-height` | `1.25rem` | `.z-badge` | `height`, `min-width` | Height (and minimum width) of the badge. |
+| `--z-badge-padding` | `0 0.375rem` | `.z-badge` | `padding` | Inner padding of the badge. |
 | `--z-badge-shadow` | `var(--z-global-shadow)` | `.z-badge` | `box-shadow` | Box shadow; falls back to the global shadow. |
 
 ## CSS Classes

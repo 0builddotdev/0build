@@ -72,7 +72,11 @@
       "--z-subnav-item-active-hover-background": "Active-hover subnav background base color, mixed with transparency using `--z-subnav-item-active-hover-background-o`.",
       "--z-subnav-item-active-hover-background-o": "Active-hover subnav background opacity percentage used in the mix.",
       "--z-subnav-item-active-hover-color": "Active-hover subnav text base color, mixed with transparency using `--z-subnav-item-active-hover-color-o`.",
-      "--z-subnav-item-active-hover-color-o": "Active-hover subnav text opacity percentage used in the mix."
+      "--z-subnav-item-active-hover-color-o": "Active-hover subnav text opacity percentage used in the mix.",
+      "--z-nav-item-gap": "Gap between an item's icon and label.",
+      "--z-nav-header-font-size": "Font size of `.z-nav-header` (default `1em`).",
+      "--z-nav-header-font-weight": "Font weight of `.z-nav-header`.",
+      "--z-nav-header-color": "Text color of `.z-nav-header` (default `currentColor`)."
     }
   },
   "accessibilityNotes": [

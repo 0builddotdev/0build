@@ -65,4 +65,6 @@ The same rule applies when extending built-in components. Place your custom vari
 <div class="z-badge ui-badge-brand px" style="--px: 3">Beta</div>
 ```
 
+Always target the component element, either with a variant class on it or with a scoped selector such as `.ui-page .z-badge { … }`. Component tokens are declared on the component's own selector, so setting `--z-badge-bg` on `.ui-page` alone has no effect. A variant class has the same layer and specificity as the component, so load your stylesheet after `kit.css`.
+
 Use unlayered styles—the highest level of the cascade—only as a last resort when customizing third-party libraries whose CSS you do not control, such as ApexCharts.
