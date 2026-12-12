@@ -48,7 +48,7 @@ To reset a link's color, so that it inherits the color from its parent, add the 
 ```html
 <a class="z-link-reset" href="#">Link</a>
 
-<h3 class="z-h3">
+<h3 class="z-h3 mt" style="--mt: 4">
   <a class="z-link-reset" href="#">Heading</a>
 </h3>
 ```

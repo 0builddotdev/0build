@@ -12,16 +12,18 @@
 Add the `.z-slidenav` class to `<a>` or `<button>` elements with previous or next arrow icons to build slide navigation controls.
 
 ```html
-<a class="z-slidenav" href="#" aria-label="Previous">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-    <polyline points="15 18 9 12 15 6"></polyline>
-  </svg>
-</a>
-<a class="z-slidenav" href="#" aria-label="Next">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-    <polyline points="9 18 15 12 9 6"></polyline>
-  </svg>
-</a>
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <a class="z-slidenav" href="#" aria-label="Previous">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </a>
+  <a class="z-slidenav" href="#" aria-label="Next">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </a>
+</div>
 ```
 
 ### Slidenav container

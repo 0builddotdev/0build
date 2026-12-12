@@ -17,9 +17,9 @@ Use `<z-rte>` for formatted HTML input in content editors, comments, and documen
 <z-rte name="content" placeholder="Start writing..."></z-rte>
 
 <!-- With form integration -->
-<form>
+<form class="mt" style="--mt: 4">
   <z-rte name="description" placeholder="Enter description..."></z-rte>
-  <button type="submit">Save</button>
+  <button class="z-button z-button-primary mt" style="--mt: 4" type="submit">Save</button>
 </form>
 ```
 

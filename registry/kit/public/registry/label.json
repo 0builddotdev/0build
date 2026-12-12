@@ -186,7 +186,7 @@
           "type": "text"
         },
         {
-          "code": "<span class=\"z-label\">Default</span>\n<span class=\"z-label z-label-danger\">Danger</span>\n<span class=\"z-label z-label-warning\">Warning</span>\n<span class=\"z-label z-label-success\">Success</span>\n<span class=\"z-label z-label-info\">Info</span>\n",
+          "code": "<div class=\"display-flex flex-wrap gap\" style=\"--gap: 2\">\n  <span class=\"z-label\">Default</span>\n  <span class=\"z-label z-label-danger\">Danger</span>\n  <span class=\"z-label z-label-warning\">Warning</span>\n  <span class=\"z-label z-label-success\">Success</span>\n  <span class=\"z-label z-label-info\">Info</span>\n</div>\n",
           "lang": "html",
           "type": "code"
         }

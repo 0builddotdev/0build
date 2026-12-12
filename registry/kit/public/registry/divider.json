@@ -157,7 +157,7 @@
           "type": "text"
         },
         {
-          "code": "<p>First section of content above the divider.</p>\n\n<hr class=\"z-hr\" />\n\n<p>Second section of content separated by a horizontal rule.</p>\n",
+          "code": "<p>First section of content above the divider.</p>\n\n<hr class=\"z-hr mt mb\" style=\"--mt: 4; --mb: 4\" />\n\n<p>Second section of content separated by a horizontal rule.</p>\n",
           "lang": "html",
           "type": "code"
         }

@@ -12,8 +12,10 @@
 To create a badge, just add the `.z-badge` class to an inline element like `<a>` or `<span>` element.
 
 ```html
-<span class="z-badge">1</span>
-<span class="z-badge">100</span>
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <span class="z-badge">1</span>
+  <span class="z-badge">100</span>
+</div>
 ```
 
 ### Style modifiers
@@ -21,11 +23,13 @@ To create a badge, just add the `.z-badge` class to an inline element like `<a>`
 There are several style modifiers available. Just add one of the following classes to apply a different look.
 
 ```html
-<span class="z-badge">1</span>
-<span class="z-badge z-badge-danger">8</span>
-<span class="z-badge z-badge-warning">15</span>
-<span class="z-badge z-badge-success">26</span>
-<span class="z-badge z-badge-info">37</span>
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <span class="z-badge">1</span>
+  <span class="z-badge z-badge-danger">8</span>
+  <span class="z-badge z-badge-warning">15</span>
+  <span class="z-badge z-badge-success">26</span>
+  <span class="z-badge z-badge-info">37</span>
+</div>
 ```
 
 ### Customization

@@ -979,7 +979,7 @@
           "type": "text"
         },
         {
-          "code": "<!-- Basic editor -->\n<z-rte name=\"content\" placeholder=\"Start writing...\"></z-rte>\n\n<!-- With form integration -->\n<form>\n  <z-rte name=\"description\" placeholder=\"Enter description...\"></z-rte>\n  <button type=\"submit\">Save</button>\n</form>\n",
+          "code": "<!-- Basic editor -->\n<z-rte name=\"content\" placeholder=\"Start writing...\"></z-rte>\n\n<!-- With form integration -->\n<form class=\"mt\" style=\"--mt: 4\">\n  <z-rte name=\"description\" placeholder=\"Enter description...\"></z-rte>\n  <button class=\"z-button z-button-primary mt\" style=\"--mt: 4\" type=\"submit\">Save</button>\n</form>\n",
           "lang": "html",
           "type": "code"
         }

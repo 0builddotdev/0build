@@ -1716,7 +1716,7 @@
           "type": "text"
         },
         {
-          "code": "<!-- Fixed schema table: cannot add new rows, cannot delete existing rows -->\n<z-kv noninsertable>\n  <select data-fn=\"data-source\" hidden>\n    <option data-key=\"meta-title\" value=\"\" data-key-readonly data-removable=\"false\"></option>\n    <option data-key=\"meta-description\" value=\"\" data-key-readonly data-textarea data-removable=\"false\"></option>\n  </select>\n</z-kv>\n\n<!-- Dynamic table allowing between 2 and 5 rows -->\n<z-kv min=\"2\" max=\"5\"></z-kv>\n",
+          "code": "<!-- Fixed schema table: cannot add new rows, cannot delete existing rows -->\n<z-kv noninsertable>\n  <select data-fn=\"data-source\" hidden>\n    <option data-key=\"meta-title\" value=\"\" data-key-readonly data-removable=\"false\"></option>\n    <option data-key=\"meta-description\" value=\"\" data-key-readonly data-textarea data-removable=\"false\"></option>\n  </select>\n</z-kv>\n\n<!-- Dynamic table allowing between 2 and 5 rows -->\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-kv min=\"2\" max=\"5\"></z-kv>\n</div>\n",
           "lang": "html",
           "type": "code"
         }

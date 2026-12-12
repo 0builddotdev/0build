@@ -185,7 +185,9 @@ When an `<option>` has `data-sensitive` (or `data-type="password"`), that row ma
 </z-kv>
 
 <!-- Dynamic table allowing between 2 and 5 rows -->
-<z-kv min="2" max="5"></z-kv>
+<div class="mt" style="--mt: 4">
+  <z-kv min="2" max="5"></z-kv>
+</div>
 ```
 
 ### Form integration

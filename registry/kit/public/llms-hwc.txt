@@ -5826,7 +5826,9 @@ When an `<option>` has `data-sensitive` (or `data-type="password"`), that row ma
 </z-kv>
 
 <!-- Dynamic table allowing between 2 and 5 rows -->
-<z-kv min="2" max="5"></z-kv>
+<div class="mt" style="--mt: 4">
+  <z-kv min="2" max="5"></z-kv>
+</div>
 ```
 
 ### Form integration
@@ -6970,9 +6972,9 @@ Use `<z-rte>` for formatted HTML input in content editors, comments, and documen
 <z-rte name="content" placeholder="Start writing..."></z-rte>
 
 <!-- With form integration -->
-<form>
+<form class="mt" style="--mt: 4">
   <z-rte name="description" placeholder="Enter description..."></z-rte>
-  <button type="submit">Save</button>
+  <button class="z-button z-button-primary mt" style="--mt: 4" type="submit">Save</button>
 </form>
 ```
 

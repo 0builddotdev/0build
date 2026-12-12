@@ -14,7 +14,7 @@ Add `.z-hr` to an `<hr>` element to create a full-width horizontal rule between 
 ```html
 <p>First section of content above the divider.</p>
 
-<hr class="z-hr" />
+<hr class="z-hr mt mb" style="--mt: 4; --mb: 4" />
 
 <p>Second section of content separated by a horizontal rule.</p>
 ```

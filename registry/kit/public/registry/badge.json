@@ -175,7 +175,7 @@
           "type": "text"
         },
         {
-          "code": "<span class=\"z-badge\">1</span>\n<span class=\"z-badge\">100</span>\n",
+          "code": "<div class=\"display-flex flex-wrap gap\" style=\"--gap: 2\">\n  <span class=\"z-badge\">1</span>\n  <span class=\"z-badge\">100</span>\n</div>\n",
           "lang": "html",
           "type": "code"
         }
@@ -192,7 +192,7 @@
           "type": "text"
         },
         {
-          "code": "<span class=\"z-badge\">1</span>\n<span class=\"z-badge z-badge-danger\">8</span>\n<span class=\"z-badge z-badge-warning\">15</span>\n<span class=\"z-badge z-badge-success\">26</span>\n<span class=\"z-badge z-badge-info\">37</span>\n",
+          "code": "<div class=\"display-flex flex-wrap gap\" style=\"--gap: 2\">\n  <span class=\"z-badge\">1</span>\n  <span class=\"z-badge z-badge-danger\">8</span>\n  <span class=\"z-badge z-badge-warning\">15</span>\n  <span class=\"z-badge z-badge-success\">26</span>\n  <span class=\"z-badge z-badge-info\">37</span>\n</div>\n",
           "lang": "html",
           "type": "code"
         }

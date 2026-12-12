@@ -296,7 +296,7 @@
           "type": "text"
         },
         {
-          "code": "<a class=\"z-slidenav\" href=\"#\" aria-label=\"Previous\">\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n    <polyline points=\"15 18 9 12 15 6\"></polyline>\n  </svg>\n</a>\n<a class=\"z-slidenav\" href=\"#\" aria-label=\"Next\">\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n    <polyline points=\"9 18 15 12 9 6\"></polyline>\n  </svg>\n</a>\n",
+          "code": "<div class=\"display-flex flex-wrap gap\" style=\"--gap: 2\">\n  <a class=\"z-slidenav\" href=\"#\" aria-label=\"Previous\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n      <polyline points=\"15 18 9 12 15 6\"></polyline>\n    </svg>\n  </a>\n  <a class=\"z-slidenav\" href=\"#\" aria-label=\"Next\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n      <polyline points=\"9 18 15 12 9 6\"></polyline>\n    </svg>\n  </a>\n</div>\n",
           "lang": "html",
           "type": "code"
         }

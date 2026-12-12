@@ -20,11 +20,13 @@ To create a label, just add the `.z-label` class to an inline element like `<a>`
 There are several style modifiers available. Just add one of the following classes to apply a different look.
 
 ```html
-<span class="z-label">Default</span>
-<span class="z-label z-label-danger">Danger</span>
-<span class="z-label z-label-warning">Warning</span>
-<span class="z-label z-label-success">Success</span>
-<span class="z-label z-label-info">Info</span>
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <span class="z-label">Default</span>
+  <span class="z-label z-label-danger">Danger</span>
+  <span class="z-label z-label-warning">Warning</span>
+  <span class="z-label z-label-success">Success</span>
+  <span class="z-label z-label-info">Info</span>
+</div>
 ```
 
 ### Customization

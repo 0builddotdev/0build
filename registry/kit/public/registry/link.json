@@ -175,7 +175,7 @@
           "type": "text"
         },
         {
-          "code": "<a class=\"z-link-reset\" href=\"#\">Link</a>\n\n<h3 class=\"z-h3\">\n  <a class=\"z-link-reset\" href=\"#\">Heading</a>\n</h3>\n",
+          "code": "<a class=\"z-link-reset\" href=\"#\">Link</a>\n\n<h3 class=\"z-h3 mt\" style=\"--mt: 4\">\n  <a class=\"z-link-reset\" href=\"#\">Heading</a>\n</h3>\n",
           "lang": "html",
           "type": "code"
         }
