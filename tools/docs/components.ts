@@ -3,6 +3,8 @@ export interface ComponentSource {
   ts: string | null;
   css: string[];
   cssSelectors: string[];
+  /** Every class is its own root: a family of independent classes rather than one root with parts. */
+  standalone?: boolean;
   singleton?: { file: string; scope: string; api?: string };
 }
 
@@ -66,6 +68,29 @@ export const components: ComponentSource[] = [
     ts: null,
     css: ['src/css/kit-components/divider.css'],
     cssSelectors: ['.z-divider', '.z-divider-*', '.z-hr'],
+  },
+  {
+    id: 'typography',
+    ts: null,
+    css: ['src/css/kit-components/typography.css'],
+    standalone: true,
+    cssSelectors: [
+      '.z-h1',
+      '.z-h2',
+      '.z-h3',
+      '.z-h4',
+      '.z-h5',
+      '.z-h6',
+      '.z-hero-*',
+      '.z-heading-*',
+      '.z-paragraph',
+      '.z-blockquote',
+      '.z-codespan',
+      '.z-kbd',
+      '.z-text-lead',
+      '.z-text-meta',
+      '.z-text-background',
+    ],
   },
   {
     id: 'link',

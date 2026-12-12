@@ -1,0 +1,53 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "typography",
+  "title": "Typography",
+  "category": "general",
+  "summary": "Headings, hero sizes, heading styles, paragraphs, blockquotes, inline code, keyboard keys, and lead, meta and background text.",
+  "descriptions": {
+    "cssClasses": {
+      ".z-h1": "h1 heading on the 1.25 modular scale (3.052×).",
+      ".z-h2": "h2 heading (2.441×).",
+      ".z-h3": "h3 heading (1.953×).",
+      ".z-h4": "h4 heading (1.563×).",
+      ".z-h5": "h5 heading (1.25×).",
+      ".z-h6": "h6 heading at the base font size.",
+      ".z-hero-small": "Small hero heading for prominent display text (2.441×).",
+      ".z-hero-medium": "Medium hero heading (3.052×).",
+      ".z-hero-large": "Large hero heading (3.815×).",
+      ".z-hero-xlarge": "Extra-large hero heading (4.768×).",
+      ".z-hero-2xlarge": "2XL hero heading (5.96×).",
+      ".z-hero-3xlarge": "3XL hero heading (7.451×).",
+      ".z-heading-divider": "Adds a bottom rule under a heading.",
+      ".z-heading-line": "Draws a vertically centered line on both sides of the heading's child element.",
+      ".z-heading-bullet": "Adds a vertical bar before the heading text.",
+      ".z-paragraph": "Body paragraph at the global font size; adds top spacing when it follows another element.",
+      ".z-blockquote": "Italic quotation with a leading border.",
+      ".z-codespan": "Inline code in the mono font on a muted background.",
+      ".z-kbd": "Keyboard key hint, e.g. a shortcut.",
+      ".z-text-lead": "Larger muted text for introductions and article subtitles.",
+      ".z-text-meta": "Small muted text for metadata such as dates and authors.",
+      ".z-text-background": "Clips a background color or gradient to the text. Use on a `span` inside the text element."
+    },
+    "cssVars": {
+      "--z-global-font-family-mono": "Mono font used by `.z-codespan` and `.z-kbd`; falls back to `--font-family-mono`.",
+      "--z-text-background-bg": "Fallback text color when no background image is set.",
+      "--z-text-background-image": "Gradient or image clipped to the text."
+    }
+  },
+  "roleOverrides": {
+    "cssClasses": {
+      ".z-heading-divider": "modifier",
+      ".z-heading-line": "modifier",
+      ".z-heading-bullet": "modifier"
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-global-font-family-mono": "<string>",
+      "--z-text-background-bg": "<color>",
+      "--z-text-background-image": "<image>"
+    }
+  },
+  "related": []
+}

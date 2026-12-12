@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-heading-styles",
+  "component": "typography",
+  "title": "Heading styles",
+  "description": "Combine a heading with .z-heading-divider, .z-heading-line or .z-heading-bullet. .z-heading-line draws its lines around a child element, so wrap the text in a <span>.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Combine a heading with `.z-heading-divider`, `.z-heading-line` or `.z-heading-bullet`. `.z-heading-line` draws its lines around a child element, so wrap the text in a `<span>`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-inline-code",
+  "component": "typography",
+  "title": "Inline code and keys",
+  "description": "Use .z-codespan for inline code and .z-kbd for keyboard keys.",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `.z-codespan` for inline code and `.z-kbd` for keyboard keys."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

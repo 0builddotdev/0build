@@ -14,6 +14,7 @@
 - [Card](https://0build.dev/docs/components/card.md): Content container with header, body, and footer regions and seven color schemes.
 - [Label](https://0build.dev/docs/components/label.md): Compact solid-filled pill label with seven color schemes.
 - [Divider](https://0build.dev/docs/components/divider.md): Horizontal rules and small or vertical dividers for separating content.
+- [Typography](https://0build.dev/docs/components/typography.md): Headings, hero sizes, heading styles, paragraphs, blockquotes, inline code, keyboard keys, and lead, meta and background text.
 - [Link](https://0build.dev/docs/components/link.md): Link styles: underlined, muted, hover-only underline, reset, and parent toggle.
 - [List](https://0build.dev/docs/components/list.md): List spacing and markers: style types, marker colors, divider and striped variants.
 - [Progress](https://0build.dev/docs/components/progress.md): Styled native progress bar with an animated value track.
@@ -65,6 +66,7 @@
 - [Card (compact)](https://0build.dev/docs/components/card.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 - [Label (compact)](https://0build.dev/docs/components/label.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 - [Divider (compact)](https://0build.dev/docs/components/divider.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Typography (compact)](https://0build.dev/docs/components/typography.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 - [Link (compact)](https://0build.dev/docs/components/link.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 - [List (compact)](https://0build.dev/docs/components/list.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 - [Progress (compact)](https://0build.dev/docs/components/progress.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
@@ -178,6 +180,7 @@
 - [Card JSON](https://0build.dev/registry/card.json)
 - [Label JSON](https://0build.dev/registry/label.json)
 - [Divider JSON](https://0build.dev/registry/divider.json)
+- [Typography JSON](https://0build.dev/registry/typography.json)
 - [Link JSON](https://0build.dev/registry/link.json)
 - [List JSON](https://0build.dev/registry/list.json)
 - [Progress JSON](https://0build.dev/registry/progress.json)

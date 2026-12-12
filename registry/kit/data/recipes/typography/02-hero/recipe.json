@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-hero",
+  "component": "typography",
+  "title": "Hero",
+  "description": "Add one of the .z-hero-* classes for a prominent message in a very large font size.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add one of the `.z-hero-*` classes for a prominent message in a very large font size."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

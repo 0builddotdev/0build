@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-paragraph",
+  "component": "typography",
+  "title": "Paragraph",
+  "description": "Add .z-paragraph to a <p> element. Consecutive paragraphs are spaced one line apart.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `.z-paragraph` to a `<p>` element. Consecutive paragraphs are spaced one line apart."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

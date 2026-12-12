@@ -1,0 +1,225 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [],
+  "category": "general",
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-blockquote",
+      "class": ".z-blockquote",
+      "description": "Italic quotation with a leading border.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-codespan",
+      "class": ".z-codespan",
+      "description": "Inline code in the mono font on a muted background.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-h1",
+      "class": ".z-h1",
+      "description": "h1 heading on the 1.25 modular scale (3.052×).",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-h2",
+      "class": ".z-h2",
+      "description": "h2 heading (2.441×).",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-h3",
+      "class": ".z-h3",
+      "description": "h3 heading (1.953×).",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-h4",
+      "class": ".z-h4",
+      "description": "h4 heading (1.563×).",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-h5",
+      "class": ".z-h5",
+      "description": "h5 heading (1.25×).",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-h6",
+      "class": ".z-h6",
+      "description": "h6 heading at the base font size.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-heading-bullet",
+      "class": ".z-heading-bullet",
+      "description": "Adds a vertical bar before the heading text.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-heading-divider",
+      "class": ".z-heading-divider",
+      "description": "Adds a bottom rule under a heading.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-heading-line",
+      "class": ".z-heading-line",
+      "description": "Draws a vertically centered line on both sides of the heading's child element.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-hero-2xlarge",
+      "class": ".z-hero-2xlarge",
+      "description": "2XL hero heading (5.96×).",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-hero-3xlarge",
+      "class": ".z-hero-3xlarge",
+      "description": "3XL hero heading (7.451×).",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-hero-large",
+      "class": ".z-hero-large",
+      "description": "Large hero heading (3.815×).",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-hero-medium",
+      "class": ".z-hero-medium",
+      "description": "Medium hero heading (3.052×).",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-hero-small",
+      "class": ".z-hero-small",
+      "description": "Small hero heading for prominent display text (2.441×).",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-hero-xlarge",
+      "class": ".z-hero-xlarge",
+      "description": "Extra-large hero heading (4.768×).",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-kbd",
+      "class": ".z-kbd",
+      "description": "Keyboard key hint, e.g. a shortcut.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-paragraph",
+      "class": ".z-paragraph",
+      "description": "Body paragraph at the global font size; adds top spacing when it follows another element.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-text-background",
+      "class": ".z-text-background",
+      "description": "Clips a background color or gradient to the text. Use on a `span` inside the text element.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-text-lead",
+      "class": ".z-text-lead",
+      "description": "Larger muted text for introductions and article subtitles.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-text-meta",
+      "class": ".z-text-meta",
+      "description": "Small muted text for metadata such as dates and authors.",
+      "role": "root"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "font-family"
+      ],
+      "default": "var(--font-family-mono)",
+      "description": "Mono font used by `.z-codespan` and `.z-kbd`; falls back to `--font-family-mono`.",
+      "file": "src/css/kit-components/typography.css",
+      "kind": "hook",
+      "name": "--z-global-font-family-mono",
+      "scope": ".z-codespan",
+      "syntax": "<string>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "#1e87f0",
+      "description": "Fallback text color when no background image is set.",
+      "file": "src/css/kit-components/typography.css",
+      "kind": "base",
+      "name": "--z-text-background-bg",
+      "scope": ".z-text-background",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "background-image"
+      ],
+      "default": "linear-gradient(90deg, #1e87f0 0%, #411ef0 100%)",
+      "description": "Gradient or image clipped to the text.",
+      "file": "src/css/kit-components/typography.css",
+      "kind": "base",
+      "name": "--z-text-background-image",
+      "scope": ".z-text-background",
+      "syntax": "<image>"
+    }
+  ],
+  "dataHooks": [],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "typography",
+  "inherits": [],
+  "keyboard": [],
+  "kind": "css",
+  "methods": [],
+  "notes": [],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "related": [],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/typography.css"
+    ],
+    "cssSelectors": [
+      ".z-h1",
+      ".z-h2",
+      ".z-h3",
+      ".z-h4",
+      ".z-h5",
+      ".z-h6",
+      ".z-hero-*",
+      ".z-heading-*",
+      ".z-paragraph",
+      ".z-blockquote",
+      ".z-codespan",
+      ".z-kbd",
+      ".z-text-lead",
+      ".z-text-meta",
+      ".z-text-background"
+    ],
+    "ts": null
+  },
+  "summary": "Headings, hero sizes, heading styles, paragraphs, blockquotes, inline code, keyboard keys, and lead, meta and background text.",
+  "tag": null,
+  "title": "Typography"
+}

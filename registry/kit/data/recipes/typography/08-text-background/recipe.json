@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "08-text-background",
+  "component": "typography",
+  "title": "Text background",
+  "description": "Add .z-text-background to a <span> inside the text element to clip a gradient or image to the text. Set background-image or --z-text-background-image to change it.",
+  "order": 8,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `.z-text-background` to a `<span>` inside the text element to clip a gradient or image to the text. Set `background-image` or `--z-text-background-image` to change it."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

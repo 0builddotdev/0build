@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-blockquote",
+  "component": "typography",
+  "title": "Blockquote",
+  "description": "Add .z-blockquote to a <blockquote> element.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add `.z-blockquote` to a `<blockquote>` element."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

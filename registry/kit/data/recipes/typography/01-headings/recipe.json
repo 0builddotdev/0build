@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-headings",
+  "component": "typography",
+  "title": "Headings",
+  "description": "Add one of the .z-h1 to .z-h6 classes to size and style a heading. They usually go on heading elements but work on any element, like a <div>.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add one of the `.z-h1` to `.z-h6` classes to size and style a heading. They usually go on heading elements but work on any element, like a `<div>`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

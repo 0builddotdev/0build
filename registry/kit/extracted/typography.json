@@ -1,0 +1,217 @@
+{
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [],
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-blockquote",
+      "class": ".z-blockquote",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-codespan",
+      "class": ".z-codespan",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-h1",
+      "class": ".z-h1",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-h2",
+      "class": ".z-h2",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-h3",
+      "class": ".z-h3",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-h4",
+      "class": ".z-h4",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-h5",
+      "class": ".z-h5",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-h6",
+      "class": ".z-h6",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-heading-bullet",
+      "class": ".z-heading-bullet",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-heading-divider",
+      "class": ".z-heading-divider",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-heading-line",
+      "class": ".z-heading-line",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-hero-2xlarge",
+      "class": ".z-hero-2xlarge",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-hero-3xlarge",
+      "class": ".z-hero-3xlarge",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-hero-large",
+      "class": ".z-hero-large",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-hero-medium",
+      "class": ".z-hero-medium",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-hero-small",
+      "class": ".z-hero-small",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-hero-xlarge",
+      "class": ".z-hero-xlarge",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-kbd",
+      "class": ".z-kbd",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-paragraph",
+      "class": ".z-paragraph",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-text-background",
+      "class": ".z-text-background",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-text-lead",
+      "class": ".z-text-lead",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-text-meta",
+      "class": ".z-text-meta",
+      "description": "",
+      "role": "root"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "font-family"
+      ],
+      "default": "var(--font-family-mono)",
+      "description": "",
+      "file": "src/css/kit-components/typography.css",
+      "kind": "hook",
+      "name": "--z-global-font-family-mono",
+      "scope": ".z-codespan",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "#1e87f0",
+      "description": "",
+      "file": "src/css/kit-components/typography.css",
+      "kind": "base",
+      "name": "--z-text-background-bg",
+      "scope": ".z-text-background",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-image"
+      ],
+      "default": "linear-gradient(90deg, #1e87f0 0%, #411ef0 100%)",
+      "description": "",
+      "file": "src/css/kit-components/typography.css",
+      "kind": "base",
+      "name": "--z-text-background-image",
+      "scope": ".z-text-background",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [],
+  "events": [],
+  "i18n": [],
+  "icons": [],
+  "id": "typography",
+  "inherits": [],
+  "kind": "css",
+  "methods": [],
+  "parts": {
+    "defaultClsTarget": null,
+    "defaultStlTarget": null,
+    "items": []
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/typography.css"
+    ],
+    "cssSelectors": [
+      ".z-h1",
+      ".z-h2",
+      ".z-h3",
+      ".z-h4",
+      ".z-h5",
+      ".z-h6",
+      ".z-hero-*",
+      ".z-heading-*",
+      ".z-paragraph",
+      ".z-blockquote",
+      ".z-codespan",
+      ".z-kbd",
+      ".z-text-lead",
+      ".z-text-meta",
+      ".z-text-background"
+    ],
+    "ts": null
+  },
+  "tag": null
+}

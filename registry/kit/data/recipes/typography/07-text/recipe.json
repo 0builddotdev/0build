@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "07-text",
+  "component": "typography",
+  "title": "Text",
+  "description": "Use .z-text-lead for introductions and article subtitles, and .z-text-meta for metadata such as dates and authors.",
+  "order": 7,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `.z-text-lead` for introductions and article subtitles, and `.z-text-meta` for metadata such as dates and authors."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

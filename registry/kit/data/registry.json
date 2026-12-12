@@ -92,6 +92,15 @@
     },
     {
       "category": "general",
+      "id": "typography",
+      "kind": "css",
+      "path": "/docs/components/typography",
+      "summary": "Headings, hero sizes, heading styles, paragraphs, blockquotes, inline code, keyboard keys, and lead, meta and background text.",
+      "tag": null,
+      "title": "Typography"
+    },
+    {
+      "category": "general",
       "id": "link",
       "kind": "css",
       "path": "/docs/components/link",
@@ -1068,6 +1077,21 @@
       "component": "divider",
       "name": "--z-hr-color-o",
       "scope": ".z-hr"
+    },
+    {
+      "component": "typography",
+      "name": "--z-global-font-family-mono",
+      "scope": ".z-codespan"
+    },
+    {
+      "component": "typography",
+      "name": "--z-text-background-bg",
+      "scope": ".z-text-background"
+    },
+    {
+      "component": "typography",
+      "name": "--z-text-background-image",
+      "scope": ".z-text-background"
     },
     {
       "component": "link",
@@ -3625,7 +3649,7 @@
       "scope": ".z-tag"
     }
   ],
-  "generatedAt": "2026-12-11T15:04:06+08:00",
+  "generatedAt": "2026-12-11T15:05:41+08:00",
   "icons": [
     {
       "key": "arrow-down",

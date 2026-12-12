@@ -253,8 +253,9 @@ export function extractCssFacts(
 
     for (const cls of selectorClasses(rule.selector)) {
       if (!isOwned(cls) || classes.has(cls)) continue;
+      const isRoot = source.standalone || cls === rootClass;
       const role: CssClass['role'] =
-        cls === rootClass
+        isRoot
           ? 'root'
           : stateClasses.has(cls)
             ? 'state'
@@ -264,7 +265,7 @@ export function extractCssFacts(
       classes.set(cls, {
         class: `.${cls}`,
         role,
-        appliesTo: cls === rootClass ? (tag ?? `.${cls}`) : `.${rootClass}`,
+        appliesTo: isRoot ? (tag ?? `.${cls}`) : `.${rootClass}`,
         description: '',
       });
     }
