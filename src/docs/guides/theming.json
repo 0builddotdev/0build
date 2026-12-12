@@ -166,6 +166,25 @@
       ]
     },
     {
+      "type": "text",
+      "md": "The text size helpers follow a 1.25 modular scale anchored to `--z-global-font-size`, so they rescale with the active layout class. `.z-text-small` and `.z-text-base` read the global tokens directly; the rest multiply or divide them:"
+    },
+    {
+      "type": "table",
+      "columns": ["Class", "Font size", "Line height"],
+      "rows": [
+        ["`.z-text-2xsmall`", "`--z-global-font-size / 1.563`", "`--z-global-line-height / 1.563`"],
+        ["`.z-text-xsmall`", "`--z-global-font-size / 1.25`", "`--z-global-line-height / 1.25`"],
+        ["`.z-text-small`", "`--z-global-font-size-small`", "`--z-global-line-height-small`"],
+        ["`.z-text-base`", "`--z-global-font-size`", "`--z-global-line-height`"],
+        ["`.z-text-medium`", "`--z-global-font-size × 1.25`", "`--z-global-line-height × 1.167`"],
+        ["`.z-text-large`", "`--z-global-font-size × 1.563`", "`--z-global-line-height × 1.2`"],
+        ["`.z-text-xlarge`", "`--z-global-font-size × 1.953`", "`--z-global-line-height × 1.067`"],
+        ["`.z-text-2xlarge`", "`--z-global-font-size × 2.441`", "`--z-global-line-height`"],
+        ["`.z-text-3xlarge`", "`--z-global-font-size × 3.052`", "`--z-global-line-height × 0.933`"]
+      ]
+    },
+    {
       "type": "heading",
       "level": 3,
       "text": "Border Radius"

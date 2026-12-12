@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "07-layout-scale",
+  "component": "lsh",
+  "title": "Layout scale",
+  "description": "Use the layout group with the built-in z-layout-small and z-layout-medium classes to rescale the global font size and line height, and every z-text-* size derived from it.",
+  "order": 7,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "0build ships two layout classes that pair naturally with a `layout` group. Each one redefines `--z-global-font-size`, `--z-global-line-height` and their `-small` counterparts. Without a layout class, the defaults are `1rem` / `1.5rem` (base) and `0.875rem` / `1.25rem` (small)."
+    },
+    {
+      "type": "table",
+      "columns": ["Class", "Base size", "Small size"],
+      "rows": [
+        ["`.z-layout-small`", "`0.875rem` / `1.25rem`", "`0.75rem` / `1rem`"],
+        ["`.z-layout-medium`", "`1.125rem` / `1.75rem`", "`1rem` / `1.5rem`"]
+      ]
+    },
+    {
+      "type": "text",
+      "md": "Because the `z-text-*` sizes are computed from `--z-global-font-size` (a 1.25 modular scale), switching the layout rescales all of them along with the components that read the global tokens. `.z-rounded*` and `.z-shadow*` map directly to the global radius and shadow tokens and are not affected by the layout class."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "text",
+      "md": "Restore the saved layout before first paint in the `<head>` script (see Usage), falling back to a default such as `z-layout-small`."
+    }
+  ]
+}

@@ -289,6 +289,48 @@ The component stores configuration in localStorage under the key `__Z_THEME__`.
 }
 ```
 
+### Layout scale
+
+0build ships two layout classes that pair naturally with a `layout` group. Each one redefines `--z-global-font-size`, `--z-global-line-height` and their `-small` counterparts. Without a layout class, the defaults are `1rem` / `1.5rem` (base) and `0.875rem` / `1.25rem` (small).
+
+| Class | Base size | Small size |
+| --- | --- | --- |
+| `.z-layout-small` | `0.875rem` / `1.25rem` | `0.75rem` / `1rem` |
+| `.z-layout-medium` | `1.125rem` / `1.75rem` | `1rem` / `1.5rem` |
+
+Because the `z-text-*` sizes are computed from `--z-global-font-size` (a 1.25 modular scale), switching the layout rescales all of them along with the components that read the global tokens. `.z-rounded*` and `.z-shadow*` map directly to the global radius and shadow tokens and are not affected by the layout class.
+
+```html
+<div class="display-flex flex-wrap gap" style="--gap: 2">
+  <z-lsh
+    group="layout"
+    value="z-layout-small"
+    cls="z-button z-button-secondary z-button-small"
+  >
+    <template data-fn="template">
+      <span>Small</span>
+    </template>
+  </z-lsh>
+
+  <z-lsh
+    group="layout"
+    value="z-layout-medium"
+    cls="z-button z-button-secondary z-button-small"
+  >
+    <template data-fn="template">
+      <span>Medium</span>
+    </template>
+  </z-lsh>
+</div>
+
+<p class="z-text-2xlarge mt" style="--mt: 4">z-text-2xlarge</p>
+<p class="z-text-large mt" style="--mt: 4">z-text-large</p>
+<p class="z-text-base mt" style="--mt: 4">z-text-base</p>
+<p class="z-text-small mt" style="--mt: 4">z-text-small</p>
+```
+
+Restore the saved layout before first paint in the `<head>` script (see Usage), falling back to a default such as `z-layout-small`.
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |

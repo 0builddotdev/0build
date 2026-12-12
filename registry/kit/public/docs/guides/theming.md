@@ -199,6 +199,20 @@ Apply a layout class to `<html>` to adjust the base font size and line height ac
 | `.z-layout-small` | `--z-global-font-size`, `--z-global-line-height`, `--z-global-font-size-small`, `--z-global-line-height-small` | Scales the layout down to a compact size (`0.875rem` base, `0.75rem` small). |
 | `.z-layout-medium` | `--z-global-font-size`, `--z-global-line-height`, `--z-global-font-size-small`, `--z-global-line-height-small` | Scales the layout up for a more spacious UI (`1.125rem` base, `1rem` small). |
 
+The text size helpers follow a 1.25 modular scale anchored to `--z-global-font-size`, so they rescale with the active layout class. `.z-text-small` and `.z-text-base` read the global tokens directly; the rest multiply or divide them:
+
+| Class | Font size | Line height |
+| --- | --- | --- |
+| `.z-text-2xsmall` | `--z-global-font-size / 1.563` | `--z-global-line-height / 1.563` |
+| `.z-text-xsmall` | `--z-global-font-size / 1.25` | `--z-global-line-height / 1.25` |
+| `.z-text-small` | `--z-global-font-size-small` | `--z-global-line-height-small` |
+| `.z-text-base` | `--z-global-font-size` | `--z-global-line-height` |
+| `.z-text-medium` | `--z-global-font-size × 1.25` | `--z-global-line-height × 1.167` |
+| `.z-text-large` | `--z-global-font-size × 1.563` | `--z-global-line-height × 1.2` |
+| `.z-text-xlarge` | `--z-global-font-size × 1.953` | `--z-global-line-height × 1.067` |
+| `.z-text-2xlarge` | `--z-global-font-size × 2.441` | `--z-global-line-height` |
+| `.z-text-3xlarge` | `--z-global-font-size × 3.052` | `--z-global-line-height × 0.933` |
+
 ### Border Radius
 
 | Class | Maps To | Effect |
