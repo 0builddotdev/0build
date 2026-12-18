@@ -8,7 +8,6 @@
     "cssClasses": {
       ".z-label": "Inline solid-filled pill for short labels.",
       ".z-label-danger": "Danger color scheme with white text.",
-      ".z-label-destructive": "Destructive color scheme from the destructive palette tokens.",
       ".z-label-info": "Info color scheme with white text.",
       ".z-label-primary": "Primary color scheme.",
       ".z-label-secondary": "Secondary color scheme.",

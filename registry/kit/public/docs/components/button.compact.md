@@ -125,7 +125,7 @@ You can use utility classes alongside button classes and the it will follow its 
   <button class="z-button z-button-primary w" style="--w: 44">w-44</button>
   <button class="z-button z-button-secondary w" style="--w: 48">w-48</button>
   <button class="z-button z-button-danger w" style="--w: 52">w-52</button>
-  <button class="z-button z-button-destructive w-full">w-full</button>
+  <button class="z-button z-button-danger w-full">w-full</button>
 </div>
 ```
 
@@ -170,9 +170,9 @@ To create a button group, add the `.z-button-group` class to a `<div>` element a
 
 <div class="mt" style="--mt: 4">
   <div class="z-button-group">
-    <button class="z-button z-button-destructive">Button</button>
-    <button class="z-button z-button-destructive">Button</button>
-    <button class="z-button z-button-destructive">Button</button>
+    <button class="z-button z-button-danger">Button</button>
+    <button class="z-button z-button-danger">Button</button>
+    <button class="z-button z-button-danger">Button</button>
   </div>
 </div>
 ```
@@ -257,3 +257,4 @@ Combine `.z-button` with a spinning icon or inline SVG using `.animate-spin` to 
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)

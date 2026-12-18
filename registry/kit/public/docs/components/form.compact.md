@@ -82,7 +82,7 @@ Add one of the following classes to form controls inside a `<form>` element to d
 </form>
 ```
 
-### Destructive modifier
+### Danger modifier
 
 Add the `.z-form-danger` class to an `<input>`, `<select>` or `<textarea>` element to notify the user that the value is not validated.
 
@@ -420,7 +420,7 @@ Size modifiers such as `.z-form-xsmall` and `.z-form-large` scale the card paddi
 </div>
 ```
 
-### Destructive
+### Danger
 
 Add `.z-form-danger` to mark a choice that needs attention.
 
@@ -561,3 +561,4 @@ A disabled switch dims the whole row, label and description included.
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)

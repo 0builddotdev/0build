@@ -125,7 +125,7 @@ You can use utility classes alongside button classes and the it will follow its 
   <button class="z-button z-button-primary w" style="--w: 44">w-44</button>
   <button class="z-button z-button-secondary w" style="--w: 48">w-48</button>
   <button class="z-button z-button-danger w" style="--w: 52">w-52</button>
-  <button class="z-button z-button-destructive w-full">w-full</button>
+  <button class="z-button z-button-danger w-full">w-full</button>
 </div>
 ```
 
@@ -170,9 +170,9 @@ To create a button group, add the `.z-button-group` class to a `<div>` element a
 
 <div class="mt" style="--mt: 4">
   <div class="z-button-group">
-    <button class="z-button z-button-destructive">Button</button>
-    <button class="z-button z-button-destructive">Button</button>
-    <button class="z-button z-button-destructive">Button</button>
+    <button class="z-button z-button-danger">Button</button>
+    <button class="z-button z-button-danger">Button</button>
+    <button class="z-button z-button-danger">Button</button>
   </div>
 </div>
 ```
@@ -298,6 +298,7 @@ Combine `.z-button` with a spinning icon or inline SVG using `.animate-spin` to 
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ---
 
@@ -600,6 +601,7 @@ Stack multiple avatars together to represent a group or team. Use flex utilities
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ---
 
@@ -698,6 +700,7 @@ You can use CSS variables to customize this component in any way you prefer.
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ---
 
@@ -761,6 +764,7 @@ The Breadcrumb component consists of links, which are aligned side by side and s
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ---
 
@@ -954,6 +958,7 @@ You can also divide a card into header and footer — around the default body. J
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ---
 
@@ -1026,7 +1031,6 @@ You can use CSS variables to customize this component in any way you prefer.
 | --- | --- | --- | --- |
 | `.z-label` | `root` | `.z-label` | Inline solid-filled pill for short labels. |
 | `.z-label-danger` | `modifier` | `.z-label` | Danger color scheme with white text. |
-| `.z-label-destructive` | `modifier` | `.z-label` | Destructive color scheme from the destructive palette tokens. |
 | `.z-label-info` | `modifier` | `.z-label` | Info color scheme with white text. |
 | `.z-label-primary` | `modifier` | `.z-label` | Primary color scheme. |
 | `.z-label-secondary` | `modifier` | `.z-label` | Secondary color scheme. |
@@ -1051,6 +1055,7 @@ You can use CSS variables to customize this component in any way you prefer.
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ---
 
@@ -1131,6 +1136,7 @@ Add `.z-divider-vertical` to draw a vertical divider (`100px` tall by default).
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ---
 
@@ -1292,6 +1298,7 @@ Add `.z-text-background` to a `<span>` inside the text element to clip a gradien
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ---
 
@@ -1399,6 +1406,7 @@ To use an anchor as a parent element and apply the link style on one of its chil
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ---
 
@@ -1560,6 +1568,7 @@ Add zebra-striping to a list using the `.z-list-striped` class.
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ---
 
@@ -1636,6 +1645,7 @@ To apply this component, add the `.z-progress` class to a `<progress>` element.
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ---
 
@@ -2247,6 +2257,7 @@ To optimize the display of table cells and their specific content, you can add o
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ---
 
@@ -2483,6 +2494,7 @@ Combine `.z-tab` with `<z-drop dropdown>` to trigger a dropdown menu from a tab 
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ## Related
 
@@ -2574,7 +2586,7 @@ Add one of the following classes to form controls inside a `<form>` element to d
 </form>
 ```
 
-### Destructive modifier
+### Danger modifier
 
 Add the `.z-form-danger` class to an `<input>`, `<select>` or `<textarea>` element to notify the user that the value is not validated.
 
@@ -2912,7 +2924,7 @@ Size modifiers such as `.z-form-xsmall` and `.z-form-large` scale the card paddi
 </div>
 ```
 
-### Destructive
+### Danger
 
 Add `.z-form-danger` to mark a choice that needs attention.
 
@@ -3151,6 +3163,7 @@ A disabled switch dims the whole row, label and description included.
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ---
 
@@ -3362,6 +3375,7 @@ Add a color modifier class such as `.z-alert-danger`, `.z-alert-warning`, `.z-al
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ## Related
 
@@ -3652,6 +3666,7 @@ Use `zToast.promise()` to show a loading toast immediately and transition in pla
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ## Related
 
@@ -3827,6 +3842,7 @@ Pass the `delay` option in milliseconds inside `data-tooltip` to wait before sho
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ---
 
@@ -4502,6 +4518,7 @@ Place a `.z-nav` inside a `<z-drawer>` panel with no extra drawer-specific nav m
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ## Related
 
@@ -4591,6 +4608,7 @@ The dotnav can also be displayed vertically. Just add the `.z-dotnav-vertical` m
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ## Related
 
@@ -4755,6 +4773,7 @@ Combine `.z-slidenav` with `.z-position-*` utilities inside a positioned contain
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ## Related
 
@@ -4912,6 +4931,7 @@ To position the thumbnav on top of an element or the Slideshow component for exa
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ## Related
 
@@ -5367,6 +5387,7 @@ The Pagination component utilizes flexbox, so navigations can easily be aligned 
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ## Related
 
@@ -5644,6 +5665,7 @@ Add the `.z-comment-list` class to a `<ul>` element to create a list of comments
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ## Related
 
@@ -5738,6 +5760,7 @@ Combine `.z-tag` with a semantic color modifier to distinguish categories or sta
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ## Related
 

@@ -102,3 +102,4 @@ To use an anchor as a parent element and apply the link style on one of its chil
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)

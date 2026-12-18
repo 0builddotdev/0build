@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+@import 'path/to/kit-standalone.css';
+
+@theme {
+  --color-background: var(--z-bg);
+  --color-foreground: var(--z-bg-f);
+
+  --color-card: var(--z-card);
+  --color-card-foreground: var(--z-card-f);
+
+  --color-popover: var(--z-drop);
+  --color-popover-foreground: var(--z-drop-f);
+
+  --color-primary: var(--z-primary);
+  --color-primary-foreground: var(--z-primary-f);
+
+  --color-secondary: color-mix(in srgb, var(--z-secondary) var(--z-secondary-o), transparent);
+  --color-secondary-foreground: var(--z-secondary-f);
+
+  --color-muted: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
+  --color-muted-foreground: var(--z-muted-f);
+
+  --color-accent: color-mix(in srgb, var(--z-accent) var(--z-accent-o), transparent);
+  --color-accent-foreground: var(--z-accent-f);
+
+  --color-danger: var(--z-danger);
+  --color-danger-foreground: var(--z-danger-f);
+
+  --color-info: var(--z-info);
+  --color-info-foreground: var(--z-info-f);
+
+  --color-success: var(--z-success);
+  --color-success-foreground: var(--z-success-f);
+
+  --color-warning: var(--z-warning);
+  --color-warning-foreground: var(--z-warning-f);
+
+  --color-border: color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+
+  --color-input: color-mix(in srgb, var(--z-input) var(--z-input-o), transparent);
+
+  --color-ring: var(--z-focus);
+}

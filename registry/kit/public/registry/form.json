@@ -903,9 +903,9 @@
         }
       ],
       "description": "Add the .z-form-danger class to an <input>, <select> or <textarea> element to notify the user that the value is not validated.",
-      "id": "02-destructive-modifier",
+      "id": "02-danger-modifier",
       "order": 2,
-      "title": "Destructive modifier"
+      "title": "Danger modifier"
     },
     {
       "blocks": [
@@ -1085,7 +1085,7 @@
         },
         {
           "level": 3,
-          "text": "Destructive",
+          "text": "Danger",
           "type": "heading"
         },
         {

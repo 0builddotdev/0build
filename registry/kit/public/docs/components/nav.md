@@ -670,6 +670,7 @@ Place a `.z-nav` inside a `<z-drawer>` panel with no extra drawer-specific nav m
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ## Related
 

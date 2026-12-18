@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/guide.v1.json",
+  "id": "tailwind",
+  "title": "Tailwind CSS",
+  "order": 12,
+  "summary": "Use the Kit alongside Tailwind CSS v4.",
+  "blocks": [
+    {
+      "type": "text",
+      "md": "If you'd like to use Tailwind CSS v4 alongside 0build, load [kit-standalone.css](https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.15/dist/css/kit-standalone.css) instead of `kit.css`. It contains the Kit only, so Tailwind provides the reset and utilities. Then configure your `@theme` directives manually like so:"
+    },
+    {
+      "type": "snippet",
+      "file": "tailwind/01-setup.css"
+    },
+    {
+      "type": "text",
+      "md": "This will allow you to use utilities like `bg-primary`, `bg-muted`, and other custom utility classes within your project."
+    },
+    {
+      "type": "text",
+      "md": "Load the JavaScript with regular `<script>` tags, either from jsDelivr or from your own copy of the assets. The tags are the same as in [Installation](/docs/installation)."
+    },
+    {
+      "type": "note",
+      "variant": "note",
+      "md": "Recipes in these docs are written with 0build utilities, not Tailwind CSS."
+    }
+  ]
+}

@@ -46,7 +46,7 @@ The following light-mode tokens are defined in `@layer theme` on `:root` and `:h
     --z-accent-o: 4%;
     --z-accent-f: oklch(21% 0.006 285.885);
 
-    /* Destructive/Danger */
+    /* Danger */
     --z-danger: oklch(63.7% 0.237 25.331);
     --z-danger-f: oklch(50.5% 0.213 27.518);
 

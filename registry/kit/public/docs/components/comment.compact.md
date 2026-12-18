@@ -226,6 +226,7 @@ Add the `.z-comment-list` class to a `<ul>` element to create a list of comments
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ## Related
 

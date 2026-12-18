@@ -20,12 +20,6 @@
     },
     {
       "appliesTo": ".z-label",
-      "class": ".z-label-destructive",
-      "description": "",
-      "role": "modifier"
-    },
-    {
-      "appliesTo": ".z-label",
       "class": ".z-label-info",
       "description": "",
       "role": "modifier"

@@ -1,12 +1,16 @@
 # Release Notes
 
-> Token-efficient changelog index for 0build (latest: `v0.8.14`).
+> Token-efficient changelog index for 0build (latest: `v0.8.15`).
 
-- [Full changelog (3)](https://0build.dev/docs/releases.md)
+- [Full changelog (4)](https://0build.dev/docs/releases.md)
 - [Releases JSON](https://0build.dev/registry/releases.json)
 
 ## Versions
 
+- [v0.8.15 — Standalone Kit & Tailwind CSS Guide](https://0build.dev/docs/releases/0.8.15.md) (2026-12-18): New `kit-standalone.css` for running the Kit alongside Tailwind CSS v4 or other utility libraries. Leftover `destructive` naming is gone.
+  - New `kit-standalone.css`: Kit tokens and components without 0build's reset or utilities.
+  - New Tailwind CSS guide.
+  - Removed `.z-label-destructive`; use `.z-label-danger`.
 - [v0.8.14 — Rich Text Editor Tokens & Missing Component Tokens](https://0build.dev/docs/releases/0.8.14.md) (2026-12-11): `z-rte` now honors a radius token and can be themed from `.z-rte`. Badge, nav, tag and the multi-part form fields gain the tokens apps previously had to patch with raw CSS, and one `--z-form-input-bg` now themes every field type.
   - `z-rte` reads `--z-rte-radius` (default `--z-form-input-radius`). It used to read an undefined `--z-radius`, so its corners were always square.
   - Every `--z-rte-*` token can now be set on `.z-rte`; no more reaching into `.ProseMirror`.

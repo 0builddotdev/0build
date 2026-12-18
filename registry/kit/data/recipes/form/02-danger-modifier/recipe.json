@@ -1,8 +1,8 @@
 {
   "$schema": "../../../schema/recipe.v1.json",
-  "id": "02-destructive-modifier",
+  "id": "02-danger-modifier",
   "component": "form",
-  "title": "Destructive modifier",
+  "title": "Danger modifier",
   "description": "Add the .z-form-danger class to an <input>, <select> or <textarea> element to notify the user that the value is not validated.",
   "order": 2,
   "blocks": [

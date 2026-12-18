@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/release.v1.json",
+  "version": "0.8.15",
+  "date": "2026-12-18",
+  "title": "Standalone Kit & Tailwind CSS Guide",
+  "summary": "New `kit-standalone.css` for running the Kit alongside Tailwind CSS v4 or other utility libraries. Leftover `destructive` naming is gone.",
+  "breaking": false,
+  "highlights": [
+    "New `kit-standalone.css`: Kit tokens and components without 0build's reset or utilities.",
+    "New Tailwind CSS guide.",
+    "Removed `.z-label-destructive`; use `.z-label-danger`."
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Standalone Kit"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "`dist/css/kit-standalone.css` contains the Kit tokens and components only, for use with Tailwind CSS v4 or another utility library that provides the reset and utilities.",
+        "The Tailwind CSS guide shows the `@theme` color mapping."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Removed"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "`.z-label-destructive`. It referenced tokens that no longer exist, so it never rendered its colors. Use `.z-label-danger`."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Docs"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "New Tailwind CSS guide.",
+        "Button recipes (Width modifiers, Group) used the non-existent `z-button-destructive`; they now use `z-button-danger`.",
+        "The form recipe `02-destructive-modifier` is now `02-danger-modifier`."
+      ]
+    }
+  ]
+}

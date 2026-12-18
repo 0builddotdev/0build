@@ -440,7 +440,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"display-flex flex-col gap\" style=\"--gap: 2\">\n  <button class=\"z-button z-button-default w\" style=\"--w: 40\">w-40</button>\n  <button class=\"z-button z-button-primary w\" style=\"--w: 44\">w-44</button>\n  <button class=\"z-button z-button-secondary w\" style=\"--w: 48\">w-48</button>\n  <button class=\"z-button z-button-danger w\" style=\"--w: 52\">w-52</button>\n  <button class=\"z-button z-button-destructive w-full\">w-full</button>\n</div>\n",
+          "code": "<div class=\"display-flex flex-col gap\" style=\"--gap: 2\">\n  <button class=\"z-button z-button-default w\" style=\"--w: 40\">w-40</button>\n  <button class=\"z-button z-button-primary w\" style=\"--w: 44\">w-44</button>\n  <button class=\"z-button z-button-secondary w\" style=\"--w: 48\">w-48</button>\n  <button class=\"z-button z-button-danger w\" style=\"--w: 52\">w-52</button>\n  <button class=\"z-button z-button-danger w-full\">w-full</button>\n</div>\n",
           "lang": "html",
           "type": "code"
         }
@@ -474,7 +474,7 @@
           "type": "text"
         },
         {
-          "code": "<div>\n  <div class=\"z-button-group\">\n    <button class=\"z-button z-button-secondary\">Button</button>\n    <button class=\"z-button z-button-secondary\">Button</button>\n    <button class=\"z-button z-button-secondary\">Button</button>\n  </div>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <div class=\"z-button-group\">\n    <button class=\"z-button z-button-primary\">Button</button>\n    <button class=\"z-button z-button-primary\">Button</button>\n    <button class=\"z-button z-button-primary\">Button</button>\n  </div>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <div class=\"z-button-group\">\n    <button class=\"z-button z-button-destructive\">Button</button>\n    <button class=\"z-button z-button-destructive\">Button</button>\n    <button class=\"z-button z-button-destructive\">Button</button>\n  </div>\n</div>\n",
+          "code": "<div>\n  <div class=\"z-button-group\">\n    <button class=\"z-button z-button-secondary\">Button</button>\n    <button class=\"z-button z-button-secondary\">Button</button>\n    <button class=\"z-button z-button-secondary\">Button</button>\n  </div>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <div class=\"z-button-group\">\n    <button class=\"z-button z-button-primary\">Button</button>\n    <button class=\"z-button z-button-primary\">Button</button>\n    <button class=\"z-button z-button-primary\">Button</button>\n  </div>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <div class=\"z-button-group\">\n    <button class=\"z-button z-button-danger\">Button</button>\n    <button class=\"z-button z-button-danger\">Button</button>\n    <button class=\"z-button z-button-danger\">Button</button>\n  </div>\n</div>\n",
           "lang": "html",
           "type": "code"
         }

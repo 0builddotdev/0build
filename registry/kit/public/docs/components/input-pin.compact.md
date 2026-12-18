@@ -261,6 +261,7 @@ Default `cls` target: `wrapper`. Default `stl` target: `wrapper`.
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
 
 ## Related
 

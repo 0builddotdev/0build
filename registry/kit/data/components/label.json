@@ -22,12 +22,6 @@
     },
     {
       "appliesTo": ".z-label",
-      "class": ".z-label-destructive",
-      "description": "Destructive color scheme from the destructive palette tokens.",
-      "role": "modifier"
-    },
-    {
-      "appliesTo": ".z-label",
       "class": ".z-label-info",
       "description": "Info color scheme with white text.",
       "role": "modifier"

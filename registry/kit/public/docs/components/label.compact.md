@@ -52,7 +52,7 @@ You can use CSS variables to customize this component in any way you prefer.
 ## Reference inventories
 
 - [CSS Variables (7)](https://0build.dev/docs/components/label/css-vars.md)
-- [CSS Classes (8)](https://0build.dev/docs/components/label/css-classes.md)
+- [CSS Classes (7)](https://0build.dev/docs/components/label/css-classes.md)
 
 ## Notes
 
@@ -72,3 +72,4 @@ You can use CSS variables to customize this component in any way you prefer.
 - [Utilities](https://0build.dev/docs/guides/utilities.md)
 - [Runtime](https://0build.dev/docs/guides/runtime.md)
 - [Gradients](https://0build.dev/docs/guides/gradients.md)
+- [Tailwind CSS](https://0build.dev/docs/guides/tailwind.md)
