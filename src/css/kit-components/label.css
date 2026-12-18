@@ -99,13 +99,4 @@
     --z-label-border: var(--z-secondary, hsl(var(--secondary)));
     --z-label-border-o: 100%;
   }
-
-  .z-label-destructive {
-    --z-label-bg: var(--z-destructive, hsl(var(--destructive)));
-    --z-label-bg-o: 100%;
-    --z-label-color: var(--z-destructive-f, hsl(var(--destructive-foreground)));
-    --z-label-color-o: 100%;
-    --z-label-border: var(--z-destructive, hsl(var(--destructive)));
-    --z-label-border-o: 100%;
-  }
 }

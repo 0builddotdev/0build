@@ -292,7 +292,7 @@
     color: var(--z-pagination-item-hover-color-computed);
   }
 
-  /* Destructive Variant */
+  /* Danger Variant */
   .z-pagination-danger > * > * {
     /* Base Variables */
     --z-pagination-item-bg: var(--z-danger);

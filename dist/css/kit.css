@@ -6420,7 +6420,7 @@
     --z-accent-o: 4%;
     --z-accent-f: oklch(21% 0.006 285.885);
 
-    /* Destructive/Danger */
+    /* Danger */
     --z-danger: oklch(63.7% 0.237 25.331);
     --z-danger-f: oklch(50.5% 0.213 27.518);
 
@@ -6564,7 +6564,7 @@
     --z-accent-o: 8%;
     --z-accent-f: oklch(96.7% 0.001 286.375);
 
-    /* Destructive/Danger */
+    /* Danger */
     --z-danger: oklch(63.7% 0.237 25.331);
     --z-danger-f: oklch(70.4% 0.191 22.216);
 
@@ -9126,14 +9126,6 @@
     --z-label-color: var(--z-secondary-f, hsl(var(--secondary-foreground)));
     --z-label-color-o: 100%;
     --z-label-border: var(--z-secondary, hsl(var(--secondary)));
-    --z-label-border-o: 100%;
-  }
-  .z-label-destructive {
-    --z-label-bg: var(--z-destructive, hsl(var(--destructive)));
-    --z-label-bg-o: 100%;
-    --z-label-color: var(--z-destructive-f, hsl(var(--destructive-foreground)));
-    --z-label-color-o: 100%;
-    --z-label-border: var(--z-destructive, hsl(var(--destructive)));
     --z-label-border-o: 100%;
   }
   z-lightbox {
