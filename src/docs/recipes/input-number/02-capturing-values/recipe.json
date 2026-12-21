@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-capturing-values",
+  "component": "input-number",
+  "title": "Capturing values",
+  "description": "Add a name attribute to submit the value with a form. The value is sent through a hidden input, and an empty field submits an empty string.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add a `name` attribute to submit the value with a form. The value is sent through a hidden input, and an empty field submits an empty string."
+    },
+    {
+      "type": "snippet",
+      "file": "snippet.html"
+    },
+    {
+      "type": "text",
+      "md": "To react to changes, listen for `z-input-number:input`. It fires when the committed value changes; `event.detail.value` holds the value as a string."
+    },
+    {
+      "type": "snippet",
+      "file": "snippet-2.html"
+    }
+  ]
+}

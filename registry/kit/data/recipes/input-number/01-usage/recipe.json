@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "input-number",
+  "title": "Usage",
+  "description": "The <z-input-number> component is a numeric field with decrement and increment buttons. Type a value, use the buttons, or use the arrow keys. Holding a button keeps stepping until you let go.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The `<z-input-number>` component is a numeric field with decrement and increment buttons. Type a value, use the buttons, or use the arrow keys. Holding a button keeps stepping until you let go."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

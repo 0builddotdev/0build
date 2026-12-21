@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-min-and-max",
+  "component": "input-number",
+  "title": "Min and max",
+  "description": "The min and max attributes set the allowed range. A button disables itself when its limit is reached, and Home and End jump to the limits. Typed values outside the range are clamped when the field loses focus or you press Enter.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The `min` and `max` attributes set the allowed range. A button disables itself when its limit is reached, and Home and End jump to the limits. Typed values outside the range are clamped when the field loses focus or you press Enter."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

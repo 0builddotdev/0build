@@ -1553,6 +1553,150 @@
     {
       "attributes": [
         {
+          "description": "Lowest allowed value; also the anchor of the step grid. Omit for no lower bound.",
+          "name": "min"
+        },
+        {
+          "description": "Highest allowed value. When it is off the step grid, the highest reachable value is the last step below it. Omit for no upper bound.",
+          "name": "max"
+        },
+        {
+          "description": "Step increment (default 1). Its decimal places (or those of `min`, whichever is larger) set the display precision.",
+          "name": "step"
+        },
+        {
+          "description": "Lets the mouse wheel step the value while the field is focused.",
+          "name": "wheel"
+        },
+        {
+          "description": "Accessible label of the field.",
+          "name": "aria-label"
+        },
+        {
+          "description": "Disables the control so it cannot be interacted with.",
+          "name": "disabled"
+        },
+        {
+          "description": "Associates the hidden form input with a form by id, even when the component sits outside that form.",
+          "name": "form"
+        },
+        {
+          "description": "Field name for the hidden form input; array values submit as `name[]`.",
+          "name": "name"
+        },
+        {
+          "description": "Placeholder text for the control's empty state.",
+          "name": "placeholder"
+        },
+        {
+          "description": "Marks the control as required.",
+          "name": "required"
+        },
+        {
+          "description": "Initial value of the control, synchronized with the hidden form input.",
+          "name": "value"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Numeric field with decrement and increment buttons, step snapping, min/max clamping, hold-to-repeat, and spinbutton keyboard support.",
+      "name": "z-input-number"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Allows several files; new picks and drops are added to the selection instead of replacing it. Submits as `name[]`.",
+          "name": "multiple"
+        },
+        {
+          "description": "Allowed types, same syntax as the native attribute: `.ext`, `type/*`, or an exact MIME type, comma-separated. Also enforced on drop.",
+          "name": "accept"
+        },
+        {
+          "description": "Maximum size per file, such as `500kb`, `5mb`, `1gb`, or a plain byte count.",
+          "name": "max-size"
+        },
+        {
+          "description": "Maximum number of files in `multiple` mode (0 = no limit).",
+          "name": "max-files"
+        },
+        {
+          "description": "Disables the control so it cannot be interacted with.",
+          "name": "disabled"
+        },
+        {
+          "description": "Associates the hidden form input with a form by id, even when the component sits outside that form.",
+          "name": "form"
+        },
+        {
+          "description": "Field name for the hidden form input; array values submit as `name[]`.",
+          "name": "name"
+        },
+        {
+          "description": "Placeholder text for the control's empty state.",
+          "name": "placeholder"
+        },
+        {
+          "description": "Marks the control as required.",
+          "name": "required"
+        },
+        {
+          "description": "Initial value of the control, synchronized with the hidden form input.",
+          "name": "value"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Headless file input: your markup supplies the dropzone, browse button, and file list; the component adds drag-and-drop, validation, previews, and keeps a real file input in sync for form posts.",
+      "name": "z-input-file"
+    },
+    {
+      "attributes": [
+        {
           "description": "Display format for the trigger text (default `MMMM DD, YYYY`); the submitted value stays ISO.",
           "name": "display-format"
         },

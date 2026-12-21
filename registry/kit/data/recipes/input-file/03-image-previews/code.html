@@ -1,0 +1,74 @@
+<style>
+  @layer base {
+    .file-drop {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 2rem 1rem;
+      text-align: center;
+      border: 2px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+      border-radius: var(--z-global-radius);
+    }
+
+    .file-drop[data-dragover] {
+      border-color: var(--z-primary);
+      background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
+    }
+
+    .file-drop[role='button'] {
+      cursor: pointer;
+    }
+
+    .file-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .file-grid:empty {
+      display: none;
+    }
+
+    .file-tile {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: var(--z-global-radius);
+    }
+
+    .file-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .file-tile button {
+      position: absolute;
+      top: 0.25rem;
+      right: 0.25rem;
+    }
+  }
+</style>
+
+<z-input-file multiple accept="image/*">
+  <template data-fn="template">
+    <div class="file-drop" data-dropzone>
+      <div>Click or drop images</div>
+    </div>
+    <ul class="file-grid" data-list></ul>
+  </template>
+  <template data-fn="item">
+    <li class="file-tile">
+      <img data-preview />
+      <button
+        type="button"
+        class="z-button z-button-default z-button-icon z-button-xsmall"
+        data-remove
+      >
+        &times;
+      </button>
+    </li>
+  </template>
+</z-input-file>

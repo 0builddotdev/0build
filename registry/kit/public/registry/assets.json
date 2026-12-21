@@ -85,8 +85,10 @@
         "tier": "pack"
       },
       {
-        "comment": "Specialty inputs: z-input-pin, z-input-range, z-input-tag, z-kv",
+        "comment": "Specialty inputs: z-input-file, z-input-number, z-input-pin, z-input-range, z-input-tag, z-kv",
         "components": [
+          "input-file",
+          "input-number",
           "input-pin",
           "input-range",
           "input-tag",
@@ -95,7 +97,7 @@
         "key": "inputs",
         "needsFromEssentials": "zGesture, zSvg",
         "path": "js/pack/inputs.iife.js",
-        "provides": "z-input-pin, z-input-range, z-input-tag, z-kv",
+        "provides": "z-input-file, z-input-number, z-input-pin, z-input-range, z-input-tag, z-kv",
         "required": false,
         "tier": "pack"
       },

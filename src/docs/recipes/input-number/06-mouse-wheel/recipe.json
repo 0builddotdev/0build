@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-mouse-wheel",
+  "component": "input-number",
+  "title": "Mouse wheel",
+  "description": "Add the wheel attribute to let the mouse wheel change the value. It only works while the field has focus, so scrolling the page never changes the value by accident.",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add the `wheel` attribute to let the mouse wheel change the value. It only works while the field has focus, so scrolling the page never changes the value by accident."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

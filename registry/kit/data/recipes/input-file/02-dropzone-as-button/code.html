@@ -1,0 +1,32 @@
+<style>
+  @layer base {
+    .file-drop {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 2rem 1rem;
+      text-align: center;
+      border: 2px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
+      border-radius: var(--z-global-radius);
+    }
+
+    .file-drop[data-dragover] {
+      border-color: var(--z-primary);
+      background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
+    }
+
+    .file-drop[role='button'] {
+      cursor: pointer;
+    }
+  }
+</style>
+
+<z-input-file>
+  <template data-fn="template">
+    <div class="file-drop" data-dropzone>
+      <div>Click or drop a file</div>
+      <div class="z-text-small color" style="--color: var(--z-muted-f)">One file, any type</div>
+    </div>
+  </template>
+</z-input-file>

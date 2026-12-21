@@ -4631,6 +4631,115 @@
     letter-spacing: -0.025em;
     line-height: 1.4;
   }
+  .z-input-number {
+    --z-form-input-height: calc(var(--z-global-font-size) * var(--z-interactive-height-multiplier));
+    --z-input-number-bg: var(--z-form-input-bg);
+    --z-input-number-shadow: var(--z-form-input-shadow);
+    --z-input-number-radius: var(--z-form-input-radius);
+    --z-input-number-border-width: 1px;
+    --z-input-number-border-color: var(--z-input);
+    --z-input-number-border-color-o: var(--z-input-o);
+    --z-input-number-focus-ring-color: var(--z-focus);
+    --z-input-number-focus-ring-color-o: 100%;
+    --z-input-number-border-color-computed: color-mix(
+      in srgb,
+      var(--z-input-number-border-color) var(--z-input-number-border-color-o),
+      transparent
+    );
+    --z-input-number-focus-ring-color-computed: color-mix(
+      in srgb,
+      var(--z-input-number-focus-ring-color) var(--z-input-number-focus-ring-color-o),
+      transparent
+    );
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 100%;
+    height: var(--z-form-input-height);
+    overflow: hidden;
+    background-color: var(--z-input-number-bg);
+    box-shadow: var(--z-input-number-shadow);
+    border-radius: var(--z-input-number-radius);
+    border-width: var(--z-input-number-border-width);
+    border-style: solid;
+    border-color: var(--z-input-number-border-color-computed);
+  }
+  .z-input-number:has(input:focus) {
+    outline-width: 1px;
+    outline-style: solid;
+    outline-color: var(--z-input-number-focus-ring-color-computed);
+    outline-offset: 0px;
+    box-shadow: none;
+  }
+  .z-input-number.z-disabled {
+    opacity: 0.5;
+  }
+  .z-input-number-input {
+    --z-input-number-input-color: var(--z-bg-f);
+    --z-input-number-input-color-o: 100%;
+    --z-input-number-input-text-align: center;
+    --z-input-number-input-color-computed: color-mix(
+      in srgb,
+      var(--z-input-number-input-color) var(--z-input-number-input-color-o),
+      transparent
+    );
+    flex: 1;
+    min-width: 0;
+    padding: 0 0.25rem;
+    background-color: transparent;
+    outline: none;
+    border: 0;
+    text-align: var(--z-input-number-input-text-align);
+    font-size: var(--z-form-input-font-size);
+    line-height: var(--z-form-input-line-height);
+    font-variant-numeric: tabular-nums;
+    color: var(--z-input-number-input-color-computed);
+  }
+  .z-input-number-input::placeholder {
+    color: var(--z-muted-f);
+  }
+  .z-input-number-button {
+    --z-input-number-button-color: var(--z-muted-f);
+    --z-input-number-button-color-o: 100%;
+    --z-input-number-button-hover-bg: var(--z-muted);
+    --z-input-number-button-hover-bg-o: var(--z-muted-o);
+    --z-input-number-button-hover-color: var(--z-bg-f);
+    --z-input-number-button-hover-color-o: 100%;
+    --z-input-number-button-color-computed: color-mix(
+      in srgb,
+      var(--z-input-number-button-color) var(--z-input-number-button-color-o),
+      transparent
+    );
+    --z-input-number-button-hover-bg-computed: color-mix(
+      in srgb,
+      var(--z-input-number-button-hover-bg) var(--z-input-number-button-hover-bg-o),
+      transparent
+    );
+    --z-input-number-button-hover-color-computed: color-mix(
+      in srgb,
+      var(--z-input-number-button-hover-color) var(--z-input-number-button-hover-color-o),
+      transparent
+    );
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    aspect-ratio: 1;
+    height: 100%;
+    color: var(--z-input-number-button-color-computed);
+    background-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    cursor: pointer;
+  }
+  .z-input-number-button:hover:not(:disabled) {
+    background-color: var(--z-input-number-button-hover-bg-computed);
+    color: var(--z-input-number-button-hover-color-computed);
+  }
+  .z-input-number-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
   .z-input-pin {
     --z-input-pin-radius: var(--z-form-input-radius);
     --z-input-pin-bg: var(--z-form-input-bg);

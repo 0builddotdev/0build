@@ -1,0 +1,1052 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${this.getI18nText('decrement', this.defaultI18n)}"
+          }
+        ],
+        "description": "Decrement button labeled by the `decrement` i18n text; disabled at the minimum; out of the tab order.",
+        "part": "decrement"
+      },
+      {
+        "attributes": [],
+        "description": "Field root; no ARIA attributes.",
+        "part": "host-inner"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${this.getI18nText('increment', this.defaultI18n)}"
+          }
+        ],
+        "description": "Increment button labeled by the `increment` i18n text; disabled at the maximum; out of the tab order.",
+        "part": "increment"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${this['aria-label'] || nothing}"
+          },
+          {
+            "name": "aria-required",
+            "value": "${this.required}"
+          },
+          {
+            "name": "aria-valuemax",
+            "value": "${this.hasMax ? this.max! : nothing}"
+          },
+          {
+            "name": "aria-valuemin",
+            "value": "${this.hasMin ? this.min! : nothing}"
+          },
+          {
+            "name": "aria-valuenow",
+            "value": "${n ?? nothing}"
+          },
+          {
+            "name": "role",
+            "value": "spinbutton"
+          }
+        ],
+        "description": "Text field: `role=\"spinbutton\"` with `aria-valuenow`/`aria-valuemin`/`aria-valuemax` (omitted when unset), `aria-required`, and the `aria-label` attribute.",
+        "part": "input"
+      }
+    ],
+    "notes": [
+      "The field is the only tab stop; the buttons are pointer conveniences and use `tabindex=\"-1\"`.",
+      "Each button disables itself when its bound is reached."
+    ]
+  },
+  "attributes": [
+    {
+      "default": "undefined",
+      "description": "Lowest allowed value; also the anchor of the step grid. Omit for no lower bound.",
+      "from": null,
+      "name": "min",
+      "property": "min",
+      "reflect": false,
+      "tokens": null,
+      "type": "number | undefined",
+      "values": null
+    },
+    {
+      "default": "undefined",
+      "description": "Highest allowed value. When it is off the step grid, the highest reachable value is the last step below it. Omit for no upper bound.",
+      "from": null,
+      "name": "max",
+      "property": "max",
+      "reflect": false,
+      "tokens": null,
+      "type": "number | undefined",
+      "values": null
+    },
+    {
+      "default": "1",
+      "description": "Step increment (default 1). Its decimal places (or those of `min`, whichever is larger) set the display precision.",
+      "from": null,
+      "name": "step",
+      "property": "step",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Lets the mouse wheel step the value while the field is focused.",
+      "from": null,
+      "name": "wheel",
+      "property": "wheel",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Accessible label of the field.",
+      "from": null,
+      "name": "aria-label",
+      "property": "aria-label",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Disables the control so it cannot be interacted with.",
+      "from": "InputMixin",
+      "name": "disabled",
+      "property": "disabled",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Associates the hidden form input with a form by id, even when the component sits outside that form.",
+      "from": "InputMixin",
+      "name": "form",
+      "property": "form",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Field name for the hidden form input; array values submit as `name[]`.",
+      "from": "InputMixin",
+      "name": "name",
+      "property": "name",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Placeholder text for the control's empty state.",
+      "from": "InputMixin",
+      "name": "placeholder",
+      "property": "placeholder",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Marks the control as required.",
+      "from": "InputMixin",
+      "name": "required",
+      "property": "required",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Initial value of the control, synchronized with the hidden form input.",
+      "from": "InputMixin",
+      "name": "value",
+      "property": "value",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+      "from": "Hwc",
+      "name": "i18n",
+      "property": "i18n",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+      "from": "Hwc",
+      "name": "floating",
+      "property": "floating",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+      "from": "Hwc",
+      "name": "force-prevent-rerender",
+      "property": "force-prevent-rerender",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+      "from": "Hwc",
+      "name": "template",
+      "property": "template",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "category": "inputs",
+  "children": [
+    {
+      "attributes": [
+        {
+          "description": "Marks the script as configuration (value: `config`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "config"
+          ]
+        },
+        {
+          "description": "Re-parses the configuration when the script mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "JSON configuration script parsed by the base class (i18n, cls, stl, floating).",
+      "element": "script",
+      "id": "config",
+      "required": false,
+      "selector": "script[data-fn=\"config\"][type=\"application/json\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the select as the data source (value: `data-source`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "data-source"
+          ]
+        },
+        {
+          "description": "Re-parses the options when the select mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "Group header text; also the default group key.",
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "Disables every option in the group.",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "Overrides the group key used in the parsed data.",
+              "name": "data-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Comma-separated keywords stored with the group's data.",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "children": [
+            {
+              "attributes": [
+                {
+                  "description": "Value carried by this option in the parsed data.",
+                  "name": "value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Makes the option non-selectable.",
+                  "name": "disabled",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "Marks the option as initially selected.",
+                  "name": "selected",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "Extra search terms, comma-separated; searched alongside the label and value.",
+                  "name": "data-keywords",
+                  "required": false,
+                  "type": "comma-separated string"
+                }
+              ],
+              "description": "One option entry within the group.",
+              "element": "option",
+              "repeatable": true
+            }
+          ],
+          "description": "Groups options under a label.",
+          "element": "optgroup",
+          "repeatable": true
+        },
+        {
+          "attributes": [
+            {
+              "description": "Value carried by this option in the parsed data.",
+              "name": "value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Makes the option non-selectable.",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "Marks the option as initially selected.",
+              "name": "selected",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "Extra search terms, comma-separated.",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "description": "One ungrouped option entry.",
+          "element": "option",
+          "repeatable": true
+        }
+      ],
+      "description": "Hidden select parsed into grouped option data by the base class.",
+      "element": "select",
+      "id": "data-source",
+      "required": false,
+      "selector": "select[data-fn=\"data-source\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the template as an icon source (value: `icons`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "icons"
+          ]
+        },
+        {
+          "description": "Re-parses the icons when the template mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "Icon key referenced by `$icons`.",
+              "name": "data-key",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "description": "One icon element.",
+          "element": "*",
+          "repeatable": true
+        }
+      ],
+      "description": "Instance-level icon repository.",
+      "element": "template",
+      "id": "icons",
+      "required": false,
+      "selector": "template[data-fn=\"icons\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the template for deferred mounting (value: `template`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "template"
+          ]
+        },
+        {
+          "description": "Re-parses the template when it mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "Deferred content template mounted by the base class.",
+      "element": "template",
+      "id": "template",
+      "required": false,
+      "selector": "template[data-fn=\"template\"]"
+    }
+  ],
+  "cssClasses": [
+    {
+      "appliesTo": "z-input-number",
+      "class": ".z-input-number",
+      "description": "Root class: bordered field holding the buttons and the text field.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-input-number",
+      "class": ".z-input-number-button",
+      "description": "The decrement and increment buttons.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input-number",
+      "class": ".z-input-number-input",
+      "description": "The borderless, centered text field.",
+      "role": "state"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-form-input-bg)",
+      "description": "Background of the field (defaults to `--z-form-input-bg`).",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-bg",
+      "scope": ".z-input-number",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-input)",
+      "description": "Border base color, mixed with transparency using `--z-input-number-border-color-o`.",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-border-color",
+      "scope": ".z-input-number",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-input-o)",
+      "description": "Border opacity percentage used in the color mix.",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-border-color-o",
+      "scope": ".z-input-number",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "border-width"
+      ],
+      "default": "1px",
+      "description": "Border width of the field.",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-border-width",
+      "scope": ".z-input-number",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-muted-f)",
+      "description": "Button icon base color, mixed with transparency using `--z-input-number-button-color-o`.",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-button-color",
+      "scope": ".z-input-number-button",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "Button icon opacity percentage used in the color mix.",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-button-color-o",
+      "scope": ".z-input-number-button",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-muted)",
+      "description": "Button hover background base color, mixed with transparency using `--z-input-number-button-hover-bg-o`.",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-button-hover-bg",
+      "scope": ".z-input-number-button",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-muted-o)",
+      "description": "Button hover background opacity percentage (defaults to `--z-muted-o`).",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-button-hover-bg-o",
+      "scope": ".z-input-number-button",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-bg-f)",
+      "description": "Button hover icon base color, mixed with transparency using `--z-input-number-button-hover-color-o`.",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-button-hover-color",
+      "scope": ".z-input-number-button",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "Button hover icon opacity percentage used in the color mix.",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-button-hover-color-o",
+      "scope": ".z-input-number-button",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "outline-color"
+      ],
+      "default": "var(--z-focus)",
+      "description": "Focus outline base color, mixed with transparency using `--z-input-number-focus-ring-color-o`.",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-focus-ring-color",
+      "scope": ".z-input-number",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "outline-color"
+      ],
+      "default": "100%",
+      "description": "Focus outline opacity percentage used in the color mix.",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-focus-ring-color-o",
+      "scope": ".z-input-number",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-bg-f)",
+      "description": "Text base color, mixed with transparency using `--z-input-number-input-color-o`.",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-input-color",
+      "scope": ".z-input-number-input",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "Text opacity percentage used in the color mix.",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-input-color-o",
+      "scope": ".z-input-number-input",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "text-align"
+      ],
+      "default": "center",
+      "description": "Text alignment of the value (default `center`).",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-input-text-align",
+      "scope": ".z-input-number-input",
+      "syntax": "start | center | end"
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "var(--z-form-input-radius)",
+      "description": "Corner radius of the field.",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-radius",
+      "scope": ".z-input-number",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "var(--z-form-input-shadow)",
+      "description": "Box shadow of the field.",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-shadow",
+      "scope": ".z-input-number",
+      "syntax": "<shadow>"
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-disabled",
+      "description": "Set on the root to reflect the disabled state.",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-host-inner",
+      "description": "Marks the rendered inner wrapper so `force-prevent-rerender` can adopt server-rendered DOM without re-rendering.",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-reactive",
+      "description": "Opts the marked child (config script, data source, icons, or template) into live re-parsing when its DOM mutates.",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when the committed value changes (button, key, wheel, or commit on blur/Enter); `detail.value` is the value as a string, empty when cleared.",
+      "detail": {
+        "fields": [
+          {
+            "name": "value",
+            "type": "string | string[]"
+          }
+        ],
+        "type": "{ value: string | string[] }"
+      },
+      "from": "InputMixin",
+      "name": "z-input-number:input"
+    }
+  ],
+  "i18n": [
+    {
+      "default": "Decrease",
+      "description": "Accessible label of the decrement button.",
+      "key": "decrement",
+      "placeholders": [],
+      "usedIn": [
+        "decrement"
+      ]
+    },
+    {
+      "default": "Increase",
+      "description": "Accessible label of the increment button.",
+      "key": "increment",
+      "placeholders": [],
+      "usedIn": [
+        "increment"
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "Icon on the decrement button.",
+      "key": "minus",
+      "usedIn": [
+        "decrement"
+      ]
+    },
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "Icon on the increment button.",
+      "key": "plus",
+      "usedIn": [
+        "increment"
+      ]
+    }
+  ],
+  "id": "input-number",
+  "inherits": [
+    "InputMixin",
+    "Hwc",
+    "Base"
+  ],
+  "keyboard": [
+    {
+      "action": "Steps the value up or down by one step.",
+      "keys": [
+        "ArrowUp",
+        "ArrowDown"
+      ]
+    },
+    {
+      "action": "Steps the value by ten steps.",
+      "keys": [
+        "PageUp",
+        "PageDown"
+      ]
+    },
+    {
+      "action": "Jumps to `min` or `max` when set.",
+      "keys": [
+        "Home",
+        "End"
+      ]
+    },
+    {
+      "action": "Commits the typed text (snap to step, clamp to bounds).",
+      "keys": [
+        "Enter"
+      ]
+    }
+  ],
+  "kind": "hwc",
+  "methods": [],
+  "notes": [
+    "Typed text is committed on blur or Enter: it snaps to the step grid and clamps to `min`/`max`. Text that is not a number reverts to the last valid value; a comma is accepted as the decimal separator.",
+    "The step grid is anchored at `min` (or 0), matching native `<input type=\"number\">`: `min=\"2\" step=\"5\"` allows 2, 7, 12, …",
+    "An empty field stays empty (it does not become 0). The first step from empty lands on `min` (or 0) instead of skipping past it.",
+    "Holding a button repeats the step after a short delay until the pointer is released or a bound is reached.",
+    "The value submits through a hidden form input named by `name`."
+  ],
+  "parts": {
+    "defaultClsTarget": "host-inner",
+    "defaultStlTarget": "host-inner",
+    "items": [
+      {
+        "defaultCls": "z-input-number-button z-input-number-decrement",
+        "description": "The decrement button (default `z-input-number-button z-input-number-decrement`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "decrement",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-input-number",
+        "description": "The field root (default `z-input-number`); the default `cls`/`stl` target.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "host-inner",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-input-number-button z-input-number-increment",
+        "description": "The increment button (default `z-input-number-button z-input-number-increment`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "increment",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-input-number-input",
+        "description": "The text field (default `z-input-number-input`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "input",
+        "supportsCls": true,
+        "supportsStl": true
+      }
+    ]
+  },
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "The `<z-input-number>` component is a numeric field with decrement and increment buttons. Type a value, use the buttons, or use the arrow keys. Holding a button keeps stepping until you let go.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-number aria-label=\"Quantity\"></z-input-number>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The <z-input-number> component is a numeric field with decrement and increment buttons. Type a value, use the buttons, or use the arrow keys. Holding a button keeps stepping until you let go.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add a `name` attribute to submit the value with a form. The value is sent through a hidden input, and an empty field submits an empty string.",
+          "type": "text"
+        },
+        {
+          "code": "<form id=\"my-form\" method=\"POST\" action=\"/submit\">\n  <button type=\"submit\">Submit</button>\n</form>\n\n<z-input-number name=\"quantity\" form=\"my-form\"></z-input-number>\n",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "md": "To react to changes, listen for `z-input-number:input`. It fires when the committed value changes; `event.detail.value` holds the value as a string.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-number id=\"quantity\"></z-input-number>\n\n<script>\n  document.getElementById('quantity').addEventListener('z-input-number:input', event => {\n    console.log(event.detail.value);\n  });\n</script>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Add a name attribute to submit the value with a form. The value is sent through a hidden input, and an empty field submits an empty string.",
+      "id": "02-capturing-values",
+      "order": 2,
+      "title": "Capturing values"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set the `value` attribute to start with a value. Leave it out to start empty; the field stays empty instead of showing 0.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-number value=\"5\" aria-label=\"Guests\"></z-input-number>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-number placeholder=\"Optional\" aria-label=\"Optional amount\"></z-input-number>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Set the value attribute to start with a value. Leave it out to start empty; the field stays empty instead of showing 0.",
+      "id": "03-prepopulating-values",
+      "order": 3,
+      "title": "Prepopulating values"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The `min` and `max` attributes set the allowed range. A button disables itself when its limit is reached, and Home and End jump to the limits. Typed values outside the range are clamped when the field loses focus or you press Enter.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-number min=\"1\" max=\"10\" value=\"1\" aria-label=\"Tickets\"></z-input-number>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The min and max attributes set the allowed range. A button disables itself when its limit is reached, and Home and End jump to the limits. Typed values outside the range are clamped when the field loses focus or you press Enter.",
+      "id": "04-min-and-max",
+      "order": 4,
+      "title": "Min and max"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The `step` attribute sets how much each press changes the value. Decimal steps also set how many decimal places are shown.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-number step=\"0.5\" value=\"1.5\" aria-label=\"Hours\"></z-input-number>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-number min=\"0\" max=\"1\" step=\"0.05\" value=\"0.25\" aria-label=\"Opacity\"></z-input-number>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "md": "Steps count from `min`, like the native `<input type=\"number\">`. With `min=\"2\"` and `step=\"5\"`, the allowed values are 2, 7, 12, and so on. If `max` is not one of them, the highest value you can reach is the last step below it.",
+          "type": "note",
+          "variant": "note"
+        }
+      ],
+      "description": "The step attribute sets how much each press changes the value. Decimal steps also set how many decimal places are shown.",
+      "id": "05-step",
+      "order": 5,
+      "title": "Step"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add the `wheel` attribute to let the mouse wheel change the value. It only works while the field has focus, so scrolling the page never changes the value by accident.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-number wheel min=\"0\" max=\"100\" value=\"50\" aria-label=\"Volume\"></z-input-number>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add the wheel attribute to let the mouse wheel change the value. It only works while the field has focus, so scrolling the page never changes the value by accident.",
+      "id": "06-mouse-wheel",
+      "order": 6,
+      "title": "Mouse wheel"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add a size modifier class to the `cls` attribute, next to `z-input-number`, to make the field smaller or larger.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-number cls=\"z-input-number z-form-small\" aria-label=\"Small\"></z-input-number>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-number aria-label=\"Default\"></z-input-number>\n</div>\n\n<div class=\"mt\" style=\"--mt: 4\">\n  <z-input-number cls=\"z-input-number z-form-large\" aria-label=\"Large\"></z-input-number>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add a size modifier class to the cls attribute, next to z-input-number, to make the field smaller or larger.",
+      "id": "07-size-modifiers",
+      "order": 7,
+      "title": "Size modifiers"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The field fills the width of its container. Wrap it in a narrower element for a compact stepper.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"[w]\" style=\"--w: 9rem\">\n  <z-input-number min=\"1\" max=\"99\" value=\"1\" aria-label=\"Quantity\"></z-input-number>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The field fills the width of its container. Wrap it in a narrower element for a compact stepper.",
+      "id": "08-width",
+      "order": 8,
+      "title": "Width"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add the `disabled` attribute to disable the field and both buttons.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-number disabled value=\"3\" aria-label=\"Quantity\"></z-input-number>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add the disabled attribute to disable the field and both buttons.",
+      "id": "09-disable-input",
+      "order": 9,
+      "title": "Disable input"
+    }
+  ],
+  "related": [
+    "input-range",
+    "form"
+  ],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/input-number.css"
+    ],
+    "cssSelectors": [
+      ".z-input-number",
+      ".z-input-number-*"
+    ],
+    "ts": "src/js/hwc/components/input-number.ts"
+  },
+  "summary": "Numeric field with decrement and increment buttons, step snapping, min/max clamping, hold-to-repeat, and spinbutton keyboard support.",
+  "tag": "z-input-number",
+  "title": "Number Input"
+}

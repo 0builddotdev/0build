@@ -1,0 +1,7 @@
+<z-input-number id="quantity"></z-input-number>
+
+<script>
+  document.getElementById('quantity').addEventListener('z-input-number:input', event => {
+    console.log(event.detail.value);
+  });
+</script>

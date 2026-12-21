@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-dropzone-as-button",
+  "component": "input-file",
+  "title": "Dropzone as button",
+  "description": "Leave out data-browse and the dropzone becomes the button itself. Clicking it, or pressing Enter or Space while it has focus, opens the file picker. The component adds role=\"button\" and tabindex=\"0\" for you.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Leave out `data-browse` and the dropzone becomes the button itself. Clicking it, or pressing Enter or Space while it has focus, opens the file picker. The component adds `role=\"button\"` and `tabindex=\"0\"` for you."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

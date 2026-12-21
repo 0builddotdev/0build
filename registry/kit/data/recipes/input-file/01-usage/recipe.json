@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "input-file",
+  "title": "Usage",
+  "description": "The <z-input-file> component is headless: it ships no styles and renders whatever you put in its template. Mark the parts with data attributes and the component wires them up: data-dropzone receives dropped files, data-browse opens the file picker, and data-list gets one copy of the item template per file.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The `<z-input-file>` component is headless: it ships no styles and renders whatever you put in its `template`. Mark the parts with data attributes and the component wires them up: `data-dropzone` receives dropped files, `data-browse` opens the file picker, and `data-list` gets one copy of the `item` template per file."
+    },
+    {
+      "type": "text",
+      "md": "Inside the item template, `data-name`, `data-size`, and `data-type` are filled with the file's details, `data-preview` shows image files, and `data-remove` removes the file."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

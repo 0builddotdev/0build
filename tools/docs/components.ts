@@ -262,6 +262,18 @@ export const components: ComponentSource[] = [
     cssSelectors: ['.z-input-range', '.z-input-range-*'],
   },
   {
+    id: 'input-number',
+    ts: 'src/js/hwc/components/input-number.ts',
+    css: ['src/css/kit-components/input-number.css'],
+    cssSelectors: ['.z-input-number', '.z-input-number-*'],
+  },
+  {
+    id: 'input-file',
+    ts: 'src/js/hwc/components/input-file.ts',
+    css: [],
+    cssSelectors: [],
+  },
+  {
     id: 'input-date',
     ts: 'src/js/hwc/components/input-date.ts',
     css: ['src/css/kit-components/date.css'],

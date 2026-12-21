@@ -24,8 +24,8 @@
   cmd       | z-cmd (bundles its own BaseSelectMixin, so | zDialog, zSvg
             | it does NOT require the select pack)       |
   date      | z-calendar, z-input-date, z-input-time     | zSvg
-  inputs    | z-input-pin, z-input-range, z-input-tag,   | zGesture, zSvg
-            | z-kv                                       |
+  inputs    | z-input-file, z-input-number, z-input-pin, | zGesture, zSvg
+            | z-input-range, z-input-tag, z-kv           |
   carousel  | z-slider, z-slideshow                      | zGesture, zAnimation
   lightbox  | z-lightbox                                 | zDialog, zAnimation,
             |                                            | zGesture, zSvg
@@ -145,7 +145,7 @@
       type="module"
     ></script>
 
-    <!-- Specialty inputs: z-input-pin, z-input-range, z-input-tag, z-kv -->
+    <!-- Specialty inputs: z-input-file, z-input-number, z-input-pin, z-input-range, z-input-tag, z-kv -->
     <script
       src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.15/dist/js/pack/inputs.iife.js"
       type="module"

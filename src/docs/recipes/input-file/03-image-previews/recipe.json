@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-image-previews",
+  "component": "input-file",
+  "title": "Image previews",
+  "description": "Put an <img data-preview> in the item template to show image files. Previews use object URLs, which are released when the file is removed. For files that aren't images, the preview element is hidden.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Put an `<img data-preview>` in the item template to show image files. Previews use object URLs, which are released when the file is removed. For files that aren't images, the preview element is hidden."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

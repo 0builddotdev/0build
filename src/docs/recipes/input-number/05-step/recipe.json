@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-step",
+  "component": "input-number",
+  "title": "Step",
+  "description": "The step attribute sets how much each press changes the value. Decimal steps also set how many decimal places are shown.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The `step` attribute sets how much each press changes the value. Decimal steps also set how many decimal places are shown."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "note",
+      "variant": "note",
+      "md": "Steps count from `min`, like the native `<input type=\"number\">`. With `min=\"2\"` and `step=\"5\"`, the allowed values are 2, 7, 12, and so on. If `max` is not one of them, the highest value you can reach is the last step below it."
+    }
+  ]
+}

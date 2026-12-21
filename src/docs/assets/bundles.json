@@ -62,10 +62,17 @@
       "comment": "Date & time: z-calendar, z-input-date, z-input-time"
     },
     "inputs": {
-      "components": ["input-pin", "input-range", "input-tag", "keyval"],
-      "provides": "z-input-pin, z-input-range, z-input-tag, z-kv",
+      "components": [
+        "input-file",
+        "input-number",
+        "input-pin",
+        "input-range",
+        "input-tag",
+        "keyval"
+      ],
+      "provides": "z-input-file, z-input-number, z-input-pin, z-input-range, z-input-tag, z-kv",
       "needsFromEssentials": "zGesture, zSvg",
-      "comment": "Specialty inputs: z-input-pin, z-input-range, z-input-tag, z-kv"
+      "comment": "Specialty inputs: z-input-file, z-input-number, z-input-pin, z-input-range, z-input-tag, z-kv"
     },
     "carousel": {
       "components": ["slider", "slideshow"],

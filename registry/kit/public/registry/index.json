@@ -317,6 +317,24 @@
     },
     {
       "category": "inputs",
+      "id": "input-number",
+      "kind": "hwc",
+      "path": "/docs/components/input-number",
+      "summary": "Numeric field with decrement and increment buttons, step snapping, min/max clamping, hold-to-repeat, and spinbutton keyboard support.",
+      "tag": "z-input-number",
+      "title": "Number Input"
+    },
+    {
+      "category": "inputs",
+      "id": "input-file",
+      "kind": "hwc",
+      "path": "/docs/components/input-file",
+      "summary": "Headless file input: your markup supplies the dropzone, browse button, and file list; the component adds drag-and-drop, validation, previews, and keeps a real file input in sync for form posts.",
+      "tag": "z-input-file",
+      "title": "File Input"
+    },
+    {
+      "category": "inputs",
       "id": "input-date",
       "kind": "hwc",
       "path": "/docs/components/input-date",
@@ -2704,6 +2722,91 @@
       "scope": ".z-input-range"
     },
     {
+      "component": "input-number",
+      "name": "--z-input-number-bg",
+      "scope": ".z-input-number"
+    },
+    {
+      "component": "input-number",
+      "name": "--z-input-number-border-color",
+      "scope": ".z-input-number"
+    },
+    {
+      "component": "input-number",
+      "name": "--z-input-number-border-color-o",
+      "scope": ".z-input-number"
+    },
+    {
+      "component": "input-number",
+      "name": "--z-input-number-border-width",
+      "scope": ".z-input-number"
+    },
+    {
+      "component": "input-number",
+      "name": "--z-input-number-button-color",
+      "scope": ".z-input-number-button"
+    },
+    {
+      "component": "input-number",
+      "name": "--z-input-number-button-color-o",
+      "scope": ".z-input-number-button"
+    },
+    {
+      "component": "input-number",
+      "name": "--z-input-number-button-hover-bg",
+      "scope": ".z-input-number-button"
+    },
+    {
+      "component": "input-number",
+      "name": "--z-input-number-button-hover-bg-o",
+      "scope": ".z-input-number-button"
+    },
+    {
+      "component": "input-number",
+      "name": "--z-input-number-button-hover-color",
+      "scope": ".z-input-number-button"
+    },
+    {
+      "component": "input-number",
+      "name": "--z-input-number-button-hover-color-o",
+      "scope": ".z-input-number-button"
+    },
+    {
+      "component": "input-number",
+      "name": "--z-input-number-focus-ring-color",
+      "scope": ".z-input-number"
+    },
+    {
+      "component": "input-number",
+      "name": "--z-input-number-focus-ring-color-o",
+      "scope": ".z-input-number"
+    },
+    {
+      "component": "input-number",
+      "name": "--z-input-number-input-color",
+      "scope": ".z-input-number-input"
+    },
+    {
+      "component": "input-number",
+      "name": "--z-input-number-input-color-o",
+      "scope": ".z-input-number-input"
+    },
+    {
+      "component": "input-number",
+      "name": "--z-input-number-input-text-align",
+      "scope": ".z-input-number-input"
+    },
+    {
+      "component": "input-number",
+      "name": "--z-input-number-radius",
+      "scope": ".z-input-number"
+    },
+    {
+      "component": "input-number",
+      "name": "--z-input-number-shadow",
+      "scope": ".z-input-number"
+    },
+    {
       "component": "input-date",
       "name": "--z-datepicker-spacing",
       "scope": ".z-datepicker-dropdown"
@@ -3649,7 +3752,7 @@
       "scope": ".z-tag"
     }
   ],
-  "generatedAt": "2026-12-18T08:56:42+08:00",
+  "generatedAt": "2026-12-18T09:11:50+08:00",
   "icons": [
     {
       "key": "arrow-down",
@@ -3712,8 +3815,15 @@
       ]
     },
     {
+      "key": "minus",
+      "usedBy": [
+        "input-number"
+      ]
+    },
+    {
       "key": "plus",
       "usedBy": [
+        "input-number",
         "keyval"
       ]
     },

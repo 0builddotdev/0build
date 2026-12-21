@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "08-width",
+  "component": "input-number",
+  "title": "Width",
+  "description": "The field fills the width of its container. Wrap it in a narrower element for a compact stepper.",
+  "order": 8,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The field fills the width of its container. Wrap it in a narrower element for a compact stepper."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

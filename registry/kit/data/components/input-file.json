@@ -1,0 +1,682 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [
+      {
+        "attributes": [],
+        "description": "Wrapper; no ARIA attributes.",
+        "part": "host-inner"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-hidden",
+            "value": "true"
+          }
+        ],
+        "description": "Hidden from assistive tech with `aria-hidden` and `tabindex=\"-1\"`; the dropzone or browse button is the interactive control.",
+        "part": "native"
+      }
+    ],
+    "notes": [
+      "Use a real `<button type=\"button\">` for `data-browse` and `data-remove`; remove buttons get an `aria-label` naming the file unless you set one.",
+      "A dropzone without a browse button becomes a focusable `role=\"button\"`; give it visible text or it is labeled by the `browse` i18n text."
+    ]
+  },
+  "attributes": [
+    {
+      "default": "false",
+      "description": "Allows several files; new picks and drops are added to the selection instead of replacing it. Submits as `name[]`.",
+      "from": null,
+      "name": "multiple",
+      "property": "multiple",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Allowed types, same syntax as the native attribute: `.ext`, `type/*`, or an exact MIME type, comma-separated. Also enforced on drop.",
+      "from": null,
+      "name": "accept",
+      "property": "accept",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Maximum size per file, such as `500kb`, `5mb`, `1gb`, or a plain byte count.",
+      "from": null,
+      "name": "max-size",
+      "property": "max-size",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "0",
+      "description": "Maximum number of files in `multiple` mode (0 = no limit).",
+      "from": null,
+      "name": "max-files",
+      "property": "max-files",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Disables the control so it cannot be interacted with.",
+      "from": "InputMixin",
+      "name": "disabled",
+      "property": "disabled",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Associates the hidden form input with a form by id, even when the component sits outside that form.",
+      "from": "InputMixin",
+      "name": "form",
+      "property": "form",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Field name for the hidden form input; array values submit as `name[]`.",
+      "from": "InputMixin",
+      "name": "name",
+      "property": "name",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Placeholder text for the control's empty state.",
+      "from": "InputMixin",
+      "name": "placeholder",
+      "property": "placeholder",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Marks the control as required.",
+      "from": "InputMixin",
+      "name": "required",
+      "property": "required",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Initial value of the control, synchronized with the hidden form input.",
+      "from": "InputMixin",
+      "name": "value",
+      "property": "value",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+      "from": "Hwc",
+      "name": "i18n",
+      "property": "i18n",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+      "from": "Hwc",
+      "name": "floating",
+      "property": "floating",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+      "from": "Hwc",
+      "name": "force-prevent-rerender",
+      "property": "force-prevent-rerender",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+      "from": "Hwc",
+      "name": "template",
+      "property": "template",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "category": "inputs",
+  "children": [
+    {
+      "attributes": [
+        {
+          "description": "Marks the script as configuration (value: `config`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "config"
+          ]
+        },
+        {
+          "description": "Re-parses the configuration when the script mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "JSON configuration script parsed by the base class (i18n, cls, stl, floating).",
+      "element": "script",
+      "id": "config",
+      "required": false,
+      "selector": "script[data-fn=\"config\"][type=\"application/json\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the select as the data source (value: `data-source`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "data-source"
+          ]
+        },
+        {
+          "description": "Re-parses the options when the select mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "Group header text; also the default group key.",
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "Disables every option in the group.",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "Overrides the group key used in the parsed data.",
+              "name": "data-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Comma-separated keywords stored with the group's data.",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "children": [
+            {
+              "attributes": [
+                {
+                  "description": "Value carried by this option in the parsed data.",
+                  "name": "value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Makes the option non-selectable.",
+                  "name": "disabled",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "Marks the option as initially selected.",
+                  "name": "selected",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "Extra search terms, comma-separated; searched alongside the label and value.",
+                  "name": "data-keywords",
+                  "required": false,
+                  "type": "comma-separated string"
+                }
+              ],
+              "description": "One option entry within the group.",
+              "element": "option",
+              "repeatable": true
+            }
+          ],
+          "description": "Groups options under a label.",
+          "element": "optgroup",
+          "repeatable": true
+        },
+        {
+          "attributes": [
+            {
+              "description": "Value carried by this option in the parsed data.",
+              "name": "value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Makes the option non-selectable.",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "Marks the option as initially selected.",
+              "name": "selected",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "Extra search terms, comma-separated.",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "description": "One ungrouped option entry.",
+          "element": "option",
+          "repeatable": true
+        }
+      ],
+      "description": "Hidden select parsed into grouped option data by the base class.",
+      "element": "select",
+      "id": "data-source",
+      "required": false,
+      "selector": "select[data-fn=\"data-source\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the template as an icon source (value: `icons`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "icons"
+          ]
+        },
+        {
+          "description": "Re-parses the icons when the template mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "Icon key referenced by `$icons`.",
+              "name": "data-key",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "description": "One icon element.",
+          "element": "*",
+          "repeatable": true
+        }
+      ],
+      "description": "Instance-level icon repository.",
+      "element": "template",
+      "id": "icons",
+      "required": false,
+      "selector": "template[data-fn=\"icons\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the template as the item template (value: `item`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "item"
+          ]
+        },
+        {
+          "description": "Not used by this component; the item template is read once when the component connects.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "Template for one file in the list (`<template data-fn=\"item\">`). Its first element is the item root.",
+      "element": "template",
+      "id": "item",
+      "required": false,
+      "selector": "template[data-fn=\"item\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the template for deferred mounting (value: `template`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "template"
+          ]
+        },
+        {
+          "description": "Re-parses the template when it mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "Deferred content template mounted by the base class.",
+      "element": "template",
+      "id": "template",
+      "required": false,
+      "selector": "template[data-fn=\"template\"]"
+    }
+  ],
+  "cssClasses": [],
+  "cssVars": [],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-browse",
+      "description": "Marks an element that opens the file picker.",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-disabled",
+      "description": "Set on the root to reflect the disabled state.",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-dropzone",
+      "description": "Marks the drop target. Without `data-browse`, it also opens the picker on click, Enter, or Space and gets `role=\"button\"` and `tabindex=\"0\"`.",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-host-inner",
+      "description": "Marks the rendered inner wrapper so `force-prevent-rerender` can adopt server-rendered DOM without re-rendering.",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-index",
+      "description": "Set on each rendered item root to its position in the selection.",
+      "role": "read-only",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-list",
+      "description": "Container that receives one clone of the `item` template per file.",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-name",
+      "description": "Inside the item template: filled with the file name.",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-preview",
+      "description": "Inside the item template: an `<img>` that shows image files. Hidden for other types.",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-reactive",
+      "description": "Opts the marked child (config script, data source, icons, or template) into live re-parsing when its DOM mutates.",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-remove",
+      "description": "Inside the item template: removes that file when clicked.",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-size",
+      "description": "Inside the item template: filled with the formatted file size.",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-type",
+      "description": "Inside the item template: filled with the MIME type.",
+      "role": "config",
+      "values": []
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when the selection changes. Detail: `files` (array of `File`) and `value` (array of file names).",
+      "detail": {
+        "fields": [
+          {
+            "name": "files",
+            "type": "File[]"
+          },
+          {
+            "name": "value",
+            "type": "string[]"
+          }
+        ],
+        "type": "{ files: File[]; value: string[] }"
+      },
+      "name": "z-input-file:input"
+    },
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires once per refused file. Detail: `file` and `reason` (`accept`, `max-size`, `max-files`, or `duplicate`).",
+      "detail": {
+        "fields": [
+          {
+            "name": "file",
+            "type": "File"
+          },
+          {
+            "name": "reason",
+            "type": "InputFileRejectReason"
+          }
+        ],
+        "type": "{ file: File; reason: InputFileRejectReason }"
+      },
+      "name": "z-input-file:reject"
+    }
+  ],
+  "i18n": [
+    {
+      "default": "Choose files",
+      "description": "Accessible label given to a dropzone that acts as the browse button and has no text of its own.",
+      "key": "browse",
+      "placeholders": [],
+      "usedIn": []
+    },
+    {
+      "default": "Remove {name}",
+      "description": "Accessible label of each remove button, with `{name}` for the file name.",
+      "key": "remove",
+      "placeholders": [
+        "name"
+      ],
+      "usedIn": []
+    }
+  ],
+  "icons": [],
+  "id": "input-file",
+  "inherits": [
+    "InputMixin",
+    "Hwc",
+    "Base"
+  ],
+  "keyboard": [],
+  "kind": "hwc",
+  "methods": [
+    {
+      "description": "Adds files as if picked or dropped; the same validation and events apply.",
+      "name": "addFiles",
+      "params": [
+        {
+          "default": null,
+          "name": "incoming",
+          "optional": false,
+          "type": "Iterable<File>"
+        }
+      ],
+      "returns": "void",
+      "static": false
+    },
+    {
+      "description": "Opens the native file picker.",
+      "name": "browse",
+      "params": [],
+      "returns": "void",
+      "static": false
+    },
+    {
+      "description": "Removes all files.",
+      "name": "clear",
+      "params": [],
+      "returns": "void",
+      "static": false
+    },
+    {
+      "description": "Removes the file at the given index.",
+      "name": "removeAt",
+      "params": [
+        {
+          "default": null,
+          "name": "index",
+          "optional": false,
+          "type": "number"
+        }
+      ],
+      "returns": "void",
+      "static": false
+    }
+  ],
+  "notes": [
+    "The component ships no styles. It sets attributes for you to style: `data-dragover` on the dropzone and root while files are dragged over, `data-has-files` and `data-count` on the root, and `data-file-type` on each item root.",
+    "Files are written to the native input with `DataTransfer`, so a plain form post sends them with no JavaScript upload code. `required` works the same way.",
+    "Without an `item` template or `data-list`, nothing is rendered for the list; listen to `z-input-file:input` and render it yourself.",
+    "Duplicate files (same name, size, and modified time) are refused with reason `duplicate`.",
+    "Image previews use object URLs, which are revoked when the file is removed or the component disconnects.",
+    "A form reset clears the selection."
+  ],
+  "parts": {
+    "defaultClsTarget": "host-inner",
+    "defaultStlTarget": "host-inner",
+    "items": [
+      {
+        "defaultCls": "",
+        "description": "Wrapper around the rendered template and the native input; no default class. The default `cls`/`stl` target.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "host-inner",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "The visually hidden `<input type=\"file\">` that carries the files in form submissions.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "native",
+        "supportsCls": true,
+        "supportsStl": false
+      }
+    ]
+  },
+  "related": [
+    "input-tag",
+    "form"
+  ],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [],
+    "cssSelectors": [],
+    "ts": "src/js/hwc/components/input-file.ts"
+  },
+  "summary": "Headless file input: your markup supplies the dropzone, browse button, and file list; the component adds drag-and-drop, validation, previews, and keeps a real file input in sync for form posts.",
+  "tag": "z-input-file",
+  "title": "File Input"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "07-disable-input",
+  "component": "input-file",
+  "title": "Disable input",
+  "description": "Add the disabled attribute to stop picking, dropping, and removing files. Browse and remove buttons are disabled for you; style the dropzone yourself.",
+  "order": 7,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add the `disabled` attribute to stop picking, dropping, and removing files. Browse and remove buttons are disabled for you; style the dropzone yourself."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-capturing-values",
+  "component": "input-file",
+  "title": "Capturing values",
+  "description": "Add a name attribute to submit the files with a form. The component keeps a real <input type=\"file\"> in sync, so a normal form post sends the files with no upload code. With multiple, the files are sent as name[]. Use enctype=\"multipart/form-data\" on the form, as with any file upload.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add a `name` attribute to submit the files with a form. The component keeps a real `<input type=\"file\">` in sync, so a normal form post sends the files with no upload code. With `multiple`, the files are sent as `name[]`. Use `enctype=\"multipart/form-data\"` on the form, as with any file upload."
+    },
+    {
+      "type": "snippet",
+      "file": "snippet.html"
+    },
+    {
+      "type": "text",
+      "md": "To work with the files in JavaScript, listen for `z-input-file:input`. Its `event.detail.files` holds the selected `File` objects. The same list is available as the element's `files` property."
+    },
+    {
+      "type": "snippet",
+      "file": "snippet-2.html"
+    }
+  ]
+}

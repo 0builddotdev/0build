@@ -1,0 +1,67 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "input-file",
+  "title": "File Input",
+  "category": "inputs",
+  "summary": "Headless file input: your markup supplies the dropzone, browse button, and file list; the component adds drag-and-drop, validation, previews, and keeps a real file input in sync for form posts.",
+  "descriptions": {
+    "attributes": {
+      "multiple": "Allows several files; new picks and drops are added to the selection instead of replacing it. Submits as `name[]`.",
+      "accept": "Allowed types, same syntax as the native attribute: `.ext`, `type/*`, or an exact MIME type, comma-separated. Also enforced on drop.",
+      "max-size": "Maximum size per file, such as `500kb`, `5mb`, `1gb`, or a plain byte count.",
+      "max-files": "Maximum number of files in `multiple` mode (0 = no limit)."
+    },
+    "parts": {
+      "host-inner": "Wrapper around the rendered template and the native input; no default class. The default `cls`/`stl` target.",
+      "native": "The visually hidden `<input type=\"file\">` that carries the files in form submissions."
+    },
+    "i18n": {
+      "browse": "Accessible label given to a dropzone that acts as the browse button and has no text of its own.",
+      "remove": "Accessible label of each remove button, with `{name}` for the file name."
+    },
+    "events": {
+      "z-input-file:input": "Fires when the selection changes. Detail: `files` (array of `File`) and `value` (array of file names).",
+      "z-input-file:reject": "Fires once per refused file. Detail: `file` and `reason` (`accept`, `max-size`, `max-files`, or `duplicate`)."
+    },
+    "methods": {
+      "browse": "Opens the native file picker.",
+      "addFiles": "Adds files as if picked or dropped; the same validation and events apply.",
+      "removeAt": "Removes the file at the given index.",
+      "clear": "Removes all files."
+    },
+    "dataHooks": {
+      "data-dropzone": "Marks the drop target. Without `data-browse`, it also opens the picker on click, Enter, or Space and gets `role=\"button\"` and `tabindex=\"0\"`.",
+      "data-browse": "Marks an element that opens the file picker.",
+      "data-list": "Container that receives one clone of the `item` template per file.",
+      "data-preview": "Inside the item template: an `<img>` that shows image files. Hidden for other types.",
+      "data-name": "Inside the item template: filled with the file name.",
+      "data-size": "Inside the item template: filled with the formatted file size.",
+      "data-type": "Inside the item template: filled with the MIME type.",
+      "data-remove": "Inside the item template: removes that file when clicked.",
+      "data-index": "Set on each rendered item root to its position in the selection.",
+      "data-disabled": "Set on the root to reflect the disabled state."
+    },
+    "children": {
+      "item": "Template for one file in the list (`<template data-fn=\"item\">`). Its first element is the item root.",
+      "item@data-fn": "Marks the template as the item template (value: `item`).",
+      "item@data-reactive": "Not used by this component; the item template is read once when the component connects."
+    },
+    "aria": {
+      "host-inner": "Wrapper; no ARIA attributes.",
+      "native": "Hidden from assistive tech with `aria-hidden` and `tabindex=\"-1\"`; the dropzone or browse button is the interactive control."
+    }
+  },
+  "accessibilityNotes": [
+    "Use a real `<button type=\"button\">` for `data-browse` and `data-remove`; remove buttons get an `aria-label` naming the file unless you set one.",
+    "A dropzone without a browse button becomes a focusable `role=\"button\"`; give it visible text or it is labeled by the `browse` i18n text."
+  ],
+  "notes": [
+    "The component ships no styles. It sets attributes for you to style: `data-dragover` on the dropzone and root while files are dragged over, `data-has-files` and `data-count` on the root, and `data-file-type` on each item root.",
+    "Files are written to the native input with `DataTransfer`, so a plain form post sends them with no JavaScript upload code. `required` works the same way.",
+    "Without an `item` template or `data-list`, nothing is rendered for the list; listen to `z-input-file:input` and render it yourself.",
+    "Duplicate files (same name, size, and modified time) are refused with reason `duplicate`.",
+    "Image previews use object URLs, which are revoked when the file is removed or the component disconnects.",
+    "A form reset clears the selection."
+  ],
+  "related": ["input-tag", "form"]
+}

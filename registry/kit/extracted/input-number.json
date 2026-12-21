@@ -1,0 +1,835 @@
+{
+  "accessibility": {
+    "aria": [
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${this.getI18nText('decrement', this.defaultI18n)}"
+          }
+        ],
+        "description": "",
+        "part": "decrement"
+      },
+      {
+        "attributes": [],
+        "description": "",
+        "part": "host-inner"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${this.getI18nText('increment', this.defaultI18n)}"
+          }
+        ],
+        "description": "",
+        "part": "increment"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${this['aria-label'] || nothing}"
+          },
+          {
+            "name": "aria-required",
+            "value": "${this.required}"
+          },
+          {
+            "name": "aria-valuemax",
+            "value": "${this.hasMax ? this.max! : nothing}"
+          },
+          {
+            "name": "aria-valuemin",
+            "value": "${this.hasMin ? this.min! : nothing}"
+          },
+          {
+            "name": "aria-valuenow",
+            "value": "${n ?? nothing}"
+          },
+          {
+            "name": "role",
+            "value": "spinbutton"
+          }
+        ],
+        "description": "",
+        "part": "input"
+      }
+    ],
+    "notes": []
+  },
+  "attributes": [
+    {
+      "default": "undefined",
+      "description": "",
+      "from": null,
+      "name": "min",
+      "property": "min",
+      "reflect": false,
+      "tokens": null,
+      "type": "number | undefined",
+      "values": null
+    },
+    {
+      "default": "undefined",
+      "description": "",
+      "from": null,
+      "name": "max",
+      "property": "max",
+      "reflect": false,
+      "tokens": null,
+      "type": "number | undefined",
+      "values": null
+    },
+    {
+      "default": "1",
+      "description": "",
+      "from": null,
+      "name": "step",
+      "property": "step",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": null,
+      "name": "wheel",
+      "property": "wheel",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": null,
+      "name": "aria-label",
+      "property": "aria-label",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "InputMixin",
+      "name": "disabled",
+      "property": "disabled",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "InputMixin",
+      "name": "form",
+      "property": "form",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "InputMixin",
+      "name": "name",
+      "property": "name",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "InputMixin",
+      "name": "placeholder",
+      "property": "placeholder",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "InputMixin",
+      "name": "required",
+      "property": "required",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "InputMixin",
+      "name": "value",
+      "property": "value",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "i18n",
+      "property": "i18n",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "floating",
+      "property": "floating",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "",
+      "from": "Hwc",
+      "name": "force-prevent-rerender",
+      "property": "force-prevent-rerender",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Hwc",
+      "name": "template",
+      "property": "template",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "children": [
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "config"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "script",
+      "id": "config",
+      "required": false,
+      "selector": "script[data-fn=\"config\"][type=\"application/json\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "data-source"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "children": [
+            {
+              "attributes": [
+                {
+                  "description": "",
+                  "name": "value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "",
+                  "name": "disabled",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "selected",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "",
+                  "name": "data-keywords",
+                  "required": false,
+                  "type": "comma-separated string"
+                }
+              ],
+              "description": "",
+              "element": "option",
+              "repeatable": true
+            }
+          ],
+          "description": "",
+          "element": "optgroup",
+          "repeatable": true
+        },
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "selected",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "description": "",
+          "element": "option",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "select",
+      "id": "data-source",
+      "required": false,
+      "selector": "select[data-fn=\"data-source\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "icons"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "",
+              "name": "data-key",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "description": "",
+          "element": "*",
+          "repeatable": true
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "icons",
+      "required": false,
+      "selector": "template[data-fn=\"icons\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "template"
+          ]
+        },
+        {
+          "description": "",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "",
+      "element": "template",
+      "id": "template",
+      "required": false,
+      "selector": "template[data-fn=\"template\"]"
+    }
+  ],
+  "cssClasses": [
+    {
+      "appliesTo": "z-input-number",
+      "class": ".z-input-number",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-input-number",
+      "class": ".z-input-number-button",
+      "description": "",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-input-number",
+      "class": ".z-input-number-input",
+      "description": "",
+      "role": "state"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-form-input-bg)",
+      "description": "",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-bg",
+      "scope": ".z-input-number",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-input)",
+      "description": "",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-border-color",
+      "scope": ".z-input-number",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-color"
+      ],
+      "default": "var(--z-input-o)",
+      "description": "",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-border-color-o",
+      "scope": ".z-input-number",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-width"
+      ],
+      "default": "1px",
+      "description": "",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-border-width",
+      "scope": ".z-input-number",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-muted-f)",
+      "description": "",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-button-color",
+      "scope": ".z-input-number-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-button-color-o",
+      "scope": ".z-input-number-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-muted)",
+      "description": "",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-button-hover-bg",
+      "scope": ".z-input-number-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-muted-o)",
+      "description": "",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-button-hover-bg-o",
+      "scope": ".z-input-number-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-bg-f)",
+      "description": "",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-button-hover-color",
+      "scope": ".z-input-number-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-button-hover-color-o",
+      "scope": ".z-input-number-button",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "outline-color"
+      ],
+      "default": "var(--z-focus)",
+      "description": "",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-focus-ring-color",
+      "scope": ".z-input-number",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "outline-color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-focus-ring-color-o",
+      "scope": ".z-input-number",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "var(--z-bg-f)",
+      "description": "",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-input-color",
+      "scope": ".z-input-number-input",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "color"
+      ],
+      "default": "100%",
+      "description": "",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-input-color-o",
+      "scope": ".z-input-number-input",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "text-align"
+      ],
+      "default": "center",
+      "description": "",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-input-text-align",
+      "scope": ".z-input-number-input",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "var(--z-form-input-radius)",
+      "description": "",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-radius",
+      "scope": ".z-input-number",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "box-shadow"
+      ],
+      "default": "var(--z-form-input-shadow)",
+      "description": "",
+      "file": "src/css/kit-components/input-number.css",
+      "kind": "base",
+      "name": "--z-input-number-shadow",
+      "scope": ".z-input-number",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-disabled",
+      "description": "",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-host-inner",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-reactive",
+      "description": "",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": {
+        "fields": [
+          {
+            "name": "value",
+            "type": "string | string[]"
+          }
+        ],
+        "type": "{ value: string | string[] }"
+      },
+      "from": "InputMixin",
+      "name": "z-input-number:input"
+    }
+  ],
+  "i18n": [
+    {
+      "default": "Decrease",
+      "description": "",
+      "key": "decrement",
+      "placeholders": [],
+      "usedIn": [
+        "decrement"
+      ]
+    },
+    {
+      "default": "Increase",
+      "description": "",
+      "key": "increment",
+      "placeholders": [],
+      "usedIn": [
+        "increment"
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "",
+      "key": "minus",
+      "usedIn": [
+        "decrement"
+      ]
+    },
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "",
+      "key": "plus",
+      "usedIn": [
+        "increment"
+      ]
+    }
+  ],
+  "id": "input-number",
+  "inherits": [
+    "InputMixin",
+    "Hwc",
+    "Base"
+  ],
+  "kind": "hwc",
+  "methods": [],
+  "parts": {
+    "defaultClsTarget": "host-inner",
+    "defaultStlTarget": "host-inner",
+    "items": [
+      {
+        "defaultCls": "z-input-number-button z-input-number-decrement",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "decrement",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-input-number",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "host-inner",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-input-number-button z-input-number-increment",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "increment",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-input-number-input",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "input",
+        "supportsCls": true,
+        "supportsStl": true
+      }
+    ]
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/input-number.css"
+    ],
+    "cssSelectors": [
+      ".z-input-number",
+      ".z-input-number-*"
+    ],
+    "ts": "src/js/hwc/components/input-number.ts"
+  },
+  "tag": "z-input-number"
+}

@@ -39,6 +39,8 @@
 - [Tag Input](https://0build.dev/docs/components/input-tag.md): Token input that turns typed text into removable, editable tags, with validation, slugify, and duplicate control.
 - [PIN Input](https://0build.dev/docs/components/input-pin.md): Segmented one-character fields for verification codes, with auto-advance, paste distribution, and completion events.
 - [Range Slider](https://0build.dev/docs/components/input-range.md): Custom slider with a draggable knob, filled track, optional value label, and a two-knob range mode.
+- [Number Input](https://0build.dev/docs/components/input-number.md): Numeric field with decrement and increment buttons, step snapping, min/max clamping, hold-to-repeat, and spinbutton keyboard support.
+- [File Input](https://0build.dev/docs/components/input-file.md): Headless file input: your markup supplies the dropzone, browse button, and file list; the component adds drag-and-drop, validation, previews, and keeps a real file input in sync for form posts.
 - [Date Input](https://0build.dev/docs/components/input-date.md): Date picker combining a trigger button with the calendar dropdown, optional time selection, and formatted display values.
 - [Time Input](https://0build.dev/docs/components/input-time.md): Segmented hour/minute time field with 12h/24h clocks, meridiem toggle, and min/max validation.
 - [Icon](https://0build.dev/docs/components/icon.md): Renders a Lucide icon as inline SVG with sizing, coloring, and accessible labeling.
@@ -91,6 +93,8 @@
 - [Tag Input (compact)](https://0build.dev/docs/components/input-tag.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 - [PIN Input (compact)](https://0build.dev/docs/components/input-pin.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 - [Range Slider (compact)](https://0build.dev/docs/components/input-range.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [Number Input (compact)](https://0build.dev/docs/components/input-number.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
+- [File Input (compact)](https://0build.dev/docs/components/input-file.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 - [Date Input (compact)](https://0build.dev/docs/components/input-date.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 - [Time Input (compact)](https://0build.dev/docs/components/input-time.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
 - [Icon (compact)](https://0build.dev/docs/components/icon.compact.md): token-efficient page; CSS variable, class, and ARIA inventories are linked as separate section files.
@@ -207,6 +211,8 @@
 - [Tag Input JSON](https://0build.dev/registry/input-tag.json)
 - [PIN Input JSON](https://0build.dev/registry/input-pin.json)
 - [Range Slider JSON](https://0build.dev/registry/input-range.json)
+- [Number Input JSON](https://0build.dev/registry/input-number.json)
+- [File Input JSON](https://0build.dev/registry/input-file.json)
 - [Date Input JSON](https://0build.dev/registry/input-date.json)
 - [Time Input JSON](https://0build.dev/registry/input-time.json)
 - [Icon JSON](https://0build.dev/registry/icon.json)

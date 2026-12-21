@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-styling-states",
+  "component": "input-file",
+  "title": "Styling states",
+  "description": "Since the component ships no CSS, it exposes its state as attributes you can style:",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Since the component ships no CSS, it exposes its state as attributes you can style:"
+    },
+    {
+      "type": "text",
+      "md": "- `data-dragover` is set on the dropzone (and the wrapper) while files are dragged over it.\n- `data-has-files` and `data-count` are set on the wrapper.\n- `data-file-type` is set on each item with the file's MIME type."
+    },
+    {
+      "type": "snippet",
+      "file": "snippet.html"
+    }
+  ]
+}

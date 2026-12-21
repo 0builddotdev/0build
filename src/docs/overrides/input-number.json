@@ -1,0 +1,117 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "input-number",
+  "title": "Number Input",
+  "category": "inputs",
+  "summary": "Numeric field with decrement and increment buttons, step snapping, min/max clamping, hold-to-repeat, and spinbutton keyboard support.",
+  "descriptions": {
+    "attributes": {
+      "min": "Lowest allowed value; also the anchor of the step grid. Omit for no lower bound.",
+      "max": "Highest allowed value. When it is off the step grid, the highest reachable value is the last step below it. Omit for no upper bound.",
+      "step": "Step increment (default 1). Its decimal places (or those of `min`, whichever is larger) set the display precision.",
+      "wheel": "Lets the mouse wheel step the value while the field is focused.",
+      "aria-label": "Accessible label of the field."
+    },
+    "parts": {
+      "host-inner": "The field root (default `z-input-number`); the default `cls`/`stl` target.",
+      "input": "The text field (default `z-input-number-input`).",
+      "decrement": "The decrement button (default `z-input-number-button z-input-number-decrement`).",
+      "increment": "The increment button (default `z-input-number-button z-input-number-increment`)."
+    },
+    "i18n": {
+      "decrement": "Accessible label of the decrement button.",
+      "increment": "Accessible label of the increment button."
+    },
+    "icons": {
+      "minus": "Icon on the decrement button.",
+      "plus": "Icon on the increment button."
+    },
+    "events": {
+      "z-input-number:input": "Fires when the committed value changes (button, key, wheel, or commit on blur/Enter); `detail.value` is the value as a string, empty when cleared."
+    },
+    "dataHooks": {
+      "data-disabled": "Set on the root to reflect the disabled state."
+    },
+    "cssClasses": {
+      ".z-input-number": "Root class: bordered field holding the buttons and the text field.",
+      ".z-input-number-input": "The borderless, centered text field.",
+      ".z-input-number-button": "The decrement and increment buttons."
+    },
+    "cssVars": {
+      "--z-input-number-bg": "Background of the field (defaults to `--z-form-input-bg`).",
+      "--z-input-number-shadow": "Box shadow of the field.",
+      "--z-input-number-radius": "Corner radius of the field.",
+      "--z-input-number-border-width": "Border width of the field.",
+      "--z-input-number-border-color": "Border base color, mixed with transparency using `--z-input-number-border-color-o`.",
+      "--z-input-number-border-color-o": "Border opacity percentage used in the color mix.",
+      "--z-input-number-focus-ring-color": "Focus outline base color, mixed with transparency using `--z-input-number-focus-ring-color-o`.",
+      "--z-input-number-focus-ring-color-o": "Focus outline opacity percentage used in the color mix.",
+      "--z-input-number-input-color": "Text base color, mixed with transparency using `--z-input-number-input-color-o`.",
+      "--z-input-number-input-color-o": "Text opacity percentage used in the color mix.",
+      "--z-input-number-input-text-align": "Text alignment of the value (default `center`).",
+      "--z-input-number-button-color": "Button icon base color, mixed with transparency using `--z-input-number-button-color-o`.",
+      "--z-input-number-button-color-o": "Button icon opacity percentage used in the color mix.",
+      "--z-input-number-button-hover-bg": "Button hover background base color, mixed with transparency using `--z-input-number-button-hover-bg-o`.",
+      "--z-input-number-button-hover-bg-o": "Button hover background opacity percentage (defaults to `--z-muted-o`).",
+      "--z-input-number-button-hover-color": "Button hover icon base color, mixed with transparency using `--z-input-number-button-hover-color-o`.",
+      "--z-input-number-button-hover-color-o": "Button hover icon opacity percentage used in the color mix."
+    },
+    "aria": {
+      "host-inner": "Field root; no ARIA attributes.",
+      "input": "Text field: `role=\"spinbutton\"` with `aria-valuenow`/`aria-valuemin`/`aria-valuemax` (omitted when unset), `aria-required`, and the `aria-label` attribute.",
+      "decrement": "Decrement button labeled by the `decrement` i18n text; disabled at the minimum; out of the tab order.",
+      "increment": "Increment button labeled by the `increment` i18n text; disabled at the maximum; out of the tab order."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-input-number-bg": "<color>",
+      "--z-input-number-shadow": "<shadow>",
+      "--z-input-number-radius": "<length>",
+      "--z-input-number-border-width": "<length>",
+      "--z-input-number-border-color": "<color>",
+      "--z-input-number-border-color-o": "<percentage>",
+      "--z-input-number-focus-ring-color": "<color>",
+      "--z-input-number-focus-ring-color-o": "<percentage>",
+      "--z-input-number-input-color": "<color>",
+      "--z-input-number-input-color-o": "<percentage>",
+      "--z-input-number-input-text-align": "start | center | end",
+      "--z-input-number-button-color": "<color>",
+      "--z-input-number-button-color-o": "<percentage>",
+      "--z-input-number-button-hover-bg": "<color>",
+      "--z-input-number-button-hover-bg-o": "<percentage>",
+      "--z-input-number-button-hover-color": "<color>",
+      "--z-input-number-button-hover-color-o": "<percentage>"
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["ArrowUp", "ArrowDown"],
+      "action": "Steps the value up or down by one step."
+    },
+    {
+      "keys": ["PageUp", "PageDown"],
+      "action": "Steps the value by ten steps."
+    },
+    {
+      "keys": ["Home", "End"],
+      "action": "Jumps to `min` or `max` when set."
+    },
+    {
+      "keys": ["Enter"],
+      "action": "Commits the typed text (snap to step, clamp to bounds)."
+    }
+  ],
+  "accessibilityNotes": [
+    "The field is the only tab stop; the buttons are pointer conveniences and use `tabindex=\"-1\"`.",
+    "Each button disables itself when its bound is reached."
+  ],
+  "notes": [
+    "Typed text is committed on blur or Enter: it snaps to the step grid and clamps to `min`/`max`. Text that is not a number reverts to the last valid value; a comma is accepted as the decimal separator.",
+    "The step grid is anchored at `min` (or 0), matching native `<input type=\"number\">`: `min=\"2\" step=\"5\"` allows 2, 7, 12, …",
+    "An empty field stays empty (it does not become 0). The first step from empty lands on `min` (or 0) instead of skipping past it.",
+    "Holding a button repeats the step after a short delay until the pointer is released or a bound is reached.",
+    "The value submits through a hidden form input named by `name`."
+  ],
+  "related": ["input-range", "form"]
+}

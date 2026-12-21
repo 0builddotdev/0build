@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-prepopulating-values",
+  "component": "input-number",
+  "title": "Prepopulating values",
+  "description": "Set the value attribute to start with a value. Leave it out to start empty; the field stays empty instead of showing 0.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Set the `value` attribute to start with a value. Leave it out to start empty; the field stays empty instead of showing 0."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

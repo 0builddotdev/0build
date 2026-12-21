@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-validation",
+  "component": "input-file",
+  "title": "Validation",
+  "description": "Use accept, max-size, and max-files to limit what can be added. They are checked on drop as well as in the picker. Each refused file fires z-input-file:reject with the file and a reason: accept, max-size, max-files, or duplicate.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `accept`, `max-size`, and `max-files` to limit what can be added. They are checked on drop as well as in the picker. Each refused file fires `z-input-file:reject` with the file and a reason: `accept`, `max-size`, `max-files`, or `duplicate`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}
