@@ -907,16 +907,16 @@
     {
       "blocks": [
         {
-          "md": "Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled.",
+          "md": "Add a second line under an item label with the `z-text-small` class and a muted color.",
           "type": "text"
         },
         {
-          "code": "<div class=\"max-w-sm\">\n  <ul class=\"z-nav z-nav-default\">\n    <li class=\"z-active\">\n      <a href=\"#\"\n        ><div>\n          Active\n          <div class=\"z-nav-subtitle\">\n            Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,\n            sed do.\n          </div>\n        </div></a\n      >\n    </li>\n    <li>\n      <a href=\"#\"\n        ><div>\n          Item\n          <div class=\"z-nav-subtitle\">\n            Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,\n            sed do.\n          </div>\n        </div></a\n      >\n    </li>\n    <li>\n      <a href=\"#\"\n        ><div>\n          Item\n          <div class=\"z-nav-subtitle\">\n            Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,\n            sed do.\n          </div>\n        </div></a\n      >\n    </li>\n    <li>\n      <a href=\"#\"\n        ><div>\n          Item\n          <div class=\"z-nav-subtitle\">\n            Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,\n            sed do.\n          </div>\n        </div></a\n      >\n    </li>\n  </ul>\n</div>\n",
+          "code": "<div class=\"max-w-sm\">\n  <ul class=\"z-nav z-nav-default\">\n    <li class=\"z-active\">\n      <a href=\"#\"\n        ><div>\n          Active\n          <div class=\"z-text-small color\" style=\"--color: var(--z-muted-f)\">\n            Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,\n            sed do.\n          </div>\n        </div></a\n      >\n    </li>\n    <li>\n      <a href=\"#\"\n        ><div>\n          Item\n          <div class=\"z-text-small color\" style=\"--color: var(--z-muted-f)\">\n            Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,\n            sed do.\n          </div>\n        </div></a\n      >\n    </li>\n    <li>\n      <a href=\"#\"\n        ><div>\n          Item\n          <div class=\"z-text-small color\" style=\"--color: var(--z-muted-f)\">\n            Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,\n            sed do.\n          </div>\n        </div></a\n      >\n    </li>\n    <li>\n      <a href=\"#\"\n        ><div>\n          Item\n          <div class=\"z-text-small color\" style=\"--color: var(--z-muted-f)\">\n            Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,\n            sed do.\n          </div>\n        </div></a\n      >\n    </li>\n  </ul>\n</div>\n",
           "lang": "html",
           "type": "code"
         }
       ],
-      "description": "Add the .z-nav-subtitle class to a div element to create an item subtitled.",
+      "description": "Add a second line under an item label with the z-text-small class and a muted color.",
       "id": "05-subtitle",
       "order": 5,
       "title": "Subtitle"

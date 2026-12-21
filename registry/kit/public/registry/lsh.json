@@ -581,7 +581,7 @@
           "type": "text"
         },
         {
-          "code": "<z-lsh id=\"theme-toggle\" toggle group=\"mode\" cls=\"z-button z-button-default z-button-sm\">\n  <template data-fn=\"template\">\n    <span>Toggle theme</span>\n  </template>\n</z-lsh>\n\n<script>\n  const toggle = document.getElementById(\"theme-toggle\");\n\n  // Before change (cancelable)\n  toggle.addEventListener(\"z-lsh:before-change\", (e) => {\n    console.log(\"About to change:\", e.detail);\n    // e.preventDefault(); // Cancel the change\n  });\n\n  // After change\n  toggle.addEventListener(\"z-lsh:change\", (e) => {\n    console.log(\"Changed:\", e.detail);\n    // e.detail.group - The configuration group\n    // e.detail.value - The new value\n    // e.detail.previousValue - The old value\n    // e.detail.config - Complete configuration object\n  });\n</script>\n",
+          "code": "<z-lsh id=\"theme-toggle\" toggle group=\"mode\" cls=\"z-button z-button-default z-button-small\">\n  <template data-fn=\"template\">\n    <span>Toggle theme</span>\n  </template>\n</z-lsh>\n\n<script>\n  const toggle = document.getElementById(\"theme-toggle\");\n\n  // Before change (cancelable)\n  toggle.addEventListener(\"z-lsh:before-change\", (e) => {\n    console.log(\"About to change:\", e.detail);\n    // e.preventDefault(); // Cancel the change\n  });\n\n  // After change\n  toggle.addEventListener(\"z-lsh:change\", (e) => {\n    console.log(\"Changed:\", e.detail);\n    // e.detail.group - The configuration group\n    // e.detail.value - The new value\n    // e.detail.previousValue - The old value\n    // e.detail.config - Complete configuration object\n  });\n</script>\n",
           "lang": "html",
           "type": "code"
         }

@@ -36,7 +36,7 @@ Place `<z-drop>` directly after a trigger button (or bind via `data-toggle`). Ad
         <div class="z-card-title">Quick Filter</div>
         <input class="z-input" type="text" placeholder="Filter items..." />
         <div class="z-text-right">
-          <button class="z-button z-button-primary z-button-sm" data-close type="button">
+          <button class="z-button z-button-primary z-button-small" data-close type="button">
             Apply
           </button>
         </div>

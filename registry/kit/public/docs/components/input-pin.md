@@ -84,7 +84,7 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
   >
     OTP
   </label>
-  <div class="z-form-controls">
+  <div>
     <z-input-pin cls="z-input-pin z-form-danger"></z-input-pin>
   </div>
   <p class="z-form-help color" style="--color: var(--z-danger)">

@@ -162,7 +162,7 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
   >
     Tags
   </label>
-  <div class="z-form-controls">
+  <div>
     <z-input-tag
       cls="z-input-tag z-form-danger"
       placeholder="Add a tag"

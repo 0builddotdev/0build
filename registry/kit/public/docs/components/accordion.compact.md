@@ -80,21 +80,21 @@ Add `multiple` and `active="0, 2"` to open several items at once, and bind butto
 <z-accordion multiple active="0, 2">
   <div class="display-flex flex-wrap gap mb" style="--gap: 2; --mb: 4">
     <button
-      class="z-button z-button-default z-button-sm"
+      class="z-button z-button-default z-button-small"
       data-accordion-item="open-all"
       type="button"
     >
       Open All
     </button>
     <button
-      class="z-button z-button-default z-button-sm"
+      class="z-button z-button-default z-button-small"
       data-accordion-item="close-all"
       type="button"
     >
       Close All
     </button>
     <button
-      class="z-button z-button-default z-button-sm"
+      class="z-button z-button-default z-button-small"
       data-accordion-item="1"
       type="button"
     >

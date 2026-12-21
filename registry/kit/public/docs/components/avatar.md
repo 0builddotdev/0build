@@ -211,27 +211,19 @@ Stack multiple avatars together to represent a group or team. Use flex utilities
   style="--space-x: -4"
 >
   <div class="z-avatar z-avatar-rounded">
-    <div class="z-avatar-image">
-      <img src="https://i.pravatar.cc/150?img=36" alt="" />
-    </div>
+    <img src="https://i.pravatar.cc/150?img=36" alt="" />
   </div>
 
   <div class="z-avatar z-avatar-rounded">
-    <div class="z-avatar-image">
-      <img src="https://i.pravatar.cc/150?img=37" alt="" />
-    </div>
+    <img src="https://i.pravatar.cc/150?img=37" alt="" />
   </div>
 
   <div class="z-avatar z-avatar-rounded">
-    <div class="z-avatar-image">
-      <img src="https://i.pravatar.cc/150?img=38" alt="" />
-    </div>
+    <img src="https://i.pravatar.cc/150?img=38" alt="" />
   </div>
 
   <div class="z-avatar z-avatar-rounded">
-    <div class="z-avatar-image">
-      <img src="https://i.pravatar.cc/150?img=39" alt="" />
-    </div>
+    <img src="https://i.pravatar.cc/150?img=39" alt="" />
   </div>
 
   <div

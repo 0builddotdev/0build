@@ -1157,7 +1157,7 @@
           "type": "text"
         },
         {
-          "code": "<form class=\"space-y\" style=\"--space-y: 2\">\n  <label\n    class=\"z-form-label color display-block\"\n    style=\"--color: var(--z-danger)\"\n  >\n    Tags\n  </label>\n  <div class=\"z-form-controls\">\n    <z-input-tag\n      cls=\"z-input-tag z-form-danger\"\n      placeholder=\"Add a tag\"\n    ></z-input-tag>\n  </div>\n  <p class=\"z-form-help color\" style=\"--color: var(--z-danger)\">\n    This field is required.\n  </p>\n</form>\n",
+          "code": "<form class=\"space-y\" style=\"--space-y: 2\">\n  <label\n    class=\"z-form-label color display-block\"\n    style=\"--color: var(--z-danger)\"\n  >\n    Tags\n  </label>\n  <div>\n    <z-input-tag\n      cls=\"z-input-tag z-form-danger\"\n      placeholder=\"Add a tag\"\n    ></z-input-tag>\n  </div>\n  <p class=\"z-form-help color\" style=\"--color: var(--z-danger)\">\n    This field is required.\n  </p>\n</form>\n",
           "lang": "html",
           "type": "code"
         }

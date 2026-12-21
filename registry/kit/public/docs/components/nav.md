@@ -238,7 +238,7 @@ Add one of the following classes to a list item to create a header or a divider 
 
 ### Subtitle
 
-Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled.
+Add a second line under an item label with the `z-text-small` class and a muted color.
 
 ```html
 <div class="max-w-sm">
@@ -247,7 +247,7 @@ Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled.
       <a href="#"
         ><div>
           Active
-          <div class="z-nav-subtitle">
+          <div class="z-text-small color" style="--color: var(--z-muted-f)">
             Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,
             sed do.
           </div>
@@ -258,7 +258,7 @@ Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled.
       <a href="#"
         ><div>
           Item
-          <div class="z-nav-subtitle">
+          <div class="z-text-small color" style="--color: var(--z-muted-f)">
             Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,
             sed do.
           </div>
@@ -269,7 +269,7 @@ Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled.
       <a href="#"
         ><div>
           Item
-          <div class="z-nav-subtitle">
+          <div class="z-text-small color" style="--color: var(--z-muted-f)">
             Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,
             sed do.
           </div>
@@ -280,7 +280,7 @@ Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled.
       <a href="#"
         ><div>
           Item
-          <div class="z-nav-subtitle">
+          <div class="z-text-small color" style="--color: var(--z-muted-f)">
             Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,
             sed do.
           </div>

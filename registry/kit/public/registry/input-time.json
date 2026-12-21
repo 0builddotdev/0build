@@ -800,7 +800,7 @@
           "type": "text"
         },
         {
-          "code": "<div class=\"space-y\" style=\"--space-y: 2\">\n  <label\n    class=\"z-form-label color display-block\"\n    style=\"--color: var(--z-danger)\"\n  >\n    Time\n  </label>\n  <div class=\"z-form-controls\">\n    <z-input-time\n      cls=\"container: z-input-time; input: z-input z-form-danger; meridiem-button: z-input-fake z-form-danger\"\n    ></z-input-time>\n  </div>\n  <p class=\"z-form-help color\" style=\"--color: var(--z-danger)\">\n    This field is required.\n  </p>\n</div>\n",
+          "code": "<div class=\"space-y\" style=\"--space-y: 2\">\n  <label\n    class=\"z-form-label color display-block\"\n    style=\"--color: var(--z-danger)\"\n  >\n    Time\n  </label>\n  <div>\n    <z-input-time\n      cls=\"container: z-input-time; input: z-input z-form-danger; meridiem-button: z-input-fake z-form-danger\"\n    ></z-input-time>\n  </div>\n  <p class=\"z-form-help color\" style=\"--color: var(--z-danger)\">\n    This field is required.\n  </p>\n</div>\n",
           "lang": "html",
           "type": "code"
         }

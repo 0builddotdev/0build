@@ -101,7 +101,7 @@ You can also divide a card into header and footer — around the default body. J
   <div class="z-card-body">
     <div class="">
       <label class="z-form-label" for="name">Name</label>
-      <div class="z-form-controls mt" style="--mt: 2">
+      <div class="mt" style="--mt: 2">
         <input
           class="z-input"
           id="name"
@@ -117,7 +117,7 @@ You can also divide a card into header and footer — around the default body. J
 
     <div class="mt" style="--mt: 4">
       <label class="z-form-label" for="framework">Framework</label>
-      <div class="z-form-controls mt" style="--mt: 2">
+      <div class="mt" style="--mt: 2">
         <select class="z-select" name="framework">
           <option value="sveltekit">Sveltekit</option>
           <option value="astro" selected>Astro</option>

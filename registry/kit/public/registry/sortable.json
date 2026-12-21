@@ -715,7 +715,7 @@
           "type": "text"
         },
         {
-          "code": "<z-sortable class=\"space-y\" style=\"--space-y: 2\">\n  <div class=\"z-card z-card-body display-flex items-center gap\" style=\"--gap: 3\" data-id=\"h-1\">\n    <span class=\"z-sortable-handle\" data-sortable-handle aria-label=\"Reorder\">⋮⋮</span>\n    <span>Task 1 (drag by handle)</span>\n  </div>\n  <div class=\"z-card z-card-body display-flex items-center gap\" style=\"--gap: 3\" data-id=\"h-2\">\n    <span class=\"z-sortable-handle\" data-sortable-handle aria-label=\"Reorder\">⋮⋮</span>\n    <span>Task 2 (drag by handle)</span>\n  </div>\n  <div\n    class=\"z-card z-card-body display-flex items-center justify-between\"\n    data-id=\"h-3\"\n    data-sortable-nodrag\n  >\n    <span>Pinned Task (no-drag)</span>\n    <span class=\"z-badge z-badge-muted\">Locked</span>\n  </div>\n</z-sortable>\n",
+          "code": "<z-sortable class=\"space-y\" style=\"--space-y: 2\">\n  <div class=\"z-card z-card-body display-flex items-center gap\" style=\"--gap: 3\" data-id=\"h-1\">\n    <span class=\"z-sortable-handle\" data-sortable-handle aria-label=\"Reorder\">⋮⋮</span>\n    <span>Task 1 (drag by handle)</span>\n  </div>\n  <div class=\"z-card z-card-body display-flex items-center gap\" style=\"--gap: 3\" data-id=\"h-2\">\n    <span class=\"z-sortable-handle\" data-sortable-handle aria-label=\"Reorder\">⋮⋮</span>\n    <span>Task 2 (drag by handle)</span>\n  </div>\n  <div\n    class=\"z-card z-card-body display-flex items-center justify-between\"\n    data-id=\"h-3\"\n    data-sortable-nodrag\n  >\n    <span>Pinned Task (no-drag)</span>\n    <span class=\"z-badge\">Locked</span>\n  </div>\n</z-sortable>\n",
           "lang": "html",
           "type": "code"
         }

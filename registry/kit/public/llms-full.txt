@@ -80,21 +80,21 @@ Add `multiple` and `active="0, 2"` to open several items at once, and bind butto
 <z-accordion multiple active="0, 2">
   <div class="display-flex flex-wrap gap mb" style="--gap: 2; --mb: 4">
     <button
-      class="z-button z-button-default z-button-sm"
+      class="z-button z-button-default z-button-small"
       data-accordion-item="open-all"
       type="button"
     >
       Open All
     </button>
     <button
-      class="z-button z-button-default z-button-sm"
+      class="z-button z-button-default z-button-small"
       data-accordion-item="close-all"
       type="button"
     >
       Close All
     </button>
     <button
-      class="z-button z-button-default z-button-sm"
+      class="z-button z-button-default z-button-small"
       data-accordion-item="1"
       type="button"
     >
@@ -1830,27 +1830,19 @@ Stack multiple avatars together to represent a group or team. Use flex utilities
   style="--space-x: -4"
 >
   <div class="z-avatar z-avatar-rounded">
-    <div class="z-avatar-image">
-      <img src="https://i.pravatar.cc/150?img=36" alt="" />
-    </div>
+    <img src="https://i.pravatar.cc/150?img=36" alt="" />
   </div>
 
   <div class="z-avatar z-avatar-rounded">
-    <div class="z-avatar-image">
-      <img src="https://i.pravatar.cc/150?img=37" alt="" />
-    </div>
+    <img src="https://i.pravatar.cc/150?img=37" alt="" />
   </div>
 
   <div class="z-avatar z-avatar-rounded">
-    <div class="z-avatar-image">
-      <img src="https://i.pravatar.cc/150?img=38" alt="" />
-    </div>
+    <img src="https://i.pravatar.cc/150?img=38" alt="" />
   </div>
 
   <div class="z-avatar z-avatar-rounded">
-    <div class="z-avatar-image">
-      <img src="https://i.pravatar.cc/150?img=39" alt="" />
-    </div>
+    <img src="https://i.pravatar.cc/150?img=39" alt="" />
   </div>
 
   <div
@@ -2186,7 +2178,7 @@ You can also divide a card into header and footer — around the default body. J
   <div class="z-card-body">
     <div class="">
       <label class="z-form-label" for="name">Name</label>
-      <div class="z-form-controls mt" style="--mt: 2">
+      <div class="mt" style="--mt: 2">
         <input
           class="z-input"
           id="name"
@@ -2202,7 +2194,7 @@ You can also divide a card into header and footer — around the default body. J
 
     <div class="mt" style="--mt: 4">
       <label class="z-form-label" for="framework">Framework</label>
-      <div class="z-form-controls mt" style="--mt: 2">
+      <div class="mt" style="--mt: 2">
         <select class="z-select" name="framework">
           <option value="sveltekit">Sveltekit</option>
           <option value="astro" selected>Astro</option>
@@ -3115,7 +3107,7 @@ Add the `.z-table-hover` class to display a hover state on table rows.
 Add the `.z-table-small` or `.z-table-large` class to a table to make it smaller or larger.
 
 ```html
-<table class="z-table-sm z-table z-table-divider">
+<table class="z-table-small z-table z-table-divider">
   <thead>
     <tr>
       <th>Table Heading</th>
@@ -3716,26 +3708,26 @@ Pass a comma-separated selector to `connect` to synchronize multiple containers,
   >
     <div class="z-active space-y" style="--space-y: 3">
       <p><strong>Container A — Step 1</strong></p>
-      <button class="z-button z-button-primary z-button-sm" data-switcher-item="next" type="button">
+      <button class="z-button z-button-primary z-button-small" data-switcher-item="next" type="button">
         Next Step
       </button>
     </div>
     <div class="space-y" style="--space-y: 3">
       <p><strong>Container A — Step 2</strong></p>
       <button
-        class="z-button z-button-default z-button-sm"
+        class="z-button z-button-default z-button-small"
         data-switcher-item="previous"
         type="button"
       >
         Previous
       </button>
-      <button class="z-button z-button-primary z-button-sm" data-switcher-item="next" type="button">
+      <button class="z-button z-button-primary z-button-small" data-switcher-item="next" type="button">
         Next Step
       </button>
     </div>
     <div class="space-y" style="--space-y: 3">
       <p><strong>Container A — Step 3</strong></p>
-      <button class="z-button z-button-default z-button-sm" data-switcher-item="0" type="button">
+      <button class="z-button z-button-default z-button-small" data-switcher-item="0" type="button">
         Back to Step 1
       </button>
     </div>
@@ -4240,11 +4232,11 @@ Use `start` to delay sticking until scrolling past an offset (such as `150` px) 
 
   <div
     id="sticky-boundary"
-    class="p z-rounded z-text-center z-text-muted"
+    class="p z-rounded z-text-center color"
     style="
       --p: 4;
       border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
-    "
+; --color: var(--z-muted-f)"
   >
     Sticky Boundary
   </div>
@@ -4305,7 +4297,7 @@ Set `media` (e.g. `sm`, `md`, `640`, or a media query) to enable sticking only o
       <div class="z-card z-card-body space-y" style="--space-y: 3">
         <strong>Tall Sidebar Panel</strong>
         <p>With <code>overflow-flip</code>, tall sticky containers scroll through their full height before pinning to the opposite edge.</p>
-        <p class="z-text-muted z-text-sm">Useful for multi-section table-of-contents or filter sidebars taller than short viewports.</p>
+        <p class="z-text-small color" style="--color: var(--z-muted-f)">Useful for multi-section table-of-contents or filter sidebars taller than short viewports.</p>
       </div>
     </z-sticky>
   </div>
@@ -4833,7 +4825,7 @@ Define labels and controls and apply a stacked layout to form elements. Layout m
     <label class="z-form-label z-form-label-required" for="form-stacked-text">
       Text
     </label>
-    <div class="z-form-controls">
+    <div>
       <input
         class="z-input"
         id="form-stacked-text"
@@ -4845,7 +4837,7 @@ Define labels and controls and apply a stacked layout to form elements. Layout m
 
   <div class="">
     <label class="z-form-label" for="form-stacked-select">Select</label>
-    <div class="z-form-controls">
+    <div>
       <select class="z-select" id="form-stacked-select">
         <option>Option 01</option>
         <option>Option 02</option>
@@ -4855,7 +4847,7 @@ Define labels and controls and apply a stacked layout to form elements. Layout m
 
   <div class="">
     <div class="z-form-label">Radio</div>
-    <div class="z-form-controls">
+    <div>
       <label class="mr" style="--mr: 2">
         <input class="z-radio mr" style="--mr: 1" type="radio" name="radio1" />
         Option 01
@@ -5347,7 +5339,7 @@ Add `.z-alert-close` and `data-close` to a `<button>` or `<a>` element inside th
       <path d="m6 6 12 12" />
     </svg>
   </button>
-  <div class="z-alert-title">Notice</div>
+  <strong>Notice</strong>
   <p>
     Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
     tempor incididunt ut labore et dolore magna aliqua.
@@ -6052,7 +6044,7 @@ Wrap filter controls and a `data-filter-target` list inside `<z-filter>`, markin
     </li>
   </ul>
 
-  <p class="mt z-text-muted" style="--mt: 4" data-filter-empty hidden>
+  <p class="mt color" style="--mt: 4; --color: var(--z-muted-f)" data-filter-empty hidden>
     No items match this filter.
   </p>
 </z-filter>
@@ -6179,7 +6171,7 @@ Use `data-group` with `data-filter` to combine multiple independent filter group
       </li>
     </ul>
 
-    <button class="z-button z-button-default z-button-sm" type="button" data-filter-control="">
+    <button class="z-button z-button-default z-button-small" type="button" data-filter-control="">
       Reset
     </button>
   </div>
@@ -6200,7 +6192,7 @@ Use `data-group` with `data-filter` to combine multiple independent filter group
     </li>
   </ul>
 
-  <p class="mt z-text-muted" style="--mt: 4" data-filter-empty hidden>
+  <p class="mt color" style="--mt: 4; --color: var(--z-muted-f)" data-filter-empty hidden>
     No items match the selected combination (try White + Large).
   </p>
 </z-filter>
@@ -6229,19 +6221,19 @@ Pass `sort: data-key` (and optionally `order: desc`) in `data-filter-control`, o
     <li data-date="2025-03-10" data-name="Charlie">
       <div class="z-card z-card-body">
         <strong>Charlie</strong>
-        <div class="z-text-sm z-text-muted">2025-03-10</div>
+        <div class="z-text-small color" style="--color: var(--z-muted-f)">2025-03-10</div>
       </div>
     </li>
     <li data-date="2025-01-15" data-name="Alpha">
       <div class="z-card z-card-body">
         <strong>Alpha</strong>
-        <div class="z-text-sm z-text-muted">2025-01-15</div>
+        <div class="z-text-small color" style="--color: var(--z-muted-f)">2025-01-15</div>
       </div>
     </li>
     <li data-date="2025-02-22" data-name="Bravo">
       <div class="z-card z-card-body">
         <strong>Bravo</strong>
-        <div class="z-text-sm z-text-muted">2025-02-22</div>
+        <div class="z-text-small color" style="--color: var(--z-muted-f)">2025-02-22</div>
       </div>
     </li>
   </ul>
@@ -6359,7 +6351,7 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 Wrap `.z-slider-items` inside `<z-slider>` and add `.z-slidenav` controls with `data-slider-item="previous"` and `"next"`.
 
 ```html
-<z-slider class="z-visible-toggle z-position-relative" tabindex="-1">
+<z-slider class="z-position-relative" tabindex="-1">
   <div class="z-slider-items">
     <div class="[w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%">
       <img
@@ -6406,7 +6398,7 @@ Wrap `.z-slider-items` inside `<z-slider>` and add `.z-slidenav` controls with `
   </div>
 
   <a
-    class="z-slidenav z-hidden-hover z-position-center-left z-position-small"
+    class="z-slidenav z-position-center-left z-position-small"
     href="#"
     data-slider-item="previous"
     aria-label="Previous slide"
@@ -6416,7 +6408,7 @@ Wrap `.z-slider-items` inside `<z-slider>` and add `.z-slidenav` controls with `
     </svg>
   </a>
   <a
-    class="z-slidenav z-hidden-hover z-position-center-right z-position-small"
+    class="z-slidenav z-position-center-right z-position-small"
     href="#"
     data-slider-item="next"
     aria-label="Next slide"
@@ -7225,7 +7217,7 @@ Add `data-sortable-handle` to grip elements so only handles start a drag, and ad
     data-sortable-nodrag
   >
     <span>Pinned Task (no-drag)</span>
-    <span class="z-badge z-badge-muted">Locked</span>
+    <span class="z-badge">Locked</span>
   </div>
 </z-sortable>
 ```
@@ -8423,7 +8415,7 @@ Place `<z-drop>` directly after a trigger button (or bind via `data-toggle`). Ad
         <div class="z-card-title">Quick Filter</div>
         <input class="z-input" type="text" placeholder="Filter items..." />
         <div class="z-text-right">
-          <button class="z-button z-button-primary z-button-sm" data-close type="button">
+          <button class="z-button z-button-primary z-button-small" data-close type="button">
             Apply
           </button>
         </div>
@@ -9614,7 +9606,7 @@ Mark one or more `<option>` tags as `selected`.
 ```html
 <div class="space-y" style="--space-y: 2">
   <label class="z-form-label display-block">Select your planet</label>
-  <div class="z-form-controls">
+  <div>
     <z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full">
       <select data-fn="data-source" hidden>
         <option>Mars</option>
@@ -9628,7 +9620,7 @@ Mark one or more `<option>` tags as `selected`.
 
 <div class="mt space-y" style="--mt: 4; --space-y: 2">
   <label class="z-form-label display-block">Select your cars</label>
-  <div class="z-form-controls">
+  <div>
     <z-select
       cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
       multiple
@@ -9653,7 +9645,7 @@ Or set `value` on `<z-select>`. Separate multiple values with commas.
 ```html
 <div class="space-y" style="--space-y: 2">
   <label class="z-form-label display-block">Select your planet</label>
-  <div class="z-form-controls">
+  <div>
     <z-select
       cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
       value="Earth"
@@ -9670,7 +9662,7 @@ Or set `value` on `<z-select>`. Separate multiple values with commas.
 
 <div class="mt space-y" style="--mt: 4; --space-y: 2">
   <label class="z-form-label display-block">Select your cars</label>
-  <div class="z-form-controls">
+  <div>
     <z-select
       cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
       multiple
@@ -9696,7 +9688,7 @@ Similar to the native `<select>` tag, you can disable specific options in the cu
 ```html
 <div class="space-y" style="--space-y: 2">
   <label class="z-form-label display-block">JavaScript Framework</label>
-  <div class="z-form-controls">
+  <div>
     <z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full">
       <select data-fn="data-source" hidden>
         <option disabled>React</option>
@@ -9937,7 +9929,7 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
   <label class="z-form-label color display-block" style="--color: var(--z-danger)">
     Select an option
   </label>
-  <div class="z-form-controls">
+  <div>
     <z-select
       cls="button: z-input-fake z-form-danger justify-between w-full; dropdown: z-dropdown w-full"
     >
@@ -10373,7 +10365,7 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
   >
     Tags
   </label>
-  <div class="z-form-controls">
+  <div>
     <z-input-tag
       cls="z-input-tag z-form-danger"
       placeholder="Add a tag"
@@ -10699,7 +10691,7 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
   >
     OTP
   </label>
-  <div class="z-form-controls">
+  <div>
     <z-input-pin cls="z-input-pin z-form-danger"></z-input-pin>
   </div>
   <p class="z-form-help color" style="--color: var(--z-danger)">
@@ -12621,7 +12613,7 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
   >
     Time
   </label>
-  <div class="z-form-controls">
+  <div>
     <z-input-time
       cls="container: z-input-time; input: z-input z-form-danger; meridiem-button: z-input-fake z-form-danger"
     ></z-input-time>
@@ -15010,7 +15002,7 @@ By default, all instances sync when one changes. Use `prevent-autoupdate` to cre
 Listen to events to respond to theme changes.
 
 ```html
-<z-lsh id="theme-toggle" toggle group="mode" cls="z-button z-button-default z-button-sm">
+<z-lsh id="theme-toggle" toggle group="mode" cls="z-button z-button-default z-button-small">
   <template data-fn="template">
     <span>Toggle theme</span>
   </template>
@@ -15486,7 +15478,7 @@ Add one of the following classes to a list item to create a header or a divider 
 
 ### Subtitle
 
-Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled.
+Add a second line under an item label with the `z-text-small` class and a muted color.
 
 ```html
 <div class="max-w-sm">
@@ -15495,7 +15487,7 @@ Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled.
       <a href="#"
         ><div>
           Active
-          <div class="z-nav-subtitle">
+          <div class="z-text-small color" style="--color: var(--z-muted-f)">
             Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,
             sed do.
           </div>
@@ -15506,7 +15498,7 @@ Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled.
       <a href="#"
         ><div>
           Item
-          <div class="z-nav-subtitle">
+          <div class="z-text-small color" style="--color: var(--z-muted-f)">
             Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,
             sed do.
           </div>
@@ -15517,7 +15509,7 @@ Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled.
       <a href="#"
         ><div>
           Item
-          <div class="z-nav-subtitle">
+          <div class="z-text-small color" style="--color: var(--z-muted-f)">
             Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,
             sed do.
           </div>
@@ -15528,7 +15520,7 @@ Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled.
       <a href="#"
         ><div>
           Item
-          <div class="z-nav-subtitle">
+          <div class="z-text-small color" style="--color: var(--z-muted-f)">
             Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,
             sed do.
           </div>
@@ -16071,7 +16063,7 @@ To display a conjoint slidenav, wrap the slidenav items inside a `<div>` element
 Combine `.z-slidenav` with `.z-position-*` utilities inside a positioned container such as `<z-slideshow>` to overlay previous and next controls.
 
 ```html
-<z-slideshow class="z-position-relative z-visible-toggle" ratio="16:9">
+<z-slideshow class="z-position-relative" ratio="16:9">
   <div class="z-slideshow-items">
     <div>
       <img
@@ -16097,7 +16089,7 @@ Combine `.z-slidenav` with `.z-position-*` utilities inside a positioned contain
   </div>
 
   <a
-    class="z-slidenav z-hidden-hover z-position-center-left z-position-small"
+    class="z-slidenav z-position-center-left z-position-small"
     href="#"
     data-slideshow-item="previous"
     aria-label="Previous slide"
@@ -16107,7 +16099,7 @@ Combine `.z-slidenav` with `.z-position-*` utilities inside a positioned contain
     </svg>
   </a>
   <a
-    class="z-slidenav z-hidden-hover z-position-center-right z-position-small"
+    class="z-slidenav z-position-center-right z-position-small"
     href="#"
     data-slideshow-item="next"
     aria-label="Next slide"

@@ -191,7 +191,7 @@ Define labels and controls and apply a stacked layout to form elements. Layout m
     <label class="z-form-label z-form-label-required" for="form-stacked-text">
       Text
     </label>
-    <div class="z-form-controls">
+    <div>
       <input
         class="z-input"
         id="form-stacked-text"
@@ -203,7 +203,7 @@ Define labels and controls and apply a stacked layout to form elements. Layout m
 
   <div class="">
     <label class="z-form-label" for="form-stacked-select">Select</label>
-    <div class="z-form-controls">
+    <div>
       <select class="z-select" id="form-stacked-select">
         <option>Option 01</option>
         <option>Option 02</option>
@@ -213,7 +213,7 @@ Define labels and controls and apply a stacked layout to form elements. Layout m
 
   <div class="">
     <div class="z-form-label">Radio</div>
-    <div class="z-form-controls">
+    <div>
       <label class="mr" style="--mr: 2">
         <input class="z-radio mr" style="--mr: 1" type="radio" name="radio1" />
         Option 01

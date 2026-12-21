@@ -80,21 +80,21 @@ Add `multiple` and `active="0, 2"` to open several items at once, and bind butto
 <z-accordion multiple active="0, 2">
   <div class="display-flex flex-wrap gap mb" style="--gap: 2; --mb: 4">
     <button
-      class="z-button z-button-default z-button-sm"
+      class="z-button z-button-default z-button-small"
       data-accordion-item="open-all"
       type="button"
     >
       Open All
     </button>
     <button
-      class="z-button z-button-default z-button-sm"
+      class="z-button z-button-default z-button-small"
       data-accordion-item="close-all"
       type="button"
     >
       Close All
     </button>
     <button
-      class="z-button z-button-default z-button-sm"
+      class="z-button z-button-default z-button-small"
       data-accordion-item="1"
       type="button"
     >
@@ -448,26 +448,26 @@ Pass a comma-separated selector to `connect` to synchronize multiple containers,
   >
     <div class="z-active space-y" style="--space-y: 3">
       <p><strong>Container A — Step 1</strong></p>
-      <button class="z-button z-button-primary z-button-sm" data-switcher-item="next" type="button">
+      <button class="z-button z-button-primary z-button-small" data-switcher-item="next" type="button">
         Next Step
       </button>
     </div>
     <div class="space-y" style="--space-y: 3">
       <p><strong>Container A — Step 2</strong></p>
       <button
-        class="z-button z-button-default z-button-sm"
+        class="z-button z-button-default z-button-small"
         data-switcher-item="previous"
         type="button"
       >
         Previous
       </button>
-      <button class="z-button z-button-primary z-button-sm" data-switcher-item="next" type="button">
+      <button class="z-button z-button-primary z-button-small" data-switcher-item="next" type="button">
         Next Step
       </button>
     </div>
     <div class="space-y" style="--space-y: 3">
       <p><strong>Container A — Step 3</strong></p>
-      <button class="z-button z-button-default z-button-sm" data-switcher-item="0" type="button">
+      <button class="z-button z-button-default z-button-small" data-switcher-item="0" type="button">
         Back to Step 1
       </button>
     </div>
@@ -731,11 +731,11 @@ Use `start` to delay sticking until scrolling past an offset (such as `150` px) 
 
   <div
     id="sticky-boundary"
-    class="p z-rounded z-text-center z-text-muted"
+    class="p z-rounded z-text-center color"
     style="
       --p: 4;
       border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
-    "
+; --color: var(--z-muted-f)"
   >
     Sticky Boundary
   </div>
@@ -796,7 +796,7 @@ Set `media` (e.g. `sm`, `md`, `640`, or a media query) to enable sticking only o
       <div class="z-card z-card-body space-y" style="--space-y: 3">
         <strong>Tall Sidebar Panel</strong>
         <p>With <code>overflow-flip</code>, tall sticky containers scroll through their full height before pinning to the opposite edge.</p>
-        <p class="z-text-muted z-text-sm">Useful for multi-section table-of-contents or filter sidebars taller than short viewports.</p>
+        <p class="z-text-small color" style="--color: var(--z-muted-f)">Useful for multi-section table-of-contents or filter sidebars taller than short viewports.</p>
       </div>
     </z-sticky>
   </div>
@@ -1199,7 +1199,7 @@ Wrap filter controls and a `data-filter-target` list inside `<z-filter>`, markin
     </li>
   </ul>
 
-  <p class="mt z-text-muted" style="--mt: 4" data-filter-empty hidden>
+  <p class="mt color" style="--mt: 4; --color: var(--z-muted-f)" data-filter-empty hidden>
     No items match this filter.
   </p>
 </z-filter>
@@ -1326,7 +1326,7 @@ Use `data-group` with `data-filter` to combine multiple independent filter group
       </li>
     </ul>
 
-    <button class="z-button z-button-default z-button-sm" type="button" data-filter-control="">
+    <button class="z-button z-button-default z-button-small" type="button" data-filter-control="">
       Reset
     </button>
   </div>
@@ -1347,7 +1347,7 @@ Use `data-group` with `data-filter` to combine multiple independent filter group
     </li>
   </ul>
 
-  <p class="mt z-text-muted" style="--mt: 4" data-filter-empty hidden>
+  <p class="mt color" style="--mt: 4; --color: var(--z-muted-f)" data-filter-empty hidden>
     No items match the selected combination (try White + Large).
   </p>
 </z-filter>
@@ -1376,19 +1376,19 @@ Pass `sort: data-key` (and optionally `order: desc`) in `data-filter-control`, o
     <li data-date="2025-03-10" data-name="Charlie">
       <div class="z-card z-card-body">
         <strong>Charlie</strong>
-        <div class="z-text-sm z-text-muted">2025-03-10</div>
+        <div class="z-text-small color" style="--color: var(--z-muted-f)">2025-03-10</div>
       </div>
     </li>
     <li data-date="2025-01-15" data-name="Alpha">
       <div class="z-card z-card-body">
         <strong>Alpha</strong>
-        <div class="z-text-sm z-text-muted">2025-01-15</div>
+        <div class="z-text-small color" style="--color: var(--z-muted-f)">2025-01-15</div>
       </div>
     </li>
     <li data-date="2025-02-22" data-name="Bravo">
       <div class="z-card z-card-body">
         <strong>Bravo</strong>
-        <div class="z-text-sm z-text-muted">2025-02-22</div>
+        <div class="z-text-small color" style="--color: var(--z-muted-f)">2025-02-22</div>
       </div>
     </li>
   </ul>
@@ -1506,7 +1506,7 @@ Default `cls` target: `active`. Default `stl` target: `host-inner`.
 Wrap `.z-slider-items` inside `<z-slider>` and add `.z-slidenav` controls with `data-slider-item="previous"` and `"next"`.
 
 ```html
-<z-slider class="z-visible-toggle z-position-relative" tabindex="-1">
+<z-slider class="z-position-relative" tabindex="-1">
   <div class="z-slider-items">
     <div class="[w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%">
       <img
@@ -1553,7 +1553,7 @@ Wrap `.z-slider-items` inside `<z-slider>` and add `.z-slidenav` controls with `
   </div>
 
   <a
-    class="z-slidenav z-hidden-hover z-position-center-left z-position-small"
+    class="z-slidenav z-position-center-left z-position-small"
     href="#"
     data-slider-item="previous"
     aria-label="Previous slide"
@@ -1563,7 +1563,7 @@ Wrap `.z-slider-items` inside `<z-slider>` and add `.z-slidenav` controls with `
     </svg>
   </a>
   <a
-    class="z-slidenav z-hidden-hover z-position-center-right z-position-small"
+    class="z-slidenav z-position-center-right z-position-small"
     href="#"
     data-slider-item="next"
     aria-label="Next slide"
@@ -2372,7 +2372,7 @@ Add `data-sortable-handle` to grip elements so only handles start a drag, and ad
     data-sortable-nodrag
   >
     <span>Pinned Task (no-drag)</span>
-    <span class="z-badge z-badge-muted">Locked</span>
+    <span class="z-badge">Locked</span>
   </div>
 </z-sortable>
 ```
