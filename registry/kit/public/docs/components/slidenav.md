@@ -50,7 +50,7 @@ To display a conjoint slidenav, wrap the slidenav items inside a `<div>` element
 Combine `.z-slidenav` with `.z-position-*` utilities inside a positioned container such as `<z-slideshow>` to overlay previous and next controls.
 
 ```html
-<z-slideshow class="z-position-relative z-visible-toggle" ratio="16:9">
+<z-slideshow class="z-position-relative" ratio="16:9">
   <div class="z-slideshow-items">
     <div>
       <img
@@ -76,7 +76,7 @@ Combine `.z-slidenav` with `.z-position-*` utilities inside a positioned contain
   </div>
 
   <a
-    class="z-slidenav z-hidden-hover z-position-center-left z-position-small"
+    class="z-slidenav z-position-center-left z-position-small"
     href="#"
     data-slideshow-item="previous"
     aria-label="Previous slide"
@@ -86,7 +86,7 @@ Combine `.z-slidenav` with `.z-position-*` utilities inside a positioned contain
     </svg>
   </a>
   <a
-    class="z-slidenav z-hidden-hover z-position-center-right z-position-small"
+    class="z-slidenav z-position-center-right z-position-small"
     href="#"
     data-slideshow-item="next"
     aria-label="Next slide"

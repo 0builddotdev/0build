@@ -66,7 +66,7 @@ Wrap filter controls and a `data-filter-target` list inside `<z-filter>`, markin
     </li>
   </ul>
 
-  <p class="mt z-text-muted" style="--mt: 4" data-filter-empty hidden>
+  <p class="mt color" style="--mt: 4; --color: var(--z-muted-f)" data-filter-empty hidden>
     No items match this filter.
   </p>
 </z-filter>
@@ -193,7 +193,7 @@ Use `data-group` with `data-filter` to combine multiple independent filter group
       </li>
     </ul>
 
-    <button class="z-button z-button-default z-button-sm" type="button" data-filter-control="">
+    <button class="z-button z-button-default z-button-small" type="button" data-filter-control="">
       Reset
     </button>
   </div>
@@ -214,7 +214,7 @@ Use `data-group` with `data-filter` to combine multiple independent filter group
     </li>
   </ul>
 
-  <p class="mt z-text-muted" style="--mt: 4" data-filter-empty hidden>
+  <p class="mt color" style="--mt: 4; --color: var(--z-muted-f)" data-filter-empty hidden>
     No items match the selected combination (try White + Large).
   </p>
 </z-filter>
@@ -243,19 +243,19 @@ Pass `sort: data-key` (and optionally `order: desc`) in `data-filter-control`, o
     <li data-date="2025-03-10" data-name="Charlie">
       <div class="z-card z-card-body">
         <strong>Charlie</strong>
-        <div class="z-text-sm z-text-muted">2025-03-10</div>
+        <div class="z-text-small color" style="--color: var(--z-muted-f)">2025-03-10</div>
       </div>
     </li>
     <li data-date="2025-01-15" data-name="Alpha">
       <div class="z-card z-card-body">
         <strong>Alpha</strong>
-        <div class="z-text-sm z-text-muted">2025-01-15</div>
+        <div class="z-text-small color" style="--color: var(--z-muted-f)">2025-01-15</div>
       </div>
     </li>
     <li data-date="2025-02-22" data-name="Bravo">
       <div class="z-card z-card-body">
         <strong>Bravo</strong>
-        <div class="z-text-sm z-text-muted">2025-02-22</div>
+        <div class="z-text-small color" style="--color: var(--z-muted-f)">2025-02-22</div>
       </div>
     </li>
   </ul>

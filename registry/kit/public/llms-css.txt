@@ -515,27 +515,19 @@ Stack multiple avatars together to represent a group or team. Use flex utilities
   style="--space-x: -4"
 >
   <div class="z-avatar z-avatar-rounded">
-    <div class="z-avatar-image">
-      <img src="https://i.pravatar.cc/150?img=36" alt="" />
-    </div>
+    <img src="https://i.pravatar.cc/150?img=36" alt="" />
   </div>
 
   <div class="z-avatar z-avatar-rounded">
-    <div class="z-avatar-image">
-      <img src="https://i.pravatar.cc/150?img=37" alt="" />
-    </div>
+    <img src="https://i.pravatar.cc/150?img=37" alt="" />
   </div>
 
   <div class="z-avatar z-avatar-rounded">
-    <div class="z-avatar-image">
-      <img src="https://i.pravatar.cc/150?img=38" alt="" />
-    </div>
+    <img src="https://i.pravatar.cc/150?img=38" alt="" />
   </div>
 
   <div class="z-avatar z-avatar-rounded">
-    <div class="z-avatar-image">
-      <img src="https://i.pravatar.cc/150?img=39" alt="" />
-    </div>
+    <img src="https://i.pravatar.cc/150?img=39" alt="" />
   </div>
 
   <div
@@ -871,7 +863,7 @@ You can also divide a card into header and footer — around the default body. J
   <div class="z-card-body">
     <div class="">
       <label class="z-form-label" for="name">Name</label>
-      <div class="z-form-controls mt" style="--mt: 2">
+      <div class="mt" style="--mt: 2">
         <input
           class="z-input"
           id="name"
@@ -887,7 +879,7 @@ You can also divide a card into header and footer — around the default body. J
 
     <div class="mt" style="--mt: 4">
       <label class="z-form-label" for="framework">Framework</label>
-      <div class="z-form-controls mt" style="--mt: 2">
+      <div class="mt" style="--mt: 2">
         <select class="z-select" name="framework">
           <option value="sveltekit">Sveltekit</option>
           <option value="astro" selected>Astro</option>
@@ -1800,7 +1792,7 @@ Add the `.z-table-hover` class to display a hover state on table rows.
 Add the `.z-table-small` or `.z-table-large` class to a table to make it smaller or larger.
 
 ```html
-<table class="z-table-sm z-table z-table-divider">
+<table class="z-table-small z-table z-table-divider">
   <thead>
     <tr>
       <th>Table Heading</th>
@@ -2695,7 +2687,7 @@ Define labels and controls and apply a stacked layout to form elements. Layout m
     <label class="z-form-label z-form-label-required" for="form-stacked-text">
       Text
     </label>
-    <div class="z-form-controls">
+    <div>
       <input
         class="z-input"
         id="form-stacked-text"
@@ -2707,7 +2699,7 @@ Define labels and controls and apply a stacked layout to form elements. Layout m
 
   <div class="">
     <label class="z-form-label" for="form-stacked-select">Select</label>
-    <div class="z-form-controls">
+    <div>
       <select class="z-select" id="form-stacked-select">
         <option>Option 01</option>
         <option>Option 02</option>
@@ -2717,7 +2709,7 @@ Define labels and controls and apply a stacked layout to form elements. Layout m
 
   <div class="">
     <div class="z-form-label">Radio</div>
-    <div class="z-form-controls">
+    <div>
       <label class="mr" style="--mr: 2">
         <input class="z-radio mr" style="--mr: 1" type="radio" name="radio1" />
         Option 01
@@ -3209,7 +3201,7 @@ Add `.z-alert-close` and `data-close` to a `<button>` or `<a>` element inside th
       <path d="m6 6 12 12" />
     </svg>
   </button>
-  <div class="z-alert-title">Notice</div>
+  <strong>Notice</strong>
   <p>
     Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
     tempor incididunt ut labore et dolore magna aliqua.
@@ -4086,7 +4078,7 @@ Add one of the following classes to a list item to create a header or a divider 
 
 ### Subtitle
 
-Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled.
+Add a second line under an item label with the `z-text-small` class and a muted color.
 
 ```html
 <div class="max-w-sm">
@@ -4095,7 +4087,7 @@ Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled.
       <a href="#"
         ><div>
           Active
-          <div class="z-nav-subtitle">
+          <div class="z-text-small color" style="--color: var(--z-muted-f)">
             Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,
             sed do.
           </div>
@@ -4106,7 +4098,7 @@ Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled.
       <a href="#"
         ><div>
           Item
-          <div class="z-nav-subtitle">
+          <div class="z-text-small color" style="--color: var(--z-muted-f)">
             Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,
             sed do.
           </div>
@@ -4117,7 +4109,7 @@ Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled.
       <a href="#"
         ><div>
           Item
-          <div class="z-nav-subtitle">
+          <div class="z-text-small color" style="--color: var(--z-muted-f)">
             Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,
             sed do.
           </div>
@@ -4128,7 +4120,7 @@ Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled.
       <a href="#"
         ><div>
           Item
-          <div class="z-nav-subtitle">
+          <div class="z-text-small color" style="--color: var(--z-muted-f)">
             Subtitle lorem ipsum dolor sit amet, consectetur adipiscing elit,
             sed do.
           </div>
@@ -4671,7 +4663,7 @@ To display a conjoint slidenav, wrap the slidenav items inside a `<div>` element
 Combine `.z-slidenav` with `.z-position-*` utilities inside a positioned container such as `<z-slideshow>` to overlay previous and next controls.
 
 ```html
-<z-slideshow class="z-position-relative z-visible-toggle" ratio="16:9">
+<z-slideshow class="z-position-relative" ratio="16:9">
   <div class="z-slideshow-items">
     <div>
       <img
@@ -4697,7 +4689,7 @@ Combine `.z-slidenav` with `.z-position-*` utilities inside a positioned contain
   </div>
 
   <a
-    class="z-slidenav z-hidden-hover z-position-center-left z-position-small"
+    class="z-slidenav z-position-center-left z-position-small"
     href="#"
     data-slideshow-item="previous"
     aria-label="Previous slide"
@@ -4707,7 +4699,7 @@ Combine `.z-slidenav` with `.z-position-*` utilities inside a positioned contain
     </svg>
   </a>
   <a
-    class="z-slidenav z-hidden-hover z-position-center-right z-position-small"
+    class="z-slidenav z-position-center-right z-position-small"
     href="#"
     data-slideshow-item="next"
     aria-label="Next slide"

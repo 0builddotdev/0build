@@ -101,11 +101,11 @@ Use `start` to delay sticking until scrolling past an offset (such as `150` px) 
 
   <div
     id="sticky-boundary"
-    class="p z-rounded z-text-center z-text-muted"
+    class="p z-rounded z-text-center color"
     style="
       --p: 4;
       border: 1px solid color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
-    "
+; --color: var(--z-muted-f)"
   >
     Sticky Boundary
   </div>
@@ -166,7 +166,7 @@ Set `media` (e.g. `sm`, `md`, `640`, or a media query) to enable sticking only o
       <div class="z-card z-card-body space-y" style="--space-y: 3">
         <strong>Tall Sidebar Panel</strong>
         <p>With <code>overflow-flip</code>, tall sticky containers scroll through their full height before pinning to the opposite edge.</p>
-        <p class="z-text-muted z-text-sm">Useful for multi-section table-of-contents or filter sidebars taller than short viewports.</p>
+        <p class="z-text-small color" style="--color: var(--z-muted-f)">Useful for multi-section table-of-contents or filter sidebars taller than short viewports.</p>
       </div>
     </z-sticky>
   </div>

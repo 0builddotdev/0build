@@ -40,7 +40,7 @@ Add `.z-alert-close` and `data-close` to a `<button>` or `<a>` element inside th
       <path d="m6 6 12 12" />
     </svg>
   </button>
-  <div class="z-alert-title">Notice</div>
+  <strong>Notice</strong>
   <p>
     Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
     tempor incididunt ut labore et dolore magna aliqua.

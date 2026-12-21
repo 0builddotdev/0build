@@ -149,7 +149,7 @@ Add the `.z-table-hover` class to display a hover state on table rows.
 Add the `.z-table-small` or `.z-table-large` class to a table to make it smaller or larger.
 
 ```html
-<table class="z-table-sm z-table z-table-divider">
+<table class="z-table-small z-table z-table-divider">
   <thead>
     <tr>
       <th>Table Heading</th>

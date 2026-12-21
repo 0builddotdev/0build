@@ -3,12 +3,12 @@
   "id": "05-subtitle",
   "component": "nav",
   "title": "Subtitle",
-  "description": "Add the .z-nav-subtitle class to a div element to create an item subtitled.",
+  "description": "Add a second line under an item label with the z-text-small class and a muted color.",
   "order": 5,
   "blocks": [
     {
       "type": "text",
-      "md": "Add the `.z-nav-subtitle` class to a `div` element to create an item subtitled."
+      "md": "Add a second line under an item label with the `z-text-small` class and a muted color."
     },
     {
       "type": "code",

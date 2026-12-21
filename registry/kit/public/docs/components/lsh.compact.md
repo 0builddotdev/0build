@@ -251,7 +251,7 @@ By default, all instances sync when one changes. Use `prevent-autoupdate` to cre
 Listen to events to respond to theme changes.
 
 ```html
-<z-lsh id="theme-toggle" toggle group="mode" cls="z-button z-button-default z-button-sm">
+<z-lsh id="theme-toggle" toggle group="mode" cls="z-button z-button-default z-button-small">
   <template data-fn="template">
     <span>Toggle theme</span>
   </template>

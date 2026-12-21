@@ -13,7 +13,7 @@
 Wrap `.z-slider-items` inside `<z-slider>` and add `.z-slidenav` controls with `data-slider-item="previous"` and `"next"`.
 
 ```html
-<z-slider class="z-visible-toggle z-position-relative" tabindex="-1">
+<z-slider class="z-position-relative" tabindex="-1">
   <div class="z-slider-items">
     <div class="[w] sm:[w] md:[w]" style="--w: 50%; --sm-w: 33.3333%; --md-w: 25%">
       <img
@@ -60,7 +60,7 @@ Wrap `.z-slider-items` inside `<z-slider>` and add `.z-slidenav` controls with `
   </div>
 
   <a
-    class="z-slidenav z-hidden-hover z-position-center-left z-position-small"
+    class="z-slidenav z-position-center-left z-position-small"
     href="#"
     data-slider-item="previous"
     aria-label="Previous slide"
@@ -70,7 +70,7 @@ Wrap `.z-slider-items` inside `<z-slider>` and add `.z-slidenav` controls with `
     </svg>
   </a>
   <a
-    class="z-slidenav z-hidden-hover z-position-center-right z-position-small"
+    class="z-slidenav z-position-center-right z-position-small"
     href="#"
     data-slider-item="next"
     aria-label="Next slide"

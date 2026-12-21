@@ -80,7 +80,7 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
   >
     Time
   </label>
-  <div class="z-form-controls">
+  <div>
     <z-input-time
       cls="container: z-input-time; input: z-input z-form-danger; meridiem-button: z-input-fake z-form-danger"
     ></z-input-time>

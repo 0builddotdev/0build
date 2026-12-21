@@ -204,7 +204,7 @@ Mark one or more `<option>` tags as `selected`.
 ```html
 <div class="space-y" style="--space-y: 2">
   <label class="z-form-label display-block">Select your planet</label>
-  <div class="z-form-controls">
+  <div>
     <z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full">
       <select data-fn="data-source" hidden>
         <option>Mars</option>
@@ -218,7 +218,7 @@ Mark one or more `<option>` tags as `selected`.
 
 <div class="mt space-y" style="--mt: 4; --space-y: 2">
   <label class="z-form-label display-block">Select your cars</label>
-  <div class="z-form-controls">
+  <div>
     <z-select
       cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
       multiple
@@ -243,7 +243,7 @@ Or set `value` on `<z-select>`. Separate multiple values with commas.
 ```html
 <div class="space-y" style="--space-y: 2">
   <label class="z-form-label display-block">Select your planet</label>
-  <div class="z-form-controls">
+  <div>
     <z-select
       cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
       value="Earth"
@@ -260,7 +260,7 @@ Or set `value` on `<z-select>`. Separate multiple values with commas.
 
 <div class="mt space-y" style="--mt: 4; --space-y: 2">
   <label class="z-form-label display-block">Select your cars</label>
-  <div class="z-form-controls">
+  <div>
     <z-select
       cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full"
       multiple
@@ -286,7 +286,7 @@ Similar to the native `<select>` tag, you can disable specific options in the cu
 ```html
 <div class="space-y" style="--space-y: 2">
   <label class="z-form-label display-block">JavaScript Framework</label>
-  <div class="z-form-controls">
+  <div>
     <z-select cls="button: z-input-fake justify-between w-full; dropdown: z-dropdown w-full">
       <select data-fn="data-source" hidden>
         <option disabled>React</option>
@@ -527,7 +527,7 @@ To indicate an error state in the form, simply add the `.z-form-danger` class to
   <label class="z-form-label color display-block" style="--color: var(--z-danger)">
     Select an option
   </label>
-  <div class="z-form-controls">
+  <div>
     <z-select
       cls="button: z-input-fake z-form-danger justify-between w-full; dropdown: z-dropdown w-full"
     >

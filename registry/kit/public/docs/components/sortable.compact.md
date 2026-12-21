@@ -56,7 +56,7 @@ Add `data-sortable-handle` to grip elements so only handles start a drag, and ad
     data-sortable-nodrag
   >
     <span>Pinned Task (no-drag)</span>
-    <span class="z-badge z-badge-muted">Locked</span>
+    <span class="z-badge">Locked</span>
   </div>
 </z-sortable>
 ```
