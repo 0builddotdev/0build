@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/release.v1.json",
+  "version": "0.9.1",
+  "date": "2026-12-22",
+  "title": "Skeletons & Docs for 0.9 Components",
+  "summary": "`z-input-number`, `z-input-date-range`, and `z-calendar-range` now reserve their layout before JS loads, so pages don't shift. Calendar Range, Date Range Input, and Scroll have full component pages.",
+  "breaking": false,
+  "highlights": [
+    "Built-in CSS skeletons for `z-input-number`, `z-input-date-range`, and `z-calendar-range`: no layout shift while JS loads.",
+    "New component pages with recipes: Calendar Range, Date Range Input, and Scroll."
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Skeletons"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "`z-input-number` and `z-input-date-range` reserve the height of a form field, sized from the `z-form-*` class in `cls` (`z-form-xsmall`, `z-form-small`, `z-form-medium`, `z-form-large`).",
+        "`z-calendar-range` reserves the same space as `z-calendar`: header, weekday row, and 6 weeks, including the `z-cal-divider` variant.",
+        "No markup changes are needed; the skeleton is active only until the component renders."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Docs"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Calendar Range: usage, capturing values, prepopulating, disabled dates and limits, range color, clearing.",
+        "Date Range Input: usage, capturing values, prepopulating, display format, disabled dates and limits, disable input.",
+        "Scroll: usage, visibility, both axes, max height, styling, with every `--z-scroll-*` variable documented."
+      ]
+    }
+  ]
+}
