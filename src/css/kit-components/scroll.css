@@ -3,7 +3,9 @@
      Scroll Component (<z-scroll>)
      Native scrolling, custom overlay scrollbar.
      ============================================ */
-  .z-scroll {
+  /* The tag selector applies the layout before the script runs, so the viewport already scrolls
+     natively (with the native bar) and code can scroll it before the element upgrades. */
+  :is(z-scroll, .z-scroll) {
     /* Base Variables */
     --z-scroll-size: 0.375rem;
     --z-scroll-size-hover: 0.625rem;
@@ -41,7 +43,7 @@
   }
 
   /* The viewport fills the host (height or max-height set on <z-scroll>) and scrolls natively. */
-  .z-scroll > [data-scroll-viewport] {
+  :is(z-scroll, .z-scroll) > [data-scroll-viewport] {
     flex: 1 1 auto;
     min-height: 0;
     overflow: auto;

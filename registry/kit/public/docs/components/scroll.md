@@ -10,7 +10,7 @@
 
 ### Usage
 
-Wrap the content in an element with `data-scroll-viewport` inside `<z-scroll>`, and give `<z-scroll>` a `height` or `max-height`. The viewport scrolls natively; the component only draws the scrollbar, so it looks the same on every OS and browser.
+Wrap the content in an element with `data-scroll-viewport` inside `<z-scroll>`, and give `<z-scroll>` a height with the `h` utility (`--h`) or `max-h` (`--max-h`). The viewport scrolls natively; the component only draws the scrollbar, so it looks the same on every OS and browser.
 
 By default the bar shows while you scroll or hover the area, then fades out. It takes no space, so the content never shifts.
 
@@ -592,7 +592,7 @@ Content wider than the area gets a horizontal bar too. Each axis only gets a bar
 
 ### Max height
 
-With `max-height` instead of `height`, the area grows with its content until it reaches the limit, then scrolls.
+With `max-h` (`--max-h`) instead of `h`, the area grows with its content until it reaches the limit, then scrolls.
 
 ```html
 <z-scroll
@@ -873,6 +873,85 @@ Set the `--z-scroll-*` variables on `<z-scroll>` to change the bar: thickness at
 </z-scroll>
 ```
 
+### Programmatic scrolling
+
+The `[data-scroll-viewport]` element is a native scroller, so the standard APIs work on it: set `scrollTop` / `scrollLeft`, call `scrollTo()` or `scrollBy()` (with `behavior: 'smooth'` to animate), or call `scrollIntoView()` on a child. The custom bar follows automatically.
+
+A common case is keeping the active link of a sidebar in view. Measuring against the viewport, as below, centers the item without scrolling the page. `active.scrollIntoView({ block: 'nearest' })` is shorter, but it can also scroll the page when the sidebar isn't fully visible.
+
+```html
+<z-scroll
+  class="z-rounded border-w border/o h"
+  style="--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); --h: 56"
+>
+  <nav data-scroll-viewport id="sidebar-viewport">
+    <ul class="p" style="--p: 2">
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 1</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 2</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 3</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 4</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 5</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 6</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 7</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 8</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 9</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 10</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 11</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 12</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 13</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 14</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 15</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 16</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 17</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 18</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 19</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 20</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 21</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 22</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 23</a></li>
+      <li>
+        <a
+          class="display-block px py z-rounded bg/o"
+          style="--px: 3; --py: 1; --bg: var(--z-muted); --bg-o: var(--z-muted-o)"
+          href="#"
+          aria-current="page"
+          >Item 24 (active)</a
+        >
+      </li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 25</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 26</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 27</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 28</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 29</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 30</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 31</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 32</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 33</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 34</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 35</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 36</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 37</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 38</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 39</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 40</a></li>
+    </ul>
+  </nav>
+</z-scroll>
+
+<script>
+  const viewport = document.getElementById('sidebar-viewport');
+  const active = viewport.querySelector('[aria-current="page"]');
+
+  if (active) {
+    const v = viewport.getBoundingClientRect();
+    const a = active.getBoundingClientRect();
+
+    // Center the active item inside the viewport; the page itself doesn't move.
+    viewport.scrollTop += a.top - v.top - (v.height - a.height) / 2;
+  }
+</script>
+```
+
 ## Attributes
 
 | Attribute | Type | Default | From | Description |
@@ -903,17 +982,17 @@ Default `cls` target: `default`. Default `stl` target: `host-inner`.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |
-| `--z-scroll-fade-duration` | `200ms` | `.z-scroll` | `transition`, `transition-duration` | Duration of the fade and widen transitions. |
-| `--z-scroll-offset` | `0.125rem` | `.z-scroll` | `inset-block`, `inset-block-end`, `inset-inline`, `inset-inline-end` | Gap between the track and the edge of the scroll area. |
-| `--z-scroll-radius` | `9999px` | `.z-scroll` | `border-radius` | Corner radius of tracks and thumbs. |
-| `--z-scroll-size` | `0.375rem` | `.z-scroll` | `height`, `width` | Track thickness at rest. |
-| `--z-scroll-size-hover` | `0.625rem` | `.z-scroll` | `height`, `inset-block-end`, `inset-inline-end`, `width` | Track thickness while hovered or dragged. |
-| `--z-scroll-thumb-bg` | `var(--z-bg-f)` | `.z-scroll` | `background-color` | Thumb base color, mixed with transparency using `--z-scroll-thumb-bg-o`. |
-| `--z-scroll-thumb-bg-o` | `30%` | `.z-scroll` | `background-color` | Thumb opacity percentage at rest. |
-| `--z-scroll-thumb-hover-bg-o` | `50%` | `.z-scroll` | `background-color` | Thumb opacity percentage while its track is hovered or dragged. |
-| `--z-scroll-thumb-min-size` | `2rem` | `.z-scroll` | `min-height`, `min-width` | Smallest thumb length, so very long content keeps a grabbable thumb. |
-| `--z-scroll-track-bg` | `var(--z-muted)` | `.z-scroll` | `background-color` | Track background base color (shown on hover or drag), mixed with transparency using `--z-scroll-track-bg-o`. |
-| `--z-scroll-track-bg-o` | `var(--z-muted-o)` | `.z-scroll` | `background-color` | Track background opacity percentage. |
+| `--z-scroll-fade-duration` | `200ms` | `:is(z-scroll, .z-scroll)` | `transition`, `transition-duration` | Duration of the fade and widen transitions. |
+| `--z-scroll-offset` | `0.125rem` | `:is(z-scroll, .z-scroll)` | `inset-block`, `inset-block-end`, `inset-inline`, `inset-inline-end` | Gap between the track and the edge of the scroll area. |
+| `--z-scroll-radius` | `9999px` | `:is(z-scroll, .z-scroll)` | `border-radius` | Corner radius of tracks and thumbs. |
+| `--z-scroll-size` | `0.375rem` | `:is(z-scroll, .z-scroll)` | `height`, `width` | Track thickness at rest. |
+| `--z-scroll-size-hover` | `0.625rem` | `:is(z-scroll, .z-scroll)` | `height`, `inset-block-end`, `inset-inline-end`, `width` | Track thickness while hovered or dragged. |
+| `--z-scroll-thumb-bg` | `var(--z-bg-f)` | `:is(z-scroll, .z-scroll)` | `background-color` | Thumb base color, mixed with transparency using `--z-scroll-thumb-bg-o`. |
+| `--z-scroll-thumb-bg-o` | `30%` | `:is(z-scroll, .z-scroll)` | `background-color` | Thumb opacity percentage at rest. |
+| `--z-scroll-thumb-hover-bg-o` | `50%` | `:is(z-scroll, .z-scroll)` | `background-color` | Thumb opacity percentage while its track is hovered or dragged. |
+| `--z-scroll-thumb-min-size` | `2rem` | `:is(z-scroll, .z-scroll)` | `min-height`, `min-width` | Smallest thumb length, so very long content keeps a grabbable thumb. |
+| `--z-scroll-track-bg` | `var(--z-muted)` | `:is(z-scroll, .z-scroll)` | `background-color` | Track background base color (shown on hover or drag), mixed with transparency using `--z-scroll-track-bg-o`. |
+| `--z-scroll-track-bg-o` | `var(--z-muted-o)` | `:is(z-scroll, .z-scroll)` | `background-color` | Track background opacity percentage. |
 
 ## Events
 
@@ -952,12 +1031,13 @@ Default `cls` target: `default`. Default `stl` target: `host-inner`.
 
 ## Notes
 
-- Markup: `<z-scroll>` must have a direct child with `data-scroll-viewport`; that child is what scrolls. Set `height` or `max-height` on `<z-scroll>`.
+- Markup: `<z-scroll>` must have a direct child with `data-scroll-viewport`; that child is what scrolls. Size `<z-scroll>` with the `h` / `max-h` utilities (`--h` / `--max-h`).
 - The native scrollbar is hidden only once the component is ready, so before the script runs the area still scrolls with the native bar.
 - Only axes that overflow get a bar. Both axes and right-to-left layouts are supported.
 - Dragging the thumb scrolls proportionally, clicking the track scrolls one page, and the wheel over the bar scrolls the area.
 - The bars are overlays: they take no layout space, so the content does not shift or narrow.
 - State attributes on `<z-scroll>` for styling: `data-overflow-x`, `data-overflow-y`, `data-scrolling` (while scrolling), `data-dragging` (`x` or `y`), `data-visibility`, and `data-scroll-ready`.
+- Programmatic scrolling uses the standard APIs on the viewport (`scrollTop`, `scrollTo()`, `scrollBy()`, `scrollIntoView()` on a child); the bar follows. There is no separate scroll method.
 
 ## Guides
 

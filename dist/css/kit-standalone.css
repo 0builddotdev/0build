@@ -6642,7 +6642,7 @@
     transition: var(--z-progress-transition);
     background-color: var(--z-progress-value-color-computed);
   }
-  .z-scroll {
+  :is(z-scroll, .z-scroll) {
     --z-scroll-size: 0.375rem;
     --z-scroll-size-hover: 0.625rem;
     --z-scroll-offset: 0.125rem;
@@ -6674,7 +6674,7 @@
     flex-direction: column;
     overflow: hidden;
   }
-  .z-scroll > [data-scroll-viewport] {
+  :is(z-scroll, .z-scroll) > [data-scroll-viewport] {
     flex: 1 1 auto;
     min-height: 0;
     overflow: auto;

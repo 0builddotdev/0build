@@ -1,6 +1,6 @@
 {
   "$schema": "https://0build.dev/schema/releases.v1.json",
-  "latest": "0.9.3",
+  "latest": "0.9.4",
   "package": "0build",
   "releases": [
     {
@@ -56,8 +56,8 @@
         {
           "items": [
             "`<z-scroll>` wraps a `[data-scroll-viewport]` child. The viewport keeps native scrolling (wheel, touch, keyboard, find-in-page); only the bar is drawn by the component, the same on every OS and browser.",
-            "`visibility=\"auto\"` (default: shows while scrolling or hovered, then fades), `always`, or `never`. Both axes and RTL are supported; dragging the thumb, clicking the track, and wheel over the bar all scroll.",
-            "Set `height` or `max-height` on `<z-scroll>`. Style it with the `--z-scroll-*` variables or the `data-overflow-x`, `data-overflow-y`, `data-scrolling`, and `data-dragging` attributes. Until the script loads, the native scrollbar shows."
+            "`visibility=\"auto\"` (default: shows while scrolling or hovered, then fades), `always`, or `never`. Both axes and RTL are supported; dragging the thumb, clicking the track, and wheel over the bar all scroll. Scroll it from code with the standard APIs on the viewport (`scrollTop`, `scrollTo()`, `scrollIntoView()`); the bar follows.",
+            "Size `<z-scroll>` with the `h` or `max-h` utility. Style it with the `--z-scroll-*` variables or the `data-overflow-x`, `data-overflow-y`, `data-scrolling`, and `data-dragging` attributes. Before the script loads the area already scrolls with the native bar, so code can scroll the viewport at any time."
           ],
           "ordered": false,
           "type": "list"
@@ -103,7 +103,7 @@
       ],
       "summary": "New `<z-input-number>`, headless `<z-input-file>`, date range picking with `<z-calendar-range>` and `<z-input-date-range>`, and `<z-scroll>`, a custom scrollbar that looks the same on every OS and browser. All come with skeletons and component pages. Recipes now use only real classes, utilities with `--variables`, and `<z-icon>`.",
       "title": "Number & File Inputs, Date Ranges, Custom Scrollbar",
-      "version": "0.9.3"
+      "version": "0.9.4"
     },
     {
       "blocks": [

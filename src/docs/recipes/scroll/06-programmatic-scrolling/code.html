@@ -1,0 +1,70 @@
+<z-scroll
+  class="z-rounded border-w border/o h"
+  style="--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); --h: 56"
+>
+  <nav data-scroll-viewport id="sidebar-viewport">
+    <ul class="p" style="--p: 2">
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 1</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 2</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 3</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 4</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 5</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 6</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 7</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 8</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 9</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 10</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 11</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 12</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 13</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 14</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 15</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 16</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 17</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 18</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 19</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 20</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 21</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 22</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 23</a></li>
+      <li>
+        <a
+          class="display-block px py z-rounded bg/o"
+          style="--px: 3; --py: 1; --bg: var(--z-muted); --bg-o: var(--z-muted-o)"
+          href="#"
+          aria-current="page"
+          >Item 24 (active)</a
+        >
+      </li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 25</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 26</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 27</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 28</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 29</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 30</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 31</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 32</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 33</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 34</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 35</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 36</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 37</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 38</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 39</a></li>
+      <li><a class="display-block px py" style="--px: 3; --py: 1" href="#">Item 40</a></li>
+    </ul>
+  </nav>
+</z-scroll>
+
+<script>
+  const viewport = document.getElementById('sidebar-viewport');
+  const active = viewport.querySelector('[aria-current="page"]');
+
+  if (active) {
+    const v = viewport.getBoundingClientRect();
+    const a = active.getBoundingClientRect();
+
+    // Center the active item inside the viewport; the page itself doesn't move.
+    viewport.scrollTop += a.top - v.top - (v.height - a.height) / 2;
+  }
+</script>

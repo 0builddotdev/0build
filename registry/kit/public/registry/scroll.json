@@ -102,7 +102,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-fade-duration",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<time>"
     },
     {
@@ -117,7 +117,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-offset",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<length>"
     },
     {
@@ -129,7 +129,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-radius",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<length>"
     },
     {
@@ -142,7 +142,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-size",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<length>"
     },
     {
@@ -157,7 +157,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-size-hover",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<length>"
     },
     {
@@ -169,7 +169,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-thumb-bg",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<color>"
     },
     {
@@ -181,7 +181,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-thumb-bg-o",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<percentage>"
     },
     {
@@ -193,7 +193,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-thumb-hover-bg-o",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<percentage>"
     },
     {
@@ -206,7 +206,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-thumb-min-size",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<length>"
     },
     {
@@ -218,7 +218,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-track-bg",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<color>"
     },
     {
@@ -230,7 +230,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-track-bg-o",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<percentage>"
     }
   ],
@@ -285,12 +285,13 @@
     }
   ],
   "notes": [
-    "Markup: `<z-scroll>` must have a direct child with `data-scroll-viewport`; that child is what scrolls. Set `height` or `max-height` on `<z-scroll>`.",
+    "Markup: `<z-scroll>` must have a direct child with `data-scroll-viewport`; that child is what scrolls. Size `<z-scroll>` with the `h` / `max-h` utilities (`--h` / `--max-h`).",
     "The native scrollbar is hidden only once the component is ready, so before the script runs the area still scrolls with the native bar.",
     "Only axes that overflow get a bar. Both axes and right-to-left layouts are supported.",
     "Dragging the thumb scrolls proportionally, clicking the track scrolls one page, and the wheel over the bar scrolls the area.",
     "The bars are overlays: they take no layout space, so the content does not shift or narrow.",
-    "State attributes on `<z-scroll>` for styling: `data-overflow-x`, `data-overflow-y`, `data-scrolling` (while scrolling), `data-dragging` (`x` or `y`), `data-visibility`, and `data-scroll-ready`."
+    "State attributes on `<z-scroll>` for styling: `data-overflow-x`, `data-overflow-y`, `data-scrolling` (while scrolling), `data-dragging` (`x` or `y`), `data-visibility`, and `data-scroll-ready`.",
+    "Programmatic scrolling uses the standard APIs on the viewport (`scrollTop`, `scrollTo()`, `scrollBy()`, `scrollIntoView()` on a child); the bar follows. There is no separate scroll method."
   ],
   "parts": {
     "defaultClsTarget": "default",
@@ -354,7 +355,7 @@
     {
       "blocks": [
         {
-          "md": "Wrap the content in an element with `data-scroll-viewport` inside `<z-scroll>`, and give `<z-scroll>` a `height` or `max-height`. The viewport scrolls natively; the component only draws the scrollbar, so it looks the same on every OS and browser.",
+          "md": "Wrap the content in an element with `data-scroll-viewport` inside `<z-scroll>`, and give `<z-scroll>` a height with the `h` utility (`--h`) or `max-h` (`--max-h`). The viewport scrolls natively; the component only draws the scrollbar, so it looks the same on every OS and browser.",
           "type": "text"
         },
         {
@@ -367,7 +368,7 @@
           "type": "code"
         }
       ],
-      "description": "Wrap the content in an element with data-scroll-viewport inside <z-scroll>, and give <z-scroll> a height or max-height. The viewport scrolls natively; the component only draws the scrollbar, so it looks the same on every OS and browser.",
+      "description": "Wrap the content in an element with data-scroll-viewport inside <z-scroll>, and give <z-scroll> a height with the h utility (--h) or max-h (--max-h). The viewport scrolls natively; the component only draws the scrollbar, so it looks the same on every OS and browser.",
       "id": "01-usage",
       "order": 1,
       "title": "Usage"
@@ -432,7 +433,7 @@
     {
       "blocks": [
         {
-          "md": "With `max-height` instead of `height`, the area grows with its content until it reaches the limit, then scrolls.",
+          "md": "With `max-h` (`--max-h`) instead of `h`, the area grows with its content until it reaches the limit, then scrolls.",
           "type": "text"
         },
         {
@@ -441,7 +442,7 @@
           "type": "code"
         }
       ],
-      "description": "With max-height instead of height, the area grows with its content until it reaches the limit, then scrolls.",
+      "description": "With max-h (--max-h) instead of h, the area grows with its content until it reaches the limit, then scrolls.",
       "id": "04-max-height",
       "order": 4,
       "title": "Max height"
@@ -462,6 +463,27 @@
       "id": "05-styling",
       "order": 5,
       "title": "Styling"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The `[data-scroll-viewport]` element is a native scroller, so the standard APIs work on it: set `scrollTop` / `scrollLeft`, call `scrollTo()` or `scrollBy()` (with `behavior: 'smooth'` to animate), or call `scrollIntoView()` on a child. The custom bar follows automatically.",
+          "type": "text"
+        },
+        {
+          "md": "A common case is keeping the active link of a sidebar in view. Measuring against the viewport, as below, centers the item without scrolling the page. `active.scrollIntoView({ block: 'nearest' })` is shorter, but it can also scroll the page when the sidebar isn't fully visible.",
+          "type": "text"
+        },
+        {
+          "code": "<z-scroll\n  class=\"z-rounded border-w border/o h\"\n  style=\"--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); --h: 56\"\n>\n  <nav data-scroll-viewport id=\"sidebar-viewport\">\n    <ul class=\"p\" style=\"--p: 2\">\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 1</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 2</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 3</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 4</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 5</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 6</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 7</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 8</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 9</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 10</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 11</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 12</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 13</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 14</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 15</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 16</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 17</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 18</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 19</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 20</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 21</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 22</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 23</a></li>\n      <li>\n        <a\n          class=\"display-block px py z-rounded bg/o\"\n          style=\"--px: 3; --py: 1; --bg: var(--z-muted); --bg-o: var(--z-muted-o)\"\n          href=\"#\"\n          aria-current=\"page\"\n          >Item 24 (active)</a\n        >\n      </li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 25</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 26</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 27</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 28</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 29</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 30</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 31</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 32</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 33</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 34</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 35</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 36</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 37</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 38</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 39</a></li>\n      <li><a class=\"display-block px py\" style=\"--px: 3; --py: 1\" href=\"#\">Item 40</a></li>\n    </ul>\n  </nav>\n</z-scroll>\n\n<script>\n  const viewport = document.getElementById('sidebar-viewport');\n  const active = viewport.querySelector('[aria-current=\"page\"]');\n\n  if (active) {\n    const v = viewport.getBoundingClientRect();\n    const a = active.getBoundingClientRect();\n\n    // Center the active item inside the viewport; the page itself doesn't move.\n    viewport.scrollTop += a.top - v.top - (v.height - a.height) / 2;\n  }\n</script>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The viewport is a native scroller, so the standard scrolling APIs work on it and the bar follows.",
+      "id": "06-programmatic-scrolling",
+      "order": 6,
+      "title": "Programmatic scrolling"
     }
   ],
   "related": [

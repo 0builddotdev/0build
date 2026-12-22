@@ -102,7 +102,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-fade-duration",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<time>"
     },
     {
@@ -117,7 +117,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-offset",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<length>"
     },
     {
@@ -129,7 +129,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-radius",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<length>"
     },
     {
@@ -142,7 +142,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-size",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<length>"
     },
     {
@@ -157,7 +157,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-size-hover",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<length>"
     },
     {
@@ -169,7 +169,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-thumb-bg",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<color>"
     },
     {
@@ -181,7 +181,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-thumb-bg-o",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<percentage>"
     },
     {
@@ -193,7 +193,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-thumb-hover-bg-o",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<percentage>"
     },
     {
@@ -206,7 +206,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-thumb-min-size",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<length>"
     },
     {
@@ -218,7 +218,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-track-bg",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<color>"
     },
     {
@@ -230,7 +230,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-track-bg-o",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": "<percentage>"
     }
   ],
@@ -285,12 +285,13 @@
     }
   ],
   "notes": [
-    "Markup: `<z-scroll>` must have a direct child with `data-scroll-viewport`; that child is what scrolls. Set `height` or `max-height` on `<z-scroll>`.",
+    "Markup: `<z-scroll>` must have a direct child with `data-scroll-viewport`; that child is what scrolls. Size `<z-scroll>` with the `h` / `max-h` utilities (`--h` / `--max-h`).",
     "The native scrollbar is hidden only once the component is ready, so before the script runs the area still scrolls with the native bar.",
     "Only axes that overflow get a bar. Both axes and right-to-left layouts are supported.",
     "Dragging the thumb scrolls proportionally, clicking the track scrolls one page, and the wheel over the bar scrolls the area.",
     "The bars are overlays: they take no layout space, so the content does not shift or narrow.",
-    "State attributes on `<z-scroll>` for styling: `data-overflow-x`, `data-overflow-y`, `data-scrolling` (while scrolling), `data-dragging` (`x` or `y`), `data-visibility`, and `data-scroll-ready`."
+    "State attributes on `<z-scroll>` for styling: `data-overflow-x`, `data-overflow-y`, `data-scrolling` (while scrolling), `data-dragging` (`x` or `y`), `data-visibility`, and `data-scroll-ready`.",
+    "Programmatic scrolling uses the standard APIs on the viewport (`scrollTop`, `scrollTo()`, `scrollBy()`, `scrollIntoView()` on a child); the bar follows. There is no separate scroll method."
   ],
   "parts": {
     "defaultClsTarget": "default",

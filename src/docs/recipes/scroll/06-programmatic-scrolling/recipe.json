@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-programmatic-scrolling",
+  "component": "scroll",
+  "title": "Programmatic scrolling",
+  "description": "The viewport is a native scroller, so the standard scrolling APIs work on it and the bar follows.",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The `[data-scroll-viewport]` element is a native scroller, so the standard APIs work on it: set `scrollTop` / `scrollLeft`, call `scrollTo()` or `scrollBy()` (with `behavior: 'smooth'` to animate), or call `scrollIntoView()` on a child. The custom bar follows automatically."
+    },
+    {
+      "type": "text",
+      "md": "A common case is keeping the active link of a sidebar in view. Measuring against the viewport, as below, centers the item without scrolling the page. `active.scrollIntoView({ block: 'nearest' })` is shorter, but it can also scroll the page when the sidebar isn't fully visible."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -3,12 +3,12 @@
   "id": "01-usage",
   "component": "scroll",
   "title": "Usage",
-  "description": "Wrap the content in an element with data-scroll-viewport inside <z-scroll>, and give <z-scroll> a height or max-height. The viewport scrolls natively; the component only draws the scrollbar, so it looks the same on every OS and browser.",
+  "description": "Wrap the content in an element with data-scroll-viewport inside <z-scroll>, and give <z-scroll> a height with the h utility (--h) or max-h (--max-h). The viewport scrolls natively; the component only draws the scrollbar, so it looks the same on every OS and browser.",
   "order": 1,
   "blocks": [
     {
       "type": "text",
-      "md": "Wrap the content in an element with `data-scroll-viewport` inside `<z-scroll>`, and give `<z-scroll>` a `height` or `max-height`. The viewport scrolls natively; the component only draws the scrollbar, so it looks the same on every OS and browser."
+      "md": "Wrap the content in an element with `data-scroll-viewport` inside `<z-scroll>`, and give `<z-scroll>` a height with the `h` utility (`--h`) or `max-h` (`--max-h`). The viewport scrolls natively; the component only draws the scrollbar, so it looks the same on every OS and browser."
     },
     {
       "type": "text",

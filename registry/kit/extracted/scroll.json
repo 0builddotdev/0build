@@ -97,7 +97,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-fade-duration",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": ""
     },
     {
@@ -112,7 +112,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-offset",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": ""
     },
     {
@@ -124,7 +124,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-radius",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": ""
     },
     {
@@ -137,7 +137,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-size",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": ""
     },
     {
@@ -152,7 +152,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-size-hover",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": ""
     },
     {
@@ -164,7 +164,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-thumb-bg",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": ""
     },
     {
@@ -176,7 +176,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-thumb-bg-o",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": ""
     },
     {
@@ -188,7 +188,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-thumb-hover-bg-o",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": ""
     },
     {
@@ -201,7 +201,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-thumb-min-size",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": ""
     },
     {
@@ -213,7 +213,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-track-bg",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": ""
     },
     {
@@ -225,7 +225,7 @@
       "file": "src/css/kit-components/scroll.css",
       "kind": "base",
       "name": "--z-scroll-track-bg-o",
-      "scope": ".z-scroll",
+      "scope": ":is(z-scroll, .z-scroll)",
       "syntax": ""
     }
   ],

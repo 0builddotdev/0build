@@ -3,12 +3,12 @@
   "id": "04-max-height",
   "component": "scroll",
   "title": "Max height",
-  "description": "With max-height instead of height, the area grows with its content until it reaches the limit, then scrolls.",
+  "description": "With max-h (--max-h) instead of h, the area grows with its content until it reaches the limit, then scrolls.",
   "order": 4,
   "blocks": [
     {
       "type": "text",
-      "md": "With `max-height` instead of `height`, the area grows with its content until it reaches the limit, then scrolls."
+      "md": "With `max-h` (`--max-h`) instead of `h`, the area grows with its content until it reaches the limit, then scrolls."
     },
     {
       "type": "code",
