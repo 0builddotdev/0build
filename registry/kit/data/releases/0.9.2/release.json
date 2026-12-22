@@ -1,88 +1,102 @@
 {
-  "blocks": [
-    {
-      "level": 2,
-      "text": "Number input",
-      "type": "heading"
-    },
-    {
-      "items": [
-        "`<z-input-number>` with `min`, `max`, `step`, and opt-in `wheel`. Typed values snap to the step and clamp on blur or Enter; an empty field stays empty.",
-        "Arrow keys step by one, PageUp/PageDown by ten, Home/End jump to the bounds. Holding a button repeats.",
-        "Submits through a hidden input named by `name`; fires `z-input-number:input`."
-      ],
-      "ordered": false,
-      "type": "list"
-    },
-    {
-      "level": 2,
-      "text": "File input",
-      "type": "heading"
-    },
-    {
-      "items": [
-        "`<z-input-file>` ships no styles: mark your own markup with `data-dropzone`, `data-browse`, and `data-list`, and give an `item` template with `data-name`, `data-size`, `data-preview`, and `data-remove`.",
-        "`accept`, `max-size`, and `max-files` are checked on drop as well as in the picker; refused files fire `z-input-file:reject` with a reason.",
-        "A real `<input type=\"file\">` is kept in sync, so a normal form post sends the files (`name[]` with `multiple`)."
-      ],
-      "ordered": false,
-      "type": "list"
-    },
-    {
-      "level": 2,
-      "text": "Date ranges",
-      "type": "heading"
-    },
-    {
-      "items": [
-        "`<z-calendar-range>`: the first click sets the start, the second the end (swapped if earlier), a third starts over. Hovering or arrow-key focus previews the range. A range can't include a disabled date.",
-        "`<z-input-date-range>`: a dropdown field around it. It closes when the end is picked; an unfinished pick doesn't change the field. Shows `Mar 05, 2026 – Mar 12, 2026` (`display-format`).",
-        "Both take `value=\"YYYY-MM-DD,YYYY-MM-DD\"`, submit as `name[]` (start, end), and fire `z-calendar-range:change` / `z-input-date-range:change` with `value`, `start`, and `end`. Both have `clear()`.",
-        "The range is drawn as one continuous band, themeable with `--z-cal-range-bg`, `--z-cal-range-bg-o`, and `--z-cal-range-radius`."
-      ],
-      "ordered": false,
-      "type": "list"
-    },
-    {
-      "level": 2,
-      "text": "Custom scrollbar",
-      "type": "heading"
-    },
-    {
-      "items": [
-        "`<z-scroll>` wraps a `[data-scroll-viewport]` child. The viewport keeps native scrolling (wheel, touch, keyboard, find-in-page); only the bar is drawn by the component, the same on every OS and browser.",
-        "`visibility=\"auto\"` (default: shows while scrolling or hovered, then fades), `always`, or `never`. Both axes and RTL are supported; dragging the thumb, clicking the track, and wheel over the bar all scroll.",
-        "Set `height` or `max-height` on `<z-scroll>`. Style it with the `--z-scroll-*` variables or the `data-overflow-x`, `data-overflow-y`, `data-scrolling`, and `data-dragging` attributes. Until the script loads, the native scrollbar shows."
-      ],
-      "ordered": false,
-      "type": "list"
-    },
-    {
-      "level": 2,
-      "text": "Docs",
-      "type": "heading"
-    },
-    {
-      "items": [
-        "New component pages: Number Input and File Input.",
-        "Calendar Range, Date Range Input, and Scroll don't have component pages yet; they come in a later release. Until then, this note covers their attributes, values, and events.",
-        "Recipes and guides used classes that were never defined. They now use real ones: `z-button-sm` → `z-button-small`, `z-text-sm` → `z-text-small`, `z-table-sm` → `z-table-small`, `z-text-muted` → the `color` utility with `--color: var(--z-muted-f)`, and `drop-shadow` → the `filter` utility.",
-        "Removed classes with no styles from recipes: `z-form-controls`, `z-hidden-hover`, `z-visible-toggle`, `z-alert-title`, `z-avatar-image`, `z-badge-muted`, `z-nav-subtitle`."
-      ],
-      "ordered": false,
-      "type": "list"
-    }
-  ],
-  "breaking": false,
+  "$schema": "../../schema/release.v1.json",
+  "version": "0.9.2",
   "date": "2026-12-22",
+  "title": "Number & File Inputs, Date Ranges, Custom Scrollbar",
+  "summary": "New `<z-input-number>`, headless `<z-input-file>`, date range picking with `<z-calendar-range>` and `<z-input-date-range>`, and `<z-scroll>`, a custom scrollbar that looks the same on every OS and browser. All come with skeletons and component pages. Recipes no longer use classes that don't exist.",
+  "breaking": false,
   "highlights": [
     "New `<z-input-number>`: stepper with min/max/step, hold-to-repeat, and spinbutton keys (inputs pack).",
     "New `<z-input-file>`: headless file input with drag-and-drop, validation, previews, and plain form posts (inputs pack).",
     "New `<z-calendar-range>` and `<z-input-date-range>` for picking a start and end date (date pack).",
     "New `<z-scroll>`: native scrolling with a custom overlay scrollbar, consistent across OS and browsers (scroll pack).",
+    "Built-in skeletons for the new inputs and calendar, so pages don't shift while JS loads.",
     "Recipes and guides now use only classes that exist in the shipped CSS."
   ],
-  "summary": "New `<z-input-number>`, headless `<z-input-file>`, date range picking with `<z-calendar-range>` and `<z-input-date-range>`, and `<z-scroll>`, a custom scrollbar that looks the same on every OS and browser. Recipes no longer use classes that don't exist.",
-  "title": "Number & File Inputs, Date Ranges, Custom Scrollbar",
-  "version": "0.9.0"
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Number input"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "`<z-input-number>` with `min`, `max`, `step`, and opt-in `wheel`. Typed values snap to the step and clamp on blur or Enter; an empty field stays empty.",
+        "Arrow keys step by one, PageUp/PageDown by ten, Home/End jump to the bounds. Holding a button repeats.",
+        "Submits through a hidden input named by `name`; fires `z-input-number:input`."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "File input"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "`<z-input-file>` ships no styles: mark your own markup with `data-dropzone`, `data-browse`, and `data-list`, and give an `item` template with `data-name`, `data-size`, `data-preview`, and `data-remove`.",
+        "`accept`, `max-size`, and `max-files` are checked on drop as well as in the picker; refused files fire `z-input-file:reject` with a reason.",
+        "A real `<input type=\"file\">` is kept in sync, so a normal form post sends the files (`name[]` with `multiple`)."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Date ranges"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "`<z-calendar-range>`: the first click sets the start, the second the end (swapped if earlier), a third starts over. Hovering or arrow-key focus previews the range. A range can't include a disabled date.",
+        "`<z-input-date-range>`: a dropdown field around it. It closes when the end is picked; an unfinished pick doesn't change the field. Shows `Mar 05, 2026 – Mar 12, 2026` (`display-format`). Its dropdown stacks above page content like `z-select` and `z-input-date`.",
+        "Both take `value=\"YYYY-MM-DD,YYYY-MM-DD\"`, submit as `name[]` (start, end), and fire `z-calendar-range:change` / `z-input-date-range:change` with `value`, `start`, and `end`. Both have `clear()`.",
+        "The range is drawn as one continuous band, themeable with `--z-cal-range-bg`, `--z-cal-range-bg-o`, and `--z-cal-range-radius`."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Custom scrollbar"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "`<z-scroll>` wraps a `[data-scroll-viewport]` child. The viewport keeps native scrolling (wheel, touch, keyboard, find-in-page); only the bar is drawn by the component, the same on every OS and browser.",
+        "`visibility=\"auto\"` (default: shows while scrolling or hovered, then fades), `always`, or `never`. Both axes and RTL are supported; dragging the thumb, clicking the track, and wheel over the bar all scroll.",
+        "Set `height` or `max-height` on `<z-scroll>`. Style it with the `--z-scroll-*` variables or the `data-overflow-x`, `data-overflow-y`, `data-scrolling`, and `data-dragging` attributes. Until the script loads, the native scrollbar shows."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Skeletons"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "`z-input-number` and `z-input-date-range` reserve the height of a form field, sized from the `z-form-*` class in `cls`.",
+        "`z-calendar-range` reserves the same space as `z-calendar`: header, weekday row, and 6 weeks, including the `z-cal-divider` variant."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Docs"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "New component pages with recipes: Number Input, File Input, Calendar Range, Date Range Input, and Scroll.",
+        "Recipes and guides used classes that were never defined. They now use real ones: `z-button-sm` → `z-button-small`, `z-text-sm` → `z-text-small`, `z-table-sm` → `z-table-small`, `z-text-muted` → the `color` utility with `--color: var(--z-muted-f)`, and `drop-shadow` → the `filter` utility.",
+        "Removed classes with no styles from recipes: `z-form-controls`, `z-hidden-hover`, `z-visible-toggle`, `z-alert-title`, `z-avatar-image`, `z-badge-muted`, `z-nav-subtitle`."
+      ]
+    }
+  ]
 }

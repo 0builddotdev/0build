@@ -1,38 +1,12 @@
 # Release Notes
 
-> Release notes and migration examples for 0build (latest: `v0.9.1`).
+> Release notes and migration examples for 0build (latest: `v0.9.2`).
 
-## v0.9.1 — Skeletons & Docs for 0.9 Components
+## v0.9.2 — Number & File Inputs, Date Ranges, Custom Scrollbar
 
-> `z-input-number`, `z-input-date-range`, and `z-calendar-range` now reserve their layout before JS loads, so pages don't shift. Calendar Range, Date Range Input, and Scroll have full component pages.
+> New `<z-input-number>`, headless `<z-input-file>`, date range picking with `<z-calendar-range>` and `<z-input-date-range>`, and `<z-scroll>`, a custom scrollbar that looks the same on every OS and browser. All come with skeletons and component pages. Recipes no longer use classes that don't exist.
 
-- **Version:** `v0.9.1`
-- **Date:** 2026-12-22
-
-## Highlights
-
-- Built-in CSS skeletons for `z-input-number`, `z-input-date-range`, and `z-calendar-range`: no layout shift while JS loads.
-- New component pages with recipes: Calendar Range, Date Range Input, and Scroll.
-
-## Skeletons
-
-- `z-input-number` and `z-input-date-range` reserve the height of a form field, sized from the `z-form-*` class in `cls` (`z-form-xsmall`, `z-form-small`, `z-form-medium`, `z-form-large`).
-- `z-calendar-range` reserves the same space as `z-calendar`: header, weekday row, and 6 weeks, including the `z-cal-divider` variant.
-- No markup changes are needed; the skeleton is active only until the component renders.
-
-## Docs
-
-- Calendar Range: usage, capturing values, prepopulating, disabled dates and limits, range color, clearing.
-- Date Range Input: usage, capturing values, prepopulating, display format, disabled dates and limits, disable input.
-- Scroll: usage, visibility, both axes, max height, styling, with every `--z-scroll-*` variable documented.
-
----
-
-## v0.9.0 — Number & File Inputs, Date Ranges, Custom Scrollbar
-
-> New `<z-input-number>`, headless `<z-input-file>`, date range picking with `<z-calendar-range>` and `<z-input-date-range>`, and `<z-scroll>`, a custom scrollbar that looks the same on every OS and browser. Recipes no longer use classes that don't exist.
-
-- **Version:** `v0.9.0`
+- **Version:** `v0.9.2`
 - **Date:** 2026-12-22
 
 ## Highlights
@@ -41,6 +15,7 @@
 - New `<z-input-file>`: headless file input with drag-and-drop, validation, previews, and plain form posts (inputs pack).
 - New `<z-calendar-range>` and `<z-input-date-range>` for picking a start and end date (date pack).
 - New `<z-scroll>`: native scrolling with a custom overlay scrollbar, consistent across OS and browsers (scroll pack).
+- Built-in skeletons for the new inputs and calendar, so pages don't shift while JS loads.
 - Recipes and guides now use only classes that exist in the shipped CSS.
 
 ## Number input
@@ -58,7 +33,7 @@
 ## Date ranges
 
 - `<z-calendar-range>`: the first click sets the start, the second the end (swapped if earlier), a third starts over. Hovering or arrow-key focus previews the range. A range can't include a disabled date.
-- `<z-input-date-range>`: a dropdown field around it. It closes when the end is picked; an unfinished pick doesn't change the field. Shows `Mar 05, 2026 – Mar 12, 2026` (`display-format`).
+- `<z-input-date-range>`: a dropdown field around it. It closes when the end is picked; an unfinished pick doesn't change the field. Shows `Mar 05, 2026 – Mar 12, 2026` (`display-format`). Its dropdown stacks above page content like `z-select` and `z-input-date`.
 - Both take `value="YYYY-MM-DD,YYYY-MM-DD"`, submit as `name[]` (start, end), and fire `z-calendar-range:change` / `z-input-date-range:change` with `value`, `start`, and `end`. Both have `clear()`.
 - The range is drawn as one continuous band, themeable with `--z-cal-range-bg`, `--z-cal-range-bg-o`, and `--z-cal-range-radius`.
 
@@ -68,10 +43,14 @@
 - `visibility="auto"` (default: shows while scrolling or hovered, then fades), `always`, or `never`. Both axes and RTL are supported; dragging the thumb, clicking the track, and wheel over the bar all scroll.
 - Set `height` or `max-height` on `<z-scroll>`. Style it with the `--z-scroll-*` variables or the `data-overflow-x`, `data-overflow-y`, `data-scrolling`, and `data-dragging` attributes. Until the script loads, the native scrollbar shows.
 
+## Skeletons
+
+- `z-input-number` and `z-input-date-range` reserve the height of a form field, sized from the `z-form-*` class in `cls`.
+- `z-calendar-range` reserves the same space as `z-calendar`: header, weekday row, and 6 weeks, including the `z-cal-divider` variant.
+
 ## Docs
 
-- New component pages: Number Input and File Input.
-- Calendar Range, Date Range Input, and Scroll don't have component pages yet; they come in a later release. Until then, this note covers their attributes, values, and events.
+- New component pages with recipes: Number Input, File Input, Calendar Range, Date Range Input, and Scroll.
 - Recipes and guides used classes that were never defined. They now use real ones: `z-button-sm` → `z-button-small`, `z-text-sm` → `z-text-small`, `z-table-sm` → `z-table-small`, `z-text-muted` → the `color` utility with `--color: var(--z-muted-f)`, and `drop-shadow` → the `filter` utility.
 - Removed classes with no styles from recipes: `z-form-controls`, `z-hidden-hover`, `z-visible-toggle`, `z-alert-title`, `z-avatar-image`, `z-badge-muted`, `z-nav-subtitle`.
 

@@ -50,6 +50,18 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    .file-remove {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--z-muted-f);
+      cursor: pointer;
+    }
+
+    .file-remove:hover {
+      color: var(--z-bg-f);
+    }
   }
 </style>
 
@@ -68,12 +80,22 @@
       <img data-preview />
       <span class="file-name" data-name></span>
       <span class="z-text-small color" style="--color: var(--z-muted-f)" data-size></span>
-      <button
-        type="button"
-        class="z-button z-button-default z-button-icon z-button-small"
-        data-remove
-      >
-        &times;
+      <button type="button" class="file-remove" data-remove>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
       </button>
     </li>
   </template>

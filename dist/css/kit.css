@@ -8164,6 +8164,16 @@
   .z-cal table tbody tr td.z-cal-range-preview {
     --z-cal-range-bg-o: 6%;
   }
+  .z-cal table tbody tr td.z-cal-range-preview.z-cal-range-end:not(.z-active)::before {
+    inset-inline-end: 0;
+    border-start-end-radius: var(--z-cal-range-radius);
+    border-end-end-radius: var(--z-cal-range-radius);
+  }
+  .z-cal table tbody tr td.z-cal-range-preview.z-cal-range-start:not(.z-active)::before {
+    inset-inline-start: 0;
+    border-start-start-radius: var(--z-cal-range-radius);
+    border-end-start-radius: var(--z-cal-range-radius);
+  }
   .z-cal
     table
     tbody
@@ -8417,7 +8427,7 @@
   .z-drop.z-open {
     display: block;
   }
-  :is(z-select, z-input-date) [data-part='dropdown'] {
+  :is(z-select, z-input-date, z-input-date-range) [data-part='dropdown'] {
     z-index: var(--z-drop-z-index, 1020);
   }
   .z-drop-stack .z-drop-grid > * {

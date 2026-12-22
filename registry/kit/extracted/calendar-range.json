@@ -663,7 +663,12 @@
       "syntax": ""
     },
     {
-      "affects": [],
+      "affects": [
+        "border-end-end-radius",
+        "border-end-start-radius",
+        "border-start-end-radius",
+        "border-start-start-radius"
+      ],
       "default": "var(--z-cal-cell-radius)",
       "description": "",
       "file": "src/css/kit-components/date.css",

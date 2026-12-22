@@ -669,7 +669,12 @@
       "syntax": "<percentage>"
     },
     {
-      "affects": [],
+      "affects": [
+        "border-end-end-radius",
+        "border-end-start-radius",
+        "border-start-end-radius",
+        "border-start-start-radius"
+      ],
       "default": "var(--z-cal-cell-radius)",
       "description": "Corner radius where the range band wraps at the start or end of a week row.",
       "file": "src/css/kit-components/date.css",

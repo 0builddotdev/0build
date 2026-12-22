@@ -67,6 +67,18 @@ Inside the item template, `data-name`, `data-size`, and `data-type` are filled w
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    .file-remove {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--z-muted-f);
+      cursor: pointer;
+    }
+
+    .file-remove:hover {
+      color: var(--z-bg-f);
+    }
   }
 </style>
 
@@ -85,12 +97,22 @@ Inside the item template, `data-name`, `data-size`, and `data-type` are filled w
       <img data-preview />
       <span class="file-name" data-name></span>
       <span class="z-text-small color" style="--color: var(--z-muted-f)" data-size></span>
-      <button
-        type="button"
-        class="z-button z-button-default z-button-icon z-button-small"
-        data-remove
-      >
-        &times;
+      <button type="button" class="file-remove" data-remove>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
       </button>
     </li>
   </template>
@@ -192,6 +214,28 @@ Put an `<img data-preview>` in the item template to show image files. Previews u
       top: 0.25rem;
       right: 0.25rem;
     }
+    .file-remove {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--z-muted-f);
+      cursor: pointer;
+    }
+
+    .file-remove:hover {
+      color: var(--z-bg-f);
+    }
+
+    .file-tile .file-remove {
+      color: #fff;
+      filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.6));
+    }
+
+    .file-tile .file-remove:hover {
+      color: #fff;
+      opacity: 0.8;
+    }
   }
 </style>
 
@@ -205,12 +249,22 @@ Put an `<img data-preview>` in the item template to show image files. Previews u
   <template data-fn="item">
     <li class="file-tile">
       <img data-preview />
-      <button
-        type="button"
-        class="z-button z-button-default z-button-icon z-button-xsmall"
-        data-remove
-      >
-        &times;
+      <button type="button" class="file-remove" data-remove>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
       </button>
     </li>
   </template>
@@ -274,6 +328,18 @@ Use `accept`, `max-size`, and `max-files` to limit what can be added. They are c
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    .file-remove {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--z-muted-f);
+      cursor: pointer;
+    }
+
+    .file-remove:hover {
+      color: var(--z-bg-f);
+    }
   }
 </style>
 
@@ -292,12 +358,22 @@ Use `accept`, `max-size`, and `max-files` to limit what can be added. They are c
       <img data-preview />
       <span class="file-name" data-name></span>
       <span class="z-text-small color" style="--color: var(--z-muted-f)" data-size></span>
-      <button
-        type="button"
-        class="z-button z-button-default z-button-icon z-button-small"
-        data-remove
-      >
-        &times;
+      <button type="button" class="file-remove" data-remove>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
       </button>
     </li>
   </template>

@@ -1,20 +1,18 @@
 # Release Notes
 
-> Token-efficient changelog index for 0build (latest: `v0.9.1`).
+> Token-efficient changelog index for 0build (latest: `v0.9.2`).
 
-- [Full changelog (6)](https://0build.dev/docs/releases.md)
+- [Full changelog (5)](https://0build.dev/docs/releases.md)
 - [Releases JSON](https://0build.dev/registry/releases.json)
 
 ## Versions
 
-- [v0.9.1 — Skeletons & Docs for 0.9 Components](https://0build.dev/docs/releases/0.9.1.md) (2026-12-22): `z-input-number`, `z-input-date-range`, and `z-calendar-range` now reserve their layout before JS loads, so pages don't shift. Calendar Range, Date Range Input, and Scroll have full component pages.
-  - Built-in CSS skeletons for `z-input-number`, `z-input-date-range`, and `z-calendar-range`: no layout shift while JS loads.
-  - New component pages with recipes: Calendar Range, Date Range Input, and Scroll.
-- [v0.9.0 — Number & File Inputs, Date Ranges, Custom Scrollbar](https://0build.dev/docs/releases/0.9.0.md) (2026-12-22): New `<z-input-number>`, headless `<z-input-file>`, date range picking with `<z-calendar-range>` and `<z-input-date-range>`, and `<z-scroll>`, a custom scrollbar that looks the same on every OS and browser. Recipes no longer use classes that don't exist.
+- [v0.9.2 — Number & File Inputs, Date Ranges, Custom Scrollbar](https://0build.dev/docs/releases/0.9.2.md) (2026-12-22): New `<z-input-number>`, headless `<z-input-file>`, date range picking with `<z-calendar-range>` and `<z-input-date-range>`, and `<z-scroll>`, a custom scrollbar that looks the same on every OS and browser. All come with skeletons and component pages. Recipes no longer use classes that don't exist.
   - New `<z-input-number>`: stepper with min/max/step, hold-to-repeat, and spinbutton keys (inputs pack).
   - New `<z-input-file>`: headless file input with drag-and-drop, validation, previews, and plain form posts (inputs pack).
   - New `<z-calendar-range>` and `<z-input-date-range>` for picking a start and end date (date pack).
   - New `<z-scroll>`: native scrolling with a custom overlay scrollbar, consistent across OS and browsers (scroll pack).
+  - Built-in skeletons for the new inputs and calendar, so pages don't shift while JS loads.
   - Recipes and guides now use only classes that exist in the shipped CSS.
 - [v0.8.15 — Standalone Kit & Tailwind CSS Guide](https://0build.dev/docs/releases/0.8.15.md) (2026-12-18): New `kit-standalone.css` for running the Kit alongside Tailwind CSS v4 or other utility libraries. Leftover `destructive` naming is gone.
   - New `kit-standalone.css`: Kit tokens and components without 0build's reset or utilities.
