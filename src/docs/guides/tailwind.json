@@ -7,7 +7,7 @@
   "blocks": [
     {
       "type": "text",
-      "md": "If you'd like to use Tailwind CSS v4 alongside 0build, load [kit-standalone.css](https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.15/dist/css/kit-standalone.css) instead of `kit.css`. It contains the Kit only, so Tailwind provides the reset and utilities. Then configure your `@theme` directives manually like so:"
+      "md": "If you'd like to use Tailwind CSS v4 alongside 0build, load [kit-standalone.css](https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.9.4/dist/css/kit-standalone.css) instead of `kit.css`. It contains the Kit only, so Tailwind provides the reset and utilities. Then configure your `@theme` directives manually like so:"
     },
     {
       "type": "snippet",
@@ -15,7 +15,7 @@
     },
     {
       "type": "text",
-      "md": "This will allow you to use utilities like `bg-primary`, `bg-muted`, and other custom utility classes within your project."
+      "md": "Each Tailwind color is named after its 0build token without the `--z-` prefix, so the classes read the same as the Kit: `bg-bg text-bg-f` for the page, `bg-drop text-drop-f` for dropdowns, `bg-primary text-primary-f`, `bg-muted text-muted-f`, `border-border`, and `ring-focus`. The `-f` suffix is the foreground (text) color that pairs with each background. Tokens that come with an `-o` opacity (`secondary`, `muted`, `accent`, `border`, `input`) are mixed into the color here, the same way the Kit uses them."
     },
     {
       "type": "text",
