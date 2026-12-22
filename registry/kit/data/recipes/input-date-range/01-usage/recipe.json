@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "input-date-range",
+  "title": "Usage",
+  "description": "The <z-input-date-range> component is a field that opens a range calendar. Pick a start and an end; the dropdown closes and the field shows the range.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The `<z-input-date-range>` component is a field that opens a range calendar. Pick a start and an end; the dropdown closes and the field shows the range."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "scroll",
+  "title": "Usage",
+  "description": "Wrap the content in an element with data-scroll-viewport inside <z-scroll>, and give <z-scroll> a height or max-height. The viewport scrolls natively; the component only draws the scrollbar, so it looks the same on every OS and browser.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Wrap the content in an element with `data-scroll-viewport` inside `<z-scroll>`, and give `<z-scroll>` a `height` or `max-height`. The viewport scrolls natively; the component only draws the scrollbar, so it looks the same on every OS and browser."
+    },
+    {
+      "type": "text",
+      "md": "By default the bar shows while you scroll or hover the area, then fades out. It takes no space, so the content never shifts."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

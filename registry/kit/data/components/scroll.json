@@ -1,0 +1,371 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [],
+    "notes": [
+      "The viewport scrolls natively, so keyboard scrolling, screen readers, and find-in-page work as usual.",
+      "The injected tracks are decorative (`aria-hidden=\"true\"`). Make the viewport focusable (`tabindex=\"0\"`) if keyboard users need to scroll content that has nothing focusable inside."
+    ]
+  },
+  "attributes": [
+    {
+      "default": "'auto'",
+      "description": "When the bar shows: `auto` (default; while scrolling or hovered, then fades), `always`, or `never` (no bar; scrolling still works).",
+      "from": null,
+      "name": "visibility",
+      "property": "visibility",
+      "reflect": false,
+      "tokens": null,
+      "type": "ScrollbarVisibility",
+      "values": [
+        "auto",
+        "always",
+        "never"
+      ]
+    },
+    {
+      "default": "1000",
+      "description": "Milliseconds after the last scroll before the bar fades in `auto` mode (default 1000).",
+      "from": null,
+      "name": "idle-delay",
+      "property": "idle-delay",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "category": "layout",
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": "z-scroll",
+      "class": ".z-scroll",
+      "description": "Root: positioned, clips overflow, and lets the viewport fill its height or max-height.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-scroll",
+      "class": ".z-scroll-thumb",
+      "description": "The draggable thumb inside a track.",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-scroll",
+      "class": ".z-scroll-track",
+      "description": "A scrollbar track (injected, decorative).",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-scroll",
+      "class": ".z-scroll-track-x",
+      "description": "The horizontal track.",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-scroll",
+      "class": ".z-scroll-track-y",
+      "description": "The vertical track.",
+      "role": "state"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "transition",
+        "transition-duration"
+      ],
+      "default": "200ms",
+      "description": "Duration of the fade and widen transitions.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-fade-duration",
+      "scope": ".z-scroll",
+      "syntax": "<time>"
+    },
+    {
+      "affects": [
+        "inset-block",
+        "inset-block-end",
+        "inset-inline",
+        "inset-inline-end"
+      ],
+      "default": "0.125rem",
+      "description": "Gap between the track and the edge of the scroll area.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-offset",
+      "scope": ".z-scroll",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "9999px",
+      "description": "Corner radius of tracks and thumbs.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-radius",
+      "scope": ".z-scroll",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "height",
+        "width"
+      ],
+      "default": "0.375rem",
+      "description": "Track thickness at rest.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-size",
+      "scope": ".z-scroll",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "height",
+        "inset-block-end",
+        "inset-inline-end",
+        "width"
+      ],
+      "default": "0.625rem",
+      "description": "Track thickness while hovered or dragged.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-size-hover",
+      "scope": ".z-scroll",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-bg-f)",
+      "description": "Thumb base color, mixed with transparency using `--z-scroll-thumb-bg-o`.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-thumb-bg",
+      "scope": ".z-scroll",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "30%",
+      "description": "Thumb opacity percentage at rest.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-thumb-bg-o",
+      "scope": ".z-scroll",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "50%",
+      "description": "Thumb opacity percentage while its track is hovered or dragged.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-thumb-hover-bg-o",
+      "scope": ".z-scroll",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "min-height",
+        "min-width"
+      ],
+      "default": "2rem",
+      "description": "Smallest thumb length, so very long content keeps a grabbable thumb.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-thumb-min-size",
+      "scope": ".z-scroll",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-muted)",
+      "description": "Track background base color (shown on hover or drag), mixed with transparency using `--z-scroll-track-bg-o`.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-track-bg",
+      "scope": ".z-scroll",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-muted-o)",
+      "description": "Track background opacity percentage.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-track-bg-o",
+      "scope": ".z-scroll",
+      "syntax": "<percentage>"
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-fn",
+      "description": "Marks a deferred `<template>` child whose content is mounted into the container on demand.",
+      "from": "Controller",
+      "role": "config",
+      "values": [
+        "template"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when deferred template content is mounted into the container.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "from": "Controller",
+      "name": "z-scroll:mount"
+    }
+  ],
+  "i18n": [],
+  "icons": [],
+  "id": "scroll",
+  "inherits": [
+    "Controller",
+    "Base"
+  ],
+  "keyboard": [],
+  "kind": "controller",
+  "methods": [
+    {
+      "description": "Re-measures sizes. Content and viewport resizes are detected automatically; call this only after layout changes the component can't observe.",
+      "name": "measure",
+      "params": [],
+      "returns": "void",
+      "static": false
+    },
+    {
+      "description": "Re-reads the viewport and rebuilds the bars, for example after replacing the viewport element.",
+      "name": "refresh",
+      "params": [],
+      "returns": "void",
+      "static": false
+    }
+  ],
+  "notes": [
+    "Markup: `<z-scroll>` must have a direct child with `data-scroll-viewport`; that child is what scrolls. Set `height` or `max-height` on `<z-scroll>`.",
+    "The native scrollbar is hidden only once the component is ready, so before the script runs the area still scrolls with the native bar.",
+    "Only axes that overflow get a bar. Both axes and right-to-left layouts are supported.",
+    "Dragging the thumb scrolls proportionally, clicking the track scrolls one page, and the wheel over the bar scrolls the area.",
+    "The bars are overlays: they take no layout space, so the content does not shift or narrow.",
+    "State attributes on `<z-scroll>` for styling: `data-overflow-x`, `data-overflow-y`, `data-scrolling` (while scrolling), `data-dragging` (`x` or `y`), `data-visibility`, and `data-scroll-ready`."
+  ],
+  "parts": {
+    "defaultClsTarget": "default",
+    "defaultStlTarget": "host-inner",
+    "items": [
+      {
+        "defaultCls": "z-scroll",
+        "description": "Class on the `<z-scroll>` element itself (default `z-scroll`); the default `cls` target.",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "default",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-scroll-thumb",
+        "description": "Class on each thumb (default `z-scroll-thumb`).",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "thumb",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-scroll-track",
+        "description": "Class on both injected tracks (default `z-scroll-track`).",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "track",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-scroll-track-x",
+        "description": "Class on the horizontal track (default `z-scroll-track-x`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "track-x",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-scroll-track-y",
+        "description": "Class on the vertical track (default `z-scroll-track-y`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "track-y",
+        "supportsCls": true,
+        "supportsStl": false
+      }
+    ]
+  },
+  "related": [
+    "sticky",
+    "scrollspy"
+  ],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/scroll.css"
+    ],
+    "cssSelectors": [
+      ".z-scroll",
+      ".z-scroll-*"
+    ],
+    "ts": "src/js/controllers/components/scroll.ts"
+  },
+  "summary": "Scroll area with a custom overlay scrollbar that looks the same on every OS and browser, while the content keeps native scrolling.",
+  "tag": "z-scroll",
+  "title": "Scroll"
+}

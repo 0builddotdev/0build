@@ -1,0 +1,485 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [],
+    "notes": [
+      "The viewport scrolls natively, so keyboard scrolling, screen readers, and find-in-page work as usual.",
+      "The injected tracks are decorative (`aria-hidden=\"true\"`). Make the viewport focusable (`tabindex=\"0\"`) if keyboard users need to scroll content that has nothing focusable inside."
+    ]
+  },
+  "attributes": [
+    {
+      "default": "'auto'",
+      "description": "When the bar shows: `auto` (default; while scrolling or hovered, then fades), `always`, or `never` (no bar; scrolling still works).",
+      "from": null,
+      "name": "visibility",
+      "property": "visibility",
+      "reflect": false,
+      "tokens": null,
+      "type": "ScrollbarVisibility",
+      "values": [
+        "auto",
+        "always",
+        "never"
+      ]
+    },
+    {
+      "default": "1000",
+      "description": "Milliseconds after the last scroll before the bar fades in `auto` mode (default 1000).",
+      "from": null,
+      "name": "idle-delay",
+      "property": "idle-delay",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "category": "layout",
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": "z-scroll",
+      "class": ".z-scroll",
+      "description": "Root: positioned, clips overflow, and lets the viewport fill its height or max-height.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-scroll",
+      "class": ".z-scroll-thumb",
+      "description": "The draggable thumb inside a track.",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-scroll",
+      "class": ".z-scroll-track",
+      "description": "A scrollbar track (injected, decorative).",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-scroll",
+      "class": ".z-scroll-track-x",
+      "description": "The horizontal track.",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-scroll",
+      "class": ".z-scroll-track-y",
+      "description": "The vertical track.",
+      "role": "state"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "transition",
+        "transition-duration"
+      ],
+      "default": "200ms",
+      "description": "Duration of the fade and widen transitions.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-fade-duration",
+      "scope": ".z-scroll",
+      "syntax": "<time>"
+    },
+    {
+      "affects": [
+        "inset-block",
+        "inset-block-end",
+        "inset-inline",
+        "inset-inline-end"
+      ],
+      "default": "0.125rem",
+      "description": "Gap between the track and the edge of the scroll area.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-offset",
+      "scope": ".z-scroll",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "9999px",
+      "description": "Corner radius of tracks and thumbs.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-radius",
+      "scope": ".z-scroll",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "height",
+        "width"
+      ],
+      "default": "0.375rem",
+      "description": "Track thickness at rest.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-size",
+      "scope": ".z-scroll",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "height",
+        "inset-block-end",
+        "inset-inline-end",
+        "width"
+      ],
+      "default": "0.625rem",
+      "description": "Track thickness while hovered or dragged.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-size-hover",
+      "scope": ".z-scroll",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-bg-f)",
+      "description": "Thumb base color, mixed with transparency using `--z-scroll-thumb-bg-o`.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-thumb-bg",
+      "scope": ".z-scroll",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "30%",
+      "description": "Thumb opacity percentage at rest.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-thumb-bg-o",
+      "scope": ".z-scroll",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "50%",
+      "description": "Thumb opacity percentage while its track is hovered or dragged.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-thumb-hover-bg-o",
+      "scope": ".z-scroll",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "min-height",
+        "min-width"
+      ],
+      "default": "2rem",
+      "description": "Smallest thumb length, so very long content keeps a grabbable thumb.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-thumb-min-size",
+      "scope": ".z-scroll",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-muted)",
+      "description": "Track background base color (shown on hover or drag), mixed with transparency using `--z-scroll-track-bg-o`.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-track-bg",
+      "scope": ".z-scroll",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-muted-o)",
+      "description": "Track background opacity percentage.",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-track-bg-o",
+      "scope": ".z-scroll",
+      "syntax": "<percentage>"
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-fn",
+      "description": "Marks a deferred `<template>` child whose content is mounted into the container on demand.",
+      "from": "Controller",
+      "role": "config",
+      "values": [
+        "template"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when deferred template content is mounted into the container.",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "from": "Controller",
+      "name": "z-scroll:mount"
+    }
+  ],
+  "i18n": [],
+  "icons": [],
+  "id": "scroll",
+  "inherits": [
+    "Controller",
+    "Base"
+  ],
+  "keyboard": [],
+  "kind": "controller",
+  "methods": [
+    {
+      "description": "Re-measures sizes. Content and viewport resizes are detected automatically; call this only after layout changes the component can't observe.",
+      "name": "measure",
+      "params": [],
+      "returns": "void",
+      "static": false
+    },
+    {
+      "description": "Re-reads the viewport and rebuilds the bars, for example after replacing the viewport element.",
+      "name": "refresh",
+      "params": [],
+      "returns": "void",
+      "static": false
+    }
+  ],
+  "notes": [
+    "Markup: `<z-scroll>` must have a direct child with `data-scroll-viewport`; that child is what scrolls. Set `height` or `max-height` on `<z-scroll>`.",
+    "The native scrollbar is hidden only once the component is ready, so before the script runs the area still scrolls with the native bar.",
+    "Only axes that overflow get a bar. Both axes and right-to-left layouts are supported.",
+    "Dragging the thumb scrolls proportionally, clicking the track scrolls one page, and the wheel over the bar scrolls the area.",
+    "The bars are overlays: they take no layout space, so the content does not shift or narrow.",
+    "State attributes on `<z-scroll>` for styling: `data-overflow-x`, `data-overflow-y`, `data-scrolling` (while scrolling), `data-dragging` (`x` or `y`), `data-visibility`, and `data-scroll-ready`."
+  ],
+  "parts": {
+    "defaultClsTarget": "default",
+    "defaultStlTarget": "host-inner",
+    "items": [
+      {
+        "defaultCls": "z-scroll",
+        "description": "Class on the `<z-scroll>` element itself (default `z-scroll`); the default `cls` target.",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "default",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-scroll-thumb",
+        "description": "Class on each thumb (default `z-scroll-thumb`).",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "thumb",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-scroll-track",
+        "description": "Class on both injected tracks (default `z-scroll-track`).",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "track",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-scroll-track-x",
+        "description": "Class on the horizontal track (default `z-scroll-track-x`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "track-x",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-scroll-track-y",
+        "description": "Class on the vertical track (default `z-scroll-track-y`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "track-y",
+        "supportsCls": true,
+        "supportsStl": false
+      }
+    ]
+  },
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "Wrap the content in an element with `data-scroll-viewport` inside `<z-scroll>`, and give `<z-scroll>` a `height` or `max-height`. The viewport scrolls natively; the component only draws the scrollbar, so it looks the same on every OS and browser.",
+          "type": "text"
+        },
+        {
+          "md": "By default the bar shows while you scroll or hover the area, then fades out. It takes no space, so the content never shifts.",
+          "type": "text"
+        },
+        {
+          "code": "<z-scroll\n  class=\"z-rounded border-w border/o\"\n  style=\"--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); height: 14rem\"\n>\n  <div data-scroll-viewport>\n    <ul class=\"space-y p\" style=\"--space-y: 2; --p: 3\">\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 1\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 2\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 3\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 4\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 5\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 6\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 7\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 8\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 9\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 10\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 11\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 12\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 13\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 14\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 15\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 16\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 17\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 18\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 19\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 20\n      </li>\n    </ul>\n  </div>\n</z-scroll>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Wrap the content in an element with data-scroll-viewport inside <z-scroll>, and give <z-scroll> a height or max-height. The viewport scrolls natively; the component only draws the scrollbar, so it looks the same on every OS and browser.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The `visibility` attribute sets when the bar shows.",
+          "type": "text"
+        },
+        {
+          "level": 3,
+          "text": "Always visible",
+          "type": "heading"
+        },
+        {
+          "md": "`always` shows the bar whenever the content overflows.",
+          "type": "text"
+        },
+        {
+          "code": "<z-scroll\n  visibility=\"always\"\n  class=\"z-rounded border-w border/o\"\n  style=\"--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); height: 14rem\"\n>\n  <div data-scroll-viewport>\n    <ul class=\"space-y p\" style=\"--space-y: 2; --p: 3\">\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 1\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 2\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 3\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 4\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 5\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 6\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 7\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 8\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 9\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 10\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 11\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 12\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 13\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 14\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 15\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 16\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 17\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 18\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 19\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 20\n      </li>\n    </ul>\n  </div>\n</z-scroll>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "level": 3,
+          "text": "Hidden",
+          "type": "heading"
+        },
+        {
+          "md": "`never` hides the bar. The area still scrolls with the wheel, touch, and keyboard.",
+          "type": "text"
+        },
+        {
+          "code": "<z-scroll\n  visibility=\"never\"\n  class=\"z-rounded border-w border/o\"\n  style=\"--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); height: 14rem\"\n>\n  <div data-scroll-viewport tabindex=\"0\">\n    <ul class=\"space-y p\" style=\"--space-y: 2; --p: 3\">\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 1\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 2\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 3\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 4\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 5\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 6\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 7\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 8\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 9\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 10\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 11\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 12\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 13\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 14\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 15\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 16\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 17\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 18\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 19\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 20\n      </li>\n    </ul>\n  </div>\n</z-scroll>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The visibility attribute sets when the bar shows.",
+      "id": "02-visibility",
+      "order": 2,
+      "title": "Visibility"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Content wider than the area gets a horizontal bar too. Each axis only gets a bar when it overflows.",
+          "type": "text"
+        },
+        {
+          "code": "<z-scroll\n  class=\"z-rounded border-w border/o\"\n  style=\"--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); height: 14rem\"\n>\n  <div data-scroll-viewport>\n    <table class=\"z-table\" style=\"min-width: 48rem\">\n      <tr>\n        <td>R1 C1</td>\n        <td>R1 C2</td>\n        <td>R1 C3</td>\n        <td>R1 C4</td>\n        <td>R1 C5</td>\n        <td>R1 C6</td>\n        <td>R1 C7</td>\n        <td>R1 C8</td>\n      </tr>\n      <tr>\n        <td>R2 C1</td>\n        <td>R2 C2</td>\n        <td>R2 C3</td>\n        <td>R2 C4</td>\n        <td>R2 C5</td>\n        <td>R2 C6</td>\n        <td>R2 C7</td>\n        <td>R2 C8</td>\n      </tr>\n      <tr>\n        <td>R3 C1</td>\n        <td>R3 C2</td>\n        <td>R3 C3</td>\n        <td>R3 C4</td>\n        <td>R3 C5</td>\n        <td>R3 C6</td>\n        <td>R3 C7</td>\n        <td>R3 C8</td>\n      </tr>\n      <tr>\n        <td>R4 C1</td>\n        <td>R4 C2</td>\n        <td>R4 C3</td>\n        <td>R4 C4</td>\n        <td>R4 C5</td>\n        <td>R4 C6</td>\n        <td>R4 C7</td>\n        <td>R4 C8</td>\n      </tr>\n      <tr>\n        <td>R5 C1</td>\n        <td>R5 C2</td>\n        <td>R5 C3</td>\n        <td>R5 C4</td>\n        <td>R5 C5</td>\n        <td>R5 C6</td>\n        <td>R5 C7</td>\n        <td>R5 C8</td>\n      </tr>\n      <tr>\n        <td>R6 C1</td>\n        <td>R6 C2</td>\n        <td>R6 C3</td>\n        <td>R6 C4</td>\n        <td>R6 C5</td>\n        <td>R6 C6</td>\n        <td>R6 C7</td>\n        <td>R6 C8</td>\n      </tr>\n      <tr>\n        <td>R7 C1</td>\n        <td>R7 C2</td>\n        <td>R7 C3</td>\n        <td>R7 C4</td>\n        <td>R7 C5</td>\n        <td>R7 C6</td>\n        <td>R7 C7</td>\n        <td>R7 C8</td>\n      </tr>\n      <tr>\n        <td>R8 C1</td>\n        <td>R8 C2</td>\n        <td>R8 C3</td>\n        <td>R8 C4</td>\n        <td>R8 C5</td>\n        <td>R8 C6</td>\n        <td>R8 C7</td>\n        <td>R8 C8</td>\n      </tr>\n      <tr>\n        <td>R9 C1</td>\n        <td>R9 C2</td>\n        <td>R9 C3</td>\n        <td>R9 C4</td>\n        <td>R9 C5</td>\n        <td>R9 C6</td>\n        <td>R9 C7</td>\n        <td>R9 C8</td>\n      </tr>\n      <tr>\n        <td>R10 C1</td>\n        <td>R10 C2</td>\n        <td>R10 C3</td>\n        <td>R10 C4</td>\n        <td>R10 C5</td>\n        <td>R10 C6</td>\n        <td>R10 C7</td>\n        <td>R10 C8</td>\n      </tr>\n      <tr>\n        <td>R11 C1</td>\n        <td>R11 C2</td>\n        <td>R11 C3</td>\n        <td>R11 C4</td>\n        <td>R11 C5</td>\n        <td>R11 C6</td>\n        <td>R11 C7</td>\n        <td>R11 C8</td>\n      </tr>\n      <tr>\n        <td>R12 C1</td>\n        <td>R12 C2</td>\n        <td>R12 C3</td>\n        <td>R12 C4</td>\n        <td>R12 C5</td>\n        <td>R12 C6</td>\n        <td>R12 C7</td>\n        <td>R12 C8</td>\n      </tr>\n      <tr>\n        <td>R13 C1</td>\n        <td>R13 C2</td>\n        <td>R13 C3</td>\n        <td>R13 C4</td>\n        <td>R13 C5</td>\n        <td>R13 C6</td>\n        <td>R13 C7</td>\n        <td>R13 C8</td>\n      </tr>\n      <tr>\n        <td>R14 C1</td>\n        <td>R14 C2</td>\n        <td>R14 C3</td>\n        <td>R14 C4</td>\n        <td>R14 C5</td>\n        <td>R14 C6</td>\n        <td>R14 C7</td>\n        <td>R14 C8</td>\n      </tr>\n      <tr>\n        <td>R15 C1</td>\n        <td>R15 C2</td>\n        <td>R15 C3</td>\n        <td>R15 C4</td>\n        <td>R15 C5</td>\n        <td>R15 C6</td>\n        <td>R15 C7</td>\n        <td>R15 C8</td>\n      </tr>\n    </table>\n  </div>\n</z-scroll>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Content wider than the area gets a horizontal bar too. Each axis only gets a bar when it overflows.",
+      "id": "03-both-axes",
+      "order": 3,
+      "title": "Both axes"
+    },
+    {
+      "blocks": [
+        {
+          "md": "With `max-height` instead of `height`, the area grows with its content until it reaches the limit, then scrolls.",
+          "type": "text"
+        },
+        {
+          "code": "<z-scroll\n  class=\"z-rounded border-w border/o\"\n  style=\"\n    --border-w: 1px;\n    --border: var(--z-border);\n    --border-o: var(--z-border-o);\n    max-height: 10rem;\n  \"\n>\n  <div data-scroll-viewport>\n    <ul class=\"space-y p\" style=\"--space-y: 2; --p: 3\">\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 1\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 2\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 3\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 4\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 5\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 6\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 7\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 8\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 9\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 10\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 11\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 12\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 13\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 14\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 15\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 16\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 17\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 18\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 19\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 20\n      </li>\n    </ul>\n  </div>\n</z-scroll>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "With max-height instead of height, the area grows with its content until it reaches the limit, then scrolls.",
+      "id": "04-max-height",
+      "order": 4,
+      "title": "Max height"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set the `--z-scroll-*` variables on `<z-scroll>` to change the bar: thickness at rest and on hover, distance from the edge, thumb color and opacity, and the fade duration.",
+          "type": "text"
+        },
+        {
+          "code": "<z-scroll\n  visibility=\"always\"\n  class=\"z-rounded border-w border/o\"\n  style=\"\n    --border-w: 1px;\n    --border: var(--z-border);\n    --border-o: var(--z-border-o);\n    height: 14rem;\n    --z-scroll-size: 0.5rem;\n    --z-scroll-size-hover: 0.75rem;\n    --z-scroll-thumb-bg: var(--z-primary);\n    --z-scroll-thumb-bg-o: 60%;\n    --z-scroll-thumb-hover-bg-o: 80%;\n  \"\n>\n  <div data-scroll-viewport>\n    <ul class=\"space-y p\" style=\"--space-y: 2; --p: 3\">\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 1\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 2\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 3\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 4\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 5\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 6\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 7\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 8\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 9\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 10\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 11\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 12\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 13\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 14\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 15\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 16\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 17\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 18\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 19\n      </li>\n      <li\n        class=\"pb border-b border/o\"\n        style=\"--pb: 2; --border: var(--z-border); --border-o: var(--z-border-o)\"\n      >\n        Item 20\n      </li>\n    </ul>\n  </div>\n</z-scroll>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Set the --z-scroll-* variables on <z-scroll> to change the bar: thickness at rest and on hover, distance from the edge, thumb color and opacity, and the fade duration.",
+      "id": "05-styling",
+      "order": 5,
+      "title": "Styling"
+    }
+  ],
+  "related": [
+    "sticky",
+    "scrollspy"
+  ],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/scroll.css"
+    ],
+    "cssSelectors": [
+      ".z-scroll",
+      ".z-scroll-*"
+    ],
+    "ts": "src/js/controllers/components/scroll.ts"
+  },
+  "summary": "Scroll area with a custom overlay scrollbar that looks the same on every OS and browser, while the content keeps native scrolling.",
+  "tag": "z-scroll",
+  "title": "Scroll"
+}

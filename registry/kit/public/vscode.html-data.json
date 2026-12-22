@@ -1697,6 +1697,253 @@
     {
       "attributes": [
         {
+          "description": "Selects today's date on initialization when no `value` is given.",
+          "name": "today"
+        },
+        {
+          "description": "Replaces the prev/next month buttons with a month select and a four-digit year input, each with its own stepper buttons.",
+          "name": "jumpable"
+        },
+        {
+          "description": "First day of the week, from 0 (Sunday) to 6 (Saturday).",
+          "name": "starts-with"
+        },
+        {
+          "description": "Comma-separated ISO dates (YYYY-MM-DD) that cannot be selected.",
+          "name": "disabled-dates"
+        },
+        {
+          "description": "Comma-separated ISO dates (YYYY-MM-DD) rendered with an indicator dot.",
+          "name": "marked-dates"
+        },
+        {
+          "description": "ISO date (YYYY-MM-DD) whose month is displayed; defaults to today in UTC.",
+          "name": "view-date"
+        },
+        {
+          "description": "Earliest selectable date (ISO, inclusive).",
+          "name": "min"
+        },
+        {
+          "description": "Latest selectable date (ISO, inclusive).",
+          "name": "max"
+        },
+        {
+          "description": "Length of the weekday names in the header: `long`, `short`, or `narrow`.",
+          "name": "weekday-format",
+          "values": [
+            {
+              "name": "long"
+            },
+            {
+              "name": "short"
+            },
+            {
+              "name": "narrow"
+            }
+          ]
+        },
+        {
+          "description": "BCP-47 locale for month names, weekday names, and day labels.",
+          "name": "lang"
+        },
+        {
+          "description": "Disables the control so it cannot be interacted with.",
+          "name": "disabled"
+        },
+        {
+          "description": "Associates the hidden form input with a form by id, even when the component sits outside that form.",
+          "name": "form"
+        },
+        {
+          "description": "Field name for the hidden form input; array values submit as `name[]`.",
+          "name": "name"
+        },
+        {
+          "description": "Placeholder text for the control's empty state.",
+          "name": "placeholder"
+        },
+        {
+          "description": "Marks the control as required.",
+          "name": "required"
+        },
+        {
+          "description": "Initial value of the control, synchronized with the hidden form input.",
+          "name": "value"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Calendar for picking a start and end date, with a live preview while picking the end and a continuous range band.",
+      "name": "z-calendar-range"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Display format for each date in the field (default `MMM DD, YYYY`); the submitted value stays ISO.",
+          "name": "display-format"
+        },
+        {
+          "description": "Selects today's date on initialization when no `value` is given.",
+          "name": "today"
+        },
+        {
+          "description": "Replaces the prev/next month buttons with a month select and a four-digit year input, each with its own stepper buttons.",
+          "name": "jumpable"
+        },
+        {
+          "description": "First day of the week, from 0 (Sunday) to 6 (Saturday).",
+          "name": "starts-with"
+        },
+        {
+          "description": "Comma-separated ISO dates (YYYY-MM-DD) that cannot be selected.",
+          "name": "disabled-dates"
+        },
+        {
+          "description": "Comma-separated ISO dates (YYYY-MM-DD) rendered with an indicator dot.",
+          "name": "marked-dates"
+        },
+        {
+          "description": "ISO date (YYYY-MM-DD) whose month is displayed; defaults to today in UTC.",
+          "name": "view-date"
+        },
+        {
+          "description": "Earliest selectable date (ISO, inclusive).",
+          "name": "min"
+        },
+        {
+          "description": "Latest selectable date (ISO, inclusive).",
+          "name": "max"
+        },
+        {
+          "description": "Length of the weekday names in the header: `long`, `short`, or `narrow`.",
+          "name": "weekday-format",
+          "values": [
+            {
+              "name": "long"
+            },
+            {
+              "name": "short"
+            },
+            {
+              "name": "narrow"
+            }
+          ]
+        },
+        {
+          "description": "BCP-47 locale for month names, weekday names, and day labels.",
+          "name": "lang"
+        },
+        {
+          "description": "Disables the control so it cannot be interacted with.",
+          "name": "disabled"
+        },
+        {
+          "description": "Associates the hidden form input with a form by id, even when the component sits outside that form.",
+          "name": "form"
+        },
+        {
+          "description": "Field name for the hidden form input; array values submit as `name[]`.",
+          "name": "name"
+        },
+        {
+          "description": "Placeholder text for the control's empty state.",
+          "name": "placeholder"
+        },
+        {
+          "description": "Marks the control as required.",
+          "name": "required"
+        },
+        {
+          "description": "Initial value of the control, synchronized with the hidden form input.",
+          "name": "value"
+        },
+        {
+          "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+          "name": "i18n"
+        },
+        {
+          "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+          "name": "floating"
+        },
+        {
+          "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+          "name": "force-prevent-rerender"
+        },
+        {
+          "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+          "name": "template"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Dropdown field for picking a start and end date with a calendar range; shows the formatted range and submits both dates.",
+      "name": "z-input-date-range"
+    },
+    {
+      "attributes": [
+        {
+          "description": "When the bar shows: `auto` (default; while scrolling or hovered, then fades), `always`, or `never` (no bar; scrolling still works).",
+          "name": "visibility",
+          "values": [
+            {
+              "name": "auto"
+            },
+            {
+              "name": "always"
+            },
+            {
+              "name": "never"
+            }
+          ]
+        },
+        {
+          "description": "Milliseconds after the last scroll before the bar fades in `auto` mode (default 1000).",
+          "name": "idle-delay"
+        },
+        {
+          "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+          "name": "cls"
+        },
+        {
+          "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+          "name": "stl"
+        }
+      ],
+      "description": "Scroll area with a custom overlay scrollbar that looks the same on every OS and browser, while the content keeps native scrolling.",
+      "name": "z-scroll"
+    },
+    {
+      "attributes": [
+        {
           "description": "Display format for the trigger text (default `MMMM DD, YYYY`); the submitted value stays ISO.",
           "name": "display-format"
         },

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-disabled-dates",
+  "component": "input-date-range",
+  "title": "Disabled dates and limits",
+  "description": "Calendar attributes such as min, max, disabled-dates, marked-dates, and jumpable are passed to the calendar in the dropdown. A range can't include a disabled date.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Calendar attributes such as `min`, `max`, `disabled-dates`, `marked-dates`, and `jumpable` are passed to the calendar in the dropdown. A range can't include a disabled date."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

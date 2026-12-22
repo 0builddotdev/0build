@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-capturing-values",
+  "component": "input-date-range",
+  "title": "Capturing values",
+  "description": "Add a name attribute to submit the range with a form. It is sent as name[] twice: the start, then the end.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add a `name` attribute to submit the range with a form. It is sent as `name[]` twice: the start, then the end."
+    },
+    {
+      "type": "snippet",
+      "file": "snippet.html"
+    },
+    {
+      "type": "text",
+      "md": "To react to changes, listen for `z-input-date-range:change`. It fires when a complete range is picked or the range is cleared; `event.detail` has `value`, `start`, and `end`."
+    },
+    {
+      "type": "snippet",
+      "file": "snippet-2.html"
+    }
+  ]
+}

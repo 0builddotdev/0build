@@ -277,6 +277,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 - An empty field stays empty (it does not become 0). The first step from empty lands on `min` (or 0) instead of skipping past it.
 - Holding a button repeats the step after a short delay until the pointer is released or a bound is reached.
 - The value submits through a hidden form input named by `name`.
+- Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`), sized from the `z-form-*` class in `cls`; no manual height wrapper is needed.
 
 ## Guides
 

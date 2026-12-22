@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-customize-display-format",
+  "component": "input-date-range",
+  "title": "Customize display format",
+  "description": "Use display-format to change how each date shows in the field. It uses the same tokens as <z-input-date>; the submitted value stays YYYY-MM-DD.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Use `display-format` to change how each date shows in the field. It uses the same tokens as `<z-input-date>`; the submitted value stays `YYYY-MM-DD`."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

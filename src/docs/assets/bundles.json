@@ -56,10 +56,10 @@
       "comment": "Command palette: z-cmd (self-contained, doesn't need the select pack)"
     },
     "date": {
-      "components": ["calendar", "input-date", "input-time"],
-      "provides": "z-calendar, z-input-date, z-input-time",
+      "components": ["calendar", "calendar-range", "input-date", "input-date-range", "input-time"],
+      "provides": "z-calendar, z-calendar-range, z-input-date, z-input-date-range, z-input-time",
       "needsFromEssentials": "zSvg",
-      "comment": "Date & time: z-calendar, z-input-date, z-input-time"
+      "comment": "Date & time: z-calendar, z-calendar-range, z-input-date, z-input-date-range, z-input-time"
     },
     "inputs": {
       "components": [
@@ -87,10 +87,10 @@
       "comment": "Lightbox: z-lightbox"
     },
     "scroll": {
-      "components": ["sticky", "scrollspy"],
-      "provides": "z-sticky, z-scrollspy",
-      "needsFromEssentials": "zCss, zAnimation",
-      "comment": "Scroll helpers: z-sticky, z-scrollspy"
+      "components": ["scroll", "sticky", "scrollspy"],
+      "provides": "z-scroll, z-sticky, z-scrollspy",
+      "needsFromEssentials": "zCss, zAnimation, zGesture",
+      "comment": "Scroll helpers: z-scroll, z-sticky, z-scrollspy"
     },
     "lists": {
       "components": ["filter", "sortable"],

@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-visibility",
+  "component": "scroll",
+  "title": "Visibility",
+  "description": "The visibility attribute sets when the bar shows.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The `visibility` attribute sets when the bar shows."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Always visible"
+    },
+    {
+      "type": "text",
+      "md": "`always` shows the bar whenever the content overflows."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Hidden"
+    },
+    {
+      "type": "text",
+      "md": "`never` hides the bar. The area still scrolls with the wheel, touch, and keyboard."
+    },
+    {
+      "type": "code",
+      "file": "code-2.html"
+    }
+  ]
+}

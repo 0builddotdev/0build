@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-styling",
+  "component": "scroll",
+  "title": "Styling",
+  "description": "Set the --z-scroll-* variables on <z-scroll> to change the bar: thickness at rest and on hover, distance from the edge, thumb color and opacity, and the fade duration.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Set the `--z-scroll-*` variables on `<z-scroll>` to change the bar: thickness at rest and on hover, distance from the edge, thumb color and opacity, and the fade duration."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

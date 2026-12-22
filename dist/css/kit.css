@@ -12047,6 +12047,8 @@
   }
   z-select,
   z-input-date,
+  z-input-date-range,
+  z-input-number,
   z-input-pin,
   z-input-range {
     display: block;
@@ -12055,7 +12057,9 @@
     display: inline-flex;
     vertical-align: middle;
   }
-  :is(z-select, z-input-date, z-input-pin, z-input-time):not(:has(> [data-host-inner])) {
+  :is(z-select, z-input-date, z-input-date-range, z-input-number, z-input-pin, z-input-time):not(
+    :has(> [data-host-inner])
+  ) {
     --z-skeleton-height: calc(var(--z-global-font-size) * var(--z-interactive-height-multiplier));
     box-sizing: border-box;
     height: var(--z-skeleton-height);
@@ -12063,22 +12067,22 @@
     background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
     animation: z-skeleton-pulse 1.5s ease-in-out infinite;
   }
-  :is(z-select, z-input-date, z-input-pin, z-input-time):not(
+  :is(z-select, z-input-date, z-input-date-range, z-input-number, z-input-pin, z-input-time):not(
       :has(> [data-host-inner])
     )[cls*='z-form-xsmall'] {
     --z-interactive-height-multiplier: 2;
   }
-  :is(z-select, z-input-date, z-input-pin, z-input-time):not(
+  :is(z-select, z-input-date, z-input-date-range, z-input-number, z-input-pin, z-input-time):not(
       :has(> [data-host-inner])
     )[cls*='z-form-small'] {
     --z-interactive-height-multiplier: 2.25;
   }
-  :is(z-select, z-input-date, z-input-pin, z-input-time):not(
+  :is(z-select, z-input-date, z-input-date-range, z-input-number, z-input-pin, z-input-time):not(
       :has(> [data-host-inner])
     )[cls*='z-form-medium'] {
     --z-interactive-height-multiplier: 2.75;
   }
-  :is(z-select, z-input-date, z-input-pin, z-input-time):not(
+  :is(z-select, z-input-date, z-input-date-range, z-input-number, z-input-pin, z-input-time):not(
       :has(> [data-host-inner])
     )[cls*='z-form-large'] {
     --z-interactive-height-multiplier: 3;
@@ -12118,10 +12122,11 @@
     background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
     animation: z-skeleton-pulse 1.5s ease-in-out infinite;
   }
-  z-calendar {
+  z-calendar,
+  z-calendar-range {
     display: block;
   }
-  z-calendar:not(:has(> [data-host-inner])) {
+  :is(z-calendar, z-calendar-range):not(:has(> [data-host-inner])) {
     --z-skeleton-cal-cell: 2.5rem;
     --z-skeleton-cal-row: var(--z-skeleton-cal-cell);
     --z-skeleton-cal-row-gap: 0.5rem;
@@ -12137,7 +12142,7 @@
     background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
     animation: z-skeleton-pulse 1.5s ease-in-out infinite;
   }
-  z-calendar:not(:has(> [data-host-inner]))[cls*='z-cal-divider'] {
+  :is(z-calendar, z-calendar-range):not(:has(> [data-host-inner]))[cls*='z-cal-divider'] {
     --z-skeleton-cal-row: calc(var(--z-skeleton-cal-cell) + 0.25rem);
     --z-skeleton-cal-row-gap: 0.25rem;
     --z-skeleton-cal-borders: 5px;
@@ -13421,9 +13426,16 @@
     .z-tooltip.z-active[data-side] {
       animation-duration: 0.01ms;
     }
-    :is(z-select, z-input-date, z-input-pin, z-input-time, z-calendar):not(
-      :has(> [data-host-inner])
-    ),
+    :is(
+      z-select,
+      z-input-date,
+      z-input-date-range,
+      z-input-number,
+      z-input-pin,
+      z-input-time,
+      z-calendar,
+      z-calendar-range
+    ):not(:has(> [data-host-inner])),
     :is(z-input-range, z-kv, z-input-tag, z-rte):not(:has(> [data-host-inner]))::before {
       animation: none;
     }

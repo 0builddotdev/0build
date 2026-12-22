@@ -1,0 +1,66 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "input-date-range",
+  "title": "Date Range Input",
+  "category": "inputs",
+  "summary": "Dropdown field for picking a start and end date with a calendar range; shows the formatted range and submits both dates.",
+  "descriptions": {
+    "attributes": {
+      "display-format": "Display format for each date in the field (default `MMM DD, YYYY`); the submitted value stays ISO."
+    },
+    "parts": {
+      "host-inner": "Rendered root wrapper.",
+      "button": "The trigger button showing the formatted range.",
+      "button-text": "Text span inside the trigger.",
+      "icon": "Trigger icon slot (calendar icon).",
+      "dropdown": "The floating picker panel (default `z-dropdown z-datepicker-dropdown`).",
+      "calendar": "The `z-calendar-range` inside the dropdown."
+    },
+    "i18n": {
+      "button-label": "Accessible label of the trigger button.",
+      "dialog-label": "Accessible label of the picker dropdown.",
+      "placeholder": "Trigger text when no range is selected.",
+      "selected": "Word announced before the selected range in the trigger label.",
+      "separator": "Text between the start and end date in the field (default ` – `)."
+    },
+    "icons": {
+      "calendar": "Default trigger icon."
+    },
+    "events": {
+      "z-input-date-range:change": "Fires when a complete range is picked or the range is cleared. Detail: `value` (`YYYY-MM-DD,YYYY-MM-DD` or empty), `start`, and `end`."
+    },
+    "methods": {
+      "clear": "Clears the range."
+    },
+    "dataHooks": {
+      "data-part": "Marks the dropdown panel in adopted server-rendered DOM (`data-part=\"dropdown\"`)."
+    },
+    "aria": {
+      "button": "Trigger: `aria-haspopup=\"dialog\"`, `aria-expanded`, labeled by `button-label`.",
+      "button-text": "Formatted range text; no ARIA attributes.",
+      "icon": "Trigger icon; no ARIA attributes.",
+      "dropdown": "Picker panel: `role=\"dialog\"` labeled by `dialog-label`.",
+      "host-inner": "Root wrapper; no ARIA attributes.",
+      "calendar": "Calendar range grid (inherits the calendar accessibility model)."
+    },
+    "cssClasses": {
+      ".z-datepicker-dropdown": "The date picker dropdown panel.",
+      ".z-datepicker-time": "The time selection section under the calendar."
+    },
+    "cssVars": {
+      "--z-datepicker-spacing": "Spacing between the calendar and the time section."
+    }
+  },
+  "accessibilityNotes": [
+    "The trigger label includes the selected range when one is set.",
+    "Picking the end closes the dropdown and returns focus to the trigger; Escape closes it too."
+  ],
+  "notes": [
+    "The field keeps its range until a new end is picked. Closing the dropdown after picking only a start (outside click or Escape) discards that pick.",
+    "`value` takes `YYYY-MM-DD,YYYY-MM-DD` (a reversed pair is sorted). With `name`, it submits as `name[]` twice (start, end).",
+    "Calendar attributes (`min`, `max`, `disabled-dates`, `marked-dates`, `jumpable`, `starts-with`, `lang`, …) apply here through the shared calendar base.",
+    "The dropdown positions with Floating UI; `floating` tunes offset/shift.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`), sized from the `z-form-*` class in `cls`; no manual height wrapper is needed."
+  ],
+  "related": ["calendar-range", "input-date"]
+}

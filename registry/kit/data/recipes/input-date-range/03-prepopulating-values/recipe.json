@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-prepopulating-values",
+  "component": "input-date-range",
+  "title": "Prepopulating values",
+  "description": "Set value to a start and end date separated by a comma.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Set `value` to a start and end date separated by a comma."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    },
+    {
+      "type": "note",
+      "variant": "note",
+      "md": "The field keeps its range until a new end is picked. If you pick only a start and then close the dropdown, that pick is discarded."
+    }
+  ]
+}

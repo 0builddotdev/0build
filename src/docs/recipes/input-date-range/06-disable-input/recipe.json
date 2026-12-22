@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-disable-input",
+  "component": "input-date-range",
+  "title": "Disable input",
+  "description": "Add the disabled attribute to disable the field.",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add the `disabled` attribute to disable the field."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

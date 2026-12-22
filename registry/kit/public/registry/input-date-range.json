@@ -1,0 +1,890 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [
+      {
+        "attributes": [
+          {
+            "name": "aria-expanded",
+            "value": "${this.$open}"
+          },
+          {
+            "name": "aria-haspopup",
+            "value": "dialog"
+          },
+          {
+            "name": "aria-label",
+            "value": "${this.buttonLabel}"
+          }
+        ],
+        "description": "Trigger: `aria-haspopup=\"dialog\"`, `aria-expanded`, labeled by `button-label`.",
+        "part": "button"
+      },
+      {
+        "attributes": [],
+        "description": "Formatted range text; no ARIA attributes.",
+        "part": "button-text"
+      },
+      {
+        "attributes": [],
+        "description": "Calendar range grid (inherits the calendar accessibility model).",
+        "part": "calendar"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "${this.getI18nText('dialog-label', this.defaultI18n)}"
+          },
+          {
+            "name": "role",
+            "value": "dialog"
+          }
+        ],
+        "description": "Picker panel: `role=\"dialog\"` labeled by `dialog-label`.",
+        "part": "dropdown"
+      },
+      {
+        "attributes": [],
+        "description": "Root wrapper; no ARIA attributes.",
+        "part": "host-inner"
+      },
+      {
+        "attributes": [],
+        "description": "Trigger icon; no ARIA attributes.",
+        "part": "icon"
+      }
+    ],
+    "notes": [
+      "The trigger label includes the selected range when one is set.",
+      "Picking the end closes the dropdown and returns focus to the trigger; Escape closes it too."
+    ]
+  },
+  "attributes": [
+    {
+      "default": "'MMM DD, YYYY'",
+      "description": "Display format for each date in the field (default `MMM DD, YYYY`); the submitted value stays ISO.",
+      "from": null,
+      "name": "display-format",
+      "property": "display-format",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Selects today's date on initialization when no `value` is given.",
+      "from": "BaseCalendarMixin",
+      "name": "today",
+      "property": "today",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Replaces the prev/next month buttons with a month select and a four-digit year input, each with its own stepper buttons.",
+      "from": "BaseCalendarMixin",
+      "name": "jumpable",
+      "property": "jumpable",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "0",
+      "description": "First day of the week, from 0 (Sunday) to 6 (Saturday).",
+      "from": "BaseCalendarMixin",
+      "name": "starts-with",
+      "property": "starts-with",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Comma-separated ISO dates (YYYY-MM-DD) that cannot be selected.",
+      "from": "BaseCalendarMixin",
+      "name": "disabled-dates",
+      "property": "disabled-dates",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Comma-separated ISO dates (YYYY-MM-DD) rendered with an indicator dot.",
+      "from": "BaseCalendarMixin",
+      "name": "marked-dates",
+      "property": "marked-dates",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "new Date().toISOString().split('T')[0]",
+      "description": "ISO date (YYYY-MM-DD) whose month is displayed; defaults to today in UTC.",
+      "from": "BaseCalendarMixin",
+      "name": "view-date",
+      "property": "view-date",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Earliest selectable date (ISO, inclusive).",
+      "from": "BaseCalendarMixin",
+      "name": "min",
+      "property": "min",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Latest selectable date (ISO, inclusive).",
+      "from": "BaseCalendarMixin",
+      "name": "max",
+      "property": "max",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "'short'",
+      "description": "Length of the weekday names in the header: `long`, `short`, or `narrow`.",
+      "from": "BaseCalendarMixin",
+      "name": "weekday-format",
+      "property": "weekday-format",
+      "reflect": false,
+      "tokens": null,
+      "type": "'long' | 'short' | 'narrow'",
+      "values": [
+        "long",
+        "short",
+        "narrow"
+      ]
+    },
+    {
+      "default": "'en-us'",
+      "description": "BCP-47 locale for month names, weekday names, and day labels.",
+      "from": "BaseCalendarMixin",
+      "name": "lang",
+      "property": "lang",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Disables the control so it cannot be interacted with.",
+      "from": "InputMixin",
+      "name": "disabled",
+      "property": "disabled",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Associates the hidden form input with a form by id, even when the component sits outside that form.",
+      "from": "InputMixin",
+      "name": "form",
+      "property": "form",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Field name for the hidden form input; array values submit as `name[]`.",
+      "from": "InputMixin",
+      "name": "name",
+      "property": "name",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Placeholder text for the control's empty state.",
+      "from": "InputMixin",
+      "name": "placeholder",
+      "property": "placeholder",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Marks the control as required.",
+      "from": "InputMixin",
+      "name": "required",
+      "property": "required",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Initial value of the control, synchronized with the hidden form input.",
+      "from": "InputMixin",
+      "name": "value",
+      "property": "value",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+      "from": "Hwc",
+      "name": "i18n",
+      "property": "i18n",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+      "from": "Hwc",
+      "name": "floating",
+      "property": "floating",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+      "from": "Hwc",
+      "name": "force-prevent-rerender",
+      "property": "force-prevent-rerender",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+      "from": "Hwc",
+      "name": "template",
+      "property": "template",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "category": "inputs",
+  "children": [
+    {
+      "attributes": [
+        {
+          "description": "Marks the script as configuration (value: `config`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "config"
+          ]
+        },
+        {
+          "description": "Re-parses the configuration when the script mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "JSON configuration script parsed by the base class (i18n, cls, stl, floating).",
+      "element": "script",
+      "id": "config",
+      "required": false,
+      "selector": "script[data-fn=\"config\"][type=\"application/json\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the select as the data source (value: `data-source`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "data-source"
+          ]
+        },
+        {
+          "description": "Re-parses the options when the select mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "Group header text; also the default group key.",
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "Disables every option in the group.",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "Overrides the group key used in the parsed data.",
+              "name": "data-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Comma-separated keywords stored with the group's data.",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "children": [
+            {
+              "attributes": [
+                {
+                  "description": "Value carried by this option in the parsed data.",
+                  "name": "value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Makes the option non-selectable.",
+                  "name": "disabled",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "Marks the option as initially selected.",
+                  "name": "selected",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "Extra search terms, comma-separated; searched alongside the label and value.",
+                  "name": "data-keywords",
+                  "required": false,
+                  "type": "comma-separated string"
+                }
+              ],
+              "description": "One option entry within the group.",
+              "element": "option",
+              "repeatable": true
+            }
+          ],
+          "description": "Groups options under a label.",
+          "element": "optgroup",
+          "repeatable": true
+        },
+        {
+          "attributes": [
+            {
+              "description": "Value carried by this option in the parsed data.",
+              "name": "value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Makes the option non-selectable.",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "Marks the option as initially selected.",
+              "name": "selected",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "Extra search terms, comma-separated.",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "description": "One ungrouped option entry.",
+          "element": "option",
+          "repeatable": true
+        }
+      ],
+      "description": "Hidden select parsed into grouped option data by the base class.",
+      "element": "select",
+      "id": "data-source",
+      "required": false,
+      "selector": "select[data-fn=\"data-source\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the template as an icon source (value: `icons`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "icons"
+          ]
+        },
+        {
+          "description": "Re-parses the icons when the template mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "Icon key referenced by `$icons`.",
+              "name": "data-key",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "description": "One icon element.",
+          "element": "*",
+          "repeatable": true
+        }
+      ],
+      "description": "Instance-level icon repository.",
+      "element": "template",
+      "id": "icons",
+      "required": false,
+      "selector": "template[data-fn=\"icons\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the template for deferred mounting (value: `template`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "template"
+          ]
+        },
+        {
+          "description": "Re-parses the template when it mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "Deferred content template mounted by the base class.",
+      "element": "template",
+      "id": "template",
+      "required": false,
+      "selector": "template[data-fn=\"template\"]"
+    }
+  ],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-datepicker",
+      "class": ".z-datepicker-dropdown",
+      "description": "The date picker dropdown panel.",
+      "role": "element"
+    },
+    {
+      "appliesTo": ".z-datepicker",
+      "class": ".z-datepicker-time",
+      "description": "The time selection section under the calendar.",
+      "role": "element"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "margin-block-start",
+        "padding"
+      ],
+      "default": "1rem",
+      "description": "Spacing between the calendar and the time section.",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-datepicker-spacing",
+      "scope": ".z-datepicker-dropdown",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-host-inner",
+      "description": "Marks the rendered inner wrapper so `force-prevent-rerender` can adopt server-rendered DOM without re-rendering.",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-part",
+      "description": "Marks the dropdown panel in adopted server-rendered DOM (`data-part=\"dropdown\"`).",
+      "role": "marker",
+      "values": [
+        "button",
+        "dropdown"
+      ]
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-reactive",
+      "description": "Opts the marked child (config script, data source, icons, or template) into live re-parsing when its DOM mutates.",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when a complete range is picked or the range is cleared. Detail: `value` (`YYYY-MM-DD,YYYY-MM-DD` or empty), `start`, and `end`.",
+      "detail": {
+        "fields": [
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "start",
+            "type": "string"
+          },
+          {
+            "name": "end",
+            "type": "string"
+          }
+        ],
+        "type": "{ value: string; start: string; end: string }"
+      },
+      "name": "z-input-date-range:change"
+    }
+  ],
+  "i18n": [
+    {
+      "default": "Select date range",
+      "description": "Accessible label of the trigger button.",
+      "key": "button-label",
+      "placeholders": [],
+      "usedIn": []
+    },
+    {
+      "default": "Date range picker",
+      "description": "Accessible label of the picker dropdown.",
+      "key": "dialog-label",
+      "placeholders": [],
+      "usedIn": [
+        "dropdown"
+      ]
+    },
+    {
+      "default": "Select a date range",
+      "description": "Trigger text when no range is selected.",
+      "key": "placeholder",
+      "placeholders": [],
+      "usedIn": []
+    },
+    {
+      "default": "selected",
+      "description": "Word announced before the selected range in the trigger label.",
+      "key": "selected",
+      "placeholders": [],
+      "usedIn": []
+    },
+    {
+      "default": " – ",
+      "description": "Text between the start and end date in the field (default ` – `).",
+      "key": "separator",
+      "placeholders": [],
+      "usedIn": []
+    }
+  ],
+  "icons": [
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "Default trigger icon.",
+      "key": "calendar",
+      "usedIn": [
+        "icon"
+      ]
+    }
+  ],
+  "id": "input-date-range",
+  "inherits": [
+    "BaseCalendarMixin",
+    "DropdownMixin",
+    "InputMixin",
+    "Hwc",
+    "Base"
+  ],
+  "keyboard": [],
+  "kind": "hwc",
+  "methods": [
+    {
+      "description": "Clears the range.",
+      "name": "clear",
+      "params": [],
+      "returns": "void",
+      "static": false
+    }
+  ],
+  "notes": [
+    "The field keeps its range until a new end is picked. Closing the dropdown after picking only a start (outside click or Escape) discards that pick.",
+    "`value` takes `YYYY-MM-DD,YYYY-MM-DD` (a reversed pair is sorted). With `name`, it submits as `name[]` twice (start, end).",
+    "Calendar attributes (`min`, `max`, `disabled-dates`, `marked-dates`, `jumpable`, `starts-with`, `lang`, …) apply here through the shared calendar base.",
+    "The dropdown positions with Floating UI; `floating` tunes offset/shift.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`), sized from the `z-form-*` class in `cls`; no manual height wrapper is needed."
+  ],
+  "parts": {
+    "defaultClsTarget": "button",
+    "defaultStlTarget": "button",
+    "items": [
+      {
+        "defaultCls": "",
+        "description": "The trigger button showing the formatted range.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "button",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "Text span inside the trigger.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "button-text",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "The `z-calendar-range` inside the dropdown.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "calendar",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-dropdown z-datepicker-dropdown",
+        "description": "The floating picker panel (default `z-dropdown z-datepicker-dropdown`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "dropdown",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "Rendered root wrapper.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "host-inner",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "Trigger icon slot (calendar icon).",
+        "foundIn": [
+          "render"
+        ],
+        "key": "icon",
+        "supportsCls": true,
+        "supportsStl": true
+      }
+    ]
+  },
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "The `<z-input-date-range>` component is a field that opens a range calendar. Pick a start and an end; the dropdown closes and the field shows the range.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-date-range cls=\"z-input-fake justify-between\"></z-input-date-range>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The <z-input-date-range> component is a field that opens a range calendar. Pick a start and an end; the dropdown closes and the field shows the range.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add a `name` attribute to submit the range with a form. It is sent as `name[]` twice: the start, then the end.",
+          "type": "text"
+        },
+        {
+          "code": "<form id=\"my-form\" method=\"POST\" action=\"/submit\">\n  <button type=\"submit\">Submit</button>\n</form>\n\n<z-input-date-range\n  cls=\"z-input-fake justify-between\"\n  name=\"trip\"\n  form=\"my-form\"\n></z-input-date-range>\n",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "md": "To react to changes, listen for `z-input-date-range:change`. It fires when a complete range is picked or the range is cleared; `event.detail` has `value`, `start`, and `end`.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-date-range id=\"trip\" cls=\"z-input-fake justify-between\"></z-input-date-range>\n\n<script>\n  document.getElementById('trip').addEventListener('z-input-date-range:change', event => {\n    const { value, start, end } = event.detail;\n\n    console.log(value, start, end);\n  });\n</script>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Add a name attribute to submit the range with a form. It is sent as name[] twice: the start, then the end.",
+      "id": "02-capturing-values",
+      "order": 2,
+      "title": "Capturing values"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set `value` to a start and end date separated by a comma.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-date-range\n  cls=\"z-input-fake justify-between\"\n  value=\"2026-03-05,2026-03-12\"\n></z-input-date-range>\n",
+          "lang": "html",
+          "type": "code"
+        },
+        {
+          "md": "The field keeps its range until a new end is picked. If you pick only a start and then close the dropdown, that pick is discarded.",
+          "type": "note",
+          "variant": "note"
+        }
+      ],
+      "description": "Set value to a start and end date separated by a comma.",
+      "id": "03-prepopulating-values",
+      "order": 3,
+      "title": "Prepopulating values"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Use `display-format` to change how each date shows in the field. It uses the same tokens as `<z-input-date>`; the submitted value stays `YYYY-MM-DD`.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-date-range\n  cls=\"z-input-fake justify-between\"\n  display-format=\"MMMM DD, YYYY\"\n  value=\"2026-03-05,2026-03-12\"\n></z-input-date-range>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Use display-format to change how each date shows in the field. It uses the same tokens as <z-input-date>; the submitted value stays YYYY-MM-DD.",
+      "id": "04-customize-display-format",
+      "order": 4,
+      "title": "Customize display format"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Calendar attributes such as `min`, `max`, `disabled-dates`, `marked-dates`, and `jumpable` are passed to the calendar in the dropdown. A range can't include a disabled date.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-date-range\n  cls=\"z-input-fake justify-between\"\n  view-date=\"2026-03-01\"\n  min=\"2026-03-02\"\n  max=\"2026-03-28\"\n  disabled-dates=\"2026-03-14,2026-03-15\"\n></z-input-date-range>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Calendar attributes such as min, max, disabled-dates, marked-dates, and jumpable are passed to the calendar in the dropdown. A range can't include a disabled date.",
+      "id": "05-disabled-dates",
+      "order": 5,
+      "title": "Disabled dates and limits"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add the `disabled` attribute to disable the field.",
+          "type": "text"
+        },
+        {
+          "code": "<z-input-date-range\n  cls=\"z-input-fake justify-between\"\n  value=\"2026-03-05,2026-03-12\"\n  disabled\n></z-input-date-range>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Add the disabled attribute to disable the field.",
+      "id": "06-disable-input",
+      "order": 6,
+      "title": "Disable input"
+    }
+  ],
+  "related": [
+    "calendar-range",
+    "input-date"
+  ],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/date.css"
+    ],
+    "cssSelectors": [
+      ".z-datepicker",
+      ".z-datepicker-*"
+    ],
+    "ts": "src/js/hwc/components/input-date-range.ts"
+  },
+  "summary": "Dropdown field for picking a start and end date with a calendar range; shows the formatted range and submits both dates.",
+  "tag": "z-input-date-range",
+  "title": "Date Range Input"
+}

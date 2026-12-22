@@ -1,0 +1,9 @@
+<z-input-date-range id="trip" cls="z-input-fake justify-between"></z-input-date-range>
+
+<script>
+  document.getElementById('trip').addEventListener('z-input-date-range:change', event => {
+    const { value, start, end } = event.detail;
+
+    console.log(value, start, end);
+  });
+</script>

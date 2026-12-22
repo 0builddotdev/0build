@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-prepopulating-values",
+  "component": "calendar-range",
+  "title": "Prepopulating values",
+  "description": "Set value to a start and end date separated by a comma. The calendar opens on the month of the start date. A reversed pair is sorted for you.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Set `value` to a start and end date separated by a comma. The calendar opens on the month of the start date. A reversed pair is sorted for you."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

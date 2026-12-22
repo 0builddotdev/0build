@@ -274,6 +274,24 @@ export const components: ComponentSource[] = [
     cssSelectors: [],
   },
   {
+    id: 'calendar-range',
+    ts: 'src/js/hwc/components/calendar-range.ts',
+    css: ['src/css/kit-components/date.css'],
+    cssSelectors: ['.z-cal-in-range', '.z-cal-range-*'],
+  },
+  {
+    id: 'input-date-range',
+    ts: 'src/js/hwc/components/input-date-range.ts',
+    css: ['src/css/kit-components/date.css'],
+    cssSelectors: ['.z-datepicker', '.z-datepicker-*'],
+  },
+  {
+    id: 'scroll',
+    ts: 'src/js/controllers/components/scroll.ts',
+    css: ['src/css/kit-components/scroll.css'],
+    cssSelectors: ['.z-scroll', '.z-scroll-*'],
+  },
+  {
     id: 'input-date',
     ts: 'src/js/hwc/components/input-date.ts',
     css: ['src/css/kit-components/date.css'],

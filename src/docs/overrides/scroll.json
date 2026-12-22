@@ -1,0 +1,72 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "scroll",
+  "title": "Scroll",
+  "category": "layout",
+  "summary": "Scroll area with a custom overlay scrollbar that looks the same on every OS and browser, while the content keeps native scrolling.",
+  "descriptions": {
+    "attributes": {
+      "visibility": "When the bar shows: `auto` (default; while scrolling or hovered, then fades), `always`, or `never` (no bar; scrolling still works).",
+      "idle-delay": "Milliseconds after the last scroll before the bar fades in `auto` mode (default 1000)."
+    },
+    "parts": {
+      "default": "Class on the `<z-scroll>` element itself (default `z-scroll`); the default `cls` target.",
+      "track": "Class on both injected tracks (default `z-scroll-track`).",
+      "track-x": "Class on the horizontal track (default `z-scroll-track-x`).",
+      "track-y": "Class on the vertical track (default `z-scroll-track-y`).",
+      "thumb": "Class on each thumb (default `z-scroll-thumb`)."
+    },
+    "methods": {
+      "refresh": "Re-reads the viewport and rebuilds the bars, for example after replacing the viewport element.",
+      "measure": "Re-measures sizes. Content and viewport resizes are detected automatically; call this only after layout changes the component can't observe."
+    },
+    "cssClasses": {
+      ".z-scroll": "Root: positioned, clips overflow, and lets the viewport fill its height or max-height.",
+      ".z-scroll-track": "A scrollbar track (injected, decorative).",
+      ".z-scroll-track-x": "The horizontal track.",
+      ".z-scroll-track-y": "The vertical track.",
+      ".z-scroll-thumb": "The draggable thumb inside a track."
+    },
+    "cssVars": {
+      "--z-scroll-size": "Track thickness at rest.",
+      "--z-scroll-size-hover": "Track thickness while hovered or dragged.",
+      "--z-scroll-offset": "Gap between the track and the edge of the scroll area.",
+      "--z-scroll-radius": "Corner radius of tracks and thumbs.",
+      "--z-scroll-thumb-min-size": "Smallest thumb length, so very long content keeps a grabbable thumb.",
+      "--z-scroll-thumb-bg": "Thumb base color, mixed with transparency using `--z-scroll-thumb-bg-o`.",
+      "--z-scroll-thumb-bg-o": "Thumb opacity percentage at rest.",
+      "--z-scroll-thumb-hover-bg-o": "Thumb opacity percentage while its track is hovered or dragged.",
+      "--z-scroll-track-bg": "Track background base color (shown on hover or drag), mixed with transparency using `--z-scroll-track-bg-o`.",
+      "--z-scroll-track-bg-o": "Track background opacity percentage.",
+      "--z-scroll-fade-duration": "Duration of the fade and widen transitions."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-scroll-size": "<length>",
+      "--z-scroll-size-hover": "<length>",
+      "--z-scroll-offset": "<length>",
+      "--z-scroll-radius": "<length>",
+      "--z-scroll-thumb-min-size": "<length>",
+      "--z-scroll-thumb-bg": "<color>",
+      "--z-scroll-thumb-bg-o": "<percentage>",
+      "--z-scroll-thumb-hover-bg-o": "<percentage>",
+      "--z-scroll-track-bg": "<color>",
+      "--z-scroll-track-bg-o": "<percentage>",
+      "--z-scroll-fade-duration": "<time>"
+    }
+  },
+  "accessibilityNotes": [
+    "The viewport scrolls natively, so keyboard scrolling, screen readers, and find-in-page work as usual.",
+    "The injected tracks are decorative (`aria-hidden=\"true\"`). Make the viewport focusable (`tabindex=\"0\"`) if keyboard users need to scroll content that has nothing focusable inside."
+  ],
+  "notes": [
+    "Markup: `<z-scroll>` must have a direct child with `data-scroll-viewport`; that child is what scrolls. Set `height` or `max-height` on `<z-scroll>`.",
+    "The native scrollbar is hidden only once the component is ready, so before the script runs the area still scrolls with the native bar.",
+    "Only axes that overflow get a bar. Both axes and right-to-left layouts are supported.",
+    "Dragging the thumb scrolls proportionally, clicking the track scrolls one page, and the wheel over the bar scrolls the area.",
+    "The bars are overlays: they take no layout space, so the content does not shift or narrow.",
+    "State attributes on `<z-scroll>` for styling: `data-overflow-x`, `data-overflow-y`, `data-scrolling` (while scrolling), `data-dragging` (`x` or `y`), `data-visibility`, and `data-scroll-ready`."
+  ],
+  "related": ["sticky", "scrollspy"]
+}

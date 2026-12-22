@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "01-usage",
+  "component": "calendar-range",
+  "title": "Usage",
+  "description": "The <z-calendar-range> component picks a start and an end date. Click the first day, then the last. While you pick the end, hovering or moving with the arrow keys previews the range. Clicking an earlier day than the start swaps them, and a third click starts a new range.",
+  "order": 1,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The `<z-calendar-range>` component picks a start and an end date. Click the first day, then the last. While you pick the end, hovering or moving with the arrow keys previews the range. Clicking an earlier day than the start swaps them, and a third click starts a new range."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

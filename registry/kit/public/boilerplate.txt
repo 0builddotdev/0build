@@ -23,13 +23,16 @@
   select    | z-select                                   | zSvg
   cmd       | z-cmd (bundles its own BaseSelectMixin, so | zDialog, zSvg
             | it does NOT require the select pack)       |
-  date      | z-calendar, z-input-date, z-input-time     | zSvg
+  date      | z-calendar, z-calendar-range,              | zSvg
+            | z-input-date, z-input-date-range,          |
+            | z-input-time                               |
   inputs    | z-input-file, z-input-number, z-input-pin, | zGesture, zSvg
             | z-input-range, z-input-tag, z-kv           |
   carousel  | z-slider, z-slideshow                      | zGesture, zAnimation
   lightbox  | z-lightbox                                 | zDialog, zAnimation,
             |                                            | zGesture, zSvg
-  scroll    | z-sticky, z-scrollspy                      | zCss, zAnimation
+  scroll    | z-scroll, z-sticky, z-scrollspy            | zCss, zAnimation,
+            |                                            | zGesture
   lists     | z-filter, z-sortable                       | zGesture
   icon      | z-icon, window.zLucide (Lucide icons)      | none (core only)
   chart     | z-chart, window.zApexCharts (ApexCharts)   | none (core only)
@@ -139,7 +142,7 @@
       type="module"
     ></script>
 
-    <!-- Date & time: z-calendar, z-input-date, z-input-time -->
+    <!-- Date & time: z-calendar, z-calendar-range, z-input-date, z-input-date-range, z-input-time -->
     <script
       src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.9.0/dist/js/pack/date.iife.js"
       type="module"
@@ -163,7 +166,7 @@
       type="module"
     ></script>
 
-    <!-- Scroll helpers: z-sticky, z-scrollspy -->
+    <!-- Scroll helpers: z-scroll, z-sticky, z-scrollspy -->
     <script
       src="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.9.0/dist/js/pack/scroll.iife.js"
       type="module"

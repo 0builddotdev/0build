@@ -1,0 +1,350 @@
+{
+  "accessibility": {
+    "aria": [],
+    "notes": []
+  },
+  "attributes": [
+    {
+      "default": "'auto'",
+      "description": "",
+      "from": null,
+      "name": "visibility",
+      "property": "visibility",
+      "reflect": false,
+      "tokens": null,
+      "type": "ScrollbarVisibility",
+      "values": [
+        "auto",
+        "always",
+        "never"
+      ]
+    },
+    {
+      "default": "1000",
+      "description": "",
+      "from": null,
+      "name": "idle-delay",
+      "property": "idle-delay",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "children": [],
+  "cssClasses": [
+    {
+      "appliesTo": "z-scroll",
+      "class": ".z-scroll",
+      "description": "",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-scroll",
+      "class": ".z-scroll-thumb",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-scroll",
+      "class": ".z-scroll-track",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-scroll",
+      "class": ".z-scroll-track-x",
+      "description": "",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-scroll",
+      "class": ".z-scroll-track-y",
+      "description": "",
+      "role": "state"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "transition",
+        "transition-duration"
+      ],
+      "default": "200ms",
+      "description": "",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-fade-duration",
+      "scope": ".z-scroll",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "inset-block",
+        "inset-block-end",
+        "inset-inline",
+        "inset-inline-end"
+      ],
+      "default": "0.125rem",
+      "description": "",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-offset",
+      "scope": ".z-scroll",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "border-radius"
+      ],
+      "default": "9999px",
+      "description": "",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-radius",
+      "scope": ".z-scroll",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height",
+        "width"
+      ],
+      "default": "0.375rem",
+      "description": "",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-size",
+      "scope": ".z-scroll",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "height",
+        "inset-block-end",
+        "inset-inline-end",
+        "width"
+      ],
+      "default": "0.625rem",
+      "description": "",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-size-hover",
+      "scope": ".z-scroll",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-bg-f)",
+      "description": "",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-thumb-bg",
+      "scope": ".z-scroll",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "30%",
+      "description": "",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-thumb-bg-o",
+      "scope": ".z-scroll",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "50%",
+      "description": "",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-thumb-hover-bg-o",
+      "scope": ".z-scroll",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "min-height",
+        "min-width"
+      ],
+      "default": "2rem",
+      "description": "",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-thumb-min-size",
+      "scope": ".z-scroll",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-muted)",
+      "description": "",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-track-bg",
+      "scope": ".z-scroll",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-muted-o)",
+      "description": "",
+      "file": "src/css/kit-components/scroll.css",
+      "kind": "base",
+      "name": "--z-scroll-track-bg-o",
+      "scope": ".z-scroll",
+      "syntax": ""
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-fn",
+      "description": "",
+      "from": "Controller",
+      "role": "config",
+      "values": [
+        "template"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "",
+      "detail": {
+        "fields": [],
+        "type": "Record<string, unknown>"
+      },
+      "from": "Controller",
+      "name": "z-scroll:mount"
+    }
+  ],
+  "i18n": [],
+  "icons": [],
+  "id": "scroll",
+  "inherits": [
+    "Controller",
+    "Base"
+  ],
+  "kind": "controller",
+  "methods": [
+    {
+      "description": "",
+      "name": "measure",
+      "params": [],
+      "returns": "void",
+      "static": false
+    },
+    {
+      "description": "",
+      "name": "refresh",
+      "params": [],
+      "returns": "void",
+      "static": false
+    }
+  ],
+  "parts": {
+    "defaultClsTarget": "default",
+    "defaultStlTarget": "host-inner",
+    "items": [
+      {
+        "defaultCls": "z-scroll",
+        "description": "",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "default",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-scroll-thumb",
+        "description": "",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "thumb",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-scroll-track",
+        "description": "",
+        "foundIn": [
+          "$cls"
+        ],
+        "key": "track",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-scroll-track-x",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "track-x",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-scroll-track-y",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "track-y",
+        "supportsCls": true,
+        "supportsStl": false
+      }
+    ]
+  },
+  "sources": {
+    "css": [
+      "src/css/kit-components/scroll.css"
+    ],
+    "cssSelectors": [
+      ".z-scroll",
+      ".z-scroll-*"
+    ],
+    "ts": "src/js/controllers/components/scroll.ts"
+  },
+  "tag": "z-scroll"
+}

@@ -71,16 +71,18 @@
         "tier": "pack"
       },
       {
-        "comment": "Date & time: z-calendar, z-input-date, z-input-time",
+        "comment": "Date & time: z-calendar, z-calendar-range, z-input-date, z-input-date-range, z-input-time",
         "components": [
           "calendar",
+          "calendar-range",
           "input-date",
+          "input-date-range",
           "input-time"
         ],
         "key": "date",
         "needsFromEssentials": "zSvg",
         "path": "js/pack/date.iife.js",
-        "provides": "z-calendar, z-input-date, z-input-time",
+        "provides": "z-calendar, z-calendar-range, z-input-date, z-input-date-range, z-input-time",
         "required": false,
         "tier": "pack"
       },
@@ -127,15 +129,16 @@
         "tier": "pack"
       },
       {
-        "comment": "Scroll helpers: z-sticky, z-scrollspy",
+        "comment": "Scroll helpers: z-scroll, z-sticky, z-scrollspy",
         "components": [
+          "scroll",
           "sticky",
           "scrollspy"
         ],
         "key": "scroll",
-        "needsFromEssentials": "zCss, zAnimation",
+        "needsFromEssentials": "zCss, zAnimation, zGesture",
         "path": "js/pack/scroll.iife.js",
-        "provides": "z-sticky, z-scrollspy",
+        "provides": "z-scroll, z-sticky, z-scrollspy",
         "required": false,
         "tier": "pack"
       },

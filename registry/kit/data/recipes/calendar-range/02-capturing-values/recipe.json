@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "02-capturing-values",
+  "component": "calendar-range",
+  "title": "Capturing values",
+  "description": "Add a name attribute to submit the range with a form. It is sent as name[] twice: the start, then the end. Nothing is sent while only a start is picked.",
+  "order": 2,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Add a `name` attribute to submit the range with a form. It is sent as `name[]` twice: the start, then the end. Nothing is sent while only a start is picked."
+    },
+    {
+      "type": "snippet",
+      "file": "snippet.html"
+    },
+    {
+      "type": "text",
+      "md": "To react to changes, listen for `z-calendar-range:change`. `event.detail` has `value` (`YYYY-MM-DD,YYYY-MM-DD`, empty while only a start is picked), `start`, and `end`."
+    },
+    {
+      "type": "snippet",
+      "file": "snippet-2.html"
+    }
+  ]
+}

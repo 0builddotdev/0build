@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "05-range-color",
+  "component": "calendar-range",
+  "title": "Range color",
+  "description": "The band between the start and end is drawn on the day cells. Change it with --z-cal-range-bg and its opacity --z-cal-range-bg-o on the range cells. The start and end days use the regular selected-day style.",
+  "order": 5,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The band between the start and end is drawn on the day cells. Change it with `--z-cal-range-bg` and its opacity `--z-cal-range-bg-o` on the range cells. The start and end days use the regular selected-day style."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

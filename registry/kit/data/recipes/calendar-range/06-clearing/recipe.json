@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "06-clearing",
+  "component": "calendar-range",
+  "title": "Clearing the range",
+  "description": "Call clear() to remove the range, or set value to replace it. Both update the calendar and fire z-calendar-range:change.",
+  "order": 6,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Call `clear()` to remove the range, or set `value` to replace it. Both update the calendar and fire `z-calendar-range:change`."
+    },
+    {
+      "type": "snippet",
+      "file": "snippet.html"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<z-calendar-range id="stay"></z-calendar-range>
+
+<script>
+  document.getElementById('stay').addEventListener('z-calendar-range:change', event => {
+    const { value, start, end } = event.detail;
+
+    console.log(value, start, end);
+  });
+</script>

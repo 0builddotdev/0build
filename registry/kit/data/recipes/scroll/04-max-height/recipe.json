@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-max-height",
+  "component": "scroll",
+  "title": "Max height",
+  "description": "With max-height instead of height, the area grows with its content until it reaches the limit, then scrolls.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "With `max-height` instead of `height`, the area grows with its content until it reaches the limit, then scrolls."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

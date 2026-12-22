@@ -1,0 +1,1337 @@
+{
+  "$schema": "https://0build.dev/schema/component.v1.json",
+  "accessibility": {
+    "aria": [
+      {
+        "attributes": [
+          {
+            "name": "aria-selected",
+            "value": "dynamic"
+          },
+          {
+            "name": "role",
+            "value": "gridcell"
+          }
+        ],
+        "description": "Day cell (gridcell) whose `aria-selected` reflects selection.",
+        "part": "day"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-disabled",
+            "value": "dynamic"
+          },
+          {
+            "name": "aria-label",
+            "value": "dynamic"
+          },
+          {
+            "name": "aria-pressed",
+            "value": "dynamic"
+          }
+        ],
+        "description": "Day button with a full-date aria-label, `aria-pressed` for selection, and `aria-disabled` for unavailable dates.",
+        "part": "day-button"
+      },
+      {
+        "attributes": [],
+        "description": "Month navigation bar.",
+        "part": "header"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "Calendar"
+          },
+          {
+            "name": "role",
+            "value": "application"
+          }
+        ],
+        "description": "Calendar root with `role=\"application\"` and a static aria-label.",
+        "part": "host-inner"
+      },
+      {
+        "attributes": [],
+        "description": "Jumper container.",
+        "part": "jumper"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "dynamic"
+          }
+        ],
+        "description": "Stepper button labelled by the prev/next month or year i18n text.",
+        "part": "jumper-button"
+      },
+      {
+        "attributes": [],
+        "description": "Month stepper group.",
+        "part": "jumper-month"
+      },
+      {
+        "attributes": [],
+        "description": "Year stepper group.",
+        "part": "jumper-year"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "dynamic"
+          }
+        ],
+        "description": "Month dropdown labelled by `select-month`.",
+        "part": "month-select"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "dynamic"
+          }
+        ],
+        "description": "Next-month button labelled by `next-month`.",
+        "part": "next-button"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "dynamic"
+          }
+        ],
+        "description": "Previous-month button labelled by `prev-month`.",
+        "part": "previous-button"
+      },
+      {
+        "attributes": [],
+        "description": "Month and year title container.",
+        "part": "title"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "row"
+          }
+        ],
+        "description": "Week row (`role=\"row\"`).",
+        "part": "week"
+      },
+      {
+        "attributes": [
+          {
+            "name": "role",
+            "value": "columnheader"
+          }
+        ],
+        "description": "Weekday header cell (`role=\"columnheader\"`).",
+        "part": "weekday"
+      },
+      {
+        "attributes": [
+          {
+            "name": "aria-label",
+            "value": "dynamic"
+          }
+        ],
+        "description": "Year input labelled by `select-year`.",
+        "part": "year-input"
+      }
+    ],
+    "notes": [
+      "Only one day is tabbable: the last clicked day, else the start, the end, today, or the first enabled day of the month.",
+      "The start and end days are announced as selected; days between them carry no extra announcement.",
+      "The grid keeps the calendar's `role=\"application\"`, grid, row, columnheader, and gridcell semantics."
+    ]
+  },
+  "attributes": [
+    {
+      "default": "false",
+      "description": "Selects today's date on initialization when no `value` is given.",
+      "from": "BaseCalendarMixin",
+      "name": "today",
+      "property": "today",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Replaces the prev/next month buttons with a month select and a four-digit year input, each with its own stepper buttons.",
+      "from": "BaseCalendarMixin",
+      "name": "jumpable",
+      "property": "jumpable",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "0",
+      "description": "First day of the week, from 0 (Sunday) to 6 (Saturday).",
+      "from": "BaseCalendarMixin",
+      "name": "starts-with",
+      "property": "starts-with",
+      "reflect": false,
+      "tokens": null,
+      "type": "number",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Comma-separated ISO dates (YYYY-MM-DD) that cannot be selected.",
+      "from": "BaseCalendarMixin",
+      "name": "disabled-dates",
+      "property": "disabled-dates",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Comma-separated ISO dates (YYYY-MM-DD) rendered with an indicator dot.",
+      "from": "BaseCalendarMixin",
+      "name": "marked-dates",
+      "property": "marked-dates",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "new Date().toISOString().split('T')[0]",
+      "description": "ISO date (YYYY-MM-DD) whose month is displayed; defaults to today in UTC.",
+      "from": "BaseCalendarMixin",
+      "name": "view-date",
+      "property": "view-date",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Earliest selectable date (ISO, inclusive).",
+      "from": "BaseCalendarMixin",
+      "name": "min",
+      "property": "min",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Latest selectable date (ISO, inclusive).",
+      "from": "BaseCalendarMixin",
+      "name": "max",
+      "property": "max",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "'short'",
+      "description": "Length of the weekday names in the header: `long`, `short`, or `narrow`.",
+      "from": "BaseCalendarMixin",
+      "name": "weekday-format",
+      "property": "weekday-format",
+      "reflect": false,
+      "tokens": null,
+      "type": "'long' | 'short' | 'narrow'",
+      "values": [
+        "long",
+        "short",
+        "narrow"
+      ]
+    },
+    {
+      "default": "'en-us'",
+      "description": "BCP-47 locale for month names, weekday names, and day labels.",
+      "from": "BaseCalendarMixin",
+      "name": "lang",
+      "property": "lang",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Disables the control so it cannot be interacted with.",
+      "from": "InputMixin",
+      "name": "disabled",
+      "property": "disabled",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Associates the hidden form input with a form by id, even when the component sits outside that form.",
+      "from": "InputMixin",
+      "name": "form",
+      "property": "form",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Field name for the hidden form input; array values submit as `name[]`.",
+      "from": "InputMixin",
+      "name": "name",
+      "property": "name",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Placeholder text for the control's empty state.",
+      "from": "InputMixin",
+      "name": "placeholder",
+      "property": "placeholder",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Marks the control as required.",
+      "from": "InputMixin",
+      "name": "required",
+      "property": "required",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Initial value of the control, synchronized with the hidden form input.",
+      "from": "InputMixin",
+      "name": "value",
+      "property": "value",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Per-instance text overrides as `key: text` pairs, merged over the global `z-i18n` script and the built-in defaults.",
+      "from": "Hwc",
+      "name": "i18n",
+      "property": "i18n",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Floating UI placement options (for example `offset` and `shiftPadding`) parsed as `key: value` pairs.",
+      "from": "Hwc",
+      "name": "floating",
+      "property": "floating",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "false",
+      "description": "Skips re-rendering after the first render; an existing `data-host-inner` child is adopted as the rendered DOM.",
+      "from": "Hwc",
+      "name": "force-prevent-rerender",
+      "property": "force-prevent-rerender",
+      "reflect": false,
+      "tokens": null,
+      "type": "boolean",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Selector or id of an external element or `<template>` whose inner content is cloned in place of an inline `template[data-fn=\"template\"]` child.",
+      "from": "Hwc",
+      "name": "template",
+      "property": "template",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds classes to named parts as `key: classes` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "cls",
+      "property": "cls",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    },
+    {
+      "default": "''",
+      "description": "Adds inline styles to named parts as `key: styles` pairs; a plain string targets the default part.",
+      "from": "Base",
+      "name": "stl",
+      "property": "stl",
+      "reflect": false,
+      "tokens": null,
+      "type": "string",
+      "values": null
+    }
+  ],
+  "category": "inputs",
+  "children": [
+    {
+      "attributes": [
+        {
+          "description": "Marks the script as configuration (value: `config`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "config"
+          ]
+        },
+        {
+          "description": "Re-parses the configuration when the script mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "JSON configuration script parsed by the base class (i18n, cls, stl, floating).",
+      "element": "script",
+      "id": "config",
+      "required": false,
+      "selector": "script[data-fn=\"config\"][type=\"application/json\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the select as the data source (value: `data-source`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "data-source"
+          ]
+        },
+        {
+          "description": "Re-parses the options when the select mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "Group header text; also the default group key.",
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "Disables every option in the group.",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "Overrides the group key used in the parsed data.",
+              "name": "data-key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Comma-separated keywords stored with the group's data.",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "children": [
+            {
+              "attributes": [
+                {
+                  "description": "Value carried by this option in the parsed data.",
+                  "name": "value",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "description": "Makes the option non-selectable.",
+                  "name": "disabled",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "Marks the option as initially selected.",
+                  "name": "selected",
+                  "required": false,
+                  "type": "boolean"
+                },
+                {
+                  "description": "Extra search terms, comma-separated; searched alongside the label and value.",
+                  "name": "data-keywords",
+                  "required": false,
+                  "type": "comma-separated string"
+                }
+              ],
+              "description": "One option entry within the group.",
+              "element": "option",
+              "repeatable": true
+            }
+          ],
+          "description": "Groups options under a label.",
+          "element": "optgroup",
+          "repeatable": true
+        },
+        {
+          "attributes": [
+            {
+              "description": "Value carried by this option in the parsed data.",
+              "name": "value",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "description": "Makes the option non-selectable.",
+              "name": "disabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "Marks the option as initially selected.",
+              "name": "selected",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "description": "Extra search terms, comma-separated.",
+              "name": "data-keywords",
+              "required": false,
+              "type": "comma-separated string"
+            }
+          ],
+          "description": "One ungrouped option entry.",
+          "element": "option",
+          "repeatable": true
+        }
+      ],
+      "description": "Hidden select parsed into grouped option data by the base class.",
+      "element": "select",
+      "id": "data-source",
+      "required": false,
+      "selector": "select[data-fn=\"data-source\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the template as an icon source (value: `icons`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "icons"
+          ]
+        },
+        {
+          "description": "Re-parses the icons when the template mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "children": [
+        {
+          "attributes": [
+            {
+              "description": "Icon key referenced by `$icons`.",
+              "name": "data-key",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "description": "One icon element.",
+          "element": "*",
+          "repeatable": true
+        }
+      ],
+      "description": "Instance-level icon repository.",
+      "element": "template",
+      "id": "icons",
+      "required": false,
+      "selector": "template[data-fn=\"icons\"]"
+    },
+    {
+      "attributes": [
+        {
+          "description": "Marks the template for deferred mounting (value: `template`).",
+          "name": "data-fn",
+          "required": true,
+          "values": [
+            "template"
+          ]
+        },
+        {
+          "description": "Re-parses the template when it mutates.",
+          "name": "data-reactive",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "Deferred content template mounted by the base class.",
+      "element": "template",
+      "id": "template",
+      "required": false,
+      "selector": "template[data-fn=\"template\"]"
+    }
+  ],
+  "cssClasses": [
+    {
+      "appliesTo": ".z-cal-in-range",
+      "class": ".z-active",
+      "description": "State class on the start and end day cells.",
+      "role": "state"
+    },
+    {
+      "appliesTo": ".z-cal-in-range",
+      "class": ".z-cal",
+      "description": "Root calendar class.",
+      "role": "state"
+    },
+    {
+      "appliesTo": "z-calendar-range",
+      "class": ".z-cal-in-range",
+      "description": "Range state (z-calendar-range): day cells between the range start and end; draws the range band.",
+      "role": "root"
+    },
+    {
+      "appliesTo": ".z-cal-in-range",
+      "class": ".z-cal-range-end",
+      "description": "Range state (z-calendar-range): the last day cell of the range or preview.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-cal-in-range",
+      "class": ".z-cal-range-preview",
+      "description": "Range state (z-calendar-range): cells of the hover/focus preview while the end is being picked.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-cal-in-range",
+      "class": ".z-cal-range-start",
+      "description": "Range state (z-calendar-range): the first day cell of the range or preview.",
+      "role": "modifier"
+    }
+  ],
+  "cssVars": [
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-primary)",
+      "description": "Range band base color (z-calendar-range), mixed with transparency using `--z-cal-range-bg-o`.",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-range-bg",
+      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "12%",
+      "description": "Range band opacity percentage (12% by default, 6% for the preview).",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-range-bg-o",
+      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [],
+      "default": "var(--z-cal-cell-radius)",
+      "description": "Corner radius where the range band wraps at the start or end of a week row.",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-range-radius",
+      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end",
+      "syntax": "<length>"
+    }
+  ],
+  "dataHooks": [
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-host-inner",
+      "description": "Marks the rendered inner wrapper so `force-prevent-rerender` can adopt server-rendered DOM without re-rendering.",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-iso",
+      "description": "Full ISO timestamp bound to each day button; used for keyboard navigation and selection.",
+      "role": "marker",
+      "values": []
+    },
+    {
+      "appliesTo": "descendant",
+      "attribute": "data-reactive",
+      "description": "Opts the marked child (config script, data source, icons, or template) into live re-parsing when its DOM mutates.",
+      "from": "Hwc",
+      "role": "config",
+      "values": []
+    }
+  ],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": false,
+      "description": "Fires when the value changes, including when a new start clears a complete range. Detail: `value` (`YYYY-MM-DD,YYYY-MM-DD`, empty while only a start is picked), `start`, and `end`.",
+      "detail": {
+        "fields": [
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "start",
+            "type": "string"
+          },
+          {
+            "name": "end",
+            "type": "string"
+          }
+        ],
+        "type": "{ value: string; start: string; end: string }"
+      },
+      "name": "z-calendar-range:change"
+    }
+  ],
+  "i18n": [
+    {
+      "default": "Next month",
+      "description": "Accessible label of the next-month button in the header and jumper.",
+      "key": "next-month",
+      "placeholders": [],
+      "usedIn": [
+        "jumper-button",
+        "next-button"
+      ]
+    },
+    {
+      "default": "Next year",
+      "description": "Accessible label of the jumper's next-year button.",
+      "key": "next-year",
+      "placeholders": [],
+      "usedIn": [
+        "jumper-button"
+      ]
+    },
+    {
+      "default": "Previous month",
+      "description": "Accessible label of the previous-month button in the header and jumper.",
+      "key": "prev-month",
+      "placeholders": [],
+      "usedIn": [
+        "jumper-button",
+        "previous-button"
+      ]
+    },
+    {
+      "default": "Previous year",
+      "description": "Accessible label of the jumper's previous-year button.",
+      "key": "prev-year",
+      "placeholders": [],
+      "usedIn": [
+        "jumper-button"
+      ]
+    },
+    {
+      "default": "Select month",
+      "description": "Accessible label of the month dropdown.",
+      "key": "select-month",
+      "placeholders": [],
+      "usedIn": [
+        "month-select"
+      ]
+    },
+    {
+      "default": "Select year",
+      "description": "Accessible label of the year input.",
+      "key": "select-year",
+      "placeholders": [],
+      "usedIn": [
+        "year-input"
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "Icon on the previous-month and jumper stepper buttons.",
+      "key": "chevron-left",
+      "usedIn": [
+        "jumper-button",
+        "previous-button"
+      ]
+    },
+    {
+      "builtin": true,
+      "configuredBy": null,
+      "description": "Icon on the next-month and jumper stepper buttons.",
+      "key": "chevron-right",
+      "usedIn": [
+        "jumper-button",
+        "next-button"
+      ]
+    }
+  ],
+  "id": "calendar-range",
+  "inherits": [
+    "Calendar",
+    "BaseCalendarMixin",
+    "InputMixin",
+    "Hwc",
+    "Base"
+  ],
+  "keyboard": [
+    {
+      "action": "Move focus to the previous / next enabled day.",
+      "keys": [
+        "ArrowLeft",
+        "ArrowRight"
+      ],
+      "when": "Focus is on a day button"
+    },
+    {
+      "action": "Move focus to the same weekday in the previous / next week, skipping disabled days.",
+      "keys": [
+        "ArrowUp",
+        "ArrowDown"
+      ],
+      "when": "Focus is on a day button"
+    },
+    {
+      "action": "Move focus to the first / last enabled day of the week.",
+      "keys": [
+        "Home",
+        "End"
+      ],
+      "when": "Focus is on a day button"
+    },
+    {
+      "action": "Step to the previous / next month.",
+      "keys": [
+        "PageUp",
+        "PageDown"
+      ],
+      "when": "Focus is on a day button"
+    },
+    {
+      "action": "Step to the previous / next year.",
+      "keys": [
+        "Ctrl+PageUp",
+        "Ctrl+PageDown",
+        "Meta+PageUp",
+        "Meta+PageDown"
+      ],
+      "when": "Focus is on a day button"
+    },
+    {
+      "action": "Select the focused day.",
+      "keys": [
+        "Enter",
+        " "
+      ],
+      "when": "Focus is on a day button"
+    }
+  ],
+  "kind": "hwc",
+  "methods": [
+    {
+      "description": "Clears the range.",
+      "name": "clear",
+      "params": [],
+      "returns": "void",
+      "static": false
+    }
+  ],
+  "notes": [
+    "The first click sets the start, the second the end (swapped if earlier), and a third starts a new range. Clicking the start again makes a one-day range.",
+    "A range can't include a disabled date: a click that would cross one starts a new range there instead.",
+    "With `name`, the range submits as `name[]` twice (start, end). Nothing submits while only a start is picked.",
+    "All calendar attributes (`min`, `max`, `disabled-dates`, `marked-dates`, `jumpable`, `starts-with`, `lang`, …) work the same as on `z-calendar`.",
+    "Dates are parsed and emitted in UTC (YYYY-MM-DD) to prevent timezone off-by-one shifts.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`): header, weekday row and 6 weeks, including the `z-cal-divider` variant when it is set through `cls`."
+  ],
+  "parts": {
+    "defaultClsTarget": "host-inner",
+    "defaultStlTarget": "host-inner",
+    "items": [
+      {
+        "defaultCls": "z-nothing",
+        "description": "Class on the buttons of marked dates.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "button-marked",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-nothing",
+        "description": "Class on the buttons of outside-month days.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "button-outside-month",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-nothing",
+        "description": "Class on the selected day's button.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "button-selected",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-nothing",
+        "description": "Class on today's button.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "button-today",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "Day cell wrapper; carries selected, today, marked, and outside-month state classes.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "day",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "Focusable button inside each day cell.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "day-button",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "Class on day cells strictly between the start and end (default `z-cal-in-range`); draws the range band.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "day-in-range",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-cal-marked",
+        "description": "Class on cells whose date is listed in `marked-dates`.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "day-marked",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-cal-oom",
+        "description": "Class on cells belonging to the previous or next month.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "day-outside-month",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "Class on the last day cell of the range or preview (default `z-cal-range-end`).",
+        "foundIn": [
+          "render"
+        ],
+        "key": "day-range-end",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "Class on cells of the hover/focus preview while the end is being picked (default `z-cal-range-preview`).",
+        "foundIn": [
+          "render"
+        ],
+        "key": "day-range-preview",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "Class on the first day cell of the range or preview (default `z-cal-range-start`).",
+        "foundIn": [
+          "render"
+        ],
+        "key": "day-range-start",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-active",
+        "description": "Class on the start and end day cells (default `z-active`).",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "day-selected",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "z-nothing",
+        "description": "Class on today's day cell.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "day-today",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "Table laying out the weekday header and week rows.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "grid",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cal-header",
+        "description": "Month navigation bar above the grid.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "header",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cal",
+        "description": "Outer calendar wrapper; the default `cls` and `stl` target.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "host-inner",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cal-jumper",
+        "description": "Month and year stepper container shown when `jumpable` is set.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "jumper",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-button z-button-secondary z-button-icon z-button-small",
+        "description": "Stepper button shared by the month and year groups.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "jumper-button",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cal-jumper-month",
+        "description": "Month group: stepper buttons around the month select.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "jumper-month",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cal-jumper-year",
+        "description": "Year group: stepper buttons around the year input.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "jumper-year",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-select z-form-small",
+        "description": "Dropdown of month names.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "month-select",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-button z-button-secondary z-button-icon z-button-small",
+        "description": "Button that steps to the next month.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "next-button",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-button z-button-secondary z-button-icon z-button-small",
+        "description": "Button that steps to the previous month.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "previous-button",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-cal-title",
+        "description": "Month and year label, or the jumper when `jumpable` is set.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "title",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "Row of seven day cells.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "week",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "Single weekday header cell.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "weekday",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "",
+        "description": "Header row of weekday names.",
+        "foundIn": [
+          "render"
+        ],
+        "key": "weekdays",
+        "supportsCls": true,
+        "supportsStl": true
+      },
+      {
+        "defaultCls": "z-input z-form-small",
+        "description": "Four-digit year input.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "year-input",
+        "supportsCls": true,
+        "supportsStl": true
+      }
+    ]
+  },
+  "recipes": [
+    {
+      "blocks": [
+        {
+          "md": "The `<z-calendar-range>` component picks a start and an end date. Click the first day, then the last. While you pick the end, hovering or moving with the arrow keys previews the range. Clicking an earlier day than the start swaps them, and a third click starts a new range.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex justify-center\">\n  <div\n    class=\"z-rounded z-shadow border-w border/o p\"\n    style=\"--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); --p: 3\"\n  >\n    <z-calendar-range></z-calendar-range>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The <z-calendar-range> component picks a start and an end date. Click the first day, then the last. While you pick the end, hovering or moving with the arrow keys previews the range. Clicking an earlier day than the start swaps them, and a third click starts a new range.",
+      "id": "01-usage",
+      "order": 1,
+      "title": "Usage"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Add a `name` attribute to submit the range with a form. It is sent as `name[]` twice: the start, then the end. Nothing is sent while only a start is picked.",
+          "type": "text"
+        },
+        {
+          "code": "<form id=\"my-form\" method=\"POST\" action=\"/submit\">\n  <button type=\"submit\">Submit</button>\n</form>\n\n<z-calendar-range name=\"stay\" form=\"my-form\"></z-calendar-range>\n",
+          "lang": "html",
+          "type": "snippet"
+        },
+        {
+          "md": "To react to changes, listen for `z-calendar-range:change`. `event.detail` has `value` (`YYYY-MM-DD,YYYY-MM-DD`, empty while only a start is picked), `start`, and `end`.",
+          "type": "text"
+        },
+        {
+          "code": "<z-calendar-range id=\"stay\"></z-calendar-range>\n\n<script>\n  document.getElementById('stay').addEventListener('z-calendar-range:change', event => {\n    const { value, start, end } = event.detail;\n\n    console.log(value, start, end);\n  });\n</script>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Add a name attribute to submit the range with a form. It is sent as name[] twice: the start, then the end. Nothing is sent while only a start is picked.",
+      "id": "02-capturing-values",
+      "order": 2,
+      "title": "Capturing values"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Set `value` to a start and end date separated by a comma. The calendar opens on the month of the start date. A reversed pair is sorted for you.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex justify-center\">\n  <div\n    class=\"z-rounded z-shadow border-w border/o p\"\n    style=\"--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); --p: 3\"\n  >\n    <z-calendar-range value=\"2026-03-05,2026-03-12\"></z-calendar-range>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "Set value to a start and end date separated by a comma. The calendar opens on the month of the start date. A reversed pair is sorted for you.",
+      "id": "03-prepopulating-values",
+      "order": 3,
+      "title": "Prepopulating values"
+    },
+    {
+      "blocks": [
+        {
+          "md": "`disabled-dates`, `min`, and `max` work the same as on `<z-calendar>`. A range can never include a disabled date: if the second click would cross one, it starts a new range there instead.",
+          "type": "text"
+        },
+        {
+          "code": "<div class=\"display-flex justify-center\">\n  <div\n    class=\"z-rounded z-shadow border-w border/o p\"\n    style=\"--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); --p: 3\"\n  >\n    <z-calendar-range\n      view-date=\"2026-03-01\"\n      min=\"2026-03-02\"\n      max=\"2026-03-28\"\n      disabled-dates=\"2026-03-14,2026-03-15\"\n    ></z-calendar-range>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "disabled-dates, min, and max work the same as on <z-calendar>. A range can never include a disabled date: if the second click would cross one, it starts a new range there instead.",
+      "id": "04-disabled-dates",
+      "order": 4,
+      "title": "Disabled dates and limits"
+    },
+    {
+      "blocks": [
+        {
+          "md": "The band between the start and end is drawn on the day cells. Change it with `--z-cal-range-bg` and its opacity `--z-cal-range-bg-o` on the range cells. The start and end days use the regular selected-day style.",
+          "type": "text"
+        },
+        {
+          "code": "<style>\n  .range-success :is(.z-cal-in-range, .z-cal-range-start, .z-cal-range-end) {\n    --z-cal-range-bg: var(--z-success);\n    --z-cal-range-bg-o: 20%;\n  }\n</style>\n\n<div class=\"display-flex justify-center\">\n  <div\n    class=\"z-rounded z-shadow border-w border/o p\"\n    style=\"--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); --p: 3\"\n  >\n    <z-calendar-range class=\"range-success\" value=\"2026-03-09,2026-03-20\"></z-calendar-range>\n  </div>\n</div>\n",
+          "lang": "html",
+          "type": "code"
+        }
+      ],
+      "description": "The band between the start and end is drawn on the day cells. Change it with --z-cal-range-bg and its opacity --z-cal-range-bg-o on the range cells. The start and end days use the regular selected-day style.",
+      "id": "05-range-color",
+      "order": 5,
+      "title": "Range color"
+    },
+    {
+      "blocks": [
+        {
+          "md": "Call `clear()` to remove the range, or set `value` to replace it. Both update the calendar and fire `z-calendar-range:change`.",
+          "type": "text"
+        },
+        {
+          "code": "<z-calendar-range id=\"stay\" value=\"2026-03-05,2026-03-12\"></z-calendar-range>\n\n<script>\n  const stay = document.getElementById('stay');\n\n  stay.clear();\n  stay.value = '2026-04-01,2026-04-07';\n</script>\n",
+          "lang": "html",
+          "type": "snippet"
+        }
+      ],
+      "description": "Call clear() to remove the range, or set value to replace it. Both update the calendar and fire z-calendar-range:change.",
+      "id": "06-clearing",
+      "order": 6,
+      "title": "Clearing the range"
+    }
+  ],
+  "related": [
+    "calendar",
+    "input-date-range",
+    "input-date"
+  ],
+  "schemaVersion": 1,
+  "sources": {
+    "css": [
+      "src/css/kit-components/date.css"
+    ],
+    "cssSelectors": [
+      ".z-cal-in-range",
+      ".z-cal-range-*"
+    ],
+    "ts": "src/js/hwc/components/calendar-range.ts"
+  },
+  "summary": "Calendar for picking a start and end date, with a live preview while picking the end and a continuous range band.",
+  "tag": "z-calendar-range",
+  "title": "Calendar Range"
+}

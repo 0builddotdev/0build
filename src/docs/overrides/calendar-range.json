@@ -1,0 +1,144 @@
+{
+  "$schema": "../schema/override.v1.json",
+  "id": "calendar-range",
+  "title": "Calendar Range",
+  "category": "inputs",
+  "summary": "Calendar for picking a start and end date, with a live preview while picking the end and a continuous range band.",
+  "descriptions": {
+    "parts": {
+      "host-inner": "Outer calendar wrapper; the default `cls` and `stl` target.",
+      "header": "Month navigation bar above the grid.",
+      "previous-button": "Button that steps to the previous month.",
+      "next-button": "Button that steps to the next month.",
+      "title": "Month and year label, or the jumper when `jumpable` is set.",
+      "jumper": "Month and year stepper container shown when `jumpable` is set.",
+      "jumper-month": "Month group: stepper buttons around the month select.",
+      "jumper-year": "Year group: stepper buttons around the year input.",
+      "jumper-button": "Stepper button shared by the month and year groups.",
+      "month-select": "Dropdown of month names.",
+      "year-input": "Four-digit year input.",
+      "grid": "Table laying out the weekday header and week rows.",
+      "weekdays": "Header row of weekday names.",
+      "weekday": "Single weekday header cell.",
+      "week": "Row of seven day cells.",
+      "day": "Day cell wrapper; carries selected, today, marked, and outside-month state classes.",
+      "day-button": "Focusable button inside each day cell.",
+      "day-selected": "Class on the start and end day cells (default `z-active`).",
+      "day-today": "Class on today's day cell.",
+      "day-marked": "Class on cells whose date is listed in `marked-dates`.",
+      "day-outside-month": "Class on cells belonging to the previous or next month.",
+      "button-selected": "Class on the selected day's button.",
+      "button-today": "Class on today's button.",
+      "button-marked": "Class on the buttons of marked dates.",
+      "button-outside-month": "Class on the buttons of outside-month days.",
+      "day-in-range": "Class on day cells strictly between the start and end (default `z-cal-in-range`); draws the range band.",
+      "day-range-start": "Class on the first day cell of the range or preview (default `z-cal-range-start`).",
+      "day-range-end": "Class on the last day cell of the range or preview (default `z-cal-range-end`).",
+      "day-range-preview": "Class on cells of the hover/focus preview while the end is being picked (default `z-cal-range-preview`)."
+    },
+    "i18n": {
+      "prev-month": "Accessible label of the previous-month button in the header and jumper.",
+      "next-month": "Accessible label of the next-month button in the header and jumper.",
+      "prev-year": "Accessible label of the jumper's previous-year button.",
+      "next-year": "Accessible label of the jumper's next-year button.",
+      "select-month": "Accessible label of the month dropdown.",
+      "select-year": "Accessible label of the year input."
+    },
+    "icons": {
+      "chevron-left": "Icon on the previous-month and jumper stepper buttons.",
+      "chevron-right": "Icon on the next-month and jumper stepper buttons."
+    },
+    "events": {
+      "z-calendar-range:change": "Fires when the value changes, including when a new start clears a complete range. Detail: `value` (`YYYY-MM-DD,YYYY-MM-DD`, empty while only a start is picked), `start`, and `end`."
+    },
+    "methods": {
+      "clear": "Clears the range."
+    },
+    "dataHooks": {
+      "data-iso": "Full ISO timestamp bound to each day button; used for keyboard navigation and selection."
+    },
+    "aria": {
+      "host-inner": "Calendar root with `role=\"application\"` and a static aria-label.",
+      "day": "Day cell (gridcell) whose `aria-selected` reflects selection.",
+      "day-button": "Day button with a full-date aria-label, `aria-pressed` for selection, and `aria-disabled` for unavailable dates.",
+      "header": "Month navigation bar.",
+      "title": "Month and year title container.",
+      "jumper": "Jumper container.",
+      "jumper-month": "Month stepper group.",
+      "jumper-year": "Year stepper group.",
+      "jumper-button": "Stepper button labelled by the prev/next month or year i18n text.",
+      "month-select": "Month dropdown labelled by `select-month`.",
+      "year-input": "Year input labelled by `select-year`.",
+      "previous-button": "Previous-month button labelled by `prev-month`.",
+      "next-button": "Next-month button labelled by `next-month`.",
+      "week": "Week row (`role=\"row\"`).",
+      "weekday": "Weekday header cell (`role=\"columnheader\"`)."
+    },
+    "cssClasses": {
+      ".z-cal": "Root calendar class.",
+      ".z-active": "State class on the start and end day cells.",
+      ".z-cal-in-range": "Range state (z-calendar-range): day cells between the range start and end; draws the range band.",
+      ".z-cal-range-start": "Range state (z-calendar-range): the first day cell of the range or preview.",
+      ".z-cal-range-end": "Range state (z-calendar-range): the last day cell of the range or preview.",
+      ".z-cal-range-preview": "Range state (z-calendar-range): cells of the hover/focus preview while the end is being picked."
+    },
+    "cssVars": {
+      "--z-cal-range-bg": "Range band base color (z-calendar-range), mixed with transparency using `--z-cal-range-bg-o`.",
+      "--z-cal-range-bg-o": "Range band opacity percentage (12% by default, 6% for the preview).",
+      "--z-cal-range-radius": "Corner radius where the range band wraps at the start or end of a week row."
+    }
+  },
+  "syntaxOverrides": {
+    "cssVars": {
+      "--z-cal-range-bg": "<color>",
+      "--z-cal-range-bg-o": "<percentage>",
+      "--z-cal-range-radius": "<length>"
+    }
+  },
+  "keyboard": [
+    {
+      "keys": ["ArrowLeft", "ArrowRight"],
+      "action": "Move focus to the previous / next enabled day.",
+      "when": "Focus is on a day button"
+    },
+    {
+      "keys": ["ArrowUp", "ArrowDown"],
+      "action": "Move focus to the same weekday in the previous / next week, skipping disabled days.",
+      "when": "Focus is on a day button"
+    },
+    {
+      "keys": ["Home", "End"],
+      "action": "Move focus to the first / last enabled day of the week.",
+      "when": "Focus is on a day button"
+    },
+    {
+      "keys": ["PageUp", "PageDown"],
+      "action": "Step to the previous / next month.",
+      "when": "Focus is on a day button"
+    },
+    {
+      "keys": ["Ctrl+PageUp", "Ctrl+PageDown", "Meta+PageUp", "Meta+PageDown"],
+      "action": "Step to the previous / next year.",
+      "when": "Focus is on a day button"
+    },
+    {
+      "keys": ["Enter", " "],
+      "action": "Select the focused day.",
+      "when": "Focus is on a day button"
+    }
+  ],
+  "accessibilityNotes": [
+    "Only one day is tabbable: the last clicked day, else the start, the end, today, or the first enabled day of the month.",
+    "The start and end days are announced as selected; days between them carry no extra announcement.",
+    "The grid keeps the calendar's `role=\"application\"`, grid, row, columnheader, and gridcell semantics."
+  ],
+  "notes": [
+    "The first click sets the start, the second the end (swapped if earlier), and a third starts a new range. Clicking the start again makes a one-day range.",
+    "A range can't include a disabled date: a click that would cross one starts a new range there instead.",
+    "With `name`, the range submits as `name[]` twice (start, end). Nothing submits while only a start is picked.",
+    "All calendar attributes (`min`, `max`, `disabled-dates`, `marked-dates`, `jumpable`, `starts-with`, `lang`, …) work the same as on `z-calendar`.",
+    "Dates are parsed and emitted in UTC (YYYY-MM-DD) to prevent timezone off-by-one shifts.",
+    "Built-in CSS skeleton reserves layout space automatically before JS upgrades (`skeleton.css`): header, weekday row and 6 weeks, including the `z-cal-divider` variant when it is set through `cls`."
+  ],
+  "related": ["calendar", "input-date-range", "input-date"]
+}

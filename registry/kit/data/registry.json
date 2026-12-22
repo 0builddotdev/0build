@@ -335,6 +335,33 @@
     },
     {
       "category": "inputs",
+      "id": "calendar-range",
+      "kind": "hwc",
+      "path": "/docs/components/calendar-range",
+      "summary": "Calendar for picking a start and end date, with a live preview while picking the end and a continuous range band.",
+      "tag": "z-calendar-range",
+      "title": "Calendar Range"
+    },
+    {
+      "category": "inputs",
+      "id": "input-date-range",
+      "kind": "hwc",
+      "path": "/docs/components/input-date-range",
+      "summary": "Dropdown field for picking a start and end date with a calendar range; shows the formatted range and submits both dates.",
+      "tag": "z-input-date-range",
+      "title": "Date Range Input"
+    },
+    {
+      "category": "layout",
+      "id": "scroll",
+      "kind": "controller",
+      "path": "/docs/components/scroll",
+      "summary": "Scroll area with a custom overlay scrollbar that looks the same on every OS and browser, while the content keeps native scrolling.",
+      "tag": "z-scroll",
+      "title": "Scroll"
+    },
+    {
+      "category": "inputs",
       "id": "input-date",
       "kind": "hwc",
       "path": "/docs/components/input-date",
@@ -2832,6 +2859,81 @@
       "scope": ".z-input-number"
     },
     {
+      "component": "calendar-range",
+      "name": "--z-cal-range-bg",
+      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-range-bg-o",
+      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-range-radius",
+      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end"
+    },
+    {
+      "component": "input-date-range",
+      "name": "--z-datepicker-spacing",
+      "scope": ".z-datepicker-dropdown"
+    },
+    {
+      "component": "scroll",
+      "name": "--z-scroll-fade-duration",
+      "scope": ".z-scroll"
+    },
+    {
+      "component": "scroll",
+      "name": "--z-scroll-offset",
+      "scope": ".z-scroll"
+    },
+    {
+      "component": "scroll",
+      "name": "--z-scroll-radius",
+      "scope": ".z-scroll"
+    },
+    {
+      "component": "scroll",
+      "name": "--z-scroll-size",
+      "scope": ".z-scroll"
+    },
+    {
+      "component": "scroll",
+      "name": "--z-scroll-size-hover",
+      "scope": ".z-scroll"
+    },
+    {
+      "component": "scroll",
+      "name": "--z-scroll-thumb-bg",
+      "scope": ".z-scroll"
+    },
+    {
+      "component": "scroll",
+      "name": "--z-scroll-thumb-bg-o",
+      "scope": ".z-scroll"
+    },
+    {
+      "component": "scroll",
+      "name": "--z-scroll-thumb-hover-bg-o",
+      "scope": ".z-scroll"
+    },
+    {
+      "component": "scroll",
+      "name": "--z-scroll-thumb-min-size",
+      "scope": ".z-scroll"
+    },
+    {
+      "component": "scroll",
+      "name": "--z-scroll-track-bg",
+      "scope": ".z-scroll"
+    },
+    {
+      "component": "scroll",
+      "name": "--z-scroll-track-bg-o",
+      "scope": ".z-scroll"
+    },
+    {
       "component": "input-date",
       "name": "--z-datepicker-spacing",
       "scope": ".z-datepicker-dropdown"
@@ -3777,7 +3879,7 @@
       "scope": ".z-tag"
     }
   ],
-  "generatedAt": "2026-12-22T07:29:20+08:00",
+  "generatedAt": "2026-12-22T08:20:04+08:00",
   "icons": [
     {
       "key": "arrow-down",
@@ -3794,7 +3896,8 @@
     {
       "key": "calendar",
       "usedBy": [
-        "input-date"
+        "input-date",
+        "input-date-range"
       ]
     },
     {
@@ -3806,13 +3909,15 @@
     {
       "key": "chevron-left",
       "usedBy": [
-        "calendar"
+        "calendar",
+        "calendar-range"
       ]
     },
     {
       "key": "chevron-right",
       "usedBy": [
-        "calendar"
+        "calendar",
+        "calendar-range"
       ]
     },
     {

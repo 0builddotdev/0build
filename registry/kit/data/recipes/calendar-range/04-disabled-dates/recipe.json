@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "04-disabled-dates",
+  "component": "calendar-range",
+  "title": "Disabled dates and limits",
+  "description": "disabled-dates, min, and max work the same as on <z-calendar>. A range can never include a disabled date: if the second click would cross one, it starts a new range there instead.",
+  "order": 4,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "`disabled-dates`, `min`, and `max` work the same as on `<z-calendar>`. A range can never include a disabled date: if the second click would cross one, it starts a new range there instead."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}

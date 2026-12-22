@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/recipe.v1.json",
+  "id": "03-both-axes",
+  "component": "scroll",
+  "title": "Both axes",
+  "description": "Content wider than the area gets a horizontal bar too. Each axis only gets a bar when it overflows.",
+  "order": 3,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Content wider than the area gets a horizontal bar too. Each axis only gets a bar when it overflows."
+    },
+    {
+      "type": "code",
+      "file": "code.html"
+    }
+  ]
+}
