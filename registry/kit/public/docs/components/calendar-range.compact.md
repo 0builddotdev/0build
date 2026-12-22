@@ -86,22 +86,18 @@ Set `value` to a start and end date separated by a comma. The calendar opens on 
 
 ### Range color
 
-The band between the start and end is drawn on the day cells. Change it with `--z-cal-range-bg` and its opacity `--z-cal-range-bg-o` on the range cells. The start and end days use the regular selected-day style.
+Set `--z-cal-range-bg` on the calendar root through `stl` (its default part is `host-inner`). The band mixes it at `--z-cal-range-bg-o` (12% by default). The start and end days use the regular selected-day style.
 
 ```html
-<style>
-  .range-success :is(.z-cal-in-range, .z-cal-range-start, .z-cal-range-end) {
-    --z-cal-range-bg: var(--z-success);
-    --z-cal-range-bg-o: 20%;
-  }
-</style>
-
 <div class="display-flex justify-center">
   <div
     class="z-rounded z-shadow border-w border/o p"
     style="--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); --p: 3"
   >
-    <z-calendar-range class="range-success" value="2026-03-09,2026-03-20"></z-calendar-range>
+    <z-calendar-range
+      value="2026-03-09,2026-03-20"
+      stl="host-inner: --z-cal-range-bg: var(--z-success)"
+    ></z-calendar-range>
   </div>
 </div>
 ```
@@ -203,8 +199,8 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Reference inventories
 
-- [CSS Variables (3)](https://0build.dev/docs/components/calendar-range/css-vars.md)
-- [CSS Classes (6)](https://0build.dev/docs/components/calendar-range/css-classes.md)
+- [CSS Variables (44)](https://0build.dev/docs/components/calendar-range/css-vars.md)
+- [CSS Classes (16)](https://0build.dev/docs/components/calendar-range/css-classes.md)
 - [Accessibility (15 ARIA parts)](https://0build.dev/docs/components/calendar-range/accessibility.md)
 
 ## i18n Keys

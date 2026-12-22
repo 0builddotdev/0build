@@ -2581,8 +2581,8 @@ By default the bar shows while you scroll or hover the area, then fades out. It 
 
 ```html
 <z-scroll
-  class="z-rounded border-w border/o"
-  style="--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); height: 14rem"
+  class="z-rounded border-w border/o h"
+  style="--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); --h: 56"
 >
   <div data-scroll-viewport>
     <ul class="space-y p" style="--space-y: 2; --p: 3">
@@ -2722,8 +2722,8 @@ The `visibility` attribute sets when the bar shows.
 ```html
 <z-scroll
   visibility="always"
-  class="z-rounded border-w border/o"
-  style="--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); height: 14rem"
+  class="z-rounded border-w border/o h"
+  style="--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); --h: 56"
 >
   <div data-scroll-viewport>
     <ul class="space-y p" style="--space-y: 2; --p: 3">
@@ -2859,8 +2859,8 @@ The `visibility` attribute sets when the bar shows.
 ```html
 <z-scroll
   visibility="never"
-  class="z-rounded border-w border/o"
-  style="--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); height: 14rem"
+  class="z-rounded border-w border/o h"
+  style="--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); --h: 56"
 >
   <div data-scroll-viewport tabindex="0">
     <ul class="space-y p" style="--space-y: 2; --p: 3">
@@ -2995,11 +2995,11 @@ Content wider than the area gets a horizontal bar too. Each axis only gets a bar
 
 ```html
 <z-scroll
-  class="z-rounded border-w border/o"
-  style="--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); height: 14rem"
+  class="z-rounded border-w border/o h"
+  style="--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); --h: 56"
 >
   <div data-scroll-viewport>
-    <table class="z-table" style="min-width: 48rem">
+    <table class="z-table min-w" style="--min-w: 192">
       <tr>
         <td>R1 C1</td>
         <td>R1 C2</td>
@@ -3161,13 +3161,8 @@ With `max-height` instead of `height`, the area grows with its content until it 
 
 ```html
 <z-scroll
-  class="z-rounded border-w border/o"
-  style="
-    --border-w: 1px;
-    --border: var(--z-border);
-    --border-o: var(--z-border-o);
-    max-height: 10rem;
-  "
+  class="z-rounded border-w border/o max-h"
+  style="--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); --max-h: 40"
 >
   <div data-scroll-viewport>
     <ul class="space-y p" style="--space-y: 2; --p: 3">
@@ -3303,12 +3298,12 @@ Set the `--z-scroll-*` variables on `<z-scroll>` to change the bar: thickness at
 ```html
 <z-scroll
   visibility="always"
-  class="z-rounded border-w border/o"
+  class="z-rounded border-w border/o h"
   style="
     --border-w: 1px;
     --border: var(--z-border);
     --border-o: var(--z-border-o);
-    height: 14rem;
+    --h: 56;
     --z-scroll-size: 0.5rem;
     --z-scroll-size-hover: 0.75rem;
     --z-scroll-thumb-bg: var(--z-primary);

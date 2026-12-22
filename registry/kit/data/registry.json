@@ -796,17 +796,22 @@
     {
       "component": "calendar",
       "name": "--z-cal-range-bg",
-      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end"
+      "scope": ".z-cal"
     },
     {
       "component": "calendar",
       "name": "--z-cal-range-bg-o",
-      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end"
+      "scope": ".z-cal"
+    },
+    {
+      "component": "calendar",
+      "name": "--z-cal-range-preview-bg-o",
+      "scope": ".z-cal"
     },
     {
       "component": "calendar",
       "name": "--z-cal-range-radius",
-      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end"
+      "scope": ".z-cal"
     },
     {
       "component": "calendar",
@@ -2860,18 +2865,223 @@
     },
     {
       "component": "calendar-range",
+      "name": "--z-cal-cell-active-bg",
+      "scope": ".z-cal table tbody tr td.z-active button"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-cell-active-bg-o",
+      "scope": ".z-cal table tbody tr td.z-active button"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-cell-active-color",
+      "scope": ".z-cal table tbody tr td.z-active button"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-cell-active-color-o",
+      "scope": ".z-cal table tbody tr td.z-active button"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-cell-body-font-size",
+      "scope": ".z-cal table tbody tr td"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-cell-header-color",
+      "scope": ".z-cal table thead th"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-cell-header-color-o",
+      "scope": ".z-cal table thead th"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-cell-header-font-size",
+      "scope": ".z-cal table thead th"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-cell-hover-bg",
+      "scope": ".z-cal table tbody tr td button:hover"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-cell-hover-bg-o",
+      "scope": ".z-cal table tbody tr td button:hover"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-cell-hover-color",
+      "scope": ".z-cal table tbody tr td button:hover"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-cell-hover-color-o",
+      "scope": ".z-cal table tbody tr td button:hover"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-cell-oom-color",
+      "scope": ".z-cal table tbody tr td.z-cal-oom button"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-cell-oom-color-o",
+      "scope": ".z-cal table tbody tr td.z-cal-oom button"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-cell-padding",
+      "scope": ".z-cal table tbody tr td"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-cell-preview-end-border-color",
+      "scope": ".z-cal table tbody tr td.z-cal-range-preview:is(.z-cal-range-start, .z-cal-range-end):not(.z-active) button"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-cell-preview-end-border-color-o",
+      "scope": ".z-cal table tbody tr td.z-cal-range-preview:is(.z-cal-range-start, .z-cal-range-end):not(.z-active) button"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-cell-radius",
+      "scope": ".z-cal table tbody tr td"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-cell-size",
+      "scope": ".z-cal"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-divider-cell-margin-bottom",
+      "scope": ".z-cal-divider table tbody tr td"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-divider-table-body-row-gap",
+      "scope": ".z-cal-divider table tbody"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-divider-table-row-border-color",
+      "scope": ".z-cal-divider table tbody tr"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-divider-table-row-border-color-o",
+      "scope": ".z-cal-divider table tbody tr"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-divider-table-row-border-width",
+      "scope": ".z-cal-divider table tbody tr"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-header-column-gap",
+      "scope": ".z-cal-header"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-hover-duration",
+      "scope": ".z-cal table tbody tr td button:hover"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-jumper-column-gap",
+      "scope": ".z-cal-jumper"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-jumper-input-width",
+      "scope": ".z-cal-jumper"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-marked-bg",
+      "scope": ".z-cal-marked"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-marked-bg-o",
+      "scope": ".z-cal-marked"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-marked-border-color",
+      "scope": ".z-cal-marked"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-marked-border-color-o",
+      "scope": ".z-cal-marked"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-marked-dot-color",
+      "scope": ".z-cal-marked"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-marked-dot-color-o",
+      "scope": ".z-cal-marked"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-marked-dot-offset",
+      "scope": ".z-cal-marked::after"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-marked-dot-size",
+      "scope": ".z-cal-marked"
+    },
+    {
+      "component": "calendar-range",
       "name": "--z-cal-range-bg",
-      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end"
+      "scope": ".z-cal"
     },
     {
       "component": "calendar-range",
       "name": "--z-cal-range-bg-o",
-      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end"
+      "scope": ".z-cal"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-range-preview-bg-o",
+      "scope": ".z-cal"
     },
     {
       "component": "calendar-range",
       "name": "--z-cal-range-radius",
-      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end"
+      "scope": ".z-cal"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-table-body-row-gap",
+      "scope": ".z-cal table tbody"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-table-cell-gap",
+      "scope": ".z-cal table tbody tr, .z-cal table thead tr"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-table-row-gap",
+      "scope": ".z-cal table"
+    },
+    {
+      "component": "calendar-range",
+      "name": "--z-cal-title-font-weight",
+      "scope": ".z-cal-title"
     },
     {
       "component": "input-date-range",
@@ -3879,7 +4089,7 @@
       "scope": ".z-tag"
     }
   ],
-  "generatedAt": "2026-12-22T08:33:02+08:00",
+  "generatedAt": "2026-12-22T08:46:19+08:00",
   "icons": [
     {
       "key": "arrow-down",
@@ -3979,5 +4189,5 @@
   ],
   "package": "0build",
   "schemaVersion": 1,
-  "version": "0.9.2"
+  "version": "0.9.3"
 }

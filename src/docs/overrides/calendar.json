@@ -158,11 +158,12 @@
       "--z-cal-table-cell-gap": "Gap between cells within a row.",
       "--z-cal-table-row-gap": "Gap between the table's header and body sections.",
       "--z-cal-title-font-weight": "Font weight of the month and year title.",
-      "--z-cal-range-bg": "Range band base color (z-calendar-range), mixed with transparency using `--z-cal-range-bg-o`.",
-      "--z-cal-range-bg-o": "Range band opacity percentage (12% by default, 6% for the preview).",
+      "--z-cal-range-bg": "Range band base color, mixed with transparency using `--z-cal-range-bg-o`. Declared on the calendar root, so `stl` (part `host-inner`) can set it.",
+      "--z-cal-range-bg-o": "Range band opacity percentage (default 12%).",
       "--z-cal-range-radius": "Corner radius where the range band wraps at the start or end of a week row.",
       "--z-cal-cell-preview-end-border-color": "Dashed outline color of the previewed end day, mixed with transparency using `--z-cal-cell-preview-end-border-color-o`.",
-      "--z-cal-cell-preview-end-border-color-o": "Opacity percentage of the previewed end day outline."
+      "--z-cal-cell-preview-end-border-color-o": "Opacity percentage of the previewed end day outline.",
+      "--z-cal-range-preview-bg-o": "Range preview band opacity percentage (z-calendar-range) while the end is being picked."
     }
   },
   "roleOverrides": {
@@ -219,7 +220,8 @@
       "--z-cal-range-bg-o": "<percentage>",
       "--z-cal-range-radius": "<length>",
       "--z-cal-cell-preview-end-border-color": "<color>",
-      "--z-cal-cell-preview-end-border-color-o": "<percentage>"
+      "--z-cal-cell-preview-end-border-color-o": "<percentage>",
+      "--z-cal-range-preview-bg-o": "<percentage>"
     }
   },
   "keyboard": [

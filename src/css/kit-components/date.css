@@ -22,6 +22,12 @@
     /* Base Variables */
     --z-cal-cell-size: 2.5rem;
 
+    /* Range band (z-calendar-range): declared on the root so stl / style can set them */
+    --z-cal-range-bg: var(--z-primary);
+    --z-cal-range-bg-o: 12%;
+    --z-cal-range-preview-bg-o: 6%;
+    --z-cal-range-radius: var(--z-global-radius);
+
     max-width: calc(var(--z-cal-cell-size) * 7);
   }
 
@@ -246,11 +252,6 @@
   .z-cal table tbody tr td.z-cal-in-range,
   .z-cal table tbody tr td.z-cal-range-start,
   .z-cal table tbody tr td.z-cal-range-end {
-    /* Base Variables */
-    --z-cal-range-bg: var(--z-primary);
-    --z-cal-range-bg-o: 12%;
-    --z-cal-range-radius: var(--z-cal-cell-radius);
-
     /* Computed value */
     --z-cal-range-bg-computed: color-mix(
       in srgb,
@@ -310,7 +311,11 @@
 
   /* Range preview while picking the end: same band, lighter */
   .z-cal table tbody tr td.z-cal-range-preview {
-    --z-cal-range-bg-o: 6%;
+    --z-cal-range-bg-computed: color-mix(
+      in srgb,
+      var(--z-cal-range-bg) var(--z-cal-range-preview-bg-o),
+      transparent
+    );
   }
 
   /* The previewed (not yet picked) end has no solid fill to hide the band's other half, so the

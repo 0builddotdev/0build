@@ -3,12 +3,12 @@
   "id": "05-range-color",
   "component": "calendar-range",
   "title": "Range color",
-  "description": "The band between the start and end is drawn on the day cells. Change it with --z-cal-range-bg and its opacity --z-cal-range-bg-o on the range cells. The start and end days use the regular selected-day style.",
+  "description": "Set --z-cal-range-bg on the calendar root through stl.",
   "order": 5,
   "blocks": [
     {
       "type": "text",
-      "md": "The band between the start and end is drawn on the day cells. Change it with `--z-cal-range-bg` and its opacity `--z-cal-range-bg-o` on the range cells. The start and end days use the regular selected-day style."
+      "md": "Set `--z-cal-range-bg` on the calendar root through `stl` (its default part is `host-inner`). The band mixes it at `--z-cal-range-bg-o` (12% by default). The start and end days use the regular selected-day style."
     },
     {
       "type": "code",

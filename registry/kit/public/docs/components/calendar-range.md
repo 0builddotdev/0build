@@ -86,22 +86,18 @@ Set `value` to a start and end date separated by a comma. The calendar opens on 
 
 ### Range color
 
-The band between the start and end is drawn on the day cells. Change it with `--z-cal-range-bg` and its opacity `--z-cal-range-bg-o` on the range cells. The start and end days use the regular selected-day style.
+Set `--z-cal-range-bg` on the calendar root through `stl` (its default part is `host-inner`). The band mixes it at `--z-cal-range-bg-o` (12% by default). The start and end days use the regular selected-day style.
 
 ```html
-<style>
-  .range-success :is(.z-cal-in-range, .z-cal-range-start, .z-cal-range-end) {
-    --z-cal-range-bg: var(--z-success);
-    --z-cal-range-bg-o: 20%;
-  }
-</style>
-
 <div class="display-flex justify-center">
   <div
     class="z-rounded z-shadow border-w border/o p"
     style="--border-w: 1px; --border: var(--z-border); --border-o: var(--z-border-o); --p: 3"
   >
-    <z-calendar-range class="range-success" value="2026-03-09,2026-03-20"></z-calendar-range>
+    <z-calendar-range
+      value="2026-03-09,2026-03-20"
+      stl="host-inner: --z-cal-range-bg: var(--z-success)"
+    ></z-calendar-range>
   </div>
 </div>
 ```
@@ -205,9 +201,50 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 | Variable | Default | Scope | Affects | Description |
 | --- | --- | --- | --- | --- |
-| `--z-cal-range-bg` | `var(--z-primary)` | `.z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end` | `background-color` | Range band base color (z-calendar-range), mixed with transparency using `--z-cal-range-bg-o`. |
-| `--z-cal-range-bg-o` | `12%` | `.z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end` | `background-color` | Range band opacity percentage (12% by default, 6% for the preview). |
-| `--z-cal-range-radius` | `var(--z-cal-cell-radius)` | `.z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end` | `border-end-end-radius`, `border-end-start-radius`, `border-start-end-radius`, `border-start-start-radius` | Corner radius where the range band wraps at the start or end of a week row. |
+| `--z-cal-cell-active-bg` | `var(--z-primary)` | `.z-cal table tbody tr td.z-active button` | `background-color` | Background color of the selected day button. |
+| `--z-cal-cell-active-bg-o` | `100%` | `.z-cal table tbody tr td.z-active button` | `background-color` | Opacity applied to the selected day background. |
+| `--z-cal-cell-active-color` | `var(--z-primary-f)` | `.z-cal table tbody tr td.z-active button` | `color` | Text color of the selected day. |
+| `--z-cal-cell-active-color-o` | `100%` | `.z-cal table tbody tr td.z-active button` | `color` | Opacity applied to the selected day text color. |
+| `--z-cal-cell-body-font-size` | `1rem` | `.z-cal table tbody tr td` | `font-size` | Font size of the day numbers. |
+| `--z-cal-cell-header-color` | `var(--z-muted-f)` | `.z-cal table thead th` | `color` | Text color of the weekday headers. |
+| `--z-cal-cell-header-color-o` | `100%` | `.z-cal table thead th` | `color` | Opacity applied to the weekday header text color. |
+| `--z-cal-cell-header-font-size` | `0.875rem` | `.z-cal table thead th` | `font-size` | Font size of the weekday headers. |
+| `--z-cal-cell-hover-bg` | `var(--z-accent)` | `.z-cal table tbody tr td button:hover` | `background-color` | Background color of day buttons on hover. |
+| `--z-cal-cell-hover-bg-o` | `var(--z-accent-o)` | `.z-cal table tbody tr td button:hover` | `background-color` | Opacity applied to the hover background color. |
+| `--z-cal-cell-hover-color` | `var(--z-accent-f)` | `.z-cal table tbody tr td button:hover` | `color` | Text color of day buttons on hover. |
+| `--z-cal-cell-hover-color-o` | `100%` | `.z-cal table tbody tr td button:hover` | `color` | Opacity applied to the hover text color. |
+| `--z-cal-cell-oom-color` | `var(--z-muted-f)` | `.z-cal table tbody tr td.z-cal-oom button` | `color` | Text color of outside-month days. |
+| `--z-cal-cell-oom-color-o` | `100%` | `.z-cal table tbody tr td.z-cal-oom button` | `color` | Opacity applied to the outside-month day text color. |
+| `--z-cal-cell-padding` | `0` | `.z-cal table tbody tr td` | `padding` | Padding inside day cells. |
+| `--z-cal-cell-preview-end-border-color` | `var(--z-primary)` | `.z-cal table tbody tr td.z-cal-range-preview:is(.z-cal-range-start, .z-cal-range-end):not(.z-active) button` | `outline` | Dashed outline color of the previewed end day, mixed with transparency using `--z-cal-cell-preview-end-border-color-o`. |
+| `--z-cal-cell-preview-end-border-color-o` | `60%` | `.z-cal table tbody tr td.z-cal-range-preview:is(.z-cal-range-start, .z-cal-range-end):not(.z-active) button` | `outline` | Opacity percentage of the previewed end day outline. |
+| `--z-cal-cell-radius` | `var(--z-global-radius)` | `.z-cal table tbody tr td` | `border-radius` | Corner radius of day cells. |
+| `--z-cal-cell-size` | `2.5rem` | `.z-cal` | `height`, `max-width`, `width` | Width and height of each day cell; also constrains the calendar's max width. |
+| `--z-cal-divider-cell-margin-bottom` | `0.25rem` | `.z-cal-divider table tbody tr td` | `margin-block-end` | Bottom margin of cells in the divider variant. |
+| `--z-cal-divider-table-body-row-gap` | `0.25rem` | `.z-cal-divider table tbody` | `gap` | Row gap of the divider variant's body. |
+| `--z-cal-divider-table-row-border-color` | `var(--z-border)` | `.z-cal-divider table tbody tr` | `border-color` | Row border color in the divider variant. |
+| `--z-cal-divider-table-row-border-color-o` | `var(--z-border-o)` | `.z-cal-divider table tbody tr` | `border-color` | Opacity applied to divider row borders. |
+| `--z-cal-divider-table-row-border-width` | `1px` | `.z-cal-divider table tbody tr` | `border-bottom-width` | Bottom border width of divider rows. |
+| `--z-cal-header-column-gap` | `0.5rem` | `.z-cal-header` | `column-gap` | Gap between header items. |
+| `--z-cal-hover-duration` | `150ms` | `.z-cal table tbody tr td button:hover` | `transition-duration` | Duration of the day-button hover transition. |
+| `--z-cal-jumper-column-gap` | `0.5rem` | `.z-cal-jumper` | `column-gap` | Gap between jumper groups. |
+| `--z-cal-jumper-input-width` | `3rem` | `.z-cal-jumper` | — | Width token for the jumper's year input; declared in the jumper scope but not consumed by any current rule. |
+| `--z-cal-marked-bg` | `var(--z-info)` | `.z-cal-marked` | `background-color` | Background tint of marked cells. |
+| `--z-cal-marked-bg-o` | `4%` | `.z-cal-marked` | `background-color` | Opacity applied to the marked-cell tint. |
+| `--z-cal-marked-border-color` | `var(--z-info)` | `.z-cal-marked` | `border` | Border color of marked cells. |
+| `--z-cal-marked-border-color-o` | `32%` | `.z-cal-marked` | `border` | Opacity applied to the marked-cell border color. |
+| `--z-cal-marked-dot-color` | `var(--z-info)` | `.z-cal-marked` | `background-color` | Color of the marked-date indicator dot. |
+| `--z-cal-marked-dot-color-o` | `100%` | `.z-cal-marked` | `background-color` | Opacity applied to the indicator dot color. |
+| `--z-cal-marked-dot-offset` | `0.75rem` | `.z-cal-marked::after` | `transform` | Position offset of the marked-date indicator dot. |
+| `--z-cal-marked-dot-size` | `0.25rem` | `.z-cal-marked` | `height`, `width` | Width and height of the indicator dot. |
+| `--z-cal-range-bg` | `var(--z-primary)` | `.z-cal` | `background-color` | Range band base color, mixed with transparency using `--z-cal-range-bg-o`. Declared on the calendar root, so `stl` (part `host-inner`) can set it. |
+| `--z-cal-range-bg-o` | `12%` | `.z-cal` | `background-color` | Range band opacity percentage (default 12%). |
+| `--z-cal-range-preview-bg-o` | `6%` | `.z-cal` | `background-color` | Range preview band opacity percentage while the end is being picked. |
+| `--z-cal-range-radius` | `var(--z-global-radius)` | `.z-cal` | `border-end-end-radius`, `border-end-start-radius`, `border-start-end-radius`, `border-start-start-radius` | Corner radius where the range band wraps at the start or end of a week row. |
+| `--z-cal-table-body-row-gap` | `0.5rem` | `.z-cal table tbody` | `gap` | Gap between week rows. |
+| `--z-cal-table-cell-gap` | `0.125rem` | `.z-cal table tbody tr, .z-cal table thead tr` | `gap`, `inset-inline` | Gap between cells within a row. |
+| `--z-cal-table-row-gap` | `0.5rem` | `.z-cal table` | `gap` | Gap between the table's header and body sections. |
+| `--z-cal-title-font-weight` | `500` | `.z-cal-title` | `font-weight` | Font weight of the month and year title. |
 
 ## i18n Keys
 
@@ -314,12 +351,22 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 | Class | Role | Applies to | Description |
 | --- | --- | --- | --- |
-| `.z-active` | `state` | `.z-cal-in-range` | State class on the start and end day cells. |
-| `.z-cal` | `state` | `.z-cal-in-range` | Root calendar class. |
-| `.z-cal-in-range` | `root` | `z-calendar-range` | Range state (z-calendar-range): day cells between the range start and end; draws the range band. |
-| `.z-cal-range-end` | `modifier` | `.z-cal-in-range` | Range state (z-calendar-range): the last day cell of the range or preview. |
-| `.z-cal-range-preview` | `modifier` | `.z-cal-in-range` | Range state (z-calendar-range): cells of the hover/focus preview while the end is being picked. |
-| `.z-cal-range-start` | `modifier` | `.z-cal-in-range` | Range state (z-calendar-range): the first day cell of the range or preview. |
+| `.z-active` | `state` | `.z-cal` | State class on the start and end day cells. |
+| `.z-cal` | `root` | `z-calendar-range` | Root calendar class. |
+| `.z-cal-divider` | `element` | `.z-cal` | Modifier that switches the grid to a divided, row-separated layout. |
+| `.z-cal-header` | `state` | `.z-cal` | Header bar layout (flex row). |
+| `.z-cal-header-l` | `element` | `.z-cal` | Left header group that keeps its natural width. |
+| `.z-cal-header-r` | `element` | `.z-cal` | Right header group that keeps its natural width. |
+| `.z-cal-in-range` | `modifier` | `.z-cal` | Range state (z-calendar-range): day cells between the range start and end; draws the range band. |
+| `.z-cal-jumper` | `state` | `.z-cal` | Jumper layout container. |
+| `.z-cal-jumper-month` | `state` | `.z-cal` | Month group layout. |
+| `.z-cal-jumper-year` | `state` | `.z-cal` | Year group layout. |
+| `.z-cal-marked` | `state` | `.z-cal` | State class on marked day cells; renders the indicator dot. |
+| `.z-cal-oom` | `state` | `.z-cal` | State class on outside-month day cells (muted). |
+| `.z-cal-range-end` | `modifier` | `.z-cal` | Range state (z-calendar-range): the last day cell of the range or preview. |
+| `.z-cal-range-preview` | `modifier` | `.z-cal` | Range state (z-calendar-range): cells of the hover/focus preview while the end is being picked. |
+| `.z-cal-range-start` | `modifier` | `.z-cal` | Range state (z-calendar-range): the first day cell of the range or preview. |
+| `.z-cal-title` | `state` | `.z-cal` | Month and year title styling. |
 
 ## Keyboard
 

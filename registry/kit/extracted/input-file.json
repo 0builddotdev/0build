@@ -636,6 +636,17 @@
           "$cls",
           "render"
         ],
+        "key": "dragover",
+        "supportsCls": true,
+        "supportsStl": false
+      },
+      {
+        "defaultCls": "",
+        "description": "",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
         "key": "host-inner",
         "supportsCls": true,
         "supportsStl": true

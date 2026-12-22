@@ -632,7 +632,7 @@
     }
   ],
   "notes": [
-    "The component ships no styles. It sets attributes for you to style: `data-dragover` on the dropzone and root while files are dragged over, `data-has-files` and `data-count` on the root, and `data-file-type` on each item root.",
+    "The component ships no styles. Style its drag state with the `dragover` part (`cls=\"dragover: …\"`). For custom CSS it also sets `data-dragover` on the dropzone and root while files are dragged over, `data-has-files` and `data-count` on the root, and `data-file-type` on each item root.",
     "Files are written to the native input with `DataTransfer`, so a plain form post sends them with no JavaScript upload code. `required` works the same way.",
     "Without an `item` template or `data-list`, nothing is rendered for the list; listen to `z-input-file:input` and render it yourself.",
     "Duplicate files (same name, size, and modified time) are refused with reason `duplicate`.",
@@ -643,6 +643,17 @@
     "defaultClsTarget": "host-inner",
     "defaultStlTarget": "host-inner",
     "items": [
+      {
+        "defaultCls": "",
+        "description": "Classes added to the dropzone while files are dragged over it (none by default). Pass utilities through `cls`, e.g. `cls=\"dragover: bg/o\"` with `--bg` / `--bg-o` set on the dropzone.",
+        "foundIn": [
+          "$cls",
+          "render"
+        ],
+        "key": "dragover",
+        "supportsCls": true,
+        "supportsStl": false
+      },
       {
         "defaultCls": "",
         "description": "Wrapper around the rendered template and the native input; no default class. The default `cls`/`stl` target.",

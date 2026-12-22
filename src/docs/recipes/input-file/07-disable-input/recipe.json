@@ -3,12 +3,12 @@
   "id": "07-disable-input",
   "component": "input-file",
   "title": "Disable input",
-  "description": "Add the disabled attribute to stop picking, dropping, and removing files. Browse and remove buttons are disabled for you; style the dropzone yourself.",
+  "description": "Add the disabled attribute to stop picking, dropping, and removing files. Browse and remove buttons are disabled for you; dim the dropzone yourself with the opacity utility.",
   "order": 7,
   "blocks": [
     {
       "type": "text",
-      "md": "Add the `disabled` attribute to stop picking, dropping, and removing files. Browse and remove buttons are disabled for you; style the dropzone yourself."
+      "md": "Add the `disabled` attribute to stop picking, dropping, and removing files. Browse and remove buttons are disabled for you; dim the dropzone yourself with the `opacity` utility."
     },
     {
       "type": "code",

@@ -46,3 +46,36 @@ Any token containing `=` is expanded by the `inline-vars` runtime plugin into it
 ```
 
 > **Note:** Pseudo-elements require a paired `content-before` or `content-after` class so the browser generates the pseudo-box. Include `z-not-ready` on `<html>` when using pseudo-elements or `=` shorthands to avoid layout shift before `zRuntime` injects styles.
+
+## The style attribute holds variables only
+
+In 0build markup, `style=""` sets CSS custom properties and nothing else. The property itself always comes from a class: `h` with `--h`, `[w]` with `--w`, `mt` with `--mt`, `bg/o` with `--bg` and `--bg-o`. Never write a CSS property such as `height: 10rem` or `border: 1px solid` inline.
+
+This is the point of 0build, not a style preference:
+
+- **Responsive:** a class has breakpoint variants (`sm:h` reads `--sm-h`, `md:[w]` reads `--md-w`). An inline property has none, so it can never change at a breakpoint.
+- **Dark mode and states:** `dark:bg`, `bg:hover`, and `::before` variants work the same way. Inline properties can't.
+- **Scale:** scaled classes multiply by `var(--spacing)`, so `--h: 40` follows the spacing scale and density settings. A hard-coded `10rem` ignores them.
+- **Overridable:** a variable can be changed by a parent, a theme, or a breakpoint without touching the element. An inline property wins over every class and can only be changed by editing the markup.
+
+```html
+<!-- Do: the class names the property, the variable carries the value -->
+<div class="h sm:h max-h" style="--h: 40; --sm-h: 56; --max-h: 96"></div>
+
+<!-- Do: raw lengths go through the bracketed class -->
+<div class="[w]" style="--w: 9rem"></div>
+
+<!-- Don't: a CSS property in style="" -->
+<div style="height: 10rem"></div>
+
+<!-- Don't: a <style> block for something a utility, cls part, or --z-* variable can do -->
+<style>
+  .my-panel {
+    height: 10rem;
+  }
+</style>
+```
+
+Don't add `<style>` blocks either. Reach for these first, in order: a utility class with its variable, a component part through `cls` (and `stl`, which also sets variables on a part), then the component's own `--z-*` variables. Headless components expose their states as `cls` parts, such as the `dragover` part of `z-input-file`.
+
+> **Warning:** Agents and code generators: treat any CSS property inside `style=""` as a bug. Rewrite it as the matching utility class plus its `--variable`.

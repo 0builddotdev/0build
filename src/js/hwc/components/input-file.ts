@@ -99,6 +99,8 @@ export class InputFile extends InputMixin(Hwc) {
   @state()
   protected $cls: Record<string, string> = {
     'host-inner': '',
+    /** Classes added to the dropzone while files are dragged over it (headless: none by default). */
+    dragover: '',
   };
 
   private readonly defaultI18n = {
@@ -469,6 +471,10 @@ export class InputFile extends InputMixin(Hwc) {
 
     zone?.toggleAttribute('data-dragover', on);
     this.hostInner?.toggleAttribute('data-dragover', on);
+
+    if (zone) {
+      this.toggleClasses(zone, this.$cls['dragover'], on);
+    }
   }
 
   private onDragEnter = (e: DragEvent): void => {

@@ -909,11 +909,7 @@
     },
     {
       "affects": [
-        "border-end-end-radius",
-        "border-end-start-radius",
-        "border-radius",
-        "border-start-end-radius",
-        "border-start-start-radius"
+        "border-radius"
       ],
       "default": "var(--z-global-radius)",
       "description": "Corner radius of day cells.",
@@ -1145,11 +1141,11 @@
         "background-color"
       ],
       "default": "var(--z-primary)",
-      "description": "Range band base color (z-calendar-range), mixed with transparency using `--z-cal-range-bg-o`.",
+      "description": "Range band base color, mixed with transparency using `--z-cal-range-bg-o`. Declared on the calendar root, so `stl` (part `host-inner`) can set it.",
       "file": "src/css/kit-components/date.css",
       "kind": "base",
       "name": "--z-cal-range-bg",
-      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end",
+      "scope": ".z-cal",
       "syntax": "<color>"
     },
     {
@@ -1157,11 +1153,23 @@
         "background-color"
       ],
       "default": "12%",
-      "description": "Range band opacity percentage (12% by default, 6% for the preview).",
+      "description": "Range band opacity percentage (default 12%).",
       "file": "src/css/kit-components/date.css",
       "kind": "base",
       "name": "--z-cal-range-bg-o",
-      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end",
+      "scope": ".z-cal",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "6%",
+      "description": "Range preview band opacity percentage (z-calendar-range) while the end is being picked.",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-range-preview-bg-o",
+      "scope": ".z-cal",
       "syntax": "<percentage>"
     },
     {
@@ -1171,12 +1179,12 @@
         "border-start-end-radius",
         "border-start-start-radius"
       ],
-      "default": "var(--z-cal-cell-radius)",
+      "default": "var(--z-global-radius)",
       "description": "Corner radius where the range band wraps at the start or end of a week row.",
       "file": "src/css/kit-components/date.css",
       "kind": "base",
       "name": "--z-cal-range-radius",
-      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end",
+      "scope": ".z-cal",
       "syntax": "<length>"
     },
     {

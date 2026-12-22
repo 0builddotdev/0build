@@ -1,101 +1,47 @@
-<style>
-  @layer base {
-    .file-drop {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 2rem 1rem;
-      text-align: center;
-      border: 2px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
-      border-radius: var(--z-global-radius);
-    }
-
-    .file-drop[data-dragover] {
-      border-color: var(--z-primary);
-      background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
-    }
-
-    .file-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
-    }
-
-    .file-list:empty {
-      display: none;
-    }
-
-    .file-item {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.5rem 0.75rem;
-      border-radius: var(--z-global-radius);
-      background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
-    }
-
-    .file-item img {
-      width: 2.5rem;
-      height: 2.5rem;
-      object-fit: cover;
-      border-radius: var(--z-global-radius);
-    }
-
-    .file-name {
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .file-remove {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: var(--z-muted-f);
-      cursor: pointer;
-    }
-
-    .file-remove:hover {
-      color: var(--z-bg-f);
-    }
-  }
-</style>
-
-<z-input-file id="file-validation" multiple accept=".pdf,image/*" max-size="2mb" max-files="3">
+<z-input-file
+  id="file-validation"
+  multiple
+  accept=".pdf,image/*"
+  max-size="2mb"
+  max-files="3"
+  cls="dragover: bg/o"
+>
   <template data-fn="template">
-    <div class="file-drop" data-dropzone>
+    <div
+      class="display-flex flex-col items-center gap p text-center border-w border-dashed border/o z-rounded"
+      style="
+        --gap: 2;
+        --p: 8;
+        --border-w: 2px;
+        --border: var(--z-border);
+        --border-o: var(--z-border-o);
+        --bg: var(--z-muted);
+        --bg-o: var(--z-muted-o);
+      "
+      data-dropzone
+    >
       <div>PDFs or images, up to 2 MB each, 3 files at most</div>
       <button type="button" class="z-button z-button-default z-button-small" data-browse>
         Browse files
       </button>
     </div>
-    <ul class="file-list" data-list></ul>
+    <ul data-list></ul>
   </template>
   <template data-fn="item">
-    <li class="file-item">
-      <img data-preview />
-      <span class="file-name" data-name></span>
+    <li
+      class="display-flex items-center gap px py mt z-rounded bg/o"
+      style="--gap: 3; --px: 3; --py: 2; --mt: 2; --bg: var(--z-muted); --bg-o: var(--z-muted-o)"
+    >
+      <img class="size object-cover z-rounded" style="--size: 10" data-preview />
+      <span class="flex-1 min-w truncate" style="--min-w: 0" data-name></span>
       <span class="z-text-small color" style="--color: var(--z-muted-f)" data-size></span>
-      <button type="button" class="file-remove" data-remove>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M18 6 6 18" />
-          <path d="m6 6 12 12" />
-        </svg>
+      <button
+        type="button"
+        class="display-inline-flex color cursor-pointer"
+        style="--color: var(--z-muted-f)"
+        data-remove
+      >
+        <z-icon icon="x" decorative></z-icon>
       </button>
     </li>
   </template>

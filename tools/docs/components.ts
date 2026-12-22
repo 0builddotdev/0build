@@ -277,7 +277,7 @@ export const components: ComponentSource[] = [
     id: 'calendar-range',
     ts: 'src/js/hwc/components/calendar-range.ts',
     css: ['src/css/kit-components/date.css'],
-    cssSelectors: ['.z-cal-in-range', '.z-cal-range-*'],
+    cssSelectors: ['.z-cal', '.z-cal-*'],
   },
   {
     id: 'input-date-range',

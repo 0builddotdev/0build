@@ -15,104 +15,43 @@ The `<z-input-file>` component is headless: it ships no styles and renders whate
 Inside the item template, `data-name`, `data-size`, and `data-type` are filled with the file's details, `data-preview` shows image files, and `data-remove` removes the file.
 
 ```html
-<style>
-  @layer base {
-    .file-drop {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 2rem 1rem;
-      text-align: center;
-      border: 2px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
-      border-radius: var(--z-global-radius);
-    }
-
-    .file-drop[data-dragover] {
-      border-color: var(--z-primary);
-      background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
-    }
-
-    .file-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
-    }
-
-    .file-list:empty {
-      display: none;
-    }
-
-    .file-item {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.5rem 0.75rem;
-      border-radius: var(--z-global-radius);
-      background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
-    }
-
-    .file-item img {
-      width: 2.5rem;
-      height: 2.5rem;
-      object-fit: cover;
-      border-radius: var(--z-global-radius);
-    }
-
-    .file-name {
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .file-remove {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: var(--z-muted-f);
-      cursor: pointer;
-    }
-
-    .file-remove:hover {
-      color: var(--z-bg-f);
-    }
-  }
-</style>
-
-<z-input-file multiple>
+<z-input-file multiple cls="dragover: bg/o">
   <template data-fn="template">
-    <div class="file-drop" data-dropzone>
+    <div
+      class="display-flex flex-col items-center gap p text-center border-w border-dashed border/o z-rounded"
+      style="
+        --gap: 2;
+        --p: 8;
+        --border-w: 2px;
+        --border: var(--z-border);
+        --border-o: var(--z-border-o);
+        --bg: var(--z-muted);
+        --bg-o: var(--z-muted-o);
+      "
+      data-dropzone
+    >
       <div>Drop files here</div>
       <button type="button" class="z-button z-button-default z-button-small" data-browse>
         Browse files
       </button>
     </div>
-    <ul class="file-list" data-list></ul>
+    <ul data-list></ul>
   </template>
   <template data-fn="item">
-    <li class="file-item">
-      <img data-preview />
-      <span class="file-name" data-name></span>
+    <li
+      class="display-flex items-center gap px py mt z-rounded bg/o"
+      style="--gap: 3; --px: 3; --py: 2; --mt: 2; --bg: var(--z-muted); --bg-o: var(--z-muted-o)"
+    >
+      <img class="size object-cover z-rounded" style="--size: 10" data-preview />
+      <span class="flex-1 min-w truncate" style="--min-w: 0" data-name></span>
       <span class="z-text-small color" style="--color: var(--z-muted-f)" data-size></span>
-      <button type="button" class="file-remove" data-remove>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M18 6 6 18" />
-          <path d="m6 6 12 12" />
-        </svg>
+      <button
+        type="button"
+        class="display-inline-flex color cursor-pointer"
+        style="--color: var(--z-muted-f)"
+        data-remove
+      >
+        <z-icon icon="x" decorative></z-icon>
       </button>
     </li>
   </template>
@@ -124,33 +63,21 @@ Inside the item template, `data-name`, `data-size`, and `data-type` are filled w
 Leave out `data-browse` and the dropzone becomes the button itself. Clicking it, or pressing Enter or Space while it has focus, opens the file picker. The component adds `role="button"` and `tabindex="0"` for you.
 
 ```html
-<style>
-  @layer base {
-    .file-drop {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 2rem 1rem;
-      text-align: center;
-      border: 2px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
-      border-radius: var(--z-global-radius);
-    }
-
-    .file-drop[data-dragover] {
-      border-color: var(--z-primary);
-      background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
-    }
-
-    .file-drop[role='button'] {
-      cursor: pointer;
-    }
-  }
-</style>
-
-<z-input-file>
+<z-input-file cls="dragover: bg/o">
   <template data-fn="template">
-    <div class="file-drop" data-dropzone>
+    <div
+      class="display-flex flex-col items-center gap p text-center border-w border-dashed border/o z-rounded cursor-pointer"
+      style="
+        --gap: 2;
+        --p: 8;
+        --border-w: 2px;
+        --border: var(--z-border);
+        --border-o: var(--z-border-o);
+        --bg: var(--z-muted);
+        --bg-o: var(--z-muted-o);
+      "
+      data-dropzone
+    >
       <div>Click or drop a file</div>
       <div class="z-text-small color" style="--color: var(--z-muted-f)">One file, any type</div>
     </div>
@@ -163,108 +90,44 @@ Leave out `data-browse` and the dropzone becomes the button itself. Clicking it,
 Put an `<img data-preview>` in the item template to show image files. Previews use object URLs, which are released when the file is removed. For files that aren't images, the preview element is hidden.
 
 ```html
-<style>
-  @layer base {
-    .file-drop {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 2rem 1rem;
-      text-align: center;
-      border: 2px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
-      border-radius: var(--z-global-radius);
-    }
-
-    .file-drop[data-dragover] {
-      border-color: var(--z-primary);
-      background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
-    }
-
-    .file-drop[role='button'] {
-      cursor: pointer;
-    }
-
-    .file-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
-      gap: 0.5rem;
-      margin-top: 0.75rem;
-    }
-
-    .file-grid:empty {
-      display: none;
-    }
-
-    .file-tile {
-      position: relative;
-      aspect-ratio: 1;
-      overflow: hidden;
-      border-radius: var(--z-global-radius);
-    }
-
-    .file-tile img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .file-tile button {
-      position: absolute;
-      top: 0.25rem;
-      right: 0.25rem;
-    }
-    .file-remove {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: var(--z-muted-f);
-      cursor: pointer;
-    }
-
-    .file-remove:hover {
-      color: var(--z-bg-f);
-    }
-
-    .file-tile .file-remove {
-      color: #fff;
-      filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.6));
-    }
-
-    .file-tile .file-remove:hover {
-      color: #fff;
-      opacity: 0.8;
-    }
-  }
-</style>
-
-<z-input-file multiple accept="image/*">
+<z-input-file multiple accept="image/*" cls="dragover: bg/o">
   <template data-fn="template">
-    <div class="file-drop" data-dropzone>
+    <div
+      class="display-flex flex-col items-center gap p text-center border-w border-dashed border/o z-rounded cursor-pointer"
+      style="
+        --gap: 2;
+        --p: 8;
+        --border-w: 2px;
+        --border: var(--z-border);
+        --border-o: var(--z-border-o);
+        --bg: var(--z-muted);
+        --bg-o: var(--z-muted-o);
+      "
+      data-dropzone
+    >
       <div>Click or drop images</div>
     </div>
-    <ul class="file-grid" data-list></ul>
+    <ul
+      class="display-grid grid-cols sm:grid-cols gap mt"
+      style="--grid-cols: 3; --sm-grid-cols: 5; --gap: 2; --mt: 3"
+      data-list
+    ></ul>
   </template>
   <template data-fn="item">
-    <li class="file-tile">
-      <img data-preview />
-      <button type="button" class="file-remove" data-remove>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M18 6 6 18" />
-          <path d="m6 6 12 12" />
-        </svg>
+    <li class="relative aspect-square overflow-hidden z-rounded">
+      <img class="[w] [h] object-cover" style="--w: 100%; --h: 100%" data-preview />
+      <button
+        type="button"
+        class="absolute top right display-inline-flex color filter cursor-pointer"
+        style="
+          --top: 1;
+          --right: 1;
+          --color: #fff;
+          --filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.6));
+        "
+        data-remove
+      >
+        <z-icon icon="x" decorative></z-icon>
       </button>
     </li>
   </template>
@@ -276,104 +139,50 @@ Put an `<img data-preview>` in the item template to show image files. Previews u
 Use `accept`, `max-size`, and `max-files` to limit what can be added. They are checked on drop as well as in the picker. Each refused file fires `z-input-file:reject` with the file and a reason: `accept`, `max-size`, `max-files`, or `duplicate`.
 
 ```html
-<style>
-  @layer base {
-    .file-drop {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 2rem 1rem;
-      text-align: center;
-      border: 2px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
-      border-radius: var(--z-global-radius);
-    }
-
-    .file-drop[data-dragover] {
-      border-color: var(--z-primary);
-      background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
-    }
-
-    .file-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
-    }
-
-    .file-list:empty {
-      display: none;
-    }
-
-    .file-item {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.5rem 0.75rem;
-      border-radius: var(--z-global-radius);
-      background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
-    }
-
-    .file-item img {
-      width: 2.5rem;
-      height: 2.5rem;
-      object-fit: cover;
-      border-radius: var(--z-global-radius);
-    }
-
-    .file-name {
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .file-remove {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: var(--z-muted-f);
-      cursor: pointer;
-    }
-
-    .file-remove:hover {
-      color: var(--z-bg-f);
-    }
-  }
-</style>
-
-<z-input-file id="file-validation" multiple accept=".pdf,image/*" max-size="2mb" max-files="3">
+<z-input-file
+  id="file-validation"
+  multiple
+  accept=".pdf,image/*"
+  max-size="2mb"
+  max-files="3"
+  cls="dragover: bg/o"
+>
   <template data-fn="template">
-    <div class="file-drop" data-dropzone>
+    <div
+      class="display-flex flex-col items-center gap p text-center border-w border-dashed border/o z-rounded"
+      style="
+        --gap: 2;
+        --p: 8;
+        --border-w: 2px;
+        --border: var(--z-border);
+        --border-o: var(--z-border-o);
+        --bg: var(--z-muted);
+        --bg-o: var(--z-muted-o);
+      "
+      data-dropzone
+    >
       <div>PDFs or images, up to 2 MB each, 3 files at most</div>
       <button type="button" class="z-button z-button-default z-button-small" data-browse>
         Browse files
       </button>
     </div>
-    <ul class="file-list" data-list></ul>
+    <ul data-list></ul>
   </template>
   <template data-fn="item">
-    <li class="file-item">
-      <img data-preview />
-      <span class="file-name" data-name></span>
+    <li
+      class="display-flex items-center gap px py mt z-rounded bg/o"
+      style="--gap: 3; --px: 3; --py: 2; --mt: 2; --bg: var(--z-muted); --bg-o: var(--z-muted-o)"
+    >
+      <img class="size object-cover z-rounded" style="--size: 10" data-preview />
+      <span class="flex-1 min-w truncate" style="--min-w: 0" data-name></span>
       <span class="z-text-small color" style="--color: var(--z-muted-f)" data-size></span>
-      <button type="button" class="file-remove" data-remove>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M18 6 6 18" />
-          <path d="m6 6 12 12" />
-        </svg>
+      <button
+        type="button"
+        class="display-inline-flex color cursor-pointer"
+        style="--color: var(--z-muted-f)"
+        data-remove
+      >
+        <z-icon icon="x" decorative></z-icon>
       </button>
     </li>
   </template>
@@ -430,60 +239,52 @@ To work with the files in JavaScript, listen for `z-input-file:input`. Its `even
 
 ### Styling states
 
-Since the component ships no CSS, it exposes its state as attributes you can style:
-
-- `data-dragover` is set on the dropzone (and the wrapper) while files are dragged over it.
-- `data-has-files` and `data-count` are set on the wrapper.
-- `data-file-type` is set on each item with the file's MIME type.
+The component ships no CSS, so its drag state is a `cls` part. Classes in the `dragover` part are added to the dropzone while files are dragged over it. Pair them with variables on the dropzone, as with any utility: here `bg/o` reads `--bg` and `--bg-o`.
 
 ```html
-<style>
-  .file-drop[data-dragover] {
-    border-color: var(--z-primary);
-  }
-
-  [data-host-inner]:not([data-has-files]) .file-list {
-    display: none;
-  }
-
-  .file-item[data-file-type='application/pdf'] {
-    color: var(--z-danger);
-  }
-</style>
+<z-input-file cls="dragover: bg/o">
+  <template data-fn="template">
+    <div
+      class="p border-w border-dashed border/o z-rounded"
+      style="
+        --p: 8;
+        --border-w: 2px;
+        --border: var(--z-border);
+        --border-o: var(--z-border-o);
+        --bg: var(--z-muted);
+        --bg-o: var(--z-muted-o);
+      "
+      data-dropzone
+    >
+      Drop files here
+    </div>
+  </template>
+</z-input-file>
 ```
+
+For custom CSS outside utilities, the component also sets attributes: `data-dragover` on the dropzone and the wrapper while dragging, `data-has-files` and `data-count` on the wrapper, and `data-file-type` on each item.
 
 ### Disable input
 
-Add the `disabled` attribute to stop picking, dropping, and removing files. Browse and remove buttons are disabled for you; style the dropzone yourself.
+Add the `disabled` attribute to stop picking, dropping, and removing files. Browse and remove buttons are disabled for you; dim the dropzone yourself with the `opacity` utility.
 
 ```html
-<style>
-  @layer base {
-    .file-drop {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 2rem 1rem;
-      text-align: center;
-      border: 2px dashed color-mix(in srgb, var(--z-border) var(--z-border-o), transparent);
-      border-radius: var(--z-global-radius);
-    }
-
-    .file-drop[data-dragover] {
-      border-color: var(--z-primary);
-      background-color: color-mix(in srgb, var(--z-muted) var(--z-muted-o), transparent);
-    }
-
-    [data-disabled='true'] .file-drop {
-      opacity: 0.5;
-    }
-  }
-</style>
-
 <z-input-file disabled>
   <template data-fn="template">
-    <div class="file-drop" data-dropzone>
+    <div
+      class="display-flex flex-col items-center gap p text-center border-w border-dashed border/o z-rounded opacity"
+      style="
+        --gap: 2;
+        --p: 8;
+        --border-w: 2px;
+        --border: var(--z-border);
+        --border-o: var(--z-border-o);
+        --bg: var(--z-muted);
+        --bg-o: var(--z-muted-o);
+        --opacity: 0.5;
+      "
+      data-dropzone
+    >
       <div>Uploads are closed</div>
       <button type="button" class="z-button z-button-default z-button-small" data-browse>
         Browse files
@@ -535,6 +336,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 | Key | Default class | cls | stl | Description |
 | --- | --- | --- | --- | --- |
+| `dragover` | — | ✓ | — | Classes added to the dropzone while files are dragged over it (none by default). Pass utilities through `cls`, e.g. `cls="dragover: bg/o"` with `--bg` / `--bg-o` set on the dropzone. |
 | `host-inner` | — | ✓ | ✓ | Wrapper around the rendered template and the native input; no default class. The default `cls`/`stl` target. |
 | `native` | — | ✓ | — | The visually hidden `<input type="file">` that carries the files in form submissions. |
 
@@ -654,7 +456,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Notes
 
-- The component ships no styles. It sets attributes for you to style: `data-dragover` on the dropzone and root while files are dragged over, `data-has-files` and `data-count` on the root, and `data-file-type` on each item root.
+- The component ships no styles. Style its drag state with the `dragover` part (`cls="dragover: …"`). For custom CSS it also sets `data-dragover` on the dropzone and root while files are dragged over, `data-has-files` and `data-count` on the root, and `data-file-type` on each item root.
 - Files are written to the native input with `DataTransfer`, so a plain form post sends them with no JavaScript upload code. `required` works the same way.
 - Without an `item` template or `data-list`, nothing is rendered for the list; listen to `z-input-file:input` and render it yourself.
 - Duplicate files (same name, size, and modified time) are refused with reason `duplicate`.

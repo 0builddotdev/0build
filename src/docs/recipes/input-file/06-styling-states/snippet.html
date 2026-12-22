@@ -1,13 +1,18 @@
-<style>
-  .file-drop[data-dragover] {
-    border-color: var(--z-primary);
-  }
-
-  [data-host-inner]:not([data-has-files]) .file-list {
-    display: none;
-  }
-
-  .file-item[data-file-type='application/pdf'] {
-    color: var(--z-danger);
-  }
-</style>
+<z-input-file cls="dragover: bg/o">
+  <template data-fn="template">
+    <div
+      class="p border-w border-dashed border/o z-rounded"
+      style="
+        --p: 8;
+        --border-w: 2px;
+        --border: var(--z-border);
+        --border-o: var(--z-border-o);
+        --bg: var(--z-muted);
+        --bg-o: var(--z-muted-o);
+      "
+      data-dropzone
+    >
+      Drop files here
+    </div>
+  </template>
+</z-input-file>

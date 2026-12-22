@@ -904,11 +904,7 @@
     },
     {
       "affects": [
-        "border-end-end-radius",
-        "border-end-start-radius",
-        "border-radius",
-        "border-start-end-radius",
-        "border-start-start-radius"
+        "border-radius"
       ],
       "default": "var(--z-global-radius)",
       "description": "",
@@ -1144,7 +1140,7 @@
       "file": "src/css/kit-components/date.css",
       "kind": "base",
       "name": "--z-cal-range-bg",
-      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end",
+      "scope": ".z-cal",
       "syntax": ""
     },
     {
@@ -1156,7 +1152,19 @@
       "file": "src/css/kit-components/date.css",
       "kind": "base",
       "name": "--z-cal-range-bg-o",
-      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end",
+      "scope": ".z-cal",
+      "syntax": ""
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "6%",
+      "description": "",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-range-preview-bg-o",
+      "scope": ".z-cal",
       "syntax": ""
     },
     {
@@ -1166,12 +1174,12 @@
         "border-start-end-radius",
         "border-start-start-radius"
       ],
-      "default": "var(--z-cal-cell-radius)",
+      "default": "var(--z-global-radius)",
       "description": "",
       "file": "src/css/kit-components/date.css",
       "kind": "base",
       "name": "--z-cal-range-radius",
-      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end",
+      "scope": ".z-cal",
       "syntax": ""
     },
     {

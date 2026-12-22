@@ -1564,6 +1564,10 @@
   }
   .z-cal {
     --z-cal-cell-size: 2.5rem;
+    --z-cal-range-bg: var(--z-primary);
+    --z-cal-range-bg-o: 12%;
+    --z-cal-range-preview-bg-o: 6%;
+    --z-cal-range-radius: var(--z-global-radius);
     max-width: calc(var(--z-cal-cell-size) * 7);
   }
   .z-cal-header {
@@ -1726,9 +1730,6 @@
   .z-cal table tbody tr td.z-cal-in-range,
   .z-cal table tbody tr td.z-cal-range-start,
   .z-cal table tbody tr td.z-cal-range-end {
-    --z-cal-range-bg: var(--z-primary);
-    --z-cal-range-bg-o: 12%;
-    --z-cal-range-radius: var(--z-cal-cell-radius);
     --z-cal-range-bg-computed: color-mix(
       in srgb,
       var(--z-cal-range-bg) var(--z-cal-range-bg-o),
@@ -1775,7 +1776,11 @@
     position: relative;
   }
   .z-cal table tbody tr td.z-cal-range-preview {
-    --z-cal-range-bg-o: 6%;
+    --z-cal-range-bg-computed: color-mix(
+      in srgb,
+      var(--z-cal-range-bg) var(--z-cal-range-preview-bg-o),
+      transparent
+    );
   }
   .z-cal table tbody tr td.z-cal-range-preview.z-cal-range-end:not(.z-active)::before {
     inset-inline-end: 0;

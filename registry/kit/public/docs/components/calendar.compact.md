@@ -288,7 +288,7 @@ Default `cls` target: `host-inner`. Default `stl` target: `host-inner`.
 
 ## Reference inventories
 
-- [CSS Variables (43)](https://0build.dev/docs/components/calendar/css-vars.md)
+- [CSS Variables (44)](https://0build.dev/docs/components/calendar/css-vars.md)
 - [CSS Classes (16)](https://0build.dev/docs/components/calendar/css-classes.md)
 - [Accessibility (15 ARIA parts)](https://0build.dev/docs/components/calendar/accessibility.md)
 

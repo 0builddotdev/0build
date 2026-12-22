@@ -1,0 +1,15 @@
+<!-- Do: the class names the property, the variable carries the value -->
+<div class="h sm:h max-h" style="--h: 40; --sm-h: 56; --max-h: 96"></div>
+
+<!-- Do: raw lengths go through the bracketed class -->
+<div class="[w]" style="--w: 9rem"></div>
+
+<!-- Don't: a CSS property in style="" -->
+<div style="height: 10rem"></div>
+
+<!-- Don't: a <style> block for something a utility, cls part, or --z-* variable can do -->
+<style>
+  .my-panel {
+    height: 10rem;
+  }
+</style>
