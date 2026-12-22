@@ -113,7 +113,11 @@
       ".z-cal-jumper-year": "Year group layout.",
       ".z-cal-marked": "State class on marked day cells; renders the indicator dot.",
       ".z-cal-oom": "State class on outside-month day cells (muted).",
-      ".z-cal-title": "Month and year title styling."
+      ".z-cal-title": "Month and year title styling.",
+      ".z-cal-in-range": "Range state (z-calendar-range): day cells between the range start and end; draws the range band.",
+      ".z-cal-range-start": "Range state (z-calendar-range): the first day cell of the range or preview.",
+      ".z-cal-range-end": "Range state (z-calendar-range): the last day cell of the range or preview.",
+      ".z-cal-range-preview": "Range state (z-calendar-range): cells of the hover/focus preview while the end is being picked."
     },
     "cssVars": {
       "--z-cal-cell-active-bg": "Background color of the selected day button.",
@@ -153,7 +157,12 @@
       "--z-cal-table-body-row-gap": "Gap between week rows.",
       "--z-cal-table-cell-gap": "Gap between cells within a row.",
       "--z-cal-table-row-gap": "Gap between the table's header and body sections.",
-      "--z-cal-title-font-weight": "Font weight of the month and year title."
+      "--z-cal-title-font-weight": "Font weight of the month and year title.",
+      "--z-cal-range-bg": "Range band base color (z-calendar-range), mixed with transparency using `--z-cal-range-bg-o`.",
+      "--z-cal-range-bg-o": "Range band opacity percentage (12% by default, 6% for the preview).",
+      "--z-cal-range-radius": "Corner radius where the range band wraps at the start or end of a week row.",
+      "--z-cal-cell-preview-end-border-color": "Dashed outline color of the previewed end day, mixed with transparency using `--z-cal-cell-preview-end-border-color-o`.",
+      "--z-cal-cell-preview-end-border-color-o": "Opacity percentage of the previewed end day outline."
     }
   },
   "roleOverrides": {
@@ -205,7 +214,12 @@
       "--z-cal-table-body-row-gap": "<length>",
       "--z-cal-table-cell-gap": "<length>",
       "--z-cal-table-row-gap": "<length>",
-      "--z-cal-title-font-weight": "<number>"
+      "--z-cal-title-font-weight": "<number>",
+      "--z-cal-range-bg": "<color>",
+      "--z-cal-range-bg-o": "<percentage>",
+      "--z-cal-range-radius": "<length>",
+      "--z-cal-cell-preview-end-border-color": "<color>",
+      "--z-cal-cell-preview-end-border-color-o": "<percentage>"
     }
   },
   "keyboard": [

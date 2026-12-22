@@ -1,13 +1,13 @@
 import { type PropertyValues, html, nothing } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
-import { classMap } from 'lit/directives/class-map.js';
+import { type ClassInfo, classMap } from 'lit/directives/class-map.js';
 import { repeat } from 'lit/directives/repeat.js';
 import { validateDate } from '../../shared/helpers/date';
 import { BaseCalendarMixin } from '../mixins/base-calendar';
 import { InputMixin } from '$js/hwc/mixins/input';
 import { Hwc } from '$js/hwc/hwc';
 
-interface Day {
+export interface Day {
   date: number;
   month: 'prev' | 'current' | 'next';
   isToday: boolean;
@@ -25,7 +25,7 @@ export class Calendar extends BaseCalendarMixin(InputMixin(Hwc)) {
   protected 'input-event' = 'z-calendar:change';
 
   @state()
-  private $active: string | undefined;
+  protected $active: string | undefined;
 
   @state()
   protected $cls: Record<string, string> = {
@@ -240,7 +240,7 @@ export class Calendar extends BaseCalendarMixin(InputMixin(Hwc)) {
     };
   }
 
-  private select(day: Day): void {
+  protected select(day: Day): void {
     this.$active = day.ISOString;
 
     if (day.month !== 'current') {
@@ -317,7 +317,7 @@ export class Calendar extends BaseCalendarMixin(InputMixin(Hwc)) {
     return weekdays;
   }
 
-  private get calendar(): Day[][] {
+  protected get calendar(): Day[][] {
     const [year, month] = this['view-date'].split('-').map(Number);
     const todayISO = this.getTodayUTC().toISOString().slice(0, 10);
 
@@ -583,8 +583,38 @@ export class Calendar extends BaseCalendarMixin(InputMixin(Hwc)) {
     `;
   }
 
+  /** Whether the day renders as selected (selected classes, `aria-selected`, `aria-pressed`). */
+  protected isSelected(day: Day): boolean {
+    return this.$active === day.ISOString;
+  }
+
+  /** Whether the day's button is the grid's single tab stop. */
+  protected isTabStop(day: Day): boolean {
+    return this.isSelected(day) || (!this.$active && day.isToday);
+  }
+
+  /** Class maps for a day's cell and button; subclasses extend these. */
+  protected dayClasses(day: Day, isSelected: boolean): { cell: ClassInfo; button: ClassInfo } {
+    return {
+      cell: {
+        [this.$cls['day']]: true,
+        [this.$cls['day-outside-month']]: day.month !== 'current',
+        [this.$cls['day-selected']]: isSelected,
+        [this.$cls['day-today']]: day.isToday,
+        [this.$cls['day-marked']]: day.isMarked,
+      },
+      button: {
+        [this.$cls['day-button']]: true,
+        [this.$cls['button-selected']]: isSelected,
+        [this.$cls['button-today']]: day.isToday,
+        [this.$cls['button-marked']]: day.isMarked,
+        [this.$cls['button-outside-month']]: day.month !== 'current',
+      },
+    };
+  }
+
   private renderDay(day: Day) {
-    const isSelected = this.$active === day.ISOString;
+    const isSelected = this.isSelected(day);
     const fullDate = new Date(day.ISOString);
     const locale = this.lang || undefined;
 
@@ -596,21 +626,7 @@ export class Calendar extends BaseCalendarMixin(InputMixin(Hwc)) {
       timeZone: 'UTC',
     });
 
-    const dayCellClasses = {
-      [this.$cls['day']]: true,
-      [this.$cls['day-outside-month']]: day.month !== 'current',
-      [this.$cls['day-selected']]: isSelected,
-      [this.$cls['day-today']]: day.isToday,
-      [this.$cls['day-marked']]: day.isMarked,
-    };
-
-    const dayButtonClasses = {
-      [this.$cls['day-button']]: true,
-      [this.$cls['button-selected']]: isSelected,
-      [this.$cls['button-today']]: day.isToday,
-      [this.$cls['button-marked']]: day.isMarked,
-      [this.$cls['button-outside-month']]: day.month !== 'current',
-    };
+    const { cell: dayCellClasses, button: dayButtonClasses } = this.dayClasses(day, isSelected);
 
     return html`
       <td
@@ -631,7 +647,7 @@ export class Calendar extends BaseCalendarMixin(InputMixin(Hwc)) {
           aria-pressed=${isSelected ? 'true' : 'false'}
           aria-disabled=${day.isDisabled ? 'true' : 'false'}
           .disabled=${day.isDisabled}
-          tabindex=${isSelected || (!this.$active && day.isToday) ? '0' : '-1'}
+          tabindex=${this.isTabStop(day) ? '0' : '-1'}
         >
           ${day.date}
         </button>

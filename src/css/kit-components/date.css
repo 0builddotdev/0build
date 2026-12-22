@@ -240,6 +240,100 @@
     color: var(--z-cal-cell-active-color-computed);
   }
 
+  /* Range (z-calendar-range): one continuous band drawn on the cells, behind the buttons.
+     It bridges the gap between cells, starts/ends at the centre of the endpoint days, and is
+     rounded where it wraps at the start or end of a week row. */
+  .z-cal table tbody tr td.z-cal-in-range,
+  .z-cal table tbody tr td.z-cal-range-start,
+  .z-cal table tbody tr td.z-cal-range-end {
+    /* Base Variables */
+    --z-cal-range-bg: var(--z-primary);
+    --z-cal-range-bg-o: 12%;
+    --z-cal-range-radius: var(--z-cal-cell-radius);
+
+    /* Computed value */
+    --z-cal-range-bg-computed: color-mix(
+      in srgb,
+      var(--z-cal-range-bg) var(--z-cal-range-bg-o),
+      transparent
+    );
+  }
+
+  .z-cal table tbody tr td.z-cal-in-range::before,
+  .z-cal table tbody tr td.z-cal-range-start::before,
+  .z-cal table tbody tr td.z-cal-range-end::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc(var(--z-cal-table-cell-gap) / -2);
+    background-color: var(--z-cal-range-bg-computed);
+    pointer-events: none;
+  }
+
+  .z-cal table tbody tr td.z-cal-range-start::before {
+    inset-inline-start: 50%;
+  }
+
+  .z-cal table tbody tr td.z-cal-range-end::before {
+    inset-inline-end: 50%;
+  }
+
+  .z-cal table tbody tr td:first-child::before {
+    inset-inline-start: 0;
+    border-start-start-radius: var(--z-cal-range-radius);
+    border-end-start-radius: var(--z-cal-range-radius);
+  }
+
+  .z-cal table tbody tr td:last-child::before {
+    inset-inline-end: 0;
+    border-start-end-radius: var(--z-cal-range-radius);
+    border-end-end-radius: var(--z-cal-range-radius);
+  }
+
+  /* An endpoint in the first/last column keeps its half-band: */
+  .z-cal table tbody tr td.z-cal-range-start:first-child::before {
+    inset-inline-start: 50%;
+    border-radius: 0;
+  }
+
+  .z-cal table tbody tr td.z-cal-range-end:last-child::before {
+    inset-inline-end: 50%;
+    border-radius: 0;
+  }
+
+  /* Buttons sit above the band; days inside the range show the band, not their own fill. */
+  .z-cal table tbody tr td.z-cal-in-range button,
+  .z-cal table tbody tr td.z-cal-range-start button,
+  .z-cal table tbody tr td.z-cal-range-end button {
+    position: relative;
+  }
+
+  /* Range preview while picking the end: same band, lighter */
+  .z-cal table tbody tr td.z-cal-range-preview {
+    --z-cal-range-bg-o: 6%;
+  }
+
+  .z-cal
+    table
+    tbody
+    tr
+    td.z-cal-range-preview:is(.z-cal-range-start, .z-cal-range-end):not(.z-active)
+    button {
+    /* Base Variables */
+    --z-cal-cell-preview-end-border-color: var(--z-primary);
+    --z-cal-cell-preview-end-border-color-o: 60%;
+
+    /* Computed value */
+    --z-cal-cell-preview-end-border-color-computed: color-mix(
+      in srgb,
+      var(--z-cal-cell-preview-end-border-color) var(--z-cal-cell-preview-end-border-color-o),
+      transparent
+    );
+
+    outline: 1px dashed var(--z-cal-cell-preview-end-border-color-computed);
+    outline-offset: -1px;
+  }
+
   /* Disabled Cell */
   .z-cal table tbody tr td.z-disabled button {
     opacity: 0.5;

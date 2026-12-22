@@ -643,6 +643,12 @@
     },
     {
       "appliesTo": ".z-cal",
+      "class": ".z-cal-in-range",
+      "description": "Range state (z-calendar-range): day cells between the range start and end; draws the range band.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-cal",
       "class": ".z-cal-jumper",
       "description": "Jumper layout container.",
       "role": "element"
@@ -670,6 +676,24 @@
       "class": ".z-cal-oom",
       "description": "State class on outside-month day cells (muted).",
       "role": "state"
+    },
+    {
+      "appliesTo": ".z-cal",
+      "class": ".z-cal-range-end",
+      "description": "Range state (z-calendar-range): the last day cell of the range or preview.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-cal",
+      "class": ".z-cal-range-preview",
+      "description": "Range state (z-calendar-range): cells of the hover/focus preview while the end is being picked.",
+      "role": "modifier"
+    },
+    {
+      "appliesTo": ".z-cal",
+      "class": ".z-cal-range-start",
+      "description": "Range state (z-calendar-range): the first day cell of the range or preview.",
+      "role": "modifier"
     },
     {
       "appliesTo": ".z-cal",
@@ -861,7 +885,35 @@
     },
     {
       "affects": [
-        "border-radius"
+        "outline"
+      ],
+      "default": "var(--z-primary)",
+      "description": "Dashed outline color of the previewed end day, mixed with transparency using `--z-cal-cell-preview-end-border-color-o`.",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-preview-end-border-color",
+      "scope": ".z-cal table tbody tr td.z-cal-range-preview:is(.z-cal-range-start, .z-cal-range-end):not(.z-active) button",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "outline"
+      ],
+      "default": "60%",
+      "description": "Opacity percentage of the previewed end day outline.",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-cell-preview-end-border-color-o",
+      "scope": ".z-cal table tbody tr td.z-cal-range-preview:is(.z-cal-range-start, .z-cal-range-end):not(.z-active) button",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "border-end-end-radius",
+        "border-end-start-radius",
+        "border-radius",
+        "border-start-end-radius",
+        "border-start-start-radius"
       ],
       "default": "var(--z-global-radius)",
       "description": "Corner radius of day cells.",
@@ -1090,6 +1142,45 @@
     },
     {
       "affects": [
+        "background-color"
+      ],
+      "default": "var(--z-primary)",
+      "description": "Range band base color (z-calendar-range), mixed with transparency using `--z-cal-range-bg-o`.",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-range-bg",
+      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end",
+      "syntax": "<color>"
+    },
+    {
+      "affects": [
+        "background-color"
+      ],
+      "default": "12%",
+      "description": "Range band opacity percentage (12% by default, 6% for the preview).",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-range-bg-o",
+      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end",
+      "syntax": "<percentage>"
+    },
+    {
+      "affects": [
+        "border-end-end-radius",
+        "border-end-start-radius",
+        "border-start-end-radius",
+        "border-start-start-radius"
+      ],
+      "default": "var(--z-cal-cell-radius)",
+      "description": "Corner radius where the range band wraps at the start or end of a week row.",
+      "file": "src/css/kit-components/date.css",
+      "kind": "base",
+      "name": "--z-cal-range-radius",
+      "scope": ".z-cal table tbody tr td.z-cal-in-range, .z-cal table tbody tr td.z-cal-range-start, .z-cal table tbody tr td.z-cal-range-end",
+      "syntax": "<length>"
+    },
+    {
+      "affects": [
         "gap"
       ],
       "default": "0.5rem",
@@ -1102,7 +1193,8 @@
     },
     {
       "affects": [
-        "gap"
+        "gap",
+        "inset-inline"
       ],
       "default": "0.125rem",
       "description": "Gap between cells within a row.",
