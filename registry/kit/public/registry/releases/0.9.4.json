@@ -2,6 +2,55 @@
   "blocks": [
     {
       "level": 2,
+      "text": "Breaking: Tailwind CSS color names",
+      "type": "heading"
+    },
+    {
+      "md": "This only affects projects that use Tailwind CSS with `kit-standalone.css`. The `@theme` block in the [Tailwind CSS guide](https://0build.dev/docs/guides/tailwind.md) now names each color after its 0build token without the `--z-` prefix. The `--z-*` tokens themselves are unchanged, so an existing `@theme` block keeps working until you replace it. To migrate, copy the new `@theme` block and rename the classes in your markup in the same change, including variants and opacity modifiers (`hover:bg-popover/50` → `hover:bg-drop/50`):",
+      "type": "text"
+    },
+    {
+      "columns": [
+        "Old color",
+        "New color",
+        "Example"
+      ],
+      "rows": [
+        [
+          "`background`",
+          "`bg`",
+          "`bg-background` → `bg-bg`"
+        ],
+        [
+          "`foreground`",
+          "`bg-f`",
+          "`text-foreground` → `text-bg-f`"
+        ],
+        [
+          "`popover`",
+          "`drop`",
+          "`bg-popover` → `bg-drop`"
+        ],
+        [
+          "`popover-foreground`",
+          "`drop-f`",
+          "`text-popover-foreground` → `text-drop-f`"
+        ],
+        [
+          "`ring`",
+          "`focus`",
+          "`ring-ring` → `ring-focus`"
+        ],
+        [
+          "`*-foreground` (`card`, `primary`, `secondary`, `muted`, `accent`, `danger`, `info`, `success`, `warning`)",
+          "`*-f`",
+          "`text-muted-foreground` → `text-muted-f`"
+        ]
+      ],
+      "type": "table"
+    },
+    {
+      "level": 2,
       "text": "Number input",
       "type": "heading"
     },
@@ -89,6 +138,7 @@
   "breaking": false,
   "date": "2026-12-22",
   "highlights": [
+    "Breaking (Tailwind CSS only): the `@theme` colors are renamed to match the 0build tokens, e.g. `bg-background` → `bg-bg`, `text-muted-foreground` → `text-muted-f`. See the migration table below.",
     "New `<z-input-number>`: stepper with min/max/step, hold-to-repeat, and spinbutton keys (inputs pack).",
     "New `<z-input-file>`: headless file input with drag-and-drop, validation, previews, and plain form posts (inputs pack).",
     "New `<z-calendar-range>` and `<z-input-date-range>` for picking a start and end date (date pack).",
@@ -96,7 +146,7 @@
     "Built-in skeletons for the new inputs and calendar, so pages don't shift while JS loads.",
     "Recipes use only classes that exist, utilities with `--variables` (no CSS properties in `style`), and `<z-icon>` instead of hand-written SVG."
   ],
-  "summary": "New `<z-input-number>`, headless `<z-input-file>`, date range picking with `<z-calendar-range>` and `<z-input-date-range>`, and `<z-scroll>`, a custom scrollbar that looks the same on every OS and browser. All come with skeletons and component pages. Recipes now use only real classes, utilities with `--variables`, and `<z-icon>`.",
+  "summary": "New `<z-input-number>`, headless `<z-input-file>`, date range picking with `<z-calendar-range>` and `<z-input-date-range>`, and `<z-scroll>`, a custom scrollbar that looks the same on every OS and browser. All come with skeletons and component pages. Recipes now use only real classes, utilities with `--variables`, and `<z-icon>`. Breaking for Tailwind CSS users: the guide's `@theme` color names changed.",
   "title": "Number & File Inputs, Date Ranges, Custom Scrollbar",
   "version": "0.9.4"
 }
