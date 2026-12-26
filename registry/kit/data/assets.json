@@ -1,6 +1,6 @@
 {
   "$schema": "https://0build.dev/schema/assets.v1.json",
-  "cdnBase": "https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.9.4/dist",
+  "cdnBase": "https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.9.5/dist",
   "css": [
     {
       "comment": "REQUIRED: Base stylesheet",
@@ -214,5 +214,5 @@
     ]
   },
   "schemaVersion": 1,
-  "version": "0.9.4"
+  "version": "0.9.5"
 }

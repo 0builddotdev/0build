@@ -1,12 +1,15 @@
 # Release Notes
 
-> Token-efficient changelog index for 0build (latest: `v0.9.4`).
+> Token-efficient changelog index for 0build (latest: `v0.9.5`).
 
-- [Full changelog (5)](https://0build.dev/docs/releases.md)
+- [Full changelog (6)](https://0build.dev/docs/releases.md)
 - [Releases JSON](https://0build.dev/registry/releases.json)
 
 ## Versions
 
+- [v0.9.5 — Mobile Number Input Fix](https://0build.dev/docs/releases/0.9.5.md) (2026-12-26): Fixes `<z-input-number>` double-counting on rapid mobile taps and hardens touch press-and-hold behavior on iOS and Android.
+  - Fixed `<z-input-number>` counting twice on mobile taps when synthetic `click` arrives after `pointerup`.
+  - Hardened touch press-and-hold: ignores non-primary multi-touch contacts, prevents iOS callout/selection and active-hold context menus, and stops repeating on window blur.
 - [v0.9.4 — Number & File Inputs, Date Ranges, Custom Scrollbar](https://0build.dev/docs/releases/0.9.4.md) (2026-12-22): New `<z-input-number>`, headless `<z-input-file>`, date range picking with `<z-calendar-range>` and `<z-input-date-range>`, and `<z-scroll>`, a custom scrollbar that looks the same on every OS and browser. All come with skeletons and component pages. Recipes now use only real classes, utilities with `--variables`, and `<z-icon>`. Breaking for Tailwind CSS users: the guide's `@theme` color names changed.
   - Breaking (Tailwind CSS only): the `@theme` colors are renamed to match the 0build tokens, e.g. `bg-background` → `bg-bg`, `text-muted-foreground` → `text-muted-f`. See the migration table below.
   - New `<z-input-number>`: stepper with min/max/step, hold-to-repeat, and spinbutton keys (inputs pack).

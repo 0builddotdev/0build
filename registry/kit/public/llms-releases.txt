@@ -1,6 +1,27 @@
 # Release Notes
 
-> Release notes and migration examples for 0build (latest: `v0.9.4`).
+> Release notes and migration examples for 0build (latest: `v0.9.5`).
+
+## v0.9.5 — Mobile Number Input Fix
+
+> Fixes `<z-input-number>` double-counting on rapid mobile taps and hardens touch press-and-hold behavior on iOS and Android.
+
+- **Version:** `v0.9.5`
+- **Date:** 2026-12-26
+
+## Highlights
+
+- Fixed `<z-input-number>` counting twice on mobile taps when synthetic `click` arrives after `pointerup`.
+- Hardened touch press-and-hold: ignores non-primary multi-touch contacts, prevents iOS callout/selection and active-hold context menus, and stops repeating on window blur.
+
+## Number input
+
+- Fixed a mobile race where tapping `+` or `−` rapidly counted twice. Pointer-triggered clicks (`detail !== 0` or a non-empty `pointerType`) are now ignored directly after `pointerdown`, and the fallback guard for synthetic `detail === 0` clicks uses a tracked, cancellable 500ms timer instead of an uncancelled `setTimeout(..., 0)`.
+- Ignored non-primary pointer contacts (`!e.isPrimary`) so multi-touch does not double-step or interrupt an active hold.
+- Stopped scheduling hold-repeat timers when already at `min`/`max`, and stopped active holds if the window loses focus (`blur`).
+- Prevented `contextmenu` while a button hold is active (without blocking normal desktop right-click) and added `-webkit-user-select: none` and `-webkit-touch-callout: none` to `.z-input-number-button` to stop iOS long-press callouts.
+
+---
 
 ## v0.9.4 — Number & File Inputs, Date Ranges, Custom Scrollbar
 

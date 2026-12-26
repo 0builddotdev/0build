@@ -10,6 +10,8 @@ const HOLD_DELAY = 400;
 
 const HOLD_INTERVAL = 60;
 
+const CLICK_GUARD_MS = 500;
+
 @customElement('z-input-number')
 export class InputNumber extends InputMixin(Hwc) {
   protected readonly 'cls-default-element' = 'host-inner';
@@ -39,9 +41,11 @@ export class InputNumber extends InputMixin(Hwc) {
 
   private holdTimer: ReturnType<typeof setTimeout> | null = null;
 
+  private clickGuardTimer: ReturnType<typeof setTimeout> | null = null;
+
   private stopPointerTrack: (() => void) | null = null;
 
-  /** Set on pointerdown so the click that follows does not step a second time. */
+  /** Fallback guard so pointer-triggered clicks reporting `detail === 0` do not step a second time. */
   private pointerStepped = false;
 
   private readonly defaultI18n = {
@@ -109,6 +113,7 @@ export class InputNumber extends InputMixin(Hwc) {
 
   disconnectedCallback(): void {
     this.stopHold();
+    this.clearClickGuard();
     super.disconnectedCallback();
   }
 
@@ -305,19 +310,22 @@ export class InputNumber extends InputMixin(Hwc) {
   };
 
   private onButtonPointerDown = (e: PointerEvent, direction: 1 | -1): void => {
-    if (this.disabled || e.button !== 0) {
+    if (this.disabled || !e.isPrimary || e.button !== 0) {
       return;
     }
 
     // Keep focus where it is (usually the field) so blur does not commit mid-hold.
     e.preventDefault();
 
+    this.clearClickGuard();
     this.pointerStepped = true;
     this.stopHold();
     this.stepBy(direction);
 
+    const atLimit = () => (direction > 0 && this.atMax()) || (direction < 0 && this.atMin());
+
     const repeat = () => {
-      if ((direction > 0 && this.atMax()) || (direction < 0 && this.atMin())) {
+      if (atLimit()) {
         this.stopHold();
 
         return;
@@ -327,20 +335,42 @@ export class InputNumber extends InputMixin(Hwc) {
       this.holdTimer = setTimeout(repeat, HOLD_INTERVAL);
     };
 
-    this.holdTimer = setTimeout(repeat, HOLD_DELAY);
+    if (!atLimit()) {
+      this.holdTimer = setTimeout(repeat, HOLD_DELAY);
+    }
+
     this.stopPointerTrack = startPointerTrack(e.pointerId, {
       onMove: () => {},
       onUp: () => {
         this.stopHold();
-        // The click (if any) fires right after pointerup; clear the flag once it has had its chance.
-        setTimeout(() => (this.pointerStepped = false), 0);
+        this.clearClickGuard();
+        this.clickGuardTimer = setTimeout(() => {
+          this.pointerStepped = false;
+          this.clickGuardTimer = null;
+        }, CLICK_GUARD_MS);
       },
     });
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('blur', this.onWindowBlur);
+    }
   };
 
   /** Clicks without a pointerdown first (assistive tech, `element.click()`) still step once. */
-  private onButtonClick = (direction: 1 | -1): void => {
+  private onButtonClick = (e: MouseEvent, direction: 1 | -1): void => {
+    const pointerType = 'pointerType' in e ? (e as PointerEvent).pointerType : '';
+
+    if (e.detail !== 0 || pointerType !== '') {
+      if (!this.stopPointerTrack) {
+        this.clearClickGuard();
+        this.pointerStepped = false;
+      }
+
+      return;
+    }
+
     if (this.pointerStepped) {
+      this.clearClickGuard();
       this.pointerStepped = false;
 
       return;
@@ -348,6 +378,23 @@ export class InputNumber extends InputMixin(Hwc) {
 
     this.stepBy(direction);
   };
+
+  private onButtonContextMenu = (e: Event): void => {
+    if (this.stopPointerTrack) {
+      e.preventDefault();
+    }
+  };
+
+  private onWindowBlur = (): void => {
+    this.stopHold();
+  };
+
+  private clearClickGuard(): void {
+    if (this.clickGuardTimer !== null) {
+      clearTimeout(this.clickGuardTimer);
+      this.clickGuardTimer = null;
+    }
+  }
 
   private stopHold(): void {
     if (this.holdTimer) {
@@ -357,6 +404,10 @@ export class InputNumber extends InputMixin(Hwc) {
 
     this.stopPointerTrack?.();
     this.stopPointerTrack = null;
+
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('blur', this.onWindowBlur);
+    }
   }
 
   protected $icons(icon: string) {
@@ -383,7 +434,8 @@ export class InputNumber extends InputMixin(Hwc) {
           aria-label="${this.getI18nText('decrement', this.defaultI18n)}"
           ?disabled=${this.disabled || this.atMin()}
           @pointerdown=${(e: PointerEvent) => this.onButtonPointerDown(e, -1)}
-          @click=${() => this.onButtonClick(-1)}
+          @click=${(e: MouseEvent) => this.onButtonClick(e, -1)}
+          @contextmenu=${this.onButtonContextMenu}
         >
           ${this.$icons('minus')}
         </button>
@@ -417,7 +469,8 @@ export class InputNumber extends InputMixin(Hwc) {
           aria-label="${this.getI18nText('increment', this.defaultI18n)}"
           ?disabled=${this.disabled || this.atMax()}
           @pointerdown=${(e: PointerEvent) => this.onButtonPointerDown(e, 1)}
-          @click=${() => this.onButtonClick(1)}
+          @click=${(e: MouseEvent) => this.onButtonClick(e, 1)}
+          @contextmenu=${this.onButtonContextMenu}
         >
           ${this.$icons('plus')}
         </button>
